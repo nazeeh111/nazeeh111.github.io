@@ -23,9 +23,9 @@
       "question": "Can an infinite binary word avoid both fragments for every single shared choice of nonempty variable images?",
       "method": [
         "Start with the fixed point of the substitution f = (01, 23, 4, 21, 0), and encode its five letters by h = (0000, 1011, 0011, 1101, 10). The resulting infinite word uses only 0 and 1.",
-        "A formula occurrence uses one shared nonerasing substitution for A, B, C and D, while its two fragments may occur at different positions. A finite descent freezes short variable images and decodes long ones through verified boundary profiles. Every genuine occurrence would reach a satisfied terminal.",
-        "Nazeeh Abdul-Hadi selected the objective, specified the shared-morphism criterion and directed the research through his Stack+ workflow. Codex found the coding, developed the argument and checkers, and drafted the paper."
+        "A formula occurrence uses one shared nonerasing substitution for A, B, C and D, while its two fragments may occur at different positions. A finite descent freezes short variable images and decodes long ones through verified boundary profiles. Every genuine occurrence would reach a satisfied terminal."
       ],
+      "researchContributions": "Nazeeh Abdul-Hadi developed the autonomous research framework used in this study. He selected the open problem, set the proof and reproducibility standards, and directed the investigation. Within that framework, OpenAI Codex carried out the computational search, developed the proof and its implementations, produced the Lean formalization, and drafted the manuscript. Lean 4 verified supporting lemmas and the length-50 obstruction; the main theorem’s finite-state computation was checked separately in Python and C++.",
       "columns": [
         "Check",
         "Result"

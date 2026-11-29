@@ -79,6 +79,8 @@ def article(study,files):
 <div class="reader-content"><section id="method" class="reader-section"><h2>Method</h2>'''
     if study.get('lineage'):html+=f'<p class="lineage"><strong>{esc(study["lineage"])}.</strong> {esc(study["versionNote"])}</p>'
     for paragraph in body['method']:html+=f'<p>{esc(paragraph)}</p>'
+    if credits := body.get("researchContributions"):
+        html+=f'<p><strong>Research contributions and AI use.</strong> {esc(credits)}</p>'
     if body.get('equation'):
         eq=body['equation'];html+=f'<div class="equation"><h3>{esc(eq["label"])}</h3>{eq["html"]}<p>{esc(eq["explanation"])}</p></div>'
     html+='</section><section id="results" class="reader-section"><h2>Results</h2><div class="table-scroll" role="region" aria-label="Study results" tabindex="0"><table><thead><tr>'
