@@ -1,5 +1,61 @@
 [
   {
+    "id": "extremal-persistence",
+    "name": "Open Mathematics",
+    "title": "A 12-vertex counterexample to the extremal-persistence conjecture",
+    "topic": "Mathematics",
+    "date": "2026-11-29",
+    "status": "Computer-assisted research note",
+    "author": "Nazeeh Abdul-Hadi",
+    "outcome": "Total persistence 520 > 519",
+    "summary": "Nazeeh’s autonomous research framework produced a 12-vertex counterexample to Beers–Botnan’s global total-persistence conjecture: 520 versus 519.",
+    "finding": "An edgewise filtration through K₅,₇ has degree-1 total persistence 520, exceeding the Section 7 balanced construction’s 519 over every field.",
+    "scope": "Unrefereed research note. Explicit finite witness, mathematical proof, executable checker and scoped Lean verification.",
+    "supplements": [],
+    "verificationLabel": "Proof, checker and Lean verification",
+    "externalArtifacts": {
+      "pdf": "https://github.com/nazeeh111/open-mathematics/blob/main/problems/06-extremal-persistence/paper.pdf",
+      "latex": "https://github.com/nazeeh111/open-mathematics/blob/main/problems/06-extremal-persistence/paper.tex",
+      "verification": "https://github.com/nazeeh111/open-mathematics/tree/main/problems/06-extremal-persistence/"
+    },
+    "article": {
+      "title": "One extra unit of total persistence on 12 vertices",
+      "question": "Must the balanced extremal filtrations in Beers–Botnan’s Section 7 maximize degree-1 total persistence over all edgewise filtrations?",
+      "method": [
+        "Nazeeh Abdul-Hadi developed the autonomous research framework, selected the exact conjecture and constraints, and directed the verification. The investigation targets Conjecture 34 of the SoCG 2025 paper, which asks whether the Section 7 constructions are globally optimal.",
+        "Construct an edgewise filtration of the complete graph on 12 vertices through the unbalanced complete bipartite graph K₅,₇. Compare it with the published Section 7 construction through K₆,₆, using the same edge-count indexing. Total persistence is the sum of the first Betti number after each edge insertion."
+      ],
+      "researchContributions": "Within Nazeeh’s framework, OpenAI Codex constructed the witness and mathematical proof, developed the executable checker and Lean artifacts, and drafted the manuscript.",
+      "columns": [
+        "Filtration on 12 vertices",
+        "Bipartite prefix",
+        "Remaining edges",
+        "Total persistence"
+      ],
+      "rows": [
+        [
+          "Counterexample through K₅,₇",
+          "370",
+          "150",
+          "520"
+        ],
+        [
+          "Section 7 construction through K₆,₆",
+          "395",
+          "124",
+          "519"
+        ]
+      ],
+      "resultNote": "All entries sum degree-1 Betti numbers of flag complexes with coefficients in an arbitrary fixed field. Each graph Gᵢ has i edges; both complete filtrations end at K₁₂ after 66 insertions.",
+      "interpretation": "The unbalanced construction loses 25 units in the sum through its pivot and gains 26 afterward, giving a net improvement of one. The first 35 Betti values agree. This refutes the global total-persistence conjecture; the published theorem optimizes among filtrations having the maximum number of barcode intervals.",
+      "limits": [
+        "The note is unrefereed. The explicit witness disproves global optimality of the proposed balanced construction; it does not establish the global optimum on 12 vertices or a smallest counterexample.",
+        "Lean checks the finite schedules and computed totals. The manuscript supplies the homological interpretation over arbitrary fields; that interpretation is not formalized in Lean.",
+        "No priority claim is made. A literature search found no prior report of this witness; that search cannot establish novelty conclusively."
+      ]
+    }
+  },
+  {
     "id": "binary-formula-avoidability",
     "name": "Open Mathematics",
     "title": "Binary avoidability of ABCDADC.CDADCBA",

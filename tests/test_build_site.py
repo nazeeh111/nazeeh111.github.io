@@ -21,11 +21,12 @@ class BuildTests(unittest.TestCase):
    with self.subTest(kind=kind),self.assertRaises((ValueError,KeyError,zipfile.BadZipFile)):builder.render(files)
  def test_deterministic_and_counts_from_model(self):
   a=builder.render(self.files);b=builder.render(self.files);self.assertEqual(a,b)
-  self.assertIn(b'14 studies',a['research/index.html']);self.assertIn(b'14 PDFs + 1 report',a['research/index.html'])
+  count=len(json.loads(self.files['research/catalog.json']))
+  self.assertIn(f'{count} studies'.encode(),a['research/index.html']);self.assertIn(b'14 PDFs + 1 report',a['research/index.html'])
   self.assertEqual(a['research/counterpatch/report.html'],self.files['research/counterpatch/report.html'])
   cat,by_id,formats,projects,archive=builder.prepare(self.files);research=builder.module('reader',self.files['scripts/build-research.py'],ROOT/'scripts/build-research.py')
   smaller=research.render(cat[:-1],by_id,13,1,len(archive))
-  self.assertIn(b'13 studies',smaller['research/index.html']);self.assertIn(b'13 PDFs + 1 report',smaller['research/index.html'])
+  self.assertIn(f'{count-1} studies'.encode(),smaller['research/index.html']);self.assertIn(b'13 PDFs + 1 report',smaller['research/index.html'])
  def test_repository_study_renders_artifacts_and_byline(self):
   out=builder.render(self.files)
   page=out['research/relation-algebra-61-65/index.html']
