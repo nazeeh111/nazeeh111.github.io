@@ -67,20 +67,20 @@
     "outcome": "Exact alphabet size 5",
     "summary": "Nazeeh Abdul-Hadi developed the autonomous research framework, selected the five-cut question, directed the investigation, and specified the proof and independent verification requirements. The proof determines the minimum alphabet size as five.",
     "finding": "Length 32 forces a forbidden factor on four letters. An eleven-block encoding gives an infinite avoiding word on five letters.",
-    "scope": "Computer-assisted, unrefereed preprint with independent certificate replay and partial Lean verification.",
+    "scope": "Computer-assisted, unrefereed preprint. Lean 4.19.0 verifies the exact infinite-word theorem and the sharp four-letter obstruction.",
     "supplements": [],
     "verificationLabel": "Proof and verification",
     "externalArtifacts": {
-      "pdf": "https://github.com/nazeeh111/open-mathematics/blob/main/problems/03-five-cut-tangrams/paper.pdf",
-      "latex": "https://github.com/nazeeh111/open-mathematics/blob/main/problems/03-five-cut-tangrams/paper.tex",
-      "verification": "https://github.com/nazeeh111/open-mathematics/tree/main/problems/03-five-cut-tangrams/"
+      "pdf": "https://github.com/nazeeh111/open-mathematics/blob/b4b7fa4a2bb6e12f2361a2e462746e3c1005b7ce/problems/03-five-cut-tangrams/paper.pdf",
+      "latex": "https://github.com/nazeeh111/open-mathematics/blob/b4b7fa4a2bb6e12f2361a2e462746e3c1005b7ce/problems/03-five-cut-tangrams/paper.tex",
+      "verification": "https://github.com/nazeeh111/open-mathematics/tree/b4b7fa4a2bb6e12f2361a2e462746e3c1005b7ce/problems/03-five-cut-tangrams/"
     },
     "article": {
       "title": "Five-cut tangram avoidance",
       "question": "How many letters does an infinite word need to avoid every factor that five or fewer cuts can turn into two identical words?",
       "method": [
         "Nazeeh Abdul-Hadi developed the autonomous research framework, selected the five-cut question, directed the investigation, and specified the proof and independent verification requirements.",
-        "The lower proof checks 955 explicit ways to cut and rearrange forbidden four-letter factors. The upper proof encodes an infinite eleven-letter word into five letters. Reading 19 consecutive letters recovers the phase and a source symbol, which rules out long forbidden factors."
+        "The lower proof checks 955 explicit ways to cut and rearrange forbidden four-letter factors. The upper proof encodes an infinite source word into five letters. Reading 19 consecutive output letters recovers the phase and a source symbol, which rules out long forbidden factors."
       ],
       "researchContributions": "Within Abdul-Hadi’s framework, OpenAI Codex devised the arguments, found the codebook, implemented the Python, C++ and Lean checks, and drafted the manuscript.",
       "columns": [
@@ -90,15 +90,15 @@
       "rows": [
         [
           "Four-letter obstruction",
-          "All words of length 32 contain a forbidden factor. A length-31 word avoids every such factor."
+          "Length 32 forces a forbidden factor, and a length-31 word avoids every such factor. Lean checks both statements."
         ],
         [
           "Five-letter construction",
-          "Eleven codewords of length 256 encode the infinite source."
+          "Eleven codewords suffice using Dejean’s theorem. Seventeen codewords give an elementary construction verified in Lean."
         ],
         [
-          "Finite upper check",
-          "110 ordered block pairs, including 243,389 parity-even factors through length 180."
+          "Local verification",
+          "For the seventeen-word construction, Lean covers 151,833 parity-eligible intervals and checks 179 distinct residual words."
         ],
         [
           "Conclusion",
@@ -107,8 +107,8 @@
       ],
       "interpretation": "A longest repeated block in a five-cut witness starts at most nine of its own lengths from its twin. Decoding shows that blocks of length 19 or more in the constructed word repeat farther apart. This reduces avoidance at every position in an infinite word to a finite calculation.",
       "limits": [
-        "The preprint is unrefereed. The repository records the exact Lean theorems and the finite computations checked in Python and C++.",
-        "An end-to-end Lean proof of the matching bounds remains open."
+        "The preprint is unrefereed. Lean checks the complete exact theorem from the cut definition. Its axiom audit lists propositional extensionality, classical choice and quotient soundness.",
+        "The eleven-letter presentation invokes Dejean’s theorem. The formal proof uses the separate elementary seventeen-letter construction."
       ]
     }
   },
