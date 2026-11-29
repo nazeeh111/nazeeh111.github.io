@@ -1,5 +1,53 @@
 [
   {
+    "id": "golay-lengths",
+    "name": "Open Mathematics",
+    "title": "Binary aperiodic Golay pairs do not exist at lengths 116 and 148",
+    "topic": "Mathematics",
+    "date": "2026-11-29",
+    "status": "Computer-assisted research note",
+    "author": "Nazeeh Abdul-Hadi",
+    "outcome": "Finite exclusions at 116 and 148",
+    "summary": "Nazeeh Abdul-Hadi selected the binary aperiodic Golay length question and directed its investigation through his research framework. The study excludes lengths 116 and 148. The general existence question remains open.",
+    "finding": "At each of lengths 116 and 148, no two binary sequences cancel each other’s aperiodic autocorrelations at every nonzero lag.",
+    "scope": "Unrefereed finite result with reproducible computations and partial Lean verification.",
+    "supplements": [],
+    "verificationLabel": "Proof, search code and Lean checks",
+    "externalArtifacts": {
+      "pdf": "https://github.com/nazeeh111/open-mathematics/blob/8bc1c3038c0e39a3ced8a83d14cbabe79b36663b/problems/10-golay-pairs/paper.pdf",
+      "latex": "https://github.com/nazeeh111/open-mathematics/blob/8bc1c3038c0e39a3ced8a83d14cbabe79b36663b/problems/10-golay-pairs/paper.tex",
+      "verification": "https://github.com/nazeeh111/open-mathematics/tree/8bc1c3038c0e39a3ced8a83d14cbabe79b36663b/problems/10-golay-pairs/"
+    },
+    "article": {
+      "title": "Binary aperiodic Golay pairs do not exist at lengths 116 and 148",
+      "question": "Can two rows of 116 or 148 signs cancel at every shift when correlations use only overlapping positions?",
+      "method": [
+        "Nazeeh Abdul-Hadi developed the research framework, selected the exact length question and specified the requirements for reproducible evidence and Lean verification.",
+        "The proof groups possible pairs by the positions where their signs agree. Polynomial constraints eliminate some patterns. Others reduce to lengths 58 and 74, which published exhaustive searches excluded. Two independent implementations check the remaining cases."
+      ],
+      "researchContributions": "OpenAI Codex developed the mathematical reductions, implemented the searches and Lean checks, and drafted the text within Abdul-Hadi’s research framework.",
+      "columns": [
+        "Question",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Can either length 116 or length 148 occur?",
+          "No. The exclusions cover all binary pairs at both lengths."
+        ],
+        [
+          "Can a length outside the known family occur?",
+          "Open. A single example would settle existence, but a negative answer requires a proof covering every length."
+        ]
+      ],
+      "interpretation": "The distinction between cyclic and ordinary shifts matters here. A cyclic shift wraps one end of a row around to the other. The aperiodic test multiplies signs only where the shifted rows overlap.",
+      "limits": [
+        "The paper is unrefereed. The argument uses published finite exclusions and executable checks.",
+        "Lean verifies selected arithmetic, support and lag identities, including the compression argument at length 116. The two complete exclusions use written arguments and executable searches."
+      ]
+    }
+  },
+  {
     "id": "five-cut-tangrams",
     "name": "Open Mathematics",
     "title": "Five-cut tangram avoidance",
