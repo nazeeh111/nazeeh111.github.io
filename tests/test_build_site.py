@@ -12,7 +12,7 @@ class BuildTests(unittest.TestCase):
   for kind in ('duplicate','missing','hash','late','archive'):
    files=dict(self.files);cat=json.loads(files['research/catalog.json']); manifest=json.loads(files['research/manifest.json'])
    if kind=='duplicate':cat[1]['id']=cat[0]['id']
-   if kind=='missing':del files['research/papers/'+cat[1]['id']+'.pdf']
+   if kind=='missing':del files['research/papers/'+next(s['id'] for s in cat if 'externalArtifacts' not in s)+'.pdf']
    if kind=='hash':manifest['files'][0]['sha256']='0'*64
    if kind=='late':del cat[-1]['article']['limits']
    if kind=='archive':files['research/all-papers.zip']=b'invalid zip'
@@ -21,11 +21,11 @@ class BuildTests(unittest.TestCase):
    with self.subTest(kind=kind),self.assertRaises((ValueError,KeyError,zipfile.BadZipFile)):builder.render(files)
  def test_deterministic_and_counts_from_model(self):
   a=builder.render(self.files);b=builder.render(self.files);self.assertEqual(a,b)
-  self.assertIn(b'13 studies',a['research/index.html']);self.assertIn(b'14 PDFs + 1 report',a['research/index.html'])
+  self.assertIn(b'14 studies',a['research/index.html']);self.assertIn(b'14 PDFs + 1 report',a['research/index.html'])
   self.assertEqual(a['research/counterpatch/report.html'],self.files['research/counterpatch/report.html'])
   cat,by_id,formats,projects,archive=builder.prepare(self.files);research=builder.module('reader',self.files['scripts/build-research.py'],ROOT/'scripts/build-research.py')
   smaller=research.render(cat[:-1],by_id,13,1,len(archive))
-  self.assertIn(b'12 studies',smaller['research/index.html']);self.assertIn(b'13 PDFs + 1 report',smaller['research/index.html'])
+  self.assertIn(b'13 studies',smaller['research/index.html']);self.assertIn(b'13 PDFs + 1 report',smaller['research/index.html'])
  def test_repository_study_renders_artifacts_and_byline(self):
   out=builder.render(self.files)
   page=out['research/relation-algebra-61-65/index.html']

@@ -1,5 +1,61 @@
 [
   {
+    "id": "binary-formula-avoidability",
+    "name": "Open Mathematics",
+    "title": "Binary avoidability of ABCDADC.CDADCBA",
+    "topic": "Mathematics",
+    "date": "2026-11-29",
+    "status": "Computer-assisted research note",
+    "author": "Nazeeh Abdul-Hadi",
+    "outcome": "Exact avoidability index 2",
+    "summary": "An explicit infinite binary word avoids the formula ABCDADC.CDADCBA under one shared nonerasing substitution across both fragments.",
+    "finding": "A finite descent closes after 770,181 states: 45,352 binary-level and 724,829 source-level states, with no satisfied terminal.",
+    "scope": "Computer-assisted, unrefereed result. The full finite computation runs outside Lean; the Lean development covers supporting definitions and lemmas.",
+    "supplements": [],
+    "verificationLabel": "Proof and verification",
+    "externalArtifacts": {
+      "pdf": "https://github.com/nazeeh111/open-mathematics/blob/main/problems/02-formula-avoidability/paper.pdf",
+      "latex": "https://github.com/nazeeh111/open-mathematics/blob/main/problems/02-formula-avoidability/paper.tex",
+      "verification": "https://github.com/nazeeh111/open-mathematics/tree/main/problems/02-formula-avoidability/"
+    },
+    "article": {
+      "title": "Binary avoidability of ABCDADC.CDADCBA",
+      "question": "Can an infinite binary word avoid both fragments for every single shared choice of nonempty variable images?",
+      "method": [
+        "Start with the fixed point of the substitution f = (01, 23, 4, 21, 0), and encode its five letters by h = (0000, 1011, 0011, 1101, 10). The resulting infinite word uses only 0 and 1.",
+        "A formula occurrence uses one shared nonerasing substitution for A, B, C and D, while its two fragments may occur at different positions. A finite descent freezes short variable images and decodes long ones through verified boundary profiles. Every genuine occurrence would reach a satisfied terminal.",
+        "Nazeeh Abdul-Hadi selected the objective, specified the shared-morphism criterion and directed the research through his Stack+ workflow. Codex found the coding, developed the argument and checkers, and drafted the paper."
+      ],
+      "columns": [
+        "Check",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Avoidability index",
+          "Exactly 2"
+        ],
+        [
+          "Finite descent",
+          "770,181 states; no satisfied terminal"
+        ],
+        [
+          "Binary / source states",
+          "45,352 / 724,829"
+        ],
+        [
+          "Formal verification scope",
+          "Supporting Lean definitions and lemmas; full computation outside Lean"
+        ]
+      ],
+      "interpretation": "The construction gives a binary avoiding word for the two-fragment formula and for its associated palindrome pattern ABCDADCECDADCBA. The verification concerns arbitrary nonempty image lengths through descent, beyond the finite prefixes used to find the coding.",
+      "limits": [
+        "The result is computer-assisted and unrefereed. Its exhaustive closure is an external computation, not a complete Lean proof.",
+        "The supporting Lean development does not independently establish the full infinite-word avoidance theorem. Reproduction requires the supplied checker and its stated factor-language and descent argument."
+      ]
+    }
+  },
+  {
     "id": "relation-algebra-61-65",
     "name": "Open Mathematics",
     "title": "A 21-Point Representation of Relation Algebra 61₆₅",

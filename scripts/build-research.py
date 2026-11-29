@@ -48,7 +48,7 @@ def bibliography(study):
 def downloads(study,files):
     if artifacts := study.get('externalArtifacts'):
         links = ''.join(f'<a href="{esc(artifacts[key])}">{label}<span>GitHub ↗</span></a>'
-                        for key,label in [('pdf','Paper PDF'),('latex','LaTeX source'),('verification','Lean verification')])
+                        for key,label in [('pdf','Paper PDF'),('latex','LaTeX source'),('verification',study.get('verificationLabel','Lean verification'))])
         return f'<section id="downloads" class="reader-section downloads"><h2>Paper &amp; verification</h2><div class="download-list">{links}</div></section>'
     slug=study['id'];info=files[slug];text=study.get('format')=='Markdown'
     extension='md' if text else 'pdf';label='Report · Markdown' if text else f'Paper · PDF · {info["pages"]} pages'
