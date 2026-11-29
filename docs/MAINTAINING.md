@@ -32,7 +32,7 @@ The retained Caustryn screenshot captures its recorded synthetic counterexample;
 
 ## Research library
 
-`/research/` contains one browser-readable article for each of the 12 studies. Each article explains the method, records the results, shows an original study figure, and states the limitations. Equations use native MathML; there is no client-side mathematics library. The 14 PDFs, Markdown report, manuscript-source bundles, and collection ZIP are downloadable. PDFs are compiled from the included sources with synchronized title dates and checked typography. `research/manifest.json` identifies the downloadable manuscript bytes by SHA-256.
+`/research/` contains one browser-readable article for each of the 13 studies. Each article explains the method, records the results, shows an original study figure, and states the limitations. Equations use native MathML; there is no client-side mathematics library. The local archive contains 14 PDFs and a Markdown report, with manuscript-source bundles available separately. Studies with repository-hosted artifacts link to the repository’s PDF, LaTeX source and verification instead. PDFs are compiled from the included sources with synchronized title dates and checked typography. `research/manifest.json` identifies the downloadable manuscript bytes by SHA-256.
 
 The COUNTERPATCH report URL redirects to its canonical study article. Search and topic filters are progressive enhancements: articles, figures, contents links, and downloads work without JavaScript. The complete repository index provides discipline and text filters; project cases and research remain directly navigable.
 
@@ -48,4 +48,4 @@ This validates and rebuilds the library, study articles, homepage, work index an
 
 `date` and `displayDate` contain the owner's selected document dates. The same dates appear in the PDFs and citation years. `dateStatus: "user-specified"` distinguishes these selected dates from independently verified research-history dates; `originalDate` retains the prior manuscript date for provenance.
 
-Each study states its model, evaluation setting, results and limitations. Manuscript sources and numerical evidence are linked where available.
+Each study states its method, results and limitations. Catalogue entries with repository-hosted papers set `externalArtifacts` and stay outside the local download manifest. Set `author` to `null` when the study page should omit the byline. Manuscript sources and numerical evidence are linked where available.

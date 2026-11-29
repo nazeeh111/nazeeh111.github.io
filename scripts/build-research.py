@@ -13,19 +13,20 @@ def size(value):return f'{value/1024/1024:.1f} MB' if value>=1024*1024 else f'{r
 def display_date(study):
     value=study.get('displayDate',study.get('date'))
     return pretty_date(value)
-def header(title,description,path,image=None):
-    image=image or '/research/figures/phaseglass-quantum.webp'
+def header(title,description,path,image=None,author='Nazeeh Abdul-Hadi'):
+    author_meta=f'<meta name="author" content="{esc(author)}">' if author else ''
+    social_meta=(f'<meta property="og:image" content="{ORIGIN}{image}"><meta name="twitter:card" content="summary_large_image">' if image else '<meta name="twitter:card" content="summary">')
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="Nazeeh Abdul-Hadi">
+{author_meta}
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b0d10">
 <title>{esc(title)} · Nazeeh Abdul-Hadi</title><meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{ORIGIN}{path}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/research/style.css"><script src="/research/app.js" defer></script>
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{ORIGIN}{path}">
-<meta property="og:image" content="{ORIGIN}{image}"><meta name="twitter:card" content="summary_large_image">
+{social_meta}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="shell site-header"><a class="identity" href="/" aria-label="Nazeeh Abdul-Hadi home"><span class="full-name">Nazeeh Abdul-Hadi</span><span class="short-name" aria-hidden="true">Nazeeh</span></a>
@@ -35,14 +36,20 @@ def footer():return '''<footer class="shell site-footer"><a class="identity" hre
 
 def bibliography(study):
     year=study['date'][:4]
-    return f'''@misc{{abdulhadi{year}{study['id'].replace('-','')},
-  author = {{Nazeeh Abdul-Hadi}},
-  title = {{{study['title']}}},
+    author=study.get('author','Nazeeh Abdul-Hadi')
+    citation_key=f"{'abdulhadi' if author == 'Nazeeh Abdul-Hadi' else ''}{year}{study['id'].replace('-','')}"
+    author_field=f'  author = {{{author}}},\n' if author else ''
+    return f'''@misc{{{citation_key},
+{author_field}  title = {{{study['title']}}},
   year = {{{year}}},
   url = {{{ORIGIN}/research/{study['id']}/}}
 }}'''
 
 def downloads(study,files):
+    if artifacts := study.get('externalArtifacts'):
+        links = ''.join(f'<a href="{esc(artifacts[key])}">{label}<span>GitHub ↗</span></a>'
+                        for key,label in [('pdf','Paper PDF'),('latex','LaTeX source'),('verification','Lean verification')])
+        return f'<section id="downloads" class="reader-section downloads"><h2>Paper &amp; verification</h2><div class="download-list">{links}</div></section>'
     slug=study['id'];info=files[slug];text=study.get('format')=='Markdown'
     extension='md' if text else 'pdf';label='Report · Markdown' if text else f'Paper · PDF · {info["pages"]} pages'
     html=f'''<section id="downloads" class="reader-section downloads"><h2>Paper & sources</h2><p class="paper-title">{esc(study['title'])}</p><div class="download-list"><a href="/research/papers/{slug}.{extension}" download>{label}<span>{size(info['bytes'])} ↓</span></a>'''
@@ -57,12 +64,18 @@ def downloads(study,files):
 
 def article(study,files):
     slug=study['id'];body=study['article'];ext='md' if study.get('format')=='Markdown' else 'pdf'
-    html=header(body['title'],study['summary'],f'/research/{slug}/',body['figure'])
+    author=study.get('author','Nazeeh Abdul-Hadi')
+    byline=f'<span>{esc(author)}</span>' if author else ''
+    html=header(body['title'],study['summary'],f'/research/{slug}/',body.get('figure'),author)
+    if artifacts := study.get('externalArtifacts'):
+        top_links=f'<a href="{esc(artifacts["pdf"])}">Paper PDF ↗</a><a href="#downloads">Source &amp; verification</a>'
+    else:
+        top_links=f'<a href="/research/papers/{slug}.{ext}" download>{"Original report" if ext=="md" else "Paper PDF"} ↓</a><a href="#downloads">Sources & citation</a>'
     html+=f'''<main id="main" class="shell"><div class="breadcrumb"><a href="/research/">← All studies</a><span>{esc(study['topic'])}</span></div>
 <article><header class="article-header"><div class="eyebrow">{esc(study['name'])}</div><h1>{esc(body['title'])}</h1>
-<p class="article-question">{esc(body['question'])}</p><div class="article-meta"><span>Nazeeh Abdul-Hadi</span><span>{esc(study['outcome'])}</span><span data-date-status="{esc(study.get('dateStatus','verified'))}">{esc(display_date(study))}</span></div>
-<div class="article-links"><a href="/research/papers/{slug}.{ext}" download>{'Original report' if ext=='md' else 'Paper PDF'} ↓</a><a href="#downloads">Sources & citation</a></div></header>
-<div class="reader-layout"><aside class="contents"><nav aria-label="Study contents"><span>In this study</span><a href="#method">Method</a><a href="#results">Results</a><a href="#interpretation">Interpretation</a><a href="#limits">Limitations</a><a href="#downloads">Paper & sources</a></nav></aside>
+<p class="article-question">{esc(body['question'])}</p><div class="article-meta">{byline}<span>{esc(study['outcome'])}</span><span data-date-status="{esc(study.get('dateStatus','verified'))}">{esc(display_date(study))}</span></div>
+<div class="article-links">{top_links}</div></header>
+<div class="reader-layout"><aside class="contents"><nav aria-label="Study contents"><span>In this study</span><a href="#method">Method</a><a href="#results">Results</a><a href="#interpretation">Interpretation</a><a href="#limits">Limitations</a><a href="#downloads">{"Paper & verification" if study.get("externalArtifacts") else "Paper & sources"}</a></nav></aside>
 <div class="reader-content"><section id="method" class="reader-section"><h2>Method</h2>'''
     if study.get('lineage'):html+=f'<p class="lineage"><strong>{esc(study["lineage"])}.</strong> {esc(study["versionNote"])}</p>'
     for paragraph in body['method']:html+=f'<p>{esc(paragraph)}</p>'
@@ -75,7 +88,8 @@ def article(study,files):
         html+='<tr>'+f'<th scope="row">{esc(row[0])}</th>'+''.join(f'<td>{esc(value)}</td>' for value in row[1:])+'</tr>'
     html+='</tbody></table></div>'
     if body.get('resultNote'):html+=f'<p>{esc(body["resultNote"])}</p>'
-    html+=f'<figure class="study-figure"><a href="{esc(body["figure"])}" aria-label="View full-size study figure"><img src="{esc(body["figure"])}" alt="{esc(body["alt"])}" width="{body["figureWidth"]}" height="{body["figureHeight"]}" decoding="async"></a><figcaption>{esc(body["caption"])}</figcaption></figure></section>'
+    if body.get('figure'):
+        html+=f'<figure class="study-figure"><a href="{esc(body["figure"])}" aria-label="View full-size study figure"><img src="{esc(body["figure"])}" alt="{esc(body["alt"])}" width="{body["figureWidth"]}" height="{body["figureHeight"]}" decoding="async"></a><figcaption>{esc(body["caption"])}</figcaption></figure></section>'
     html+=f'<section id="interpretation" class="reader-section"><h2>Interpretation</h2><p>{esc(body["interpretation"])}</p></section><section id="limits" class="reader-section"><h2>Limitations</h2><ul>'
     for limitation in body['limits']:html+=f'<li>{esc(limitation)}</li>'
     html+='</ul></section>'+downloads(study,files)+'</div></div></article><nav class="article-end" aria-label="Research navigation"><a href="/research/">← Back to the research library</a></nav></main>'+footer()
@@ -104,7 +118,7 @@ def render(catalog,files,pdf_count,report_count,archive_bytes):
     featured=next((s for s in catalog if s['id']=='cragshift'),None)
     if featured:html+=research_feature(featured)
     html+=f'''<section id="study-index" class="catalog-index" aria-labelledby="index-heading" tabindex="-1"><header class="index-heading">
-<h2 id="index-heading">Study index</h2><a href="/research/all-papers.zip" download>Download all papers <span>{pdf_count} PDFs + {report_count} report{'s' if report_count != 1 else ''} · {size(archive_bytes)}</span></a></header>
+<h2 id="index-heading">Study index</h2><a href="/research/all-papers.zip" download>Download paper archive <span>{pdf_count} PDFs + {report_count} report{'s' if report_count != 1 else ''} · {size(archive_bytes)}</span></a></header>
 <form class="search-form" role="search" hidden><div class="search-row"><label for="paper-search">Search studies</label><input id="paper-search" type="search" name="q" placeholder="Title, topic or result" autocomplete="off"><button type="reset" class="reset-search">Clear</button></div>
 <fieldset><legend>Filter by topic</legend><div class="filters"><button type="button" data-topic="all" aria-pressed="true">All</button>'''
     for topic in dict.fromkeys(d['topic'] for d in catalog):html+=f'<button type="button" data-topic="{esc(topic)}" aria-pressed="false">{esc(topic)}</button>'

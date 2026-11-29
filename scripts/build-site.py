@@ -10,6 +10,7 @@ import tempfile
 from pathlib import Path
 import re
 import sys
+from urllib.parse import urlsplit
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,11 +65,13 @@ def prepare(files):
     studies = [study['id'] for study in catalog]
     supplements = [item['id'] for study in catalog for item in study['supplements']]
     all_ids = studies + supplements
+    local_studies = [study for study in catalog if 'externalArtifacts' not in study]
+    local_ids = [study['id'] for study in local_studies] + supplements
     if any(not isinstance(x, str) or not SLUG.fullmatch(x) for x in all_ids + ids):
         raise ValueError('Invalid slug')
     if len(set(all_ids)) != len(all_ids) or len(set(ids)) != len(ids):
         raise ValueError('Duplicate study, supplement or manifest slug')
-    if set(ids) != set(all_ids):
+    if set(ids) != set(local_ids):
         raise ValueError('Catalog and manifest references differ')
     if 'counterpatch' not in studies:
         raise ValueError('Historical counterpatch route requires its study')
@@ -77,10 +80,10 @@ def prepare(files):
     urls = [p['url'] for p in projects['projects']]
     if len(set(names)) != len(names) or len(set(urls)) != len(urls):
         raise ValueError('Duplicate portfolio project name or URL')
-    formats = {study['id']: ('md' if study.get('format') == 'Markdown' else 'pdf') for study in catalog}
+    formats = {study['id']: ('md' if study.get('format') == 'Markdown' else 'pdf') for study in local_studies}
     formats.update({slug:'pdf' for slug in supplements})
     expected_archive = {}
-    for slug in all_ids:
+    for slug in local_ids:
         ext = formats[slug]; name = f'research/papers/{slug}.{ext}'
         data = files[name]; info = by_id[slug]
         if len(data) != info['bytes'] or hashlib.sha256(data).hexdigest() != info['sha256']:
@@ -95,7 +98,17 @@ def prepare(files):
         expected_archive['research-papers/' + Path(name).name] = data
     expected_archive['research-papers/manifest.json'] = files['research/manifest.json']
     for study in catalog:
-        figure = study['article']['figure']
+        if 'externalArtifacts' in study:
+            artifacts = study['externalArtifacts']
+            if not isinstance(artifacts, dict) or set(artifacts) != {'pdf', 'latex', 'verification'}:
+                raise ValueError(f'Invalid external artifact links for {study["id"]}')
+            for value in artifacts.values():
+                link = urlsplit(value) if isinstance(value, str) else None
+                if not link or link.scheme != 'https' or link.netloc != 'github.com' or not link.path:
+                    raise ValueError(f'Invalid external artifact URL for {study["id"]}')
+        figure = study['article'].get('figure')
+        if figure is None and 'externalArtifacts' in study:
+            continue
         if not isinstance(figure, str) or not figure.startswith('/') or figure[1:] not in files:
             raise ValueError(f'Missing figure for {study["id"]}')
     archive = files['research/all-papers.zip']
