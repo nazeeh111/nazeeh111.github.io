@@ -1,5 +1,61 @@
 [
   {
+    "id": "state-avoidance",
+    "name": "Open Mathematics",
+    "title": "Superlinear state avoidance in binary synchronizing automata",
+    "topic": "Mathematics",
+    "date": "2026-11-29",
+    "status": "Computer-assisted preprint",
+    "author": "Nazeeh Abdul-Hadi",
+    "outcome": "At least 43,531 letters",
+    "summary": "Nazeeh Abdul-Hadi developed the autonomous research framework, selected the exact conjecture, directed the investigation, and set the verification criteria. The resulting 20,481-state automaton disproves the proposed 40,960-letter bound.",
+    "finding": "A designated state requires at least 43,531 letters to avoid. An infinite family gives an Ω(n log n) lower bound along its state counts.",
+    "scope": "Unrefereed preprint. Lean 4.19.0 proves the finite counterexample, the exact negation of the conjecture, and the 43,531-letter lower bound. The manuscript proves the infinite-family lower bound.",
+    "supplements": [],
+    "verificationLabel": "Lean proof and reproducible checks",
+    "externalArtifacts": {
+      "pdf": "https://github.com/nazeeh111/open-mathematics/blob/8572a80b1b2732a6e8a3b1ef1b581386b39c0ab9/problems/05-state-avoidance/paper.pdf",
+      "latex": "https://github.com/nazeeh111/open-mathematics/blob/8572a80b1b2732a6e8a3b1ef1b581386b39c0ab9/problems/05-state-avoidance/paper.tex",
+      "verification": "https://github.com/nazeeh111/open-mathematics/tree/8572a80b1b2732a6e8a3b1ef1b581386b39c0ab9/problems/05-state-avoidance/resolution/"
+    },
+    "article": {
+      "title": "Superlinear state avoidance in binary synchronizing automata",
+      "question": "Can every state in a strongly connected synchronizing automaton on n states be excluded from the image of all starting states by a word of length at most 2n − 2?",
+      "method": [
+        "Nazeeh Abdul-Hadi developed the autonomous research framework, selected the exact conjecture, directed the investigation, and set the criteria for independent checks, reproducible artifacts, and Lean verification.",
+        "The construction uses two cycles and a designated state. One letter rotates the cycles and fixes the target. The other tests a bit at designated positions and routes states according to the result. The spacing of those positions limits how many tests a short word can perform. The bit constraints then select a starting state that reaches the target after each sufficiently short word."
+      ],
+      "researchContributions": "Within Abdul-Hadi’s framework, OpenAI Codex developed the construction and proof, wrote the verification code and Lean modules, and drafted the manuscript. Separate Codex sessions independently checked the arguments.",
+      "columns": [
+        "Claim",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Finite automaton",
+          "20,481 states. Binary, complete, strongly connected, and synchronizing."
+        ],
+        [
+          "Conjectured upper bound",
+          "2n − 2 = 40,960 letters."
+        ],
+        [
+          "Avoidance lower bound",
+          "Every word avoiding the designated state has at least 43,531 letters."
+        ],
+        [
+          "Infinite family",
+          "The manuscript proves an Ω(n log n) lower bound along infinitely many state counts."
+        ]
+      ],
+      "interpretation": "The starting state that reaches the target may depend on the word. For every word below the bound, such a starting state places the target in the image of the whole automaton. The infinite family rules out a universal linear upper bound even for binary automata in this class.",
+      "limits": [
+        "The preprint is unrefereed. The finite result establishes a lower bound on the shortest avoiding word.",
+        "Lean 4.19.0 proves the exact negation of the 2n − 2 conjecture and the finite 43,531-letter lower bound. The manuscript gives the written proof of the infinite-family Ω(n log n) bound."
+      ]
+    }
+  },
+  {
     "id": "golay-lengths",
     "name": "Open Mathematics",
     "title": "Binary aperiodic Golay pairs do not exist at lengths 106, 116 and 148",
