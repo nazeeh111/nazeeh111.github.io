@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fixed joint Bell measurement beats every PPT measurement for the eight-qubit cluster–dimer benchmark at every nonzero visibility under independent block depolarization.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A two-copy quantum advantage survives block depolarization">
+  <meta property="og:description" content="At half visibility, joint Bell readout succeeds 56.50% of the time, above a certified 54.24% ceiling for PPT measurements.">
+  <meta property="og:url" content="https://nazeeh111.github.io/research/phaseglass-quantum/">
+  <meta name="twitter:card" content="summary">
+  <title>A two-copy quantum advantage survives block depolarization</title>
+  <link rel="stylesheet" href="/research/style.css?v=deac7f80a2ab">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article class="proof-article">
+      <header class="page-heading">
+        <p class="subject">Quantum information</p>
+        <h1>A two-copy quantum advantage survives block depolarization</h1>
+        <p class="result">A fixed joint Bell measurement beats every measurement with positive partial transpose across the copy split at every nonzero visibility in the eight-qubit cluster–dimer benchmark.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/nazeeh111.github.io/blob/d8cd3626dbd69f4f129cab4a55bb9ccc22666988/research/papers/phaseglass-quantum.pdf">Original paper PDF</a></li>
+          <li><a href="verify.py" download>Exact verifier</a></li>
+          <li><a href="certificate.json" download>Certificate data</a></li>
+        </ul>
+      </header>
+      <section aria-labelledby="benchmark">
+        <h2 id="benchmark">The benchmark</h2>
+        <p>The original experiment distinguishes a periodic cluster state from a Bell-dimer state, each on eight qubits arranged into four known two-qubit blocks. The two classes have identical block-SWAP statistics. Joint Bell readout distinguishes them with 75% success in the ideal experiment.</p>
+        <p>The extension gives both classes equal prior probability and averages over independently Haar-distributed symmetry-preserving block rotations shared across the two copies. Each block of each source copy is independently depolarized with the same probability <var>γ</var>. The Bell circuit and readout are ideal. Write <var>r</var> = (1 − <var>γ</var>)² for pair visibility.</p>
+      </section>
+      <section aria-labelledby="result">
+        <h2 id="result">The noisy separation</h2>
+        <p>At half visibility, the fixed joint rule succeeds with probability 18,513/32,768 (about <strong>56.50%</strong>). Every measurement with positive partial transpose (PPT) across the copy split has success below <strong>54.24%</strong>. This includes strategies that measure the copies separately and carry only classical information between them.</p>
+        <p>The joint rule succeeds uniformly over the supported rotations. The PPT ceiling concerns the average over those rotations. The certified advantage is positive for every <var>r</var> &gt; 0 and goes to zero as <var>r</var> goes to zero.</p>
+      </section>
+      <section aria-labelledby="proof">
+        <h2 id="proof">Proof</h2>
+        <p>The four sector effects have ranks 1, 9, 3, and 3. Each effect is a sum of maximally entangled Bell projectors, so either one-copy marginal of a rank-<var>d</var> effect is <var>dI</var>/4. Complete depolarization on either copy sends it to <var>dI</var>/16. Thus the product channel keeps each sector outcome with probability <var>r</var> and otherwise replaces it with an independent label drawn with probabilities (1, 9, 3, 3)/16. This local replacement rule also preserves the matched coarse SWAP laws.</p>
+        <p>Let Δ<sub>k</sub> sum the signed class differences over subsets of exactly <var>k</var> retained blocks, after applying the replacement rule on the other blocks. The full signed law is Δ(<var>r</var>) = Σ<sub>k</sub> <var>r</var><sup>k</sup>(1 − <var>r</var>)<sup>4−k</sup> Δ<sub>k</sub>. The zero- and one-block terms vanish. Fix the decision rule <var>u</var> to choose cluster exactly on the positive entries of Δ(1/2), independently of the actual visibility.</p>
+        <p>As in the original paper, averaging over the block rotations places each PPT effect in the product sector basis. The channel commutes with that averaging. If <var>G</var> is the tensor product of the four local partial-transpose matrices, its coefficients <var>v</var> obey 0 ≤ <var>v</var> ≤ 1 and 0 ≤ <var>Gv</var> ≤ 1. For <var>A</var> = [<var>G</var>; −<var>G</var>] and <var>b</var> = [1; 0], a nonnegative dual vector λ bounds Δ<sub>k</sub>·<var>v</var> by λ·<var>b</var> + Σ<sub>i</sub> max(0, Δ<sub>k,i</sub> − (<var>A</var><sup>T</sup>λ)<sub>i</sub>).</p>
+        <p>The exact certificates for <var>k</var> = 2, 3, 4 give lower bounds of 3/16, 3/8, and 4/25 on the difference in bias between the fixed rule and any PPT rule. Summing with the nonnegative weights above proves that the difference in success probability is at least</p>
+        <p class="formula">½ <var>r</var>² [(3/16)(1 − <var>r</var>)² + (3/8)<var>r</var>(1 − <var>r</var>) + (4/25)<var>r</var>²].</p>
+        <p>The last term gives strictness for every <var>r</var> &gt; 0. At half visibility the same certificate gives an exact PPT upper bound of 4,884,639,982,172,961/9,007,199,254,740,992.</p>
+      </section>
+      <section aria-labelledby="verification">
+        <h2 id="verification">Reproduce the certificate</h2>
+        <p>Save the verifier and certificate data in the same directory and run <code>python3 -O verify.py</code>. The checker enumerates both ideal stabilizer laws, reconstructs the local partial transpose, and verifies the noisy inequalities using exact fractions and the Python standard library.</p>
+        <p>The calculation uses the sector reduction from the original matched-purity study and relates to the group-twirl method for <a href="https://arxiv.org/abs/2510.03538">quantum data hiding</a>.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
