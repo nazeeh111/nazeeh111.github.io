@@ -5,6 +5,7 @@
   --muted: #48566c;
   --accent: #214d95;
   --rule: #d7ddeb;
+  --action: #eef2fa;
   background: var(--paper);
   color: var(--ink);
   font: 100% / 1.6 system-ui, sans-serif;
@@ -17,6 +18,7 @@
     --muted: #b9c5d9;
     --accent: #a9caff;
     --rule: #3d4961;
+    --action: #222d41;
   }
 }
 
@@ -29,7 +31,7 @@ body { margin: 0; }
   padding: clamp(2rem, 7vw, 5rem) clamp(1.125rem, 5vw, 3rem);
 }
 
-.page-heading { margin-block-end: 2.25rem; }
+.page-heading { margin-block-end: clamp(1.75rem, 5vw, 3rem); }
 
 h1, h3 {
   font-family: Georgia, serif;
@@ -52,9 +54,13 @@ h2, .subject {
 }
 
 h3 {
-  font-size: 1.375rem;
+  font-size: clamp(1.2rem, 3vw, 1.375rem);
   margin: 0;
 }
+
+h3 a { color: var(--ink); }
+
+h3 a:hover { color: var(--accent); }
 
 a {
   color: var(--accent);
@@ -80,7 +86,11 @@ a:focus-visible {
   padding: 0;
 }
 
-.paper + .paper { margin-block-start: 1.75rem; }
+.paper + .paper {
+  border-top: 1px solid var(--rule);
+  margin-block-start: 1rem;
+  padding-block-start: 1rem;
+}
 
 .paper p {
   margin-block: 0.45rem 0.5rem;
@@ -89,9 +99,25 @@ a:focus-visible {
 
 .paper > a, .links, nav { font-size: 0.925rem; }
 
+.paper > a, .links a {
+  background: var(--action);
+  border: 1px solid var(--rule);
+  border-radius: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+}
+
+.paper > a:hover, .links a:hover { border-color: currentColor; }
+
 nav { margin-block-end: 2.25rem; }
 
 .subject { margin-block-end: 0.6rem; }
+
+article { max-width: 42rem; }
+
+article h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
 
 .result {
   color: var(--muted);
