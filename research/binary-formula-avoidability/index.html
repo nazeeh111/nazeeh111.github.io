@@ -1,21 +1,28 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="Nazeeh Abdul-Hadi">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b0d10">
-<title>Binary avoidability of ABCDADC.CDADCBA · Nazeeh Abdul-Hadi</title><meta name="description" content="An explicit infinite binary word avoids the formula ABCDADC.CDADCBA under one shared nonerasing substitution across both fragments.">
-<link rel="canonical" href="https://nazeeh111.github.io/research/binary-formula-avoidability/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/research/style.css?v=4e7560cb5958462c"><script src="/research/app.js?v=5c1175e9b69bd95a" defer></script>
-<meta property="og:type" content="website"><meta property="og:title" content="Binary avoidability of ABCDADC.CDADCBA">
-<meta property="og:description" content="An explicit infinite binary word avoids the formula ABCDADC.CDADCBA under one shared nonerasing substitution across both fragments."><meta property="og:url" content="https://nazeeh111.github.io/research/binary-formula-avoidability/">
-<meta name="twitter:card" content="summary">
-</head><body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="shell site-header"><a class="identity" href="/" aria-label="Nazeeh Abdul-Hadi home"><span class="full-name">Nazeeh Abdul-Hadi</span><span class="short-name" aria-hidden="true">Nazeeh</span></a>
-<nav aria-label="Portfolio"><a href="/work/">Work</a><a href="/research/" >Research</a><a href="/#about">About</a></nav></header>
-<main id="main" class="shell"><div class="breadcrumb"><a href="/research/">← All studies</a><span>Mathematics</span></div>
-<article><header class="article-header"><div class="eyebrow">Open Mathematics</div><h1>Binary avoidability of ABCDADC.CDADCBA</h1>
-<p class="article-question">Can an infinite binary word avoid both fragments for every single shared choice of nonempty variable images?</p><div class="article-meta"><span>Nazeeh Abdul-Hadi</span><span>Exact avoidability index 2</span><span data-date-status="verified">Nov 29, 2026</span></div>
-<div class="article-links"><a href="https://github.com/nazeeh111/open-mathematics/blob/main/problems/02-formula-avoidability/paper.pdf">Paper PDF ↗</a><a href="#downloads">Source &amp; verification</a></div></header>
-<div class="reader-layout"><aside class="contents"><nav aria-label="Study contents"><span>In this study</span><a href="#method">Method</a><a href="#results">Results</a><a href="#interpretation">Interpretation</a><a href="#limits">Limitations</a><a href="#downloads">Paper & verification</a></nav></aside>
-<div class="reader-content"><section id="method" class="reader-section"><h2>Method</h2><p>Start with the fixed point of the substitution f = (01, 23, 4, 21, 0), and encode its five letters by h = (0000, 1011, 0011, 1101, 10). The resulting infinite word uses only 0 and 1.</p><p>A formula occurrence uses one shared nonerasing substitution for A, B, C and D, while its two fragments may occur at different positions. A finite descent freezes short variable images and decodes long ones through verified boundary profiles. Every genuine occurrence would reach a satisfied terminal.</p><p><strong>Research contributions and AI use.</strong> Nazeeh Abdul-Hadi developed the autonomous research framework used in this study. He selected the open problem, set the proof and reproducibility standards, and directed the investigation. Within that framework, OpenAI Codex carried out the computational search, developed the proof and its implementations, produced the Lean formalization, and drafted the manuscript. Lean 4 verified supporting lemmas and the length-50 obstruction; the main theorem’s finite-state computation was checked separately in Python and C++.</p></section><section id="results" class="reader-section"><h2>Results</h2><div class="table-scroll" role="region" aria-label="Study results" tabindex="0"><table><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Avoidability index</th><td>Exactly 2</td></tr><tr><th scope="row">Finite descent</th><td>770,181 states; no satisfied terminal</td></tr><tr><th scope="row">Binary / source states</th><td>45,352 / 724,829</td></tr><tr><th scope="row">Formal verification scope</th><td>Supporting Lean definitions and lemmas; full computation outside Lean</td></tr></tbody></table></div><section id="interpretation" class="reader-section"><h2>Interpretation</h2><p>The construction gives a binary avoiding word for the two-fragment formula and for its associated palindrome pattern ABCDADCECDADCBA. The verification concerns arbitrary nonempty image lengths through descent, beyond the finite prefixes used to find the coding.</p></section><section id="limits" class="reader-section"><h2>Limitations</h2><ul><li>The result is computer-assisted and unrefereed. Its exhaustive closure is an external computation, not a complete Lean proof.</li><li>The supporting Lean development does not independently establish the full infinite-word avoidance theorem. Reproduction requires the supplied checker and its stated factor-language and descent argument.</li></ul></section><section id="downloads" class="reader-section downloads"><h2>Paper &amp; verification</h2><div class="download-list"><a href="https://github.com/nazeeh111/open-mathematics/blob/main/problems/02-formula-avoidability/paper.pdf">Paper PDF<span>GitHub ↗</span></a><a href="https://github.com/nazeeh111/open-mathematics/blob/main/problems/02-formula-avoidability/paper.tex">LaTeX source<span>GitHub ↗</span></a><a href="https://github.com/nazeeh111/open-mathematics/tree/main/problems/02-formula-avoidability/">Proof and verification<span>GitHub ↗</span></a></div></section></div></div></article><nav class="article-end" aria-label="Research navigation"><a href="/research/">← Back to the research library</a></nav></main><footer class="shell site-footer"><a class="identity" href="/">Nazeeh Abdul-Hadi</a><nav aria-label="Footer"><a href="/research/">All studies</a><a href="/research/manifest.json">File manifest</a><a href="https://github.com/nazeeh111/nazeeh111.github.io">Site source ↗</a></nav></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The formula ABCDADC.CDADCBA has avoidability index 2: an infinite binary word avoids it.">
+  <title>Binary avoidability of ABCDADC.CDADCBA</title>
+  <link rel="stylesheet" href="/research/style.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Words and automata</p>
+        <h1>Binary avoidability of ABCDADC.CDADCBA</h1>
+        <p class="result">The formula ABCDADC.CDADCBA has avoidability index 2: an infinite binary word avoids it.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4f229989ecd84128b8d80f5138b8cd539cd58923/problems/02-formula-avoidability/paper.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4f229989ecd84128b8d80f5138b8cd539cd58923/problems/02-formula-avoidability/paper.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/4f229989ecd84128b8d80f5138b8cd539cd58923/problems/02-formula-avoidability/">Proof and verification</a></li>
+        </ul>
+      </header>
+      <p>An explicit morphic word supplies the construction. Two implementations independently exhaust the finite descent used to check avoidance.</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,52 +1,60 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Nazeeh Abdul-Hadi · Physics, learning and systems</title>
-<link rel="stylesheet" href="/assets/design/portfolio.css?v=e0dbfecb9b1dae44">
-<link rel="stylesheet" href="/assets/design/logic.css?v=f2b5afb503f5c2c8">
-<meta name="description" content="Nazeeh Abdul-Hadi’s physics, learning and systems projects. Inspect real photonics, hardware, materials and software evidence.">
-<link rel="canonical" href="https://nazeeh111.github.io/">
-<link rel="icon" href="/assets/favicon.svg">
-<meta name="theme-color" content="#f6f8fb">
-<meta property="og:type" content="website"><meta property="og:title" content="Nazeeh Abdul-Hadi · Physics, learning and systems"><meta property="og:description" content="Working tools and inspectable results across physics, learning and systems."><meta property="og:url" content="https://nazeeh111.github.io/"><meta property="og:image" content="https://nazeeh111.github.io/assets/social/logic-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Nazeeh Abdul-Hadi’s engineering portfolio with the compiled logical network of a neural classifier."><meta name="twitter:card" content="summary_large_image">
-<script src="/assets/portfolio.js?v=c87a570f09d9e9aa" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mathematics papers in words and automata, algebra and coding theory, and topological combinatorics.">
+  <title>Research papers</title>
+  <link rel="stylesheet" href="/research/style.css">
 </head>
-<body class="logic-home">
-<a class="skip" href="#main">Skip to content</a>
-<header class="logic-head wrap"><div class="signature"><a class="byline" href="/">Nazeeh Abdul-Hadi</a><p>Electrical engineering &amp; physics at Virginia Tech</p></div><nav aria-label="Main navigation"><a href="/work/">Work</a><a href="/research/">Research</a><a href="#about">About</a><a href="https://github.com/nazeeh111">GitHub <span aria-hidden="true">↗</span></a></nav></header>
-<main id="main">
-
-<section class="logic-story wrap" aria-labelledby="intro">
-<div class="story-rail"><span>SiliconPilot</span><nav aria-label="Inside the compiler"><a href="#model">Model</a><a href="#schedule">Schedule</a><a href="#verification">Verification</a></nav></div>
-<div class="instrument-grid">
-<div class="chapters">
-<article class="chapter chapter-first" id="model" data-image="model" aria-labelledby="intro"><h1 id="intro">Weights to<br>Verilog.</h1><p class="intro">SiliconPilot turns a four-input neural classifier into two Verilog circuits. Both match the integer reference on 78 test vectors. Their first results arrive 22 clocks apart.</p><div class="action-pair"><a class="solid-action" href="#schedule">Compare schedules <span aria-hidden="true">↓</span></a><a href="/work/siliconpilot/">Read the build</a></div><figure class="inline-plate"><picture><source media="(max-width:1100px)" srcset="/assets/logic/network-portrait.svg" width="280" height="382"><img src="/assets/logic/network.svg" width="720" height="500" alt="Four standardized features connect to eight hidden ReLU units and two scores. The diagram encodes all 48 signed coefficients in the two layers."></picture></figure><details class="coefficient-table"><summary>Inspect the 48 integer weights</summary><table><caption>Weights entering and leaving each hidden unit</caption><thead><tr><th scope="col">Unit</th><th scope="col">x0</th><th scope="col">x1</th><th scope="col">x2</th><th scope="col">x3</th><th scope="col">s0</th><th scope="col">s1</th></tr></thead><tbody><tr><th scope="row">h0</th><td>-2</td><td>0</td><td>-1</td><td>-1</td><td>0</td><td>0</td></tr><tr><th scope="row">h1</th><td>-31</td><td>-30</td><td>-80</td><td>4</td><td>-13</td><td>13</td></tr><tr><th scope="row">h2</th><td>-45</td><td>-15</td><td>14</td><td>63</td><td>-8</td><td>8</td></tr><tr><th scope="row">h3</th><td>14</td><td>78</td><td>40</td><td>14</td><td>1</td><td>-1</td></tr><tr><th scope="row">h4</th><td>0</td><td>0</td><td>1</td><td>-1</td><td>0</td><td>0</td></tr><tr><th scope="row">h5</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">h6</th><td>26</td><td>29</td><td>22</td><td>-3</td><td>15</td><td>-15</td></tr><tr><th scope="row">h7</th><td>-50</td><td>-55</td><td>-42</td><td>5</td><td>-10</td><td>10</td></tr></tbody></table><p>Inputs x0–x3 are variance, skewness, curtosis and entropy. The last two columns feed the output scores.</p><a href="https://github.com/nazeeh111/SILICONPILOT/blob/fc774a8411f0a008821e95637b810db2a508c962/docs/presentation/README.md">Compiled weights and test vectors</a></details></article>
-<article class="chapter" id="schedule" data-image="schedule" aria-labelledby="schedule-title"><p class="chapter-kicker">Hardware schedule</p><h2 id="schedule-title">49 clocks<br>become 27.</h2><p>A direct circuit reuses one arithmetic lane. A second design shares the work between two lanes and registers their products. Its first output arrives 22 core clocks earlier in simulation.</p><a class="under" href="#verification">Check the outputs</a><figure class="inline-plate"><picture><source media="(max-width:1100px)" srcset="/assets/logic/schedule-mobile.svg" width="280" height="289"><img src="/assets/logic/schedule.svg" width="760" height="590" loading="lazy" alt="Stage counts are 32, 1 and 16 clocks for the direct circuit, and 17, 1 and 9 for the two-lane circuit."></picture></figure></article>
-<article class="chapter" id="verification" data-image="verification" aria-labelledby="verify-title"><p class="chapter-kicker">RTL verification</p><h2 id="verify-title">The scores<br>still match.</h2><p>Both schedules matched the integer reference on all 78 synthetic test vectors. Inspect the expected score bytes, generated HDL and simulator traces. Timing here is measured in simulated core clocks.</p><a class="under" href="https://github.com/nazeeh111/SILICONPILOT/blob/fc774a8411f0a008821e95637b810db2a508c962/docs/presentation/README.md">Reproduce the comparison</a><a class="under companion-action" href="/SILICONPILOT/#schedule-case">Inspect both Verilog files</a><figure class="inline-plate"><picture><source media="(max-width:1100px)" srcset="/assets/logic/verification-mobile.svg" width="280" height="430"><img src="/assets/logic/verification.svg" width="760" height="590" loading="lazy" alt="Reference scores for both classifier outputs across the 78 input vectors."></picture></figure></article>
-</div>
-<figure class="viewer" aria-label="SiliconPilot evidence" hidden><picture><source media="(max-width:1100px)" srcset="/assets/logic/network-portrait.svg" width="280" height="382"><img id="logic-display" src="/assets/logic/network.svg" width="720" height="500" alt=""></picture><figcaption><span id="logic-caption">Compiled model</span><a href="https://github.com/nazeeh111/nazeeh111.github.io/blob/main/assets/logic/PROVENANCE.md">Figure source</a></figcaption></figure>
-</div>
-</section>
-<section id="selected" class="other-work wrap" aria-labelledby="selected-title"><header class="section-line"><h2 id="selected-title">Selected work</h2><a href="/work/">Project index <span aria-hidden="true">↗</span></a></header>
-<article class="optics"><div><p class="field">Computational photonics</p><h3><a href="/work/photonsmith/">PhotonSmith</a></h3><p>Where does the light go when it meets a periodic grating? Inspect the electric field at 1550 nm, then compare efficiency across 21 stored wavelength solves.</p><figure class="spectrum-probe" aria-label="Saved efficiency spectrum">
-<figcaption>Efficiency into order +1</figcaption>
-<svg viewBox="0 0 346 104" role="img" aria-label="Target-order efficiency across 21 stored wavelength solves. The highest sample is 93.19 percent at 1540 nanometres.">
-<g class="axes"><path d="M34 8H332M34 78H332"/></g>
-<g class="scale"><text x="0" y="12">100%</text><text x="11" y="82">0%</text><text x="34" y="99">1300 nm</text><text x="332" y="99" text-anchor="end">1700 nm</text></g>
-<polyline class="curve" points="34.000,31.519 48.900,30.133 63.800,28.827 78.700,27.595 93.600,26.458 108.500,25.457 123.400,24.642 138.300,24.026 153.200,23.453 168.100,22.300 183.000,19.483 197.900,15.393 212.800,12.768 227.700,12.867 242.600,15.444 257.500,20.627 272.400,28.662 287.300,38.200 302.200,45.990 317.100,50.208 332.000,51.736"/><g class="samples"><circle cx="34.000" cy="31.519" r="2.6" data-nm="1300" data-percent="66.40"/><circle cx="48.900" cy="30.133" r="2.6" data-nm="1320" data-percent="68.38"/><circle cx="63.800" cy="28.827" r="2.6" data-nm="1340" data-percent="70.25"/><circle cx="78.700" cy="27.595" r="2.6" data-nm="1360" data-percent="72.01"/><circle cx="93.600" cy="26.458" r="2.6" data-nm="1380" data-percent="73.63"/><circle cx="108.500" cy="25.457" r="2.6" data-nm="1400" data-percent="75.06"/><circle cx="123.400" cy="24.642" r="2.6" data-nm="1420" data-percent="76.23"/><circle cx="138.300" cy="24.026" r="2.6" data-nm="1440" data-percent="77.11"/><circle cx="153.200" cy="23.453" r="2.6" data-nm="1460" data-percent="77.92"/><circle cx="168.100" cy="22.300" r="2.6" data-nm="1480" data-percent="79.57"/><circle cx="183.000" cy="19.483" r="2.6" data-nm="1500" data-percent="83.60"/><circle cx="197.900" cy="15.393" r="2.6" data-nm="1520" data-percent="89.44"/><circle cx="212.800" cy="12.768" r="2.6" data-nm="1540" data-percent="93.19" class="peak"/><circle cx="227.700" cy="12.867" r="2.6" data-nm="1560" data-percent="93.05"/><circle cx="242.600" cy="15.444" r="2.6" data-nm="1580" data-percent="89.37"/><circle cx="257.500" cy="20.627" r="2.6" data-nm="1600" data-percent="81.96"/><circle cx="272.400" cy="28.662" r="2.6" data-nm="1620" data-percent="70.48"/><circle cx="287.300" cy="38.200" r="2.6" data-nm="1640" data-percent="56.86"/><circle cx="302.200" cy="45.990" r="2.6" data-nm="1660" data-percent="45.73"/><circle cx="317.100" cy="50.208" r="2.6" data-nm="1680" data-percent="39.70"/><circle cx="332.000" cy="51.736" r="2.6" data-nm="1700" data-percent="37.52"/></g></svg>
-<label class="probe-control" hidden><span>Wavelength</span><input type="range" min="0" max="20" step="1" value="12" aria-label="Inspect a saved wavelength"></label>
-<output>1540 nm · 93.19% into order +1</output>
-</figure><a class="under" href="/work/photonsmith/">Explore the simulation</a></div><figure><a href="/assets/featured/photonsmith-hero/"><picture><source media="(max-width:600px)" srcset="/assets/featured/photonsmith-hero/assets/field-mobile.png"><img src="/assets/featured/photonsmith-hero/assets/field-desktop.png" width="640" height="576" loading="lazy" alt="Normalized electric field across one simulated grating period. The black outline marks the grating boundary."></picture></a><figcaption>Saved M9 field at 1550 nm. <a href="/assets/featured/photonsmith-hero/">Full field and spectrum</a></figcaption></figure></article>
-<div class="work-ledger">
-<article><span>Geometry</span><h3><a href="/work/solidframe/">SolidFrame</a></h3><p>Edit a constrained mechanical part and follow its feature history through a native save and reopen.</p><a href="/SolidFrame/">Open CAD</a></article>
-<article><span>Materials</span><h3><a href="/work/materialmind/">MaterialMind</a></h3><p>Follow a crystal from a model's prediction to the archived DFT reference that fell outside its interval.</p><a href="/work/materialmind/">Read the decision</a></article>
-<article><span>Systems</span><h3><a href="/work/morphproof/">MorphProof</a></h3><p>A one-element input exposes a deliberately omitted loop in a Python-to-Rust transformation.</p><a href="/work/morphproof/">See the mismatch</a></article>
-<article><span>Circuits</span><h3><a href="/work/ladderproof/">LadderProof</a></h3><p>At code 31 → 32, an ideal six-bit ladder can step backward. Inspect the tolerance assignment that makes it happen.</p><a href="/work/ladderproof/">Inspect the circuit</a></article>
-</div></section>
-<section class="research-block" id="research"><div class="research-inner wrap"><div><p class="field">Quantum measurement</p><h2>What can two copies reveal?</h2><p>Phaseglass compares joint and separate-copy measurements on a specified family of eight-qubit states.</p><a class="under" href="/research/phaseglass-quantum/">Read the proof</a></div><dl class="prob"><div><dt>Joint sector measurement</dt><dd>75%</dd></div><div><dt>Separate-copy upper bound</dt><dd>&lt;66.91%</dd></div></dl></div></section>
-<section class="about-block wrap" id="about"><div><h2>About</h2><p>I’m Nazeeh Abdul-Hadi. I study electrical engineering and physics at Virginia Tech and build tools for designing circuits, testing physical models and inspecting the results.</p><a href="/research/">Browse my research</a></div><div><h2>Upstream work</h2><ul><li><a href="https://github.com/pyvista/pyvista/pull/9457">PyVista</a><span>Periodic seams in a parametric surface</span></li><li><a href="https://github.com/Pattern-Projector/pattern-projector/pull/431">Pattern Projector</a><span>Viewport outlines under projective transforms</span></li><li><a href="https://github.com/github/advisory-database/pull/9912">GitHub advisory database</a><span>Django package and version mapping</span></li></ul></div></section>
-</main><footer id="contact" class="logic-footer wrap"><span>Nazeeh Abdul-Hadi</span><nav aria-label="Footer"><a href="https://github.com/nazeeh111">Open my GitHub profile</a><a href="/assets/provenance.html">Sources &amp; credits</a><a href="https://github.com/nazeeh111/nazeeh111.github.io">Site source</a></nav></footer>
-</body></html>
+<body>
+  <main class="page">
+    <header class="page-heading"><h1>Research papers</h1></header>
+    <section class="topic" aria-labelledby="topic-1">
+      <h2 id="topic-1">Words and automata</h2>
+      <ul class="papers">
+        <li class="paper">
+          <h3><a href="/research/state-avoidance/">Superlinear state avoidance in binary synchronizing automata</a></h3>
+          <p>The 2n − 2 state-avoidance conjecture is false: a 20,481-state strongly connected binary synchronizing automaton needs at least 43,531 letters to avoid one state.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/8572a80b1b2732a6e8a3b1ef1b581386b39c0ab9/problems/05-state-avoidance/paper.pdf" aria-label="Paper PDF for Superlinear state avoidance in binary synchronizing automata">Paper PDF</a>
+        </li>
+        <li class="paper">
+          <h3><a href="/research/five-cut-tangrams/">Five-cut tangram avoidance</a></h3>
+          <p>Avoiding all tangrams with at most five cuts takes exactly five letters for an infinite word, and four letters get you only to length 31.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b4b7fa4a2bb6e12f2361a2e462746e3c1005b7ce/problems/03-five-cut-tangrams/paper.pdf" aria-label="Paper PDF for Five-cut tangram avoidance">Paper PDF</a>
+        </li>
+        <li class="paper">
+          <h3><a href="/research/binary-formula-avoidability/">Binary avoidability of ABCDADC.CDADCBA</a></h3>
+          <p>The formula ABCDADC.CDADCBA has avoidability index 2: an infinite binary word avoids it.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/4f229989ecd84128b8d80f5138b8cd539cd58923/problems/02-formula-avoidability/paper.pdf" aria-label="Paper PDF for Binary avoidability of ABCDADC.CDADCBA">Paper PDF</a>
+        </li>
+      </ul>
+    </section>
+    <section class="topic" aria-labelledby="topic-2">
+      <h2 id="topic-2">Algebra and coding theory</h2>
+      <ul class="papers">
+        <li class="paper">
+          <h3><a href="/research/relation-algebra-61-65/">A 21-point representation of relation algebra 61₆₅</a></h3>
+          <p>Atkins’s 27 points are unnecessary: relation algebra 61₆₅ has a 21-point representation, answering his Question 7.2.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/4f229989ecd84128b8d80f5138b8cd539cd58923/problems/01-relation-algebra-61-65/paper.pdf" aria-label="Paper PDF for A 21-point representation of relation algebra 61₆₅">Paper PDF</a>
+        </li>
+        <li class="paper">
+          <h3><a href="/research/golay-lengths/">Binary aperiodic Golay pairs do not exist at lengths 106, 116, 122 and 148</a></h3>
+          <p>The binary aperiodic Golay classification is complete through length 129 after ruling out 106, 116, and 122, with 148 also ruled out.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/4ed78e8294a2b0bf1bd701e51e849e73682ba211/problems/10-golay-pairs/paper.pdf" aria-label="Paper PDF for Binary aperiodic Golay pairs do not exist at lengths 106, 116, 122 and 148">Paper PDF</a>
+        </li>
+      </ul>
+    </section>
+    <section class="topic" aria-labelledby="topic-3">
+      <h2 id="topic-3">Topological combinatorics</h2>
+      <ul class="papers">
+        <li class="paper">
+          <h3><a href="/research/extremal-persistence/">A 12-vertex counterexample to the extremal-persistence conjecture</a></h3>
+          <p>Beers–Botnan Conjecture 34 is false: a 12-vertex clique filtration has total first-homology persistence 520, beating the conjectured extremum of 519 over every field.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/4f229989ecd84128b8d80f5138b8cd539cd58923/problems/06-extremal-persistence/paper.pdf" aria-label="Paper PDF for A 12-vertex counterexample to the extremal-persistence conjecture">Paper PDF</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
