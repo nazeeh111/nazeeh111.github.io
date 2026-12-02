@@ -65,13 +65,13 @@
         </ul>
       </section>
       <section>
-        <h2>One tree across projected truth tables</h2>
-        <p>Nazeeh Abdul-Hadi specified the uniform-error guarantee and ordinary tree output. A polynomial number of small projected truth tables can certify that one tree fitting them all has the required accuracy. A hidden permutation shows why fitting a separate tree to each table can give the wrong verdict.</p>
-        <p>Finding the common tree efficiently remains open. Codex developed the proof and tests. Lean verifies the addressing leaf counts used in the error bound.</p>
+        <h2>Tolerant estimates and one tree across projected tables</h2>
+        <p>Nazeeh Abdul-Hadi specified the uniform-error guarantee and the requirement to return an ordinary tree. This revised paper shows that a polynomial-time estimate of the best attainable error plus a per-leaf charge, even within a fixed factor, would suffice to construct the requested learner.</p>
+        <p>The estimator remains unknown. Separate fits to projected tables can underestimate this value by any fixed factor, even though a single tree consistent across the tables comes with an accuracy guarantee. Codex developed the proofs and implementation. Lean checks the finite leaf and budget counts.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e26a432e7e8291bcebb3fcd0f91dfe32ba5021b1/problems/23-decision-tree-learning/diagonal-projections.pdf">Projection paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e26a432e7e8291bcebb3fcd0f91dfe32ba5021b1/problems/23-decision-tree-learning/diagonal-projections.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e26a432e7e8291bcebb3fcd0f91dfe32ba5021b1/problems/23-decision-tree-learning/code/diagonal_panels.py">Projection sampler</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8b4b77b4f89c28541bcf9a5c46a210d98ec6155b/problems/23-decision-tree-learning/diagonal-projections.pdf">Revised projection paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8b4b77b4f89c28541bcf9a5c46a210d98ec6155b/problems/23-decision-tree-learning/diagonal-projections.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8b4b77b4f89c28541bcf9a5c46a210d98ec6155b/problems/23-decision-tree-learning/code/bicriteria_compiler.py">Estimator-to-tree implementation</a></li>
         </ul>
       </section>
     </article>
