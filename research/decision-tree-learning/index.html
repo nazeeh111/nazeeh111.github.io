@@ -75,6 +75,15 @@
         </ul>
       </section>
       <section>
+        <h2>Conditional hardness when several witnesses are valid</h2>
+        <p>Nazeeh Abdul-Hadi directed the investigation of hardness reductions that preserve uniform error and allow a polynomial-size output tree. Under the assumption that randomized multicolored Clique has no fixed-parameter algorithm, finding a tree that returns any valid witness on most uniform inputs is hard, even with a short exact tree promised. The witnesses overlap. Obtaining one Boolean membership oracle with the required small-tree guarantee remains open.</p>
+        <p>Codex developed the reduction and checks. Lean verifies the multiplication and summation of transcript weight bounds. The full reduction has a written proof.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/355ed25d4a05dd2e168e04617178078e998037d8/problems/23-decision-tree-learning/overlapping-search.pdf">Overlapping witness search PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/355ed25d4a05dd2e168e04617178078e998037d8/problems/23-decision-tree-learning/overlapping-search.tex">LaTeX source</a></li>
+        </ul>
+      </section>
+      <section>
         <h2>From Boolean labels to certified cell search</h2>
         <p>Nazeeh Abdul-Hadi specified that a hardness reduction must preserve uniform membership queries and one ordinary output tree. This paper proves that a polynomial-time Boolean tree learner would also recover many labels in one tree. On an explicitly listed partition with a short identifying tree, it would certify the correct cell or abstain on a requested small fraction of inputs.</p>
         <p>Known exact proof-search hardness leaves this partial guarantee open. Giving compatible Boolean labels to the two-block row-and-column witnesses yields a tree learnable by depth-four block search. Choosing the first valid position in a fixed order can require superpolynomially many leaves, even when one element hits every set. Codex developed the decoder and proofs. Lean checks the parity translation, paired-input error count, and two counting steps in the priority bound.</p>
