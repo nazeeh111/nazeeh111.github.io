@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A finite group of exponent 240 answers Kourovka Problem 20.49 negatively. The paper includes explicit permutations and an exhaustive certificate.">
+  <title>A finite group of exponent 240 with no two-generated subgroup of exponent 240</title>
+  <link rel="stylesheet" href="/research/style.css?v=deac7f80a2ab">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Finite group theory</p>
+        <h1>A finite group of exponent 240 with no two-generated subgroup of exponent 240</h1>
+        <p class="result">Nazeeh Abdul-Hadi selected Kourovka Problem 20.49 and directed the search for an explicit counterexample with reproducible verification. The resulting group proves that three generators can be necessary to preserve the exponent.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ae85707009542e1fb2e802e3329a3eb8aecd3134/problems/15-two-generator-exponent/paper.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ae85707009542e1fb2e802e3329a3eb8aecd3134/problems/15-two-generator-exponent/paper.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/ae85707009542e1fb2e802e3329a3eb8aecd3134/problems/15-two-generator-exponent/local-test/nonsplit/scaling/fixed-parity">Certificate and replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/ae85707009542e1fb2e802e3329a3eb8aecd3134/problems/15-two-generator-exponent/lean">Lean verification scope</a></li>
+        </ul>
+      </header>
+      <p>The exponent of a finite group is the least common multiple of its element orders. Here three permutations generate a group of exponent 240. Every subgroup of the same exponent maps onto an affine group that requires three generators, so every pair generates a subgroup of smaller exponent.</p>
+      <p>The certificate separates a permutation of order 16 from all lifts above 3,916 quotient elements. A standalone C++ checker verifies each case. Lean checks the certificate in a separate executable and verifies parts of the group-theoretic proof in its kernel. The full theorem has a written, computer-assisted proof.</p>
+      <p>OpenAI Codex developed the construction, searched for and checked the certificate, wrote verification code, and drafted the manuscript.</p>
+    </article>
+  </main>
+</body>
+</html>
