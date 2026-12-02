@@ -43,6 +43,17 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7f7bac1cba0e8f36543f935c521d1dd8690a79e/problems/23-decision-tree-learning/code/orbit_learner.py">Learner implementation</a></li>
         </ul>
       </section>
+      <section>
+        <h2>A reduction for arbitrary targets</h2>
+        <p>Nazeeh Abdul-Hadi specified that any reduction must preserve uniform membership queries and ordinary tree output. This paper transforms every small-tree target into one where all coordinates remain relevant and every pair remains distinguishable after logarithmically many bits are fixed.</p>
+        <p>A learner for targets with that promise would solve the general problem. Each masked query uses one original query, and decoding costs at most four times the learned tree’s leaf count. The polynomial-time learner itself remains unknown. Codex developed the reduction, wrote the manuscript and implemented the checks.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/be0ca11b438db9fc11632b25b761fcd1f0e52d99/problems/23-decision-tree-learning/address-mask.pdf">Reduction paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/be0ca11b438db9fc11632b25b761fcd1f0e52d99/problems/23-decision-tree-learning/address-mask.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/be0ca11b438db9fc11632b25b761fcd1f0e52d99/problems/23-decision-tree-learning/code/address_mask.py">Mask and recovery code</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/be0ca11b438db9fc11632b25b761fcd1f0e52d99/problems/23-decision-tree-learning/lean/AddressMask.lean">Lean counting proof</a></li>
+        </ul>
+      </section>
     </article>
   </main>
 </body>
