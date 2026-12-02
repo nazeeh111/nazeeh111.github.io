@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An AI-assisted comparison of bare loop laws in anisotropic and isotropic lattice gauge theories, with explicit limits on its continuum scope.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mixed-loop laws in anisotropic lattice gauge theory">
+  <meta property="og:description" content="A scoped lattice result: bounded cross couplings prevent direct matching of mixed-loop laws with weak-coupling isotropic plaquettes.">
+  <meta property="og:url" content="https://nazeeh111.github.io/research/yang-mills-lattice/">
+  <meta name="twitter:card" content="summary">
+  <title>Mixed-loop laws in anisotropic lattice gauge theory</title>
+  <link rel="stylesheet" href="../style.css?v=deac7f80a2ab">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="../">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Lattice gauge theory</p>
+        <h1>Mixed-loop laws in anisotropic lattice gauge theory</h1>
+        <p class="result">Nazeeh Abdul-Hadi selected the Yang–Mills existence and mass-gap problem, specified the physical-scaling test, and selected Shen’s anisotropic lattice results for comparison.</p>
+        <p>The target requires continuum construction and a positive gap in the same theory in fixed physical units. OpenAI Codex agents developed the lattice arguments, ran the checks and drafted the manuscript.</p>
+        <p>With bounded couplings between two pairs of lattice directions, mixed-loop laws stay separated from isotropic elementary-plaquette laws as the isotropic inverse coupling grows.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/mixed-loop-laws.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/mixed-loop-laws.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/main/problems/yang-mills-existence-mass-gap">Research record</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/check_cells.py">Exact finite checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/main/problems/yang-mills-existence-mass-gap/lean">Lean verification and scope</a></li>
+        </ul>
+      </header>
+      <section aria-labelledby="comparison">
+        <h2 id="comparison">The comparison</h2>
+        <p>Split the four lattice directions into two pairs. Wilson couplings within either pair may be arbitrarily large; couplings between the pairs are bounded. A simple bare loop with a corner between the pairs has a holonomy distribution bounded above and below by fixed multiples of Haar measure. In contrast, an elementary plaquette in the isotropic theory concentrates near the identity as its inverse coupling grows. Their total variation distance tends to one, uniformly in the finite periodic lattice sizes and the mixed loop’s size.</p>
+        <p>The comparison also permits cross couplings that grow more slowly than the isotropic inverse coupling divided by its logarithm. It tests direct matching of these bare observables. Smoothing or renormalizing observables, or choosing different scaling observables, requires a separate analysis.</p>
+      </section>
+      <section aria-labelledby="scope">
+        <h2 id="scope">What the result establishes</h2>
+        <p>This is an obstruction to a direct identification of particular bare lattice loop laws. It does not construct a continuum Yang–Mills theory, prove a physical spectral gap, or exclude a common continuum limit after other operations. The Yang–Mills existence and mass-gap problem remains open.</p>
+        <p>The manuscript supplies the analytic argument. The Python checker verifies finite lattice combinatorics and exact noncommuting group examples; the Lean files document the formalized components. These checks have their stated scope and do not certify the full continuum problem.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
