@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nazeeh Abdul-Hadi selected the binary Golay length question and directed its investigation through his research framework. The five exclusions complete the classification through length 135.">
-  <title>Binary aperiodic Golay pairs do not exist at lengths 106, 116, 122, 130 and 148</title>
+  <meta name="description" content="Nazeeh Abdul-Hadi selected the binary Golay length question and directed its investigation through his research framework. This finite result classifies every positive length through 145.">
+  <title>Binary aperiodic Golay pairs do not exist at lengths 106, 116, 122, 130, 136 and 148</title>
   <link rel="stylesheet" href="/research/style.css?v=deac7f80a2ab">
 </head>
 <body>
@@ -13,18 +13,29 @@
     <article>
       <header class="page-heading">
         <p class="subject">Algebra and coding theory</p>
-        <h1>Binary aperiodic Golay pairs do not exist at lengths 106, 116, 122, 130 and 148</h1>
-        <p class="result">Nazeeh Abdul-Hadi selected the binary Golay length question and directed its investigation through his research framework. The five exclusions complete the classification through length 135.</p>
+        <h1>Binary aperiodic Golay pairs do not exist at lengths 106, 116, 122, 130, 136 and 148</h1>
+        <p class="result">Nazeeh Abdul-Hadi selected the binary Golay length question and directed its investigation through his research framework. This finite result classifies every positive length through 145.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9f07cf4532f6315ce115fd79d00529c1f97a14a4/problems/10-golay-pairs/paper.pdf">Paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9f07cf4532f6315ce115fd79d00529c1f97a14a4/problems/10-golay-pairs/paper.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/9f07cf4532f6315ce115fd79d00529c1f97a14a4/problems/10-golay-pairs/">Proof and verification</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1e04a80890d3ff55c435be3b23a5bd16c13cfa3c/problems/10-golay-pairs/paper.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1e04a80890d3ff55c435be3b23a5bd16c13cfa3c/problems/10-golay-pairs/paper.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1e04a80890d3ff55c435be3b23a5bd16c13cfa3c/problems/10-golay-pairs/">Proof and verification</a></li>
         </ul>
       </header>
-      <p>Through 135, the admissible lengths are exactly 2ᵃ 10ᵇ 26ᶜ with nonnegative integer exponents. The next undecided length is 136. Whether any length outside this family admits a pair remains open.</p>
+      <p>Through 145, the admissible lengths are exactly 2ᵃ 10ᵇ 26ᶜ with nonnegative integer exponents. The next undecided length is 146. Whether any length outside this family admits a pair remains open.</p>
+      <p>At length 136, the search examined 118,980,138,471 assignments to the shorter polynomial factor. After descent to previously excluded lengths and identification of equivalent patterns, 18,854 patterns required a sign test. Parity excluded 18,496. Equations modulo eight excluded the other 358. <a href="https://github.com/nazeeh111/open-mathematics/tree/1e04a80890d3ff55c435be3b23a5bd16c13cfa3c/problems/10-golay-pairs/length136/">Length-136 proof and replay</a></p>
       <p>At length 130, two independent searches agreed on all 92 surviving agreement patterns after accounting for 4,294,967,296 folds. Sign parity excluded 78 patterns and the lag equations modulo eight excluded the remaining 14. The paper also proves that above length ten every residue class modulo three must contain both an agreement and a disagreement between the rows.</p>
       <p>Lean verifies the selector identity from binary aperiodic complementarity and rules out every sign case on the lists of 102, 134 and 92 patterns at lengths 106, 122 and 130. At 130 the formal theorem reads the archived table. The written reduction from the identity to the normalized fold search and the exhaustive programs establishing completeness remain outside Lean.</p>
       <p>Abdul-Hadi developed the framework and specified the proof and reproducibility requirements. OpenAI Codex developed the mathematical reductions, implemented the searches and Lean checks, and drafted the manuscript.</p>
+      <section aria-labelledby="filter-descent">
+        <h2 id="filter-descent">Companion paper on inverse length descent</h2>
+        <p>Nazeeh Abdul-Hadi directed a companion study of when a long Golay pair forces a shorter one. Certain polynomial equations on the signs split the rows into blocks. Decoding those blocks gives another binary Golay pair at one-tenth, one-twentieth or one-twenty-sixth of the original length, depending on the equation.</p>
+        <p>Lean verifies the passage from the stated coefficient equations to length-10 and length-26 blocks, and from those blocks to the shorter pair. For a smallest length outside the known family, both polynomial factors at each odd prime divisor must have degree at least nine after reciprocal factors and common exponent spacing are removed. A filter with exactly four nonzero coefficients is possible only at the prime five, regardless of the spacing between them. The classification through degree eight uses exact computations outside Lean. OpenAI Codex developed the arguments, implemented the checks and drafted the companion manuscript.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1e04a80890d3ff55c435be3b23a5bd16c13cfa3c/problems/10-golay-pairs/filter-descent.pdf">Companion paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1e04a80890d3ff55c435be3b23a5bd16c13cfa3c/problems/10-golay-pairs/filter-descent.tex">Companion LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1e04a80890d3ff55c435be3b23a5bd16c13cfa3c/problems/10-golay-pairs/lean/filter-verification.md">Descent proofs and replay</a></li>
+        </ul>
+      </section>
     </article>
   </main>
 </body>
