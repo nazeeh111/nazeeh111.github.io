@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An AI-assisted comparison of bare loop laws in anisotropic and isotropic lattice gauge theories, with explicit limits on its continuum scope.">
+  <meta name="description" content="Two Wilson lattice gauge theory papers on mixed-loop separation and conditional Haar limits for thin graphs, with tests of a physical mass-gap criterion.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Mixed-loop laws in anisotropic lattice gauge theory">
-  <meta property="og:description" content="A scoped lattice result: bounded cross couplings prevent direct matching of mixed-loop laws with weak-coupling isotropic plaquettes.">
+  <meta property="og:title" content="Yang–Mills lattice observables and the mass-gap problem">
+  <meta property="og:description" content="Bare loop laws, conditional Haar limits on graphs, and what a physical spectral-gap estimate would require.">
   <meta property="og:url" content="https://nazeeh111.github.io/research/yang-mills-lattice/">
   <meta name="twitter:card" content="summary">
-  <title>Mixed-loop laws in anisotropic lattice gauge theory</title>
+  <title>Yang–Mills lattice observables and the mass-gap problem</title>
   <link rel="stylesheet" href="../style.css?v=deac7f80a2ab">
 </head>
 <body>
@@ -18,27 +18,44 @@
     <article>
       <header class="page-heading">
         <p class="subject">Lattice gauge theory</p>
-        <h1>Mixed-loop laws in anisotropic lattice gauge theory</h1>
-        <p class="result">Nazeeh Abdul-Hadi selected the Yang–Mills existence and mass-gap problem, specified the physical-scaling test, and selected Shen’s anisotropic lattice results for comparison.</p>
-        <p>The target requires continuum construction and a positive gap in the same theory in fixed physical units. OpenAI Codex agents developed the lattice arguments, ran the checks and drafted the manuscript.</p>
-        <p>With bounded couplings between two pairs of lattice directions, mixed-loop laws stay separated from isotropic elementary-plaquette laws as the isotropic inverse coupling grows.</p>
-        <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/mixed-loop-laws.pdf">Paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/mixed-loop-laws.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/main/problems/yang-mills-existence-mass-gap">Research record</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/check_cells.py">Exact finite checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/main/problems/yang-mills-existence-mass-gap/lean">Lean verification and scope</a></li>
-        </ul>
+        <h1>Yang–Mills lattice observables and the mass-gap problem</h1>
+        <p class="result">Nazeeh Abdul-Hadi specified the physical-scale test for the Yang–Mills mass gap and identified Shen’s anisotropic lattice work for comparison.</p>
+        <p>These two papers study what bare lattice transports reveal as the lattice spacing shrinks. The construction of a nontrivial four-dimensional continuum theory with a finite positive mass gap remains open. OpenAI Codex agents derived the lattice arguments, ran checks and drafted the manuscripts.</p>
       </header>
-      <section aria-labelledby="comparison">
-        <h2 id="comparison">The comparison</h2>
-        <p>Split the four lattice directions into two pairs. Wilson couplings within either pair may be arbitrarily large; couplings between the pairs are bounded. A simple bare loop with a corner between the pairs has a holonomy distribution bounded above and below by fixed multiples of Haar measure. In contrast, an elementary plaquette in the isotropic theory concentrates near the identity as its inverse coupling grows. Their total variation distance tends to one, uniformly in the finite periodic lattice sizes and the mixed loop’s size.</p>
-        <p>The comparison also permits cross couplings that grow more slowly than the isotropic inverse coupling divided by its logarithm. It tests direct matching of these bare observables. Smoothing or renormalizing observables, or choosing different scaling observables, requires a separate analysis.</p>
+      <section aria-labelledby="mixed-loops">
+        <h2 id="mixed-loops">Separation of mixed-loop laws in anisotropic Wilson lattice gauge theory</h2>
+        <p>Split the four lattice directions into two pairs. Couplings within each pair can be arbitrarily large. If couplings across pairs are bounded, the holonomy of a simple loop turning between the pairs has a density bounded above and below relative to Haar probability. An isotropic elementary plaquette concentrates near the group identity at weak coupling. The total variation distance between the two laws tends to one, uniformly in the periodic lattice sizes and the mixed loop’s size.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/mixed-loop-laws.pdf">Mixed-loop paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/mixed-loop-laws.tex">Mixed-loop LaTeX source</a></li>
+        </ul>
       </section>
-      <section aria-labelledby="scope">
-        <h2 id="scope">What the result establishes</h2>
-        <p>This is an obstruction to a direct identification of particular bare lattice loop laws. It does not construct a continuum Yang–Mills theory, prove a physical spectral gap, or exclude a common continuum limit after other operations. The Yang–Mills existence and mass-gap problem remains open.</p>
-        <p>The manuscript supplies the analytic argument. The Python checker verifies finite lattice combinatorics and exact noncommuting group examples; the Lean files document the formalized components. These checks have their stated scope and do not certify the full continuum problem.</p>
+      <section aria-labelledby="thin-graphs">
+        <h2 id="thin-graphs">Thin graph transport and a physical-time block criterion in Wilson lattice gauge theory</h2>
+        <p>On edge-disjoint paths, select at least <i>k</i> links per path, with at most one selected link on any plaquette. Fix every other link. For a fixed compact connected Lie group, the path transports are conditionally independent. If the plaquette couplings touching the selected links are bounded by <i>b</i>, each conditional density approaches one relative to Haar probability exponentially in <i>k</i>/(1 + <i>b</i>).</p>
+        <p>The bound is uniform in the fixed links and the lattice volume. It also controls the joint density on growing graphs when the number of paths times the single-path density error tends to zero. The theorem applies to coarse straight-edge grids and families of parallel paths. On fixed dyadic graphs strictly on one side of a time reflection, the limiting inner product of bare cylinder observables has rank one. Only the vacuum survives in that observable algebra.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/thin-graph-laws.pdf">Thin-graph paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/thin-graph-laws.tex">Thin-graph LaTeX source</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="physical-scale">
+        <h2 id="physical-scale">Tests at a fixed physical scale</h2>
+        <p>The second paper partitions space into cells and conditions on the histories of their walls. At a fixed physical time lag, a transfer bound follows if the cells are conditionally independent, correlations across each cell contract uniformly, and the walls leave a uniform fraction of every physical observable’s variance unexplained. A massive Gaussian field gives two-sided bounds for that fraction. It vanishes as the Gaussian mass tends to zero at fixed cell size even while the conditioned cells continue to contract. Establishing uniform bounds for four-dimensional Yang–Mills remains open.</p>
+        <p>On an isotropic SU(2) tube with one spatial square, the ratio of the first excited transfer eigenvalue to the vacuum eigenvalue tends to (3 − √8)² at weak coupling. Its excitation energy therefore diverges as the time step shrinks.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/wall-variance.md">Wall variance and Gaussian calculation</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/tube.md">SU(2) tube and strip derivations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/tube_check.py">Reproduce the tube calculation</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="verification">
+        <h2 id="verification">Verification</h2>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/main/problems/yang-mills-existence-mass-gap">Research record and open estimates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/check_cells.py">Finite lattice checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/main/problems/yang-mills-existence-mass-gap/lean">Lean proofs and verification scope</a></li>
+        </ul>
       </section>
     </article>
   </main>
