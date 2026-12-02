@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Exact approximation bounds for small decision trees and a limitation on extending coding hardness to uniform membership queries.">
+  <title>Small decision trees and parity extensions on the uniform cube</title>
+  <link rel="stylesheet" href="/research/style.css?v=deac7f80a2ab">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Computational learning theory</p>
+        <h1>Small decision trees and parity extensions on the uniform cube</h1>
+        <p class="result">Nazeeh Abdul-Hadi selected the uniform-query learning problem and directed the comparison with coding hardness. The paper determines the best accuracy a tree of a given size can attain among translation-preserving parity extensions.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1fa003b9f12c0ea02fd78b3ace7ee6776f4a0874/problems/23-decision-tree-learning/paper.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1fa003b9f12c0ea02fd78b3ace7ee6776f4a0874/problems/23-decision-tree-learning/paper.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1fa003b9f12c0ea02fd78b3ace7ee6776f4a0874/problems/23-decision-tree-learning">Proof and verification</a></li>
+        </ul>
+      </header>
+      <p>One way to transfer coding hardness to the uniform cube would extend a parity label while preserving its behavior under translations. If that symmetry holds approximately and a small tree fits the extension well, membership queries already recover a sparse parity. This limits that reduction strategy. Polynomial-time proper learning for arbitrary small trees remains open.</p>
+      <p>Lean checks the counting arguments. The paper proves the Fourier and probability bounds, and the repository includes exhaustive small-cube tests. Codex developed the arguments, drafted the manuscript and implemented the checks.</p>
+    </article>
+  </main>
+</body>
+</html>
