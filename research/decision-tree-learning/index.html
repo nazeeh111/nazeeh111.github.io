@@ -23,6 +23,16 @@
       </header>
       <p>One way to transfer coding hardness to the uniform cube would extend a parity label while preserving its behavior under translations. If that symmetry holds approximately and a small tree fits the extension well, membership queries already recover a sparse parity. This limits that reduction strategy. Polynomial-time proper learning for arbitrary small trees remains open.</p>
       <p>Lean checks the counting arguments. The paper proves the Fourier and probability bounds, and the repository includes exhaustive small-cube tests. Codex developed the arguments, drafted the manuscript and implemented the checks.</p>
+      <section>
+        <h2>A limit on adaptive influence rankings</h2>
+        <p>Nazeeh Abdul-Hadi directed the investigation of polynomial-time learning under uniform membership queries. The companion paper rules out one proposed search strategy even at error 1/32. On an explicit family, every accurate tree of polynomial size must make many splits on the same path that fall well outside the highest-ranked variables by influence.</p>
+        <p>The proof permits the learner to choose when to make exceptional splits. The unrestricted problem remains open. Codex developed the proof and the executable checks.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f5a2ff4069b271524c6cbfe344d482b8f586f822/problems/23-decision-tree-learning/adaptive-greediness.pdf">Companion paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f5a2ff4069b271524c6cbfe344d482b8f586f822/problems/23-decision-tree-learning/adaptive-greediness.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/f5a2ff4069b271524c6cbfe344d482b8f586f822/problems/23-decision-tree-learning">Tests and Lean proofs</a></li>
+        </ul>
+      </section>
     </article>
   </main>
 </body>
