@@ -23,6 +23,12 @@
       </header>
       <p>One way to transfer coding hardness to the uniform cube would extend a parity label while preserving its behavior under translations. If that symmetry holds approximately and a small tree fits the extension well, membership queries already recover a sparse parity. This limits that reduction strategy. Polynomial-time proper learning for arbitrary small trees remains open.</p>
       <p>Lean checks the counting arguments. The paper proves the Fourier and probability bounds, and the repository includes exhaustive small-cube tests. Codex developed the arguments, drafted the manuscript and implemented the checks.</p>
+      <section id="coordinate-pinning">
+        <h2>How shallow can a tree become by fixing coordinates?</h2>
+        <p>Nazeeh Abdul-Hadi selected the uniform-query problem and required an ordinary decision tree as output. Fixing coordinates gives a learner a modified function it can still query directly. At constant error, this can reduce the exact depth of an s-leaf tree to order log²(s). An explicit family shows this guarantee is sharp, with a matching dependence on error across the paper’s parameter range.</p>
+        <p>Every accurate assignment on this family also leaves an exponentially large exact Fourier expansion. Arbitrary targets reduce to targets with both properties. The full learning problem remains open. Codex developed the proofs and implementation. Lean checks the two-point-field incidence count and a counting inequality.</p>
+        <ul class="links"><li><a href="https://github.com/nazeeh111/open-mathematics/blob/f5348a4c4020dae17905eaf1e76370dbe22e70de/problems/23-decision-tree-learning/coordinate-pinning.pdf">Paper PDF</a></li><li><a href="https://github.com/nazeeh111/open-mathematics/blob/f5348a4c4020dae17905eaf1e76370dbe22e70de/problems/23-decision-tree-learning/coordinate-pinning.tex">LaTeX source</a></li><li><a href="https://github.com/nazeeh111/open-mathematics/blob/f5348a4c4020dae17905eaf1e76370dbe22e70de/problems/23-decision-tree-learning/code/restriction_compiler.py">Construction and reduction</a></li></ul>
+      </section>
       <section id="average-depth">
         <h2>Average depth and greedy tree induction</h2>
         <p>Nazeeh Abdul-Hadi specified the uniform membership-query model and requested a recheck of the 2026 product-space result. The new paper gives a uniform counterexample to the greedy tree-size bound in Theorem 1.1. A rare branch keeps the comparator’s mean depth below three while forcing the greedy learner to build a large tree.</p>
