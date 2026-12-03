@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Five papers on the continuum stress trace, lattice action fluctuations, bare Wilson loops, and tests of a physical Yang–Mills mass gap.">
+  <meta name="description" content="Six papers on tests of the Yang–Mills vacuum gap, momentum bands, the stress trace, and Wilson lattice observables.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Yang–Mills observables and the mass-gap problem">
-  <meta property="og:description" content="Conditional infrared and ultraviolet bounds for the continuum stress trace, alongside four lattice studies.">
+  <meta property="og:description" content="Tests of the full vacuum threshold using nonzero momentum, the continuum stress trace, and Wilson lattice observables.">
   <meta property="og:url" content="https://nazeeh111.github.io/research/yang-mills-lattice/">
   <meta name="twitter:card" content="summary">
   <title>Yang–Mills observables and the mass-gap problem</title>
@@ -20,8 +20,18 @@
         <p class="subject">Yang–Mills theory</p>
         <h1>Yang–Mills observables and the mass-gap problem</h1>
         <p class="result">Nazeeh Abdul-Hadi specified the physical-scale test for the Yang–Mills mass gap and identified Shen’s anisotropic lattice work for comparison.</p>
-        <p>These five papers study lattice observables and what the continuum stress tensor can reveal about the physical spectrum. The construction of a nontrivial four-dimensional continuum theory with a finite positive mass gap remains open. OpenAI Codex agents derived the arguments, ran checks and drafted the manuscripts.</p>
+        <p>These six papers study how lattice observables, the continuum stress tensor, and nonzero-momentum probes constrain the physical spectrum. The construction of a nontrivial four-dimensional continuum theory with a finite positive mass gap remains open. OpenAI Codex agents derived the arguments, ran checks and drafted the manuscripts.</p>
       </header>
+      <section aria-labelledby="cubic-gap">
+        <h2 id="cubic-gap">Testing a relativistic vacuum gap with cubic averages at nonzero momentum</h2>
+        <p>In a bosonic positive-energy relativistic theory with a unique vacuum, choose one open spatial momentum band with inner radius <i>p</i><sub>−</sub> &gt; 0. Even after averaging over the 24 proper rotations of a cube, the band’s lowest energy is √(<i>p</i><sub>−</sub>² + <i>m</i>²), where <i>m</i> is the full threshold above the vacuum. A common energy bound strictly greater than <i>p</i><sub>−</sub> would therefore prove a positive rest gap.</p>
+        <p>For each local product of fields, 24 translated and rotation-averaged versions together detect the spectral support of its vacuum vector. Testing the full threshold requires a generating family of these products. A single trace correlator probes only the states it creates. In the assessed phase decomposition, continuity and full support pass an exact spectral exclusion from the mixture to the selected phase when the probes match and generate that phase’s band. The required four-dimensional Wilson sweep estimate above the light-cone threshold remains unproved.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/cubic-gap.pdf">Cubic-average paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/cubic-gap.tex">Cubic-average LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/cubic_check.py">Reproduce the cubic-orbit checks</a></li>
+        </ul>
+      </section>
       <section aria-labelledby="trace-spectrum">
         <h2 id="trace-spectrum">Invariant-mass constraints on the continuum Yang–Mills stress trace</h2>
         <p>Assuming the continuum stress tensor and short-distance trace correlator in the cited Yang–Mills assessment, this paper constrains the invariant masses created from the vacuum by the stress trace. It uses the established Källén–Lehmann representation for a conserved stress tensor. The trace carries no massless spectral weight on the light cone away from its tip. After subtracting any constant from zero four-momentum, its connected Euclidean correlator decays faster than 1/<i>r</i><sup>6</sup> at large separation <i>r</i>.</p>
