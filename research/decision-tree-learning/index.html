@@ -16,9 +16,9 @@
         <h1>Small decision trees and parity extensions on the uniform cube</h1>
         <p class="result">Nazeeh Abdul-Hadi selected the uniform-query learning problem and directed the comparison with coding hardness. The paper determines the best accuracy a tree of a given size can attain among translation-preserving parity extensions.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3f2c74c583ffd55ec8a7b45f8479d85a5395af60/problems/23-decision-tree-learning/paper.pdf">Paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3f2c74c583ffd55ec8a7b45f8479d85a5395af60/problems/23-decision-tree-learning/paper.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/3f2c74c583ffd55ec8a7b45f8479d85a5395af60/problems/23-decision-tree-learning">Proof and verification</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/504c01a402f38781efd51d36409a4fb34f751dd6/problems/23-decision-tree-learning/paper.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/504c01a402f38781efd51d36409a4fb34f751dd6/problems/23-decision-tree-learning/paper.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/504c01a402f38781efd51d36409a4fb34f751dd6/problems/23-decision-tree-learning">Proof and verification</a></li>
         </ul>
       </header>
       <p>One way to transfer coding hardness to the uniform cube would extend a parity label while preserving its behavior under translations. If that symmetry holds approximately and a small tree fits the extension well, membership queries already recover a sparse parity. This limits that reduction strategy. Polynomial-time proper learning for arbitrary small trees remains open.</p>
@@ -27,7 +27,8 @@
         <h2>When membership queries already recover a hitting set</h2>
         <p>Nazeeh Abdul-Hadi directed the check of hardness reductions under uniform membership queries. One proposed reduction encodes a family of sets as coordinate blocks, intending a learned tree to reveal a small set meeting every block. Section 5 shows that if one common weighting makes all block labels sufficiently balanced in total, Fourier search can find that witness directly.</p>
         <p>An explicit example has arbitrarily small bias on every individual block even though every supported Fourier term misses a block. Arbitrary learning instances reduce to this boundary case. The full learning question remains open. Codex developed the proof and implementation. Lean checks the four-bit spectrum and its conditional biases.</p>
-        <ul class="links"><li><a href="https://github.com/nazeeh111/open-mathematics/blob/3f2c74c583ffd55ec8a7b45f8479d85a5395af60/problems/23-decision-tree-learning/paper.pdf">Paper PDF</a></li><li><a href="https://github.com/nazeeh111/open-mathematics/blob/3f2c74c583ffd55ec8a7b45f8479d85a5395af60/problems/23-decision-tree-learning/code/block_balance.py">Extractor and boundary construction</a></li></ul>
+        <p>Two different Fourier supports already cover all blocks in that example. Section 6 shows how to choose several supports greedily, with polynomial runtime and a bound on total width. Another construction preserves arbitrary learning instances while forcing the number of supports needed to grow, even though every individual conditional bias tends to zero. Lean checks the round-count inequality and a certificate-size recurrence invariant.</p>
+        <ul class="links"><li><a href="https://github.com/nazeeh111/open-mathematics/blob/504c01a402f38781efd51d36409a4fb34f751dd6/problems/23-decision-tree-learning/paper.pdf">Paper PDF</a></li><li><a href="https://github.com/nazeeh111/open-mathematics/blob/504c01a402f38781efd51d36409a4fb34f751dd6/problems/23-decision-tree-learning/code/block_balance.py">Extractor and boundary construction</a></li><li><a href="https://github.com/nazeeh111/open-mathematics/blob/504c01a402f38781efd51d36409a4fb34f751dd6/problems/23-decision-tree-learning/code/block_multihit.py">Greedy cover and product construction</a></li></ul>
       </section>
       <section id="coordinate-pinning">
         <h2>How shallow can a tree become by fixing coordinates?</h2>
