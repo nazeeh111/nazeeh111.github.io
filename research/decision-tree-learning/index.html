@@ -16,13 +16,19 @@
         <h1>Small decision trees and parity extensions on the uniform cube</h1>
         <p class="result">Nazeeh Abdul-Hadi selected the uniform-query learning problem and directed the comparison with coding hardness. The paper determines the best accuracy a tree of a given size can attain among translation-preserving parity extensions.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1fa003b9f12c0ea02fd78b3ace7ee6776f4a0874/problems/23-decision-tree-learning/paper.pdf">Paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1fa003b9f12c0ea02fd78b3ace7ee6776f4a0874/problems/23-decision-tree-learning/paper.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1fa003b9f12c0ea02fd78b3ace7ee6776f4a0874/problems/23-decision-tree-learning">Proof and verification</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a81ceebe6e2b6a0546337b93a33b19b7df374b1a/problems/23-decision-tree-learning/paper.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a81ceebe6e2b6a0546337b93a33b19b7df374b1a/problems/23-decision-tree-learning/paper.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/a81ceebe6e2b6a0546337b93a33b19b7df374b1a/problems/23-decision-tree-learning">Proof and verification</a></li>
         </ul>
       </header>
       <p>One way to transfer coding hardness to the uniform cube would extend a parity label while preserving its behavior under translations. If that symmetry holds approximately and a small tree fits the extension well, membership queries already recover a sparse parity. This limits that reduction strategy. Polynomial-time proper learning for arbitrary small trees remains open.</p>
       <p>Lean checks the counting arguments. The paper proves the Fourier and probability bounds, and the repository includes exhaustive small-cube tests. Codex developed the arguments, drafted the manuscript and implemented the checks.</p>
+      <section id="average-depth">
+        <h2>Average depth and greedy tree induction</h2>
+        <p>Nazeeh Abdul-Hadi specified the uniform membership-query model and requested a recheck of the 2026 product-space result. The new paper gives a uniform counterexample to the greedy tree-size bound in Theorem 1.1. A rare branch keeps the comparator’s mean depth below three while forcing the greedy learner to build a large tree.</p>
+        <p>A polynomial learner suffices when mean depth exceeds two by at most one thirty-second of the requested error. Learning at every accuracy with even inverse-polynomial excess depth would solve the unrestricted problem. Codex developed the proofs and implementation. Lean checks two finite arithmetic steps.</p>
+        <ul class="links"><li><a href="https://github.com/nazeeh111/open-mathematics/blob/a81ceebe6e2b6a0546337b93a33b19b7df374b1a/problems/23-decision-tree-learning/average-depth.pdf">Paper PDF</a></li><li><a href="https://github.com/nazeeh111/open-mathematics/blob/a81ceebe6e2b6a0546337b93a33b19b7df374b1a/problems/23-decision-tree-learning/average-depth.tex">LaTeX source</a></li><li><a href="https://github.com/nazeeh111/open-mathematics/blob/a81ceebe6e2b6a0546337b93a33b19b7df374b1a/problems/23-decision-tree-learning/code/depth_two.py">Learner and guard reduction</a></li></ul>
+      </section>
       <section>
         <h2>Recovering nonlinear routing paths</h2>
         <p>Nazeeh Abdul-Hadi specified the uniform-query model and ordinary-tree output. This partial result identifies routing variables when leaves select distinct signed parities on a separate hidden coordinate pool. The runtime is polynomial when each parity has logarithmically many neighbors at the same depth. In the private-literal case uniform examples alone suffice.</p>
