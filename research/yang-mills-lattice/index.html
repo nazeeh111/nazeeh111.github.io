@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Four papers on SU(2) action fluctuations, Wilson loop laws, thin graph transport, and tests of a physical mass gap.">
+  <meta name="description" content="Five papers on the continuum stress trace, lattice action fluctuations, bare Wilson loops, and tests of a physical Yang–Mills mass gap.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Yang–Mills lattice observables and the mass-gap problem">
-  <meta property="og:description" content="Bare loop laws, conditional Haar limits on graphs, and what a physical spectral-gap estimate would require.">
+  <meta property="og:title" content="Yang–Mills observables and the mass-gap problem">
+  <meta property="og:description" content="Conditional infrared and ultraviolet bounds for the continuum stress trace, alongside four lattice studies.">
   <meta property="og:url" content="https://nazeeh111.github.io/research/yang-mills-lattice/">
   <meta name="twitter:card" content="summary">
-  <title>Yang–Mills lattice observables and the mass-gap problem</title>
+  <title>Yang–Mills observables and the mass-gap problem</title>
   <link rel="stylesheet" href="../style.css?v=deac7f80a2ab">
 </head>
 <body>
@@ -17,11 +17,21 @@
     <nav aria-label="Research navigation"><a href="../">All papers</a></nav>
     <article>
       <header class="page-heading">
-        <p class="subject">Lattice gauge theory</p>
-        <h1>Yang–Mills lattice observables and the mass-gap problem</h1>
+        <p class="subject">Yang–Mills theory</p>
+        <h1>Yang–Mills observables and the mass-gap problem</h1>
         <p class="result">Nazeeh Abdul-Hadi specified the physical-scale test for the Yang–Mills mass gap and identified Shen’s anisotropic lattice work for comparison.</p>
-        <p>These four papers study which lattice observables retain correlations at positive physical separations. The construction of a nontrivial four-dimensional continuum theory with a finite positive mass gap remains open. OpenAI Codex agents derived the lattice arguments, ran checks and drafted the manuscripts.</p>
+        <p>These five papers study lattice observables and what the continuum stress tensor can reveal about the physical spectrum. The construction of a nontrivial four-dimensional continuum theory with a finite positive mass gap remains open. OpenAI Codex agents derived the arguments, ran checks and drafted the manuscripts.</p>
       </header>
+      <section aria-labelledby="trace-spectrum">
+        <h2 id="trace-spectrum">Invariant-mass constraints on the continuum Yang–Mills stress trace</h2>
+        <p>Assuming the continuum stress tensor and short-distance trace correlator in the cited Yang–Mills assessment, this paper constrains the invariant masses created from the vacuum by the stress trace. It uses the established Källén–Lehmann representation for a conserved stress tensor. The trace carries no massless spectral weight on the light cone away from its tip. After subtracting any constant from zero four-momentum, its connected Euclidean correlator decays faster than 1/<i>r</i><sup>6</sup> at large separation <i>r</i>.</p>
+        <p>At large squared invariant mass <i>s</i>, the paper derives the cumulative spectral weight from the assessment’s short-distance input. Using the free scalar kernel whose massless value is 1/(4π²<i>r</i>²), the measure obeys ρ([0, <i>s</i>]) ∼ dim(𝔤) <i>s</i><sup>3</sup> / (48π² log² <i>s</i>), where dim(𝔤) is the dimension of the gauge Lie algebra. Positive spectral weight may still extend to arbitrarily small masses. Establishing a positive lower threshold for the full Hamiltonian remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/trace-spectrum.pdf">Stress-trace paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/trace-spectrum.tex">Stress-trace LaTeX source</a></li>
+          <li><a href="https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6">Continuum assessment used as input</a></li>
+        </ul>
+      </section>
       <section aria-labelledby="ward-action">
         <h2 id="ward-action">Wilson action fluctuations at weak coupling from local integration by parts</h2>
         <p>For isotropic SU(2) on periodic four-dimensional lattices, let <i>S</i> be the total Wilson action, β the inverse coupling, and <i>V</i> the number of sites. The limiting lower bound for β² Var(<i>S</i>)/<i>V</i> is 9/2 as lattice size and β tend to infinity. A stronger statement holds when β is sampled uniformly on a logarithmic scale from [<i>B</i>, <i>B</i><sup><i>p</i></sup>], with fixed <i>p</i> &gt; 1 and <i>V</i> ≥ <i>p</i> log <i>B</i>. The probability of a deviation from 9/2 larger than any fixed tolerance tends to zero as <i>B</i> grows.</p>
