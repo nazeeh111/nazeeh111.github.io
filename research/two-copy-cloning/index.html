@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bounds for two copies of the quantum cloning game, with sharp values under two different compatibility conditions.">
+  <meta name="description" content="A verified interval for the two-copy quantum cloning game, with exact values for block permutations, Clifford responses and compatible tests.">
   <title>Bounds for the two-copy quantum cloning game</title>
   <link rel="stylesheet" href="/research/style.css?v=deac7f80a2ab">
 </head>
@@ -15,43 +15,62 @@
         <p class="subject">Quantum information</p>
         <h1>Bounds for the two-copy quantum cloning game</h1>
         <p class="result">Two players learn which of them must pass each of two Bell tests. They can coordinate in advance and share an arbitrary quantum state, but they cannot communicate after learning the challenge. How often can they pass both tests?</p>
-        <p class="formula">τ/16 ≈ 0.5748151562</p>
-        <p>The exact unrestricted value remains open. The best known strategy reaches τ/16, where τ is the largest real root of <span aria-label="t cubed minus fourteen t squared plus forty-seven t minus twenty-six">t³ − 14t² + 47t − 26</span>.</p>
+        <p class="formula">τ/16 ≤ ω₂ &lt; 0.575193293</p>
+        <p>The exact unrestricted value remains open. The best known strategy reaches τ/16 ≈ 0.5748151562, where τ is the largest real root of <span aria-label="t cubed minus fourteen t squared plus forty-seven t minus twenty-six">t³ − 14t² + 47t − 26</span>.</p>
       </header>
       <section>
         <h2>Unrestricted strategies</h2>
-        <p>For each challenge, take a vector accepted by its tests. The winning probability becomes a question about the squared norm of the sum of these four vectors. The integer certificate below proves that the score is less than 0.575307117, allowing coupled responses and any referee marginal.</p>
-        <p><a href="https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73">Magicalliuning reports a stronger upper bound of 0.57524568562765334</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/3d9e8d81f78ced08c1494394e7e263dcae85955a/problems/two-copy-cloning/PRIOR.md">verification record</a> explains which parts of that calculation have been checked.</p>
+        <p>Every strategy scores less than 0.575193293, even if each player couples the two outputs and the referee starts with any two-qubit state. The gap to the best known strategy is about 0.00037814.</p>
+        <p>For each challenge, take a vector accepted by its tests. The proof varies the four vectors and the players’ response gates together. Two independent calculations agree on every coefficient of the <a href="https://github.com/nazeeh111/open-physics/tree/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/certificate">integer certificate</a> before elimination.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/3d9e8d81f78ced08c1494394e7e263dcae85955a/problems/two-copy-cloning/paper/accepted.pdf">Upper bound (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/3d9e8d81f78ced08c1494394e7e263dcae85955a/problems/two-copy-cloning/paper/accepted.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/3d9e8d81f78ced08c1494394e7e263dcae85955a/problems/two-copy-cloning/certificate">Check the certificate</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/variational.pdf">Variational bound (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/variational.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/arxiv/variational.tar.gz">Source archive</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>When the players permute address blocks</h2>
+        <p>The cubic strategy is optimal if the mixed responses permute orthogonal address subspaces and act unitarily inside them. After fixing the endpoint coordinates, this includes all permutations with phases. Pairing addresses makes a correction term cancel exactly.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/blocks.pdf">Block permutations (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/blocks.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/arxiv/blocks.tar.gz">Source archive</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>When both players use Clifford gates</h2>
+        <p>Even with arbitrary shared states and private qubits, the best score is about 0.5722251821. It is exactly one sixteenth of the largest real root of t⁴ − 17t³ + 88t² − 156t + 72. A three-bit parity encoding achieves this value.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/clifford.pdf">Clifford responses (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/clifford.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/arxiv/clifford.tar.gz">Source archive</a></li>
         </ul>
       </section>
       <section>
         <h2>When one player can return both mixed outputs together</h2>
         <p>Suppose one channel can produce Alice’s first output for 01 and her second output for 10. Even if she uses a different channel for 00 and Bob is unrestricted, the best score is exactly 9/16. The same conclusion holds if Bob has the joint channel.</p>
-        <p>The paper also reduces the full question to an inequality for three projective measurements on a finite space of arbitrary dimension.</p>
+        <p>To reach the cubic score, the two mixed Bell projections of each player must have a commutator of norm greater than 0.1787. The paper also reduces the unrestricted question to an inequality for three projective measurements.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/3d9e8d81f78ced08c1494394e7e263dcae85955a/problems/two-copy-cloning/paper/fixed.pdf">One player fixed (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/3d9e8d81f78ced08c1494394e7e263dcae85955a/problems/two-copy-cloning/paper/fixed.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/3d9e8d81f78ced08c1494394e7e263dcae85955a/problems/two-copy-cloning/paper/arxiv/fixed.tar.gz">Source archive</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/fixed.pdf">One player fixed (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/fixed.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/arxiv/fixed.tar.gz">Source archive</a></li>
         </ul>
       </section>
       <section>
         <h2>When the tests on each coordinate commute</h2>
         <p>Fix one player and one coordinate. Changing the other challenge bit gives two ways to test that player’s qubit. <a href="https://gist.github.com/Magicalliuning/aea098e66946a274e83fe2e06cb9a87a/5e35bb21874f85697d043c28662714644106d32d">Magicalliuning proved</a> that the optimum is exactly τ/16 if the two projections commute for each of the four choices of player and coordinate. The paper below gives another proof and studies the role of the private registers. One private qubit per player suffices. Within the same class, removing both private registers lowers the optimum to (5 + √17)/16.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/3d9e8d81f78ced08c1494394e7e263dcae85955a/problems/two-copy-cloning/paper/compatibility.pdf">Compatibility theorem (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/3d9e8d81f78ced08c1494394e7e263dcae85955a/problems/two-copy-cloning/paper/compatibility.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/3d9e8d81f78ced08c1494394e7e263dcae85955a/problems/two-copy-cloning/lean">Lean coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/compatibility.pdf">Compatibility theorem (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/compatibility.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/lean">Lean coverage</a></li>
         </ul>
       </section>
       <section>
         <h2>Prior work and verification</h2>
         <p><a href="https://arxiv.org/abs/2608.00930v1">Naig and Fenner</a> gave the original bounds. <a href="https://doi.org/10.5281/zenodo.25004547">Chucheng Xiang</a> and <a href="https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21">Ronak Patel</a> obtained the cubic lower value. Xiang identified commuting tests in his construction. Patel supplied a permutation strategy and an upper certificate. <a href="https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf">Magicalliuning</a> credits skippyssk with the three-cycle strategy. The linked proofs also credit npnelson for the fixed-player dual and signed Pauli methods.</p>
-        <p>Lean verifies the permutation tables and parts of the operator argument. The full integer expansion is checked separately.</p>
-        <p><a href="https://github.com/nazeeh111/open-physics/tree/3d9e8d81f78ced08c1494394e7e263dcae85955a/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
+        <p>Our <a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/accepted.pdf">earlier Gram bound</a> applied directly to every tuple of accepted vectors. The variational bound improves on the <a href="https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73">0.57524568562765334 reported by Magicalliuning</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/PRIOR.md">verification record</a> distinguishes the earlier results and their checks.</p>
+        <p>Lean verifies the permutation tables, the numerical consequences of the certificates and parts of the operator proofs. The full expansions and exhaustive table checks use separate programs. The exact unrestricted value is still open.</p>
+        <p><a href="https://github.com/nazeeh111/open-physics/tree/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
       </section>
     </article>
   </main>
