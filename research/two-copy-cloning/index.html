@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An exact upper certificate for the unrestricted two-copy quantum cloning game and the exact value for compatible Bell tests.">
+  <title>Bounds for the two-copy quantum cloning game</title>
+  <link rel="stylesheet" href="/research/style.css?v=deac7f80a2ab">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article class="proof-article">
+      <header class="page-heading">
+        <p class="subject">Quantum information</p>
+        <h1>Bounds for the two-copy quantum cloning game</h1>
+        <p class="result">Two players learn which of them must pass each of two Bell tests. They can coordinate in advance and share an arbitrary quantum state, but they cannot communicate after learning the challenge. How often can they pass both tests?</p>
+        <p class="formula">0.5748151562 &lt; ω₂ &lt; 0.575307117</p>
+        <p>The exact unrestricted value remains open. The known strategy reaches τ/16, where τ is the largest real root of <span aria-label="t cubed minus fourteen t squared plus forty-seven t minus twenty-six">t³ − 14t² + 47t − 26</span>.</p>
+      </header>
+      <section>
+        <h2>Unrestricted strategies</h2>
+        <p>For each challenge, take a vector accepted by its tests. The winning probability becomes a question about the squared norm of the sum of these four vectors. An integer sum of squares and a rational error bound reduce the previous gap by 9.60%. This upper bound allows joint responses across the two coordinates and any referee marginal.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/9a7c95d01a300fd44c05912b5c265e25ed17d0f0/problems/two-copy-cloning/paper/accepted.pdf">Upper bound (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/9a7c95d01a300fd44c05912b5c265e25ed17d0f0/problems/two-copy-cloning/paper/accepted.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/9a7c95d01a300fd44c05912b5c265e25ed17d0f0/problems/two-copy-cloning/certificate">Check the certificate</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>When the two tests commute</h2>
+        <p>Fix one player and one coordinate. Changing the other challenge bit gives two ways to test that player’s qubit. If the two projections commute for each of the four choices of player and coordinate, the optimum is exactly τ/16. One private qubit per player suffices. Within the same class, removing both private registers lowers the optimum to (5 + √17)/16.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/9a7c95d01a300fd44c05912b5c265e25ed17d0f0/problems/two-copy-cloning/paper/compatibility.pdf">Compatibility theorem (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/9a7c95d01a300fd44c05912b5c265e25ed17d0f0/problems/two-copy-cloning/paper/compatibility.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/9a7c95d01a300fd44c05912b5c265e25ed17d0f0/problems/two-copy-cloning/lean">Lean coverage</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Contributions and checks</h2>
+        <p><a href="https://arxiv.org/abs/2608.00930v1">Naig and Fenner</a> gave the original bounds. <a href="https://doi.org/10.5281/zenodo.25004547">Chucheng Xiang</a> and <a href="https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21">Ronak Patel</a> obtained the cubic lower value. Xiang identified commuting tests in his construction. Patel supplied a permutation strategy and the preceding upper certificate.</p>
+        <p>Nazeeh Abdul-Hadi selected the problem and specified the model and verification requirements. OpenAI Codex developed the arguments, drafted the papers and implemented the checks. Lean verifies the permutation tables and parts of the operator argument. The full integer expansion is checked separately.</p>
+        <p><a href="https://github.com/nazeeh111/open-physics/tree/9a7c95d01a300fd44c05912b5c265e25ed17d0f0/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
