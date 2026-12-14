@@ -67,11 +67,14 @@
           <a class="permalink" href="#binary-formula-avoidability" aria-describedby="binary-formula-avoidability-title">Permalink</a>
         </li>
         <li class="paper" id="map-folding">
-          <h3 id="map-folding-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/29e88329f4cf081bf0cd31512d81098a1281c417/problems/09-map-folding/">Counting three-row map folds by changing the implicit stack</a></h3>
-          <p>An exact algorithm counts folds by keeping one stack of pending creases implicit. On some grids, any context-free grammar describing every valid layer order needs exponential size. Whether a fold exists can be decided in polynomial time under the paper’s parameter bounds. Unrestricted recognition remains open.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/09-map-folding/changing-page.pdf" aria-label="Paper PDF for counting three-row map folds">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/09-map-folding/changing-page.tex" aria-label="LaTeX source for counting three-row map folds">LaTeX source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/29e88329f4cf081bf0cd31512d81098a1281c417/problems/09-map-folding/changing-page.md" aria-label="Verification for counting three-row map folds">Verification</a>
+          <h3 id="map-folding-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/8f53919406220fa2dc15a8b7e7d5ab4cc0705634/problems/09-map-folding/">Flat foldability of three-row maps is NP-complete</a></h3>
+          <p>Map folding asks whether a grid of squares admits a flat stack without crossings that respects every mountain and valley label. For 3 × n grids this is NP-complete. Even with both seams fixed at each input length, six labels per bit suffice to encode any language in NP.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/8f53919406220fa2dc15a8b7e7d5ab4cc0705634/problems/09-map-folding/grid-hardness.pdf" aria-label="Paper PDF for three-row map folding">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/8f53919406220fa2dc15a8b7e7d5ab4cc0705634/problems/09-map-folding/grid-hardness.tex" aria-label="LaTeX source for three-row map folding">LaTeX source</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/8f53919406220fa2dc15a8b7e7d5ab4cc0705634/problems/09-map-folding/grid-hardness-arxiv.tar.gz" aria-label="Source package for three-row map folding">Source package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/8f53919406220fa2dc15a8b7e7d5ab4cc0705634/problems/09-map-folding/lean/MachineCompleteness.lean" aria-label="Lean proof for three-row map folding">Lean proof</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/8f53919406220fa2dc15a8b7e7d5ab4cc0705634/problems/09-map-folding/verification.md" aria-label="Verification for three-row map folding">Verification</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/09-map-folding/changing-page.pdf" aria-label="Earlier counting paper for three-row map folding">Earlier counting paper</a>
           <a class="permalink" href="#map-folding" aria-describedby="map-folding-title">Permalink</a>
         </li>
       </ul>
@@ -120,9 +123,10 @@
           <a class="permalink" href="#relation-algebra-61-65" aria-describedby="relation-algebra-61-65-title">Permalink</a>
         </li>
         <li class="paper" id="golay-lengths">
-          <h3 id="golay-lengths-title"><a href="/research/golay-lengths/">Binary aperiodic Golay pairs do not exist at length 164</a></h3>
+          <h3 id="golay-lengths-title"><a href="/research/golay-lengths/">Binary aperiodic Golay pairs do not exist at lengths 164, 212 or 244</a></h3>
           <p>The possible lengths through 169 are exactly the known products of 2, 10 and 26. The next undecided length is 170.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/10-golay-pairs/length164/golay164.pdf" aria-label="Paper PDF for Binary aperiodic Golay pairs do not exist at length 164">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/10-golay-pairs/length164/golay164.pdf" aria-label="Paper PDF on the exclusion at length 164">Length 164 PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/89d0a5e49b922f0f814f0455d3dc43f3462ce342/problems/10-golay-pairs/fourprime/fourprime.pdf" aria-label="Paper PDF on lengths 212 and 244">Lengths 212 and 244 PDF</a>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/10-golay-pairs/filter-descent.pdf" aria-label="Companion PDF, Inverse length descent for binary Golay pairs from finite-field sign languages">Companion paper PDF</a>
           <a class="permalink" href="#golay-lengths" aria-describedby="golay-lengths-title">Permalink</a>
         </li>
@@ -252,15 +256,18 @@
       <h2 id="topic-probability">Probability and optimal stopping</h2>
       <ul class="papers">
         <li class="paper" id="prophet-inequality">
-          <h3 id="prophet-inequality-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/">Adjacent horizons in the multi-unit i.i.d. prophet inequality</a></h3>
-          <p>The worst-case ratio of online reward to the prophet’s reward falls with each additional draw whenever the longer horizon is at least 160,000. This holds for every selection capacity. For one through four choices it holds at every horizon. Only a finite set of possible exceptions remains.</p>
+          <h3 id="prophet-inequality-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/4d9c585d255a4a41f2e14dffc114a4071c1f686f/problems/22-multi-unit-prophet-inequality/">Adjacent horizons in the multi-unit i.i.d. prophet inequality</a></h3>
+          <p>For any fixed number of choices, the sharp guarantee against a prophet who sees all the offers falls strictly with each additional draw. The computer-assisted proof compares worst cases over known i.i.d. distributions separately at each horizon. A companion paper proves exact threshold duality.</p>
           <ul class="links">
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/finite-reduction/transfer.pdf">Finite reduction (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/two-choice/transfer.pdf">Two choices (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/three-choice/three.pdf">Three choices (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/four-choice/four.pdf">Four choices (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/growing-budgets/transfer.pdf">Growing budgets (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/horizon-expansion/comparison.pdf">Horizon expansion (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/4d9c585d255a4a41f2e14dffc114a4071c1f686f/problems/22-multi-unit-prophet-inequality/monotonicity/monotonicity.pdf">All capacities and horizons (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/4d9c585d255a4a41f2e14dffc114a4071c1f686f/problems/22-multi-unit-prophet-inequality/threshold-duality/duality.pdf">Threshold duality (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/tree/4d9c585d255a4a41f2e14dffc114a4071c1f686f/problems/22-multi-unit-prophet-inequality/monotonicity/">Proof and verification</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/4d9c585d255a4a41f2e14dffc114a4071c1f686f/problems/22-multi-unit-prophet-inequality/finite-reduction/transfer.pdf">Finite reduction (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/4d9c585d255a4a41f2e14dffc114a4071c1f686f/problems/22-multi-unit-prophet-inequality/two-choice/transfer.pdf">Two choices (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/4d9c585d255a4a41f2e14dffc114a4071c1f686f/problems/22-multi-unit-prophet-inequality/three-choice/three.pdf">Three choices (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/4d9c585d255a4a41f2e14dffc114a4071c1f686f/problems/22-multi-unit-prophet-inequality/four-choice/four.pdf">Four choices (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/4d9c585d255a4a41f2e14dffc114a4071c1f686f/problems/22-multi-unit-prophet-inequality/growing-budgets/transfer.pdf">Growing budgets (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/4d9c585d255a4a41f2e14dffc114a4071c1f686f/problems/22-multi-unit-prophet-inequality/horizon-expansion/comparison.pdf">Horizon expansion (PDF)</a></li>
           </ul>
           <a class="permalink" href="#prophet-inequality" aria-describedby="prophet-inequality-title">Permalink</a>
         </li>
