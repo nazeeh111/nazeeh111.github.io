@@ -42,6 +42,58 @@ async function run(browser) {
     await page.getByText("Browse by subject", { exact: true }).click();
     await page.getByRole("navigation", { name: "Subjects" }).getByText("Quantum information").click();
     assert.equal(await papers.count(), total);
+    await query.fill("avoid 45863");
+    assert.equal(await papers.getAttribute("id"), "state-avoidance");
+    // A pending anchor event can arrive after the reader has started a
+    // new search. Reproduce that event order explicitly on every viewport.
+    await page.evaluate(() => window.dispatchEvent(new HashChangeEvent("hashchange")));
+    assert.equal(await query.inputValue(), "avoid 45863");
+    assert.equal(await papers.count(), 1);
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", {persisted: true})));
+    assert.equal(await query.inputValue(), "avoid 45863");
+    await papers.getByRole("link", {name: "Try a word"}).press("Enter");
+    await page.waitForURL("**/state-avoidance/#experiment");
+    await page.goBack();
+    await page.waitForFunction(() => document.querySelector("#query")?.value === "avoid 45863");
+    assert.equal(await papers.count(), 1);
+    await page.evaluate(() => { location.hash = "#topic-graph-theory"; });
+    await page.locator("#topic-graph-theory").waitFor({state: "visible"});
+    assert.equal(await papers.count(), total);
+    await query.fill("avoid 45863");
+    await papers.getByRole("link", {name: "Try a word"}).press("Enter");
+    await page.waitForURL("**/state-avoidance/#experiment");
+    const verdict = page.getByRole("status");
+    const rows = page.locator("#steps tr");
+    const runs = page.getByLabel("Clocks before each gate");
+    const shorten = page.getByRole("button", {name: "Load shorter example"});
+    const check = page.getByRole("button", {name: "Check word"});
+    await shorten.waitFor();
+    assert.equal(await verdict.innerText(), "Avoids 0. 45,863 letters. 7 final states.");
+    assert.equal(await rows.count(), 9);
+    await noOverflow();
+    await shorten.press("Enter");
+    assert.match(await verdict.innerText(), /38 starts\. First failing start 32/);
+    assert.equal(await rows.last().locator("td").last().innerText(), "38");
+    assert(await shorten.evaluate(el => el === document.activeElement));
+    await page.getByText("Final states", {exact: true}).press("Space");
+    assert.equal(await page.locator("#image").innerText(), "0 · 1 · 275 · 501 · 505 · 509 · 10241");
+    await noOverflow();
+    if (process.env.PAPER_SCREENS) {
+      await page.locator("#lab").screenshot({path: process.env.PAPER_SCREENS + "/trace-" + width + ".png"});
+    }
+    await runs.fill("12 -3");
+    assert(!await rows.last().isVisible());
+    await check.press("Enter");
+    assert.equal(await runs.getAttribute("aria-invalid"), "true");
+    assert(await runs.evaluate(el => el === document.activeElement));
+    await runs.fill("999999 0");
+    await check.press("Enter");
+    assert.equal(await rows.count(), 2);
+    await noOverflow();
+    await page.getByRole("button", {name: "Restore example"}).press("Enter");
+    assert.equal(await verdict.innerText(), "Avoids 0. 45,863 letters. 7 final states.");
+    console.log(width, "px, 20,481 starts, one-clock edit, failure recovery and focus passed");
+    await page.goto("/");
     await query.fill("cluster dimer");
     await papers.getByText("Permalink").click();
     await page.waitForURL("**/#phaseglass-quantum");
@@ -64,6 +116,11 @@ async function run(browser) {
   await plain.getByText("Browse by subject").click();
   await plain.getByRole("navigation", { name: "Subjects" }).getByText("Graph theory").click();
   await plain.waitForURL("**/#topic-graph-theory");
+  await plain.goto("/research/state-avoidance/");
+  assert(!await plain.locator("#lab").isVisible());
+  await plain.getByText(/38 starts now reach 0/).waitFor();
+  await plain.getByRole("link", {name: "Reproduce the count"}).waitFor();
+  await plain.close();
   assert.deepEqual(faults, []);
 }
 

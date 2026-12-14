@@ -43,7 +43,13 @@ function clearSearch() {
   field.focus();
 }
 
-field.addEventListener("input", update);
+// Hash changes are delivered asynchronously. If typing resumed at the new
+// URL, its pending navigation must not clear the reader's newer query.
+let typedAt;
+field.addEventListener("input", () => {
+  typedAt = location.hash;
+  update();
+});
 field.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     event.preventDefault();
@@ -68,10 +74,30 @@ function revealTarget() {
     target.scrollIntoView();
   }
 }
-window.addEventListener("hashchange", revealTarget);
-window.addEventListener("pageshow", () => {
-  update();
+window.addEventListener("hashchange", () => {
+  if (typedAt === location.hash) return;
+  typedAt = undefined;
   revealTarget();
+});
+// When Back rebuilds the list from scratch, restore the query that led to
+// this article. A new visit to the same subject link must still show it.
+document.addEventListener("click", event => {
+  const link = event.target.closest("a[href]");
+  if (!link || link.origin !== location.origin || link.pathname === location.pathname) return;
+  const h = window.history;
+  h.replaceState({ ...h.state, paperSearch: field.value }, "");
+});
+window.addEventListener("pageshow", event => {
+  const saved = window.history.state?.paperSearch;
+  const back = window.performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+  if (!event.persisted && back && typeof saved === "string") field.value = saved;
+  update();
+  if (event.persisted || (back && typeof saved === "string")) {
+    typedAt = location.hash;
+  } else {
+    typedAt = undefined;
+    revealTarget();
+  }
 });
 update();
 search.hidden = false;

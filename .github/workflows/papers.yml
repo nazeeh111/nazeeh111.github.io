@@ -17,6 +17,7 @@ jobs:
       - name: Check both indexes, links and exact certificate
         run: |
           python3 tools/check.py
+          node tools/check-avoidance.cjs
           python3 -m unittest discover -s tools
           python3 -O research/phaseglass-quantum/verify.py
       - name: Browse at phone, tablet and desktop widths
