@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The 2n − 2 state-avoidance conjecture is false: a 20,481-state strongly connected binary synchronizing automaton needs at least 43,531 letters to avoid one state.">
+  <meta name="description" content="Try one of the 210 shortest words avoiding state 0 on a binary automaton. Check all 20,481 starts and see what changes when one clock is removed.">
   <title>Superlinear state avoidance in binary synchronizing automata</title>
   <link rel="stylesheet" href="/research/style.css">
+  <link rel="stylesheet" href="replay.css">
+  <script src="replay.js" defer></script>
 </head>
 <body>
   <main class="page">
@@ -14,14 +16,58 @@
       <header class="page-heading">
         <p class="subject">Words and automata</p>
         <h1>Superlinear state avoidance in binary synchronizing automata</h1>
-        <p class="result">The 2n − 2 state-avoidance conjecture is false: a 20,481-state strongly connected binary synchronizing automaton needs at least 43,531 letters to avoid one state.</p>
+        <p class="result">Which word keeps every starting state away from 0 at the end? On this 20,481-state automaton the shortest has <strong>45,863 letters</strong>. Exactly 210 words attain that length.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/05-state-avoidance/paper.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7e5100ef74b8fb4e3584e7eb10f23d26eb50544e/problems/05-state-avoidance/minimum/avoidance.pdf">New preprint</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7e5100ef74b8fb4e3584e7eb10f23d26eb50544e/problems/05-state-avoidance/minimum/shortest.txt">All 210 words</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/7e5100ef74b8fb4e3584e7eb10f23d26eb50544e/problems/05-state-avoidance/minimum/">Reproduce the count</a></li>
+        </ul>
+      </header>
+      <section aria-labelledby="experiment">
+        <h2 id="experiment">What changes with one less clock?</h2>
+        <p>Each number counts copies of the clock letter <i>b</i> before one gate letter <i>a</i>. The first 0 means a gate on its own. A word can visit 0 along the way. Only the final states decide.</p>
+        <div id="lab" hidden>
+          <form id="word-form">
+            <label for="runs">Clocks before each gate</label>
+            <textarea rows="2" id="runs" aria-describedby="hint error" autocapitalize="off" autocomplete="off" spellcheck="false">0 9200 1 9183 2 9151 3 9098 9216</textarea>
+            <p id="hint">Up to 32 runs, each from 0 to 999999. Checked on your device.</p>
+            <p id="error" role="alert"></p>
+            <div class="actions">
+              <button type="submit">Check word</button>
+              <button type="button" id="shorten">Try one less clock</button>
+              <button type="button" id="restore">Restore example</button>
+            </div>
+          </form>
+          <p id="verdict" role="status" aria-atomic="true"></p>
+          <div id="evidence">
+            <details>
+              <summary>Final states</summary>
+              <p id="image"></p>
+            </details>
+            <table>
+              <caption>Where the 20,481 starts end after each gate</caption>
+              <thead>
+                <tr><th scope="col">Gate</th><th scope="col">Clocks</th><th scope="col">Anchors</th><th scope="col">Size</th><th scope="col">At 0</th></tr>
+              </thead>
+              <tbody id="steps"></tbody>
+            </table>
+            <p class="key">Each mark shows a surviving anchor, from state 1 on the left to 512 on the right. Size counts all distinct states, including 0 and 10,241 when present. At 0 counts the starts that reach 0.</p>
+          </div>
+        </div>
+        <p>The worked word <code>0 9200 1 9183 2 9151 3 9098 9216</code> ends in seven states and avoids 0. Change 9098 to 9097 and the image still has seven states, but 38 starts now reach 0. The first is 32.</p>
+        <p>A replay checks one word. Proving minimality takes a separate argument. The <a href="https://github.com/nazeeh111/open-mathematics/blob/7e5100ef74b8fb4e3584e7eb10f23d26eb50544e/problems/05-state-avoidance/minimum/avoidance.tex">new manuscript</a> bounds the possible runs, and <a href="https://github.com/nazeeh111/open-mathematics/blob/7e5100ef74b8fb4e3584e7eb10f23d26eb50544e/problems/05-state-avoidance/minimum/counts.txt">two searches</a> exhaust the remaining cases. Both rely on that reduction.</p>
+      </section>
+      <section>
+        <h2>What has been proved?</h2>
+        <p>The conjecture predicted that 2<i>n</i> − 2 letters always suffice. That would allow 40,960 letters here. For this strongly connected synchronizing binary automaton, the original Lean proof gives a lower bound of 43,531.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/05-state-avoidance/paper.pdf">Original paper PDF</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/05-state-avoidance/paper.tex">LaTeX source</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/8572a80b1b2732a6e8a3b1ef1b581386b39c0ab9/problems/05-state-avoidance/resolution/">Proof and verification</a></li>
         </ul>
-      </header>
-      <p>The construction also gives a family with avoiding words of minimum length Ω(n log n). The target state has to be absent from the image of the entire state set.</p>
+        <p>The new preprint gives a family for every sufficiently large <i>n</i>. The ratio of the shortest length to <i>n</i> log<sub>2</sub> <i>n</i> tends to 1/4. It also gives a written counterexample on 4,033 states and a computer-assisted one on 2,305 states.</p>
+        <p>The follow-up, including the exact minimum, is unrefereed and outside the original formal proof. The smallest counterexample and the best universal constant remain open.</p>
+      </section>
     </article>
   </main>
 </body>
