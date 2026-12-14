@@ -25,7 +25,7 @@ node tools/check-avoidance.cjs ../open-mathematics/problems/05-state-avoidance
 
 ## Publish a paper entry
 
-GitHub Pages serves the repository root. The complete index works without scripts. Search runs locally over subjects, titles, summaries and link text.
+GitHub Pages serves the repository root. The complete index works without scripts. Search runs locally over subjects, titles, summaries and link text. When you open a local article, its originating search stays in that browser history entry so Back can restore the results. The query stays out of the URL.
 
 1. Edit `index.html`. Use a stable ID on each paper, an identified heading, a precise result with limitations, fixed-revision evidence links and a matching permalink. For a new subject, add the heading and its menu link. Keep existing fragments stable.
 2. Check for concurrent edits in **both** indexes. Reconcile any changes from `research/index.html` into the root first. Then run the commands below. The first explicitly replaces the mirror with the checked root.
