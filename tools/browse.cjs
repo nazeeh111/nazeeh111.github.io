@@ -48,6 +48,12 @@ async function run(browser) {
     await papers.getByRole("heading").getByRole("link").click();
     await page.getByText("Exact verifier").waitFor();
     await noOverflow();
+    await page.emulateMedia({media: "print", colorScheme: "dark"});
+    const style = await page.locator(".links a").first().evaluate(el => {
+      const s = getComputedStyle(el);
+      return [s.color, s.backgroundColor];
+    });
+    assert.deepEqual(style, ["rgb(0, 0, 0)", "rgb(255, 255, 255)"]);
     console.log(width, "px, keyboard, search, empty state, navigation and certificate links passed");
     await page.close();
   }

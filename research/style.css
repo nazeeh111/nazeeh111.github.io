@@ -120,7 +120,7 @@ article h2 { font-size: 1.26rem; }
   button:active, .subjects summary:active { transform: translateY(2px); }
 }
 @media print {
-  :root { color-scheme: light; --ink: black; --muted: black; --paper: white; --accent: black; }
+  :root { color-scheme: light; --ink: black; --muted: black; --paper: white; --accent: black; --panel: white; }
   .page { padding: 0; }
   .catalog-tools, .permalink, footer, nav { display: none !important; }
   .paper { break-inside: avoid; }
