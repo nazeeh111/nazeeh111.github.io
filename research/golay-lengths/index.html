@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The length-164 exclusion for binary aperiodic Golay pairs. The possible lengths through 169 are exactly the known products of 2, 10 and 26. The next undecided length is 170.">
-  <title>Binary aperiodic Golay pairs do not exist at length 164</title>
+  <meta name="description" content="Binary aperiodic Golay pairs do not exist at lengths 164, 212 or 244. The possible lengths through 169 are exactly the known products of 2, 10 and 26. The next undecided length is 170.">
+  <title>Binary aperiodic Golay pairs do not exist at lengths 164, 212 or 244</title>
   <link rel="stylesheet" href="/research/style.css">
 </head>
 <body>
@@ -13,10 +13,11 @@
     <article>
       <header class="page-heading">
         <p class="subject">Algebra and coding theory</p>
-        <h1>Binary aperiodic Golay pairs do not exist at length 164</h1>
+        <h1>Binary aperiodic Golay pairs do not exist at lengths 164, 212 or 244</h1>
         <p class="result">The possible lengths through 169 are exactly the known products of 2, 10 and 26. The next undecided length is 170.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/10-golay-pairs/length164/golay164.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/10-golay-pairs/length164/golay164.pdf">Length 164 PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/89d0a5e49b922f0f814f0455d3dc43f3462ce342/problems/10-golay-pairs/fourprime/fourprime.pdf">Lengths 212 and 244 PDF</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/10-golay-pairs/length164/golay164.tex">LaTeX source</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/10-golay-pairs/length164/golay164-arxiv.zip">arXiv package</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/10-golay-pairs/length164/reproduction.md">Certificates and replay</a></li>
@@ -29,6 +30,12 @@
         <p>Record where the first sequence agrees with the second, then repeat with the second sequence reversed. Factoring the two patterns gives a shorter pair at the excluded length 82 or one of 22 cases. Two searches of the four largest cases start from opposite patterns. They recover exactly the same 303 nonregular pairs of patterns.</p>
         <p>Together with the other 18 cases this leaves 2,635 sign tests. Parity excludes 2,622, and congruences modulo eight exclude 12. In the last case all 72 products in the reduced equation at distance four must be negative. Their sum is −72.</p>
         <p>Lean 4 proves the reduction and checks both orders of every archived sign case at 82 and 164. Separate programs enumerate the cases. <a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/10-golay-pairs/length164/reproduction.md">Verification scope</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/10-golay-pairs/length164/certified/counts.json">First traversal</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/10-golay-pairs/length164/certified/transpose.json">Opposite traversal</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/10-golay-pairs/status-2026-12-12.md">Sources and prior work</a></p>
+      </section>
+      <section aria-labelledby="exclusions-212-244">
+        <h2 id="exclusions-212-244">The exclusions at 212 and 244</h2>
+        <p>Three independent ways of listing the possible agreement patterns leave the same 666 cases at length 212 and 42,144 at length 244 after normalization and descent. At each length all but one case fail a parity test on the signs. In the last case the signs force a nonzero sum at distance four.</p>
+        <p>At each length exactly 512 ordered pairs have every positive-lag sum divisible by 64. None have every sum divisible by 128. At length 164, once all sums are divisible by 32, fifteen fixed distances suffice to detect failure modulo 64. No smaller set of distances works.</p>
+        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/89d0a5e49b922f0f814f0455d3dc43f3462ce342/problems/10-golay-pairs/fourprime/fourprime.pdf">Paper PDF</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/89d0a5e49b922f0f814f0455d3dc43f3462ce342/problems/10-golay-pairs/fourprime/fourprime.tex">LaTeX</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/89d0a5e49b922f0f814f0455d3dc43f3462ce342/problems/10-golay-pairs/fourprime/fourprime-arxiv.zip">arXiv source</a> · <a href="https://github.com/nazeeh111/open-mathematics/tree/89d0a5e49b922f0f814f0455d3dc43f3462ce342/problems/10-golay-pairs/fourprime/">Exhaustive searches and Lean proofs</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/89d0a5e49b922f0f814f0455d3dc43f3462ce342/problems/10-golay-pairs/status-2026-12-14.md">Sources and prior work</a></p>
       </section>
       <section aria-labelledby="structural-results">
         <h2 id="structural-results">When a pair gives a shorter pair</h2>
