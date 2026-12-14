@@ -75,8 +75,9 @@ function revealTarget() {
   }
 }
 window.addEventListener("hashchange", () => {
-  if (typedAt !== location.hash) revealTarget();
+  if (typedAt === location.hash) return;
   typedAt = undefined;
+  revealTarget();
 });
 window.addEventListener("pageshow", () => {
   typedAt = undefined;
