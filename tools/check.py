@@ -11,7 +11,26 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'nazeeh111.github.io'
-CITATION = re.compile(r'/nazeeh111/(open-mathematics|open-physics|nazeeh111\.github\.io)/(blob|tree)/([^/]+)/(.+)')
+OWNED = re.compile(r'/nazeeh111/(open-mathematics|open-physics|nazeeh111\.github\.io)/(.+)', re.I)
+
+
+def citation(url):
+    """Return the same Git object for a file viewer or a direct download."""
+    if url.hostname not in ('github.com', 'raw.githubusercontent.com'):
+        return None
+    match = OWNED.fullmatch(url.path)
+    if not match:
+        return None
+    repo, path = match.groups()
+    kind = 'blob'
+    if url.hostname == 'github.com':
+        route, _, path = path.partition('/')
+        if route not in ('blob', 'tree', 'raw'):
+            return None  # Repository home, issue and other non-file destinations.
+        if route == 'tree':
+            kind = 'tree'
+    rev, _, name = path.partition('/')
+    return repo.lower(), kind, rev, name
 
 
 class Page(HTMLParser):
@@ -89,9 +108,9 @@ def check(root=ROOT, *, sources=None, sync=False):
                     errors.append(f'{key} — missing {ref}')
                 elif url.fragment and (target not in pages or unquote(url.fragment) not in pages[target].ids):
                     errors.append(f'{key} — unresolved fragment {ref}')
-            elif url.hostname == 'github.com' and (match := CITATION.fullmatch(url.path)):
-                repo, kind, rev, name = match.groups()
-                if not re.fullmatch('[0-9a-f]{40}', rev):
+            elif target := citation(url):
+                repo, kind, rev, name = target
+                if not name or not re.fullmatch('[0-9a-f]{40}', rev):
                     errors.append(f'{key} — expected a fixed revision for {ref}')
                     continue
                 obj = rev + ':' + unquote(name).rstrip('/')

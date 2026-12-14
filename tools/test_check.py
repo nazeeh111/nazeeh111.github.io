@@ -34,6 +34,8 @@ class PublicationChecks(unittest.TestCase):
             ('<a href="/research/phaseglass-quantum/#missing">a</a>', 'unresolved fragment'),
             ('<a href="/research/absent.pdf">a</a>', 'missing'),
             ('<a href="https://github.com/nazeeh111/open-physics/blob/main/a.pdf">a</a>', 'fixed revision'),
+            ('<a href="https://github.com/nazeeh111/open-physics/raw/main/a.pdf">a</a>', 'fixed revision'),
+            ('<a href="https://raw.githubusercontent.com/nazeeh111/open-physics/main/a.pdf">a</a>', 'fixed revision'),
             ('<li class="paper" id="sample"></li>', 'matching permalink'),
         ]:
             with self.subTest(invalid=invalid):
