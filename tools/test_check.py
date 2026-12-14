@@ -1,0 +1,48 @@
+"""Exercise failures without mutating the published files."""
+
+from pathlib import Path
+from shutil import copytree
+from tempfile import TemporaryDirectory
+import unittest
+
+from check import ROOT, check
+
+
+class PublicationChecks(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        for name in ('404.html', 'index.html'):
+            (self.root / name).write_bytes((ROOT / name).read_bytes())
+        copytree(ROOT / 'research', self.root / 'research')
+        self.home = self.root / 'index.html'
+        self.mirror = self.root / 'research/index.html'
+
+    def test_drift_requires_explicit_sync(self):
+        self.mirror.write_text('unreconciled')
+        with self.assertRaisesRegex(ValueError, 'indexes differ'):
+            check(self.root)
+        self.assertEqual(self.mirror.read_text(), 'unreconciled')
+        check(self.root, sync=True)
+        self.assertEqual(self.home.read_bytes(), self.mirror.read_bytes())
+
+    def test_invalid_source_never_replaces_mirror(self):
+        marker = '<!-- test -->'
+        for invalid, message in [
+            ('<div id="top"></div>', 'duplicate id'),
+            ('<a href="/research/phaseglass-quantum/#missing">a</a>', 'unresolved fragment'),
+            ('<a href="/research/absent.pdf">a</a>', 'missing'),
+            ('<a href="https://github.com/nazeeh111/open-physics/blob/main/a.pdf">a</a>', 'fixed revision'),
+            ('<li class="paper" id="sample"></li>', 'matching permalink'),
+        ]:
+            with self.subTest(invalid=invalid):
+                original = self.mirror.read_text()
+                self.home.write_text(original.replace('</main>', marker + invalid + '</main>'))
+                with self.assertRaisesRegex(ValueError, message):
+                    check(self.root, sync=True)
+                self.assertEqual(self.mirror.read_text(), original)
+
+
+if __name__ == '__main__':
+    unittest.main()

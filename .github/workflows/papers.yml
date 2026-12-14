@@ -1,0 +1,36 @@
+name: Check the paper index
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  papers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check both indexes, links and exact certificate
+        run: |
+          python3 tools/check.py
+          python3 -m unittest discover -s tools
+          python3 -O research/phaseglass-quantum/verify.py
+      - name: Browse at phone, tablet and desktop widths
+        run: |
+          npm install --prefix "$RUNNER_TEMP/papers" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          python3 -m http.server 8000 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8000/ -o /dev/null
+          PAPER_SCREENS=work/screens NODE_PATH="$RUNNER_TEMP/papers/node_modules" node tools/browse.cjs
+      - name: Keep index previews for review
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: research-index
+          path: work/screens/*.png
+          retention-days: 7

@@ -4,36 +4,74 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Research in words and automata, numerical linear algebra, algebra and coding theory, graph theory, stable matchings, topological combinatorics, quantum information, convex geometry, probability, computational learning theory, and lattice gauge theory.">
-  <title>Research papers</title>
-  <link rel="stylesheet" href="/research/style.css?v=deac7f80a2ab">
+  <title>Research papers · Mathematics and physics</title>
+  <link rel="canonical" href="https://nazeeh111.github.io/research/">
+  <script defer src="/research/find.js"></script>
+  <link rel="stylesheet" href="/research/style.css">
 </head>
 <body>
-  <main class="page">
-    <header class="page-heading"><h1>Research papers</h1></header>
+  <main class="page catalog" id="top">
+    <header class="masthead">
+      <h1>Research papers</h1>
+      <p>Mathematics and physics with manuscripts, source files and verification material.</p>
+    </header>
+    <div class="catalog-tools">
+      <search hidden>
+        <label for="query">Find a paper</label>
+        <div class="query-line">
+          <input id="query" type="search" placeholder="Try Golay or quantum" autocomplete="off" maxlength="160">
+          <button type="button">Clear</button>
+        </div>
+        <p role="status" aria-atomic="true"></p>
+      </search>
+      <details class="subjects">
+        <summary>Browse by subject</summary>
+        <nav aria-label="Subjects">
+          <ul>
+            <li><a href="#topic-1">Words and automata</a></li>
+            <li><a href="#topic-linear-algebra">Numerical linear algebra</a></li>
+            <li><a href="#topic-2">Algebra and coding theory</a></li>
+            <li><a href="#topic-graph-theory">Graph theory</a></li>
+            <li><a href="#topic-matching">Stable matchings</a></li>
+            <li><a href="#topic-3">Topological combinatorics</a></li>
+            <li><a href="#topic-4">Quantum information</a></li>
+            <li><a href="#topic-geometry">Convex geometry</a></li>
+            <li><a href="#topic-probability">Probability and optimal stopping</a></li>
+            <li><a href="#topic-learning">Computational learning theory</a></li>
+            <li><a href="#topic-lattice-gauge">Yang–Mills theory</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+    <p class="empty" hidden>No matching papers. Try fewer words or clear the search.</p>
     <section class="topic" aria-labelledby="topic-1">
       <h2 id="topic-1">Words and automata</h2>
       <ul class="papers">
-        <li class="paper">
-          <h3><a href="/research/state-avoidance/">Superlinear state avoidance in binary synchronizing automata</a></h3>
+        <li class="paper" id="state-avoidance">
+          <h3 id="state-avoidance-title"><a href="/research/state-avoidance/">Superlinear state avoidance in binary synchronizing automata</a></h3>
           <p>The 2n − 2 state-avoidance conjecture is false: a 20,481-state strongly connected binary synchronizing automaton needs at least 43,531 letters to avoid one state.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/05-state-avoidance/paper.pdf" aria-label="Paper PDF for Superlinear state avoidance in binary synchronizing automata">Paper PDF</a>
+          <a class="permalink" href="#state-avoidance" aria-describedby="state-avoidance-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/five-cut-tangrams/">Five-cut tangram avoidance</a></h3>
+        <li class="paper" id="five-cut-tangrams">
+          <h3 id="five-cut-tangrams-title"><a href="/research/five-cut-tangrams/">Five-cut tangram avoidance</a></h3>
           <p>Avoiding all tangrams with at most five cuts takes exactly five letters for an infinite word, and four letters get you only to length 31.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/03-five-cut-tangrams/paper.pdf" aria-label="Paper PDF for Five-cut tangram avoidance">Paper PDF</a>
+          <a class="permalink" href="#five-cut-tangrams" aria-describedby="five-cut-tangrams-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/binary-formula-avoidability/">Binary avoidability of ABCDADC.CDADCBA</a></h3>
+        <li class="paper" id="binary-formula-avoidability">
+          <h3 id="binary-formula-avoidability-title"><a href="/research/binary-formula-avoidability/">Binary avoidability of ABCDADC.CDADCBA</a></h3>
           <p>The formula ABCDADC.CDADCBA has avoidability index 2: an infinite binary word avoids it.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/02-formula-avoidability/paper.pdf" aria-label="Paper PDF for Binary avoidability of ABCDADC.CDADCBA">Paper PDF</a>
+          <a class="permalink" href="#binary-formula-avoidability" aria-describedby="binary-formula-avoidability-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/tree/29e88329f4cf081bf0cd31512d81098a1281c417/problems/09-map-folding/">Counting three-row map folds by changing the implicit stack</a></h3>
+        <li class="paper" id="map-folding">
+          <h3 id="map-folding-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/29e88329f4cf081bf0cd31512d81098a1281c417/problems/09-map-folding/">Counting three-row map folds by changing the implicit stack</a></h3>
           <p>An exact algorithm counts folds by keeping one stack of pending creases implicit. On some grids, any context-free grammar describing every valid layer order needs exponential size. Whether a fold exists can be decided in polynomial time under the paper’s parameter bounds. Unrestricted recognition remains open.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/09-map-folding/changing-page.pdf" aria-label="Paper PDF for counting three-row map folds">Paper PDF</a>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/09-map-folding/changing-page.tex" aria-label="LaTeX source for counting three-row map folds">LaTeX source</a>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/29e88329f4cf081bf0cd31512d81098a1281c417/problems/09-map-folding/changing-page.md" aria-label="Verification for counting three-row map folds">Verification</a>
+          <a class="permalink" href="#map-folding" aria-describedby="map-folding-title">Permalink</a>
         </li>
       </ul>
     </section>
@@ -41,45 +79,51 @@
       <h2 id="topic-linear-algebra">Numerical linear algebra</h2>
       <ul class="papers">
         <li class="paper" id="real-gtz">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/tree/main/problems/31-real-gtz/">Selecting three rows from six in a real isometry</a></h3>
+          <h3 id="real-gtz-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/7370af78e91f6cfa08383c29aa84557293e987f2/problems/31-real-gtz/">Selecting three rows from six in a real isometry</a></h3>
           <p>Every real 6 × 3 matrix with orthonormal columns has three rows forming a square matrix with smallest singular value at least 1/√6. The computer-assisted proof settles the real (6,3) Goreinov–Tyrtyshnikov–Zamarashkin conjecture and identifies four equality classes. Six distinct nonzero row directions give a strict bound.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/0259be3ccb05e1ecd08b50c151302fd1b44547e5/problems/31-real-gtz/paper.pdf" aria-label="Paper PDF for Selecting three rows from six">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/0259be3ccb05e1ecd08b50c151302fd1b44547e5/problems/31-real-gtz/arxiv.tar.gz">LaTeX and exact checks</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/main/problems/31-real-gtz/verification.md">Verification and Lean coverage</a>
+          <a aria-describedby="real-gtz-title" href="https://github.com/nazeeh111/open-mathematics/blob/0259be3ccb05e1ecd08b50c151302fd1b44547e5/problems/31-real-gtz/arxiv.tar.gz">LaTeX and exact checks</a>
+          <a aria-describedby="real-gtz-title" href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/31-real-gtz/verification.md">Verification and Lean coverage</a>
+          <a class="permalink" href="#real-gtz" aria-describedby="real-gtz-title">Permalink</a>
         </li>
       </ul>
     </section>
     <section class="topic" aria-labelledby="topic-2">
       <h2 id="topic-2">Algebra and coding theory</h2>
       <ul class="papers">
-        <li class="paper">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/27-alon-jaeger-tarsi/README.md">Nowhere-zero vectors in dimension fifteen</a></h3>
+        <li class="paper" id="nowhere-zero">
+          <h3 id="nowhere-zero-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/27-alon-jaeger-tarsi/README.md">Nowhere-zero vectors in dimension fifteen</a></h3>
           <p>Over every finite field with at least four elements, each invertible matrix of order at most 15 maps some vector with all coordinates nonzero to another such vector. The Alon–Jaeger–Tarsi conjecture remains open in general.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/27-alon-jaeger-tarsi/fifteen.pdf" aria-label="Paper PDF for Nowhere-zero vectors in dimension fifteen">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/27-alon-jaeger-tarsi/fifteen.tex">LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/27-alon-jaeger-tarsi/fifteen-arxiv.zip">Source package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/1039c7de9720571753156e07c98f6a20124d2f1e/problems/27-alon-jaeger-tarsi/verification.md">Proof and verification</a>
+          <a aria-describedby="nowhere-zero-title" href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/27-alon-jaeger-tarsi/fifteen.tex">LaTeX</a>
+          <a aria-describedby="nowhere-zero-title" href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/27-alon-jaeger-tarsi/fifteen-arxiv.zip">Source package</a>
+          <a aria-describedby="nowhere-zero-title" href="https://github.com/nazeeh111/open-mathematics/blob/1039c7de9720571753156e07c98f6a20124d2f1e/problems/27-alon-jaeger-tarsi/verification.md">Proof and verification</a>
+          <a class="permalink" href="#nowhere-zero" aria-describedby="nowhere-zero-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/universal-four-involution-group/">The order of the universal four-involution group</a></h3>
+        <li class="paper" id="universal-four-involution-group">
+          <h3 id="universal-four-involution-group-title"><a href="/research/universal-four-involution-group/">The order of the universal four-involution group</a></h3>
           <p>The universal group in Lytkina’s Problem 20.50 has order 2<sup>268</sup> and nilpotency class ten.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/08-universal-involution-group/paper.pdf" aria-label="Paper PDF for the universal four-involution group">Paper PDF</a>
+          <a class="permalink" href="#universal-four-involution-group" aria-describedby="universal-four-involution-group-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/two-generator-exponent/">A finite group of exponent 240 with no two-generated subgroup of exponent 240</a></h3>
+        <li class="paper" id="two-generator-exponent">
+          <h3 id="two-generator-exponent-title"><a href="/research/two-generator-exponent/">A finite group of exponent 240 with no two-generated subgroup of exponent 240</a></h3>
           <p>The construction proves that three generators can be necessary to preserve the exponent.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/15-two-generator-exponent/paper.pdf" aria-label="Paper PDF for the exponent-240 counterexample">Paper PDF</a>
+          <a class="permalink" href="#two-generator-exponent" aria-describedby="two-generator-exponent-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/relation-algebra-61-65/">A 21-point representation of relation algebra 61₆₅</a></h3>
+        <li class="paper" id="relation-algebra-61-65">
+          <h3 id="relation-algebra-61-65-title"><a href="/research/relation-algebra-61-65/">A 21-point representation of relation algebra 61₆₅</a></h3>
           <p>Atkins’s 27 points are unnecessary: relation algebra 61₆₅ has a 21-point representation, answering his Question 7.2.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/01-relation-algebra-61-65/paper.pdf" aria-label="Paper PDF for A 21-point representation of relation algebra 61₆₅">Paper PDF</a>
+          <a class="permalink" href="#relation-algebra-61-65" aria-describedby="relation-algebra-61-65-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/golay-lengths/">Binary aperiodic Golay pairs do not exist at length 164</a></h3>
+        <li class="paper" id="golay-lengths">
+          <h3 id="golay-lengths-title"><a href="/research/golay-lengths/">Binary aperiodic Golay pairs do not exist at length 164</a></h3>
           <p>The possible lengths through 169 are exactly the known products of 2, 10 and 26. The next undecided length is 170.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/10-golay-pairs/length164/golay164.pdf" aria-label="Paper PDF for Binary aperiodic Golay pairs do not exist at length 164">Paper PDF</a>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/10-golay-pairs/filter-descent.pdf" aria-label="Companion PDF, Inverse length descent for binary Golay pairs from finite-field sign languages">Companion paper PDF</a>
+          <a class="permalink" href="#golay-lengths" aria-describedby="golay-lengths-title">Permalink</a>
         </li>
       </ul>
     </section>
@@ -87,20 +131,21 @@
       <h2 id="topic-graph-theory">Graph theory</h2>
       <ul class="papers">
         <li class="paper" id="adams-tournaments">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/tree/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/">Arc reversal and the number of directed cycles in tournaments</a></h3>
+          <h3 id="adams-tournaments-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/">Arc reversal and the number of directed cycles in tournaments</a></h3>
           <p>Every nontransitive tournament through order twelve has an arc whose reversal reduces the total number of simple directed cycles. A growing family of counterexamples would approach a transitive order in the fraction of arcs to reverse. Yet a strong counterexample needing <i>k</i> vertex deletions to become transitive can have at most a constant times <i>k</i>√log(2<i>k</i>) vertices. The papers give local bounds, tests on prime tournaments and examples where simply reversing the highest-scoring arc fails. Ádám’s tournament conjecture remains open.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/dense-cuts.pdf">First paper (PDF)</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/dense-cuts-arxiv.tar.gz">LaTeX and certificates</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/dense-cuts.md">Verification and Lean</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/unbounded-shores.pdf">Local bounds (PDF)</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/unbounded-shores-arxiv.tar.gz">LaTeX and local tests</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/unbounded-shores.md">Local proof and checks</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/chain-packing.pdf">Transitive chains (PDF)</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/chain-packing-arxiv.tar.gz">LaTeX and chain tests</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/chain-packing.md">Prime examples and checks</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/long-arcs.pdf">Long backward arcs (PDF)</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/long-arcs-arxiv.tar.gz">LaTeX and interval tests</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/long-arcs.md">Bounds, examples and Lean</a>
+          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/dense-cuts.pdf">First paper (PDF)</a>
+          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/dense-cuts-arxiv.tar.gz">LaTeX and certificates</a>
+          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/dense-cuts.md">Verification and Lean</a>
+          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/unbounded-shores.pdf">Local bounds (PDF)</a>
+          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/unbounded-shores-arxiv.tar.gz">LaTeX and local tests</a>
+          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/unbounded-shores.md">Local proof and checks</a>
+          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/chain-packing.pdf">Transitive chains (PDF)</a>
+          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/chain-packing-arxiv.tar.gz">LaTeX and chain tests</a>
+          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/chain-packing.md">Prime examples and checks</a>
+          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/long-arcs.pdf">Long backward arcs (PDF)</a>
+          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/long-arcs-arxiv.tar.gz">LaTeX and interval tests</a>
+          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/long-arcs.md">Bounds, examples and Lean</a>
+          <a class="permalink" href="#adams-tournaments" aria-describedby="adams-tournaments-title">Permalink</a>
         </li>
       </ul>
     </section>
@@ -108,158 +153,180 @@
       <h2 id="topic-matching">Stable matchings</h2>
       <ul class="papers">
         <li class="paper" id="irving-leather-power-of-two">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/tree/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/irving-leather-power-of-two">The maximum number of stable matchings at order eight</a></h3>
+          <h3 id="irving-leather-power-of-two-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/irving-leather-power-of-two">The maximum number of stable matchings at order eight</a></h3>
           <p>With eight participants per side and complete strict preferences, the maximum is 268. The computer-assisted proof resolves the order-eight case of the Irving–Leather conjecture. The next case, with sixteen per side, remains open.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/irving-leather-power-of-two/paper.pdf" aria-label="Paper PDF for the maximum number of stable matchings at order eight">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ad286b759a40ad398c7a4c96075c83cbb8684dd9/problems/irving-leather-power-of-two/marked-cut.md">Proof replay and verification scope</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/irving-leather-power-of-two/arxiv.tar.gz">LaTeX source package</a>
+          <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/ad286b759a40ad398c7a4c96075c83cbb8684dd9/problems/irving-leather-power-of-two/marked-cut.md">Proof replay and verification scope</a>
+          <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/irving-leather-power-of-two/arxiv.tar.gz">LaTeX source package</a>
+          <a class="permalink" href="#irving-leather-power-of-two" aria-describedby="irving-leather-power-of-two-title">Permalink</a>
         </li>
       </ul>
     </section>
     <section class="topic" aria-labelledby="topic-3">
       <h2 id="topic-3">Topological combinatorics</h2>
       <ul class="papers">
-        <li class="paper">
-          <h3><a href="/research/extremal-persistence/">A 12-vertex counterexample to the extremal-persistence conjecture</a></h3>
+        <li class="paper" id="extremal-persistence">
+          <h3 id="extremal-persistence-title"><a href="/research/extremal-persistence/">A 12-vertex counterexample to the extremal-persistence conjecture</a></h3>
           <p>Beers–Botnan Conjecture 34 is false: a 12-vertex clique filtration has total first-homology persistence 520, beating the conjectured extremum of 519 over every field.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/06-extremal-persistence/paper.pdf" aria-label="Paper PDF for A 12-vertex counterexample to the extremal-persistence conjecture">Paper PDF</a>
+          <a class="permalink" href="#extremal-persistence" aria-describedby="extremal-persistence-title">Permalink</a>
         </li>
       </ul>
     </section>
     <section class="topic" aria-labelledby="topic-4">
       <h2 id="topic-4">Quantum information</h2>
       <ul class="papers">
-        <li class="paper">
-          <h3><a href="/research/two-copy-cloning/">Bounds for the two-copy quantum cloning game</a></h3>
+        <li class="paper" id="two-copy-cloning">
+          <h3 id="two-copy-cloning-title"><a href="/research/two-copy-cloning/">Bounds for the two-copy quantum cloning game</a></h3>
           <p>The best known strategy wins both Bell tests with probability about 0.5748151562. An exact certificate bounds every strategy by 0.575193293. The first value is optimal for block permutations. Clifford responses have a smaller optimum.</p>
-          <a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/variational.pdf">Upper bound (PDF)</a>
-          <a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/blocks.pdf">Block permutations (PDF)</a>
-          <a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/clifford.pdf">Clifford responses (PDF)</a>
+          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/variational.pdf">Upper bound (PDF)</a>
+          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/blocks.pdf">Block permutations (PDF)</a>
+          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/two-copy-cloning/paper/clifford.pdf">Clifford responses (PDF)</a>
+          <a class="permalink" href="#two-copy-cloning" aria-describedby="two-copy-cloning-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/three-ququart-states/">Three classical messages suffice to distinguish three orthogonal maximally entangled ququart states</a></h3>
+        <li class="paper" id="three-ququart-states">
+          <h3 id="three-ququart-states-title"><a href="/research/three-ququart-states/">Three classical messages suffice to distinguish three orthogonal maximally entangled ququart states</a></h3>
           <p>With one copy and no additional shared entanglement, three classical messages always suffice.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/12-locc-triples/paper/main.pdf" aria-label="Paper PDF for Three classical messages suffice to distinguish three orthogonal maximally entangled ququart states">Paper PDF</a>
+          <a class="permalink" href="#three-ququart-states" aria-describedby="three-ququart-states-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/phaseglass-quantum/">A two-copy quantum advantage survives block depolarization</a></h3>
-          <p>In an eight-qubit benchmark, joint Bell readout beats every separate-copy strategy limited to classical communication at every nonzero visibility under independent block depolarization.</p>
+        <li class="paper" id="phaseglass-quantum">
+          <h3 id="phaseglass-quantum-title"><a href="/research/phaseglass-quantum/">A two-copy quantum advantage survives block depolarization</a></h3>
+          <p>In the eight-qubit cluster–dimer benchmark, joint Bell readout beats every separate-copy strategy limited to classical communication at every nonzero visibility under independent block depolarization.</p>
           <a href="https://github.com/nazeeh111/nazeeh111.github.io/blob/d8cd3626dbd69f4f129cab4a55bb9ccc22666988/research/papers/phaseglass-quantum.pdf" aria-label="Original paper PDF for A two-copy quantum advantage survives block depolarization">Original paper PDF</a>
+          <a class="permalink" href="#phaseglass-quantum" aria-describedby="phaseglass-quantum-title">Permalink</a>
         </li>
       </ul>
     </section>
     <section class="topic" aria-labelledby="topic-geometry">
       <h2 id="topic-geometry">Convex geometry</h2>
       <ul class="papers">
-        <li class="paper">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/README.md">Hamiltonian tetrahedralizations of convex three-polytopes</a></h3>
+        <li class="paper" id="tetrahedralizations">
+          <h3 id="tetrahedralizations-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/README.md">Hamiltonian tetrahedralizations of convex three-polytopes</a></h3>
           <p>A spanning cycle cover exists on the original vertices exactly when some pair shares no facet. A new gluing theorem joins up to four cycles through a tetrahedron across triangular sections and identifies the exceptional coplanar cases. A Hamiltonian path is known for maximum degree four and for vertices on two planes. TOPP 29 remains open in general.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/section-routing.pdf">Triangular sections (PDF)</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/section-routing.tex">Gluing theorem LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/sections/README.md">Gluing tests and certificates</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/cycle-covers.pdf">Cycle covers (PDF)</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/cycle-covers.tex">Cycle covers LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/covers/README.md">Exact construction and checks</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/double-caps.pdf">General-position contacts (PDF)</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/double-caps.tex">Contact theorem LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">Degree-four theorem (PDF)</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/noncofacial.tex">Degree-four LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/pentagonal-strips.pdf">Pentagonal gluing (PDF)</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/pentagonal-strips.tex">Pentagonal LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/marked-contacts.pdf">Earlier contact theorem (PDF)</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/marked-contacts.tex">Earlier LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/joint/README.md">Cycle certificates</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/routing/README.md">Earlier checks</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/section-routing.pdf">Triangular sections (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/section-routing.tex">Gluing theorem LaTeX</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/sections/README.md">Gluing tests and certificates</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/cycle-covers.pdf">Cycle covers (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/cycle-covers.tex">Cycle covers LaTeX</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/covers/README.md">Exact construction and checks</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/double-caps.pdf">General-position contacts (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/double-caps.tex">Contact theorem LaTeX</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">Degree-four theorem (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/noncofacial.tex">Degree-four LaTeX</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/pentagonal-strips.pdf">Pentagonal gluing (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/pentagonal-strips.tex">Pentagonal LaTeX</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/marked-contacts.pdf">Earlier contact theorem (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/marked-contacts.tex">Earlier LaTeX</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/joint/README.md">Cycle certificates</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/f8c9a02da214470b5af48766f19f1471f7d3a126/problems/16-hamiltonian-tetrahedralization/routing/README.md">Earlier checks</a>
+          <a class="permalink" href="#tetrahedralizations" aria-describedby="tetrahedralizations-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/integer-lattice-tiles/">A strict surface-area gap for convex integer lattice tiles</a></h3>
+        <li class="paper" id="integer-lattice-tiles">
+          <h3 id="integer-lattice-tiles-title"><a href="/research/integer-lattice-tiles/">A strict surface-area gap for convex integer lattice tiles</a></h3>
           <p>Novaga–Song Question 16 has a negative answer. The asymptotic surface-area ratio for convex integer-lattice tiles is bounded below by 1.41912764…, strictly above √2.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/main/problems/19-integer-lattice-tiles/paper.pdf" aria-label="Paper PDF for A strict surface-area gap for convex integer lattice tiles">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/19-integer-lattice-tiles/paper.pdf" aria-label="Paper PDF for A strict surface-area gap for convex integer lattice tiles">Paper PDF</a>
+          <a class="permalink" href="#integer-lattice-tiles" aria-describedby="integer-lattice-tiles-title">Permalink</a>
         </li>
       </ul>
     </section>
     <section class="topic" aria-labelledby="topic-probability">
       <h2 id="topic-probability">Probability and optimal stopping</h2>
       <ul class="papers">
-        <li class="paper">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/tree/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/">Adjacent horizons in the multi-unit i.i.d. prophet inequality</a></h3>
+        <li class="paper" id="prophet-inequality">
+          <h3 id="prophet-inequality-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/">Adjacent horizons in the multi-unit i.i.d. prophet inequality</a></h3>
           <p>The worst-case ratio of online reward to the prophet’s reward falls with each additional draw whenever the longer horizon is at least 160,000. This holds for every selection capacity. For one through four choices it holds at every horizon. Only a finite set of possible exceptions remains.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/finite-reduction/transfer.pdf">Finite reduction (PDF)</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/two-choice/transfer.pdf">Two choices (PDF)</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/three-choice/three.pdf">Three choices (PDF)</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/four-choice/four.pdf">Four choices (PDF)</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/growing-budgets/transfer.pdf">Growing budgets (PDF)</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/horizon-expansion/comparison.pdf">Horizon expansion (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/finite-reduction/transfer.pdf">Finite reduction (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/two-choice/transfer.pdf">Two choices (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/three-choice/three.pdf">Three choices (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/four-choice/four.pdf">Four choices (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/growing-budgets/transfer.pdf">Growing budgets (PDF)</a></li>
+            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/2eb46e8a37ca5771cf1fcd6cd389a4544187706d/problems/22-multi-unit-prophet-inequality/horizon-expansion/comparison.pdf">Horizon expansion (PDF)</a></li>
           </ul>
+          <a class="permalink" href="#prophet-inequality" aria-describedby="prophet-inequality-title">Permalink</a>
         </li>
       </ul>
     </section>
     <section class="topic" aria-labelledby="topic-learning">
       <h2 id="topic-learning">Computational learning theory</h2>
       <ul class="papers">
-        <li class="paper">
-          <h3><a href="/research/decision-tree-learning/">Uniform proper learning of decision trees and gap constraint satisfaction</a></h3>
+        <li class="paper" id="decision-tree-learning">
+          <h3 id="decision-tree-learning-title"><a href="/research/decision-tree-learning/">Uniform proper learning of decision trees and gap constraint satisfaction</a></h3>
           <p>Under two conjectures about satisfiability and Label Cover, no polynomial-time learner can guarantee uniform error 1/n on all balanced n-bit targets realizable with at most n leaves. The barrier allows adaptive membership queries and polynomial-size output trees.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/23-decision-tree-learning/barrier/uniform-learning.pdf" aria-label="Paper PDF for uniform proper learning of decision trees">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/4dba2eeb891071248ba964091c4be5c1b0bc9095/problems/23-decision-tree-learning/barrier/verification.md">Verification</a>
-          <a href="/research/decision-tree-learning/#parity-extensions">Earlier papers</a>
+          <a aria-describedby="decision-tree-learning-title" href="https://github.com/nazeeh111/open-mathematics/blob/4dba2eeb891071248ba964091c4be5c1b0bc9095/problems/23-decision-tree-learning/barrier/verification.md">Verification</a>
+          <a aria-describedby="decision-tree-learning-title" href="/research/decision-tree-learning/#parity-extensions">Earlier papers</a>
+          <a class="permalink" href="#decision-tree-learning" aria-describedby="decision-tree-learning-title">Permalink</a>
         </li>
       </ul>
     </section>
     <section class="topic" aria-labelledby="topic-lattice-gauge">
       <h2 id="topic-lattice-gauge">Yang–Mills theory</h2>
       <ul class="papers">
-        <li class="paper">
-          <h3><a href="/research/yang-mills-lattice/#slab-transfer">Temporal blocking and the physical transfer gap in anisotropic Wilson theory</a></h3>
+        <li class="paper" id="slab-transfer">
+          <h3 id="slab-transfer-title"><a href="/research/yang-mills-lattice/#slab-transfer">Temporal blocking and the physical transfer gap in anisotropic Wilson theory</a></h3>
           <p>The paper proves a gap in physical units and the existence of a finite-energy excitation in an interacting continuous-time model with fixed spatial spacing. The spatial continuum limit remains open.</p>
-          <a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/slab-transfer.pdf">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-physics/tree/main/problems/yang-mills-existence-mass-gap/slab_test">Spectral enclosures</a>
+          <a aria-describedby="slab-transfer-title" href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/slab-transfer.pdf">Paper PDF</a>
+          <a aria-describedby="slab-transfer-title" href="https://github.com/nazeeh111/open-physics/tree/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/slab_test">Spectral enclosures</a>
+          <a class="permalink" href="#slab-transfer" aria-describedby="slab-transfer-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/yang-mills-lattice/#phase-threshold">Spectral thresholds of selected Yang–Mills phases from periodic Wilson correlations</a></h3>
+        <li class="paper" id="phase-threshold">
+          <h3 id="phase-threshold-title"><a href="/research/yang-mills-lattice/#phase-threshold">Spectral thresholds of selected Yang–Mills phases from periodic Wilson correlations</a></h3>
           <p>The paper expresses the physical gap of the designated continuum theory through local periodic Wilson correlations. A strictly positive decay rate remains unproved.</p>
-          <a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/phase-threshold.pdf">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-physics/tree/main/problems/yang-mills-existence-mass-gap/sweep_test/physical">Physical-time measurements</a>
+          <a aria-describedby="phase-threshold-title" href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/phase-threshold.pdf">Paper PDF</a>
+          <a aria-describedby="phase-threshold-title" href="https://github.com/nazeeh111/open-physics/tree/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/sweep_test/physical">Physical-time measurements</a>
+          <a class="permalink" href="#phase-threshold" aria-describedby="phase-threshold-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/yang-mills-lattice/#cubic-gap">Testing a relativistic vacuum gap with cubic averages at nonzero momentum</a></h3>
+        <li class="paper" id="cubic-gap">
+          <h3 id="cubic-gap-title"><a href="/research/yang-mills-lattice/#cubic-gap">Testing a relativistic vacuum gap with cubic averages at nonzero momentum</a></h3>
           <p>The paper recovers the threshold of the full vacuum Hamiltonian from a nonzero momentum band using translated cubic averages of a generating family of local probes. The required Yang–Mills dynamical bound remains open.</p>
-          <a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/cubic-gap.pdf" aria-label="Cubic-average vacuum gap paper PDF">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/cubic_check.py">Cubic-orbit checks</a>
+          <a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/cubic-gap.pdf" aria-label="Cubic-average vacuum gap paper PDF">Paper PDF</a>
+          <a aria-describedby="cubic-gap-title" href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/cubic_check.py">Cubic-orbit checks</a>
+          <a class="permalink" href="#cubic-gap" aria-describedby="cubic-gap-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/yang-mills-lattice/#trace-spectrum">Invariant-mass constraints on the continuum Yang–Mills stress trace</a></h3>
+        <li class="paper" id="trace-spectrum">
+          <h3 id="trace-spectrum-title"><a href="/research/yang-mills-lattice/#trace-spectrum">Invariant-mass constraints on the continuum Yang–Mills stress trace</a></h3>
           <p>Conditional on the inputs of the continuum assessment, the paper excludes a massless shell in the stress trace and determines its high-mass spectral growth. The full mass gap remains open.</p>
-          <a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/trace-spectrum.pdf" aria-label="Continuum stress-trace paper PDF">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/trace-spectrum.tex">LaTeX source</a>
+          <a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/trace-spectrum.pdf" aria-label="Continuum stress-trace paper PDF">Paper PDF</a>
+          <a aria-describedby="trace-spectrum-title" href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/trace-spectrum.tex">LaTeX source</a>
+          <a class="permalink" href="#trace-spectrum" aria-describedby="trace-spectrum-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/yang-mills-lattice/#ward-action">Wilson action fluctuations at weak coupling from local integration by parts</a></h3>
+        <li class="paper" id="ward-action">
+          <h3 id="ward-action-title"><a href="/research/yang-mills-lattice/#ward-action">Wilson action fluctuations at weak coupling from local integration by parts</a></h3>
           <p>On dyadic SU(2) sequences attaining a variance coefficient of 9/2, the normalized block action converges to Gaussian white noise. Its reflection space contains only the vacuum.</p>
-          <a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/ward-action.pdf" aria-label="Wilson action fluctuations paper PDF">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/ward_trace_check.py">Flat-Hessian trace checks</a>
+          <a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/ward-action.pdf" aria-label="Wilson action fluctuations paper PDF">Paper PDF</a>
+          <a aria-describedby="ward-action-title" href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/ward_trace_check.py">Flat-Hessian trace checks</a>
+          <a class="permalink" href="#ward-action" aria-describedby="ward-action-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/yang-mills-lattice/#mixed-loops">Separation of mixed-loop laws in anisotropic Wilson lattice gauge theory</a></h3>
+        <li class="paper" id="mixed-loops">
+          <h3 id="mixed-loops-title"><a href="/research/yang-mills-lattice/#mixed-loops">Separation of mixed-loop laws in anisotropic Wilson lattice gauge theory</a></h3>
           <p>Under bounded cross couplings, the law of a bare mixed loop separates from the weak-coupling isotropic plaquette law.</p>
-          <a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/mixed-loop-laws.pdf" aria-label="Mixed-loop paper PDF">Paper PDF</a>
-          <a href="/research/yang-mills-lattice/#physical-scale">Physical-scale tests</a>
+          <a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/mixed-loop-laws.pdf" aria-label="Mixed-loop paper PDF">Paper PDF</a>
+          <a aria-describedby="mixed-loops-title" href="/research/yang-mills-lattice/#physical-scale">Physical-scale tests</a>
+          <a class="permalink" href="#mixed-loops" aria-describedby="mixed-loops-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/yang-mills-lattice/#thin-graphs">Thin graph transport and a physical-time block criterion in Wilson lattice gauge theory</a></h3>
+        <li class="paper" id="thin-graphs">
+          <h3 id="thin-graphs-title"><a href="/research/yang-mills-lattice/#thin-graphs">Thin graph transport and a physical-time block criterion in Wilson lattice gauge theory</a></h3>
           <p>This paper proves a conditional joint Haar limit for bare transports along selected paths. The four-dimensional continuum mass gap remains open.</p>
-          <a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/thin-graph-laws.pdf" aria-label="Thin-graph paper PDF">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-physics/tree/main/problems/yang-mills-existence-mass-gap">Research and verification</a>
+          <a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/thin-graph-laws.pdf" aria-label="Thin-graph paper PDF">Paper PDF</a>
+          <a aria-describedby="thin-graphs-title" href="https://github.com/nazeeh111/open-physics/tree/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap">Research and verification</a>
+          <a class="permalink" href="#thin-graphs" aria-describedby="thin-graphs-title">Permalink</a>
         </li>
-        <li class="paper">
-          <h3><a href="/research/yang-mills-lattice/#sweep-spectrum">Action-density fluctuations and spectral filtering in Wilson lattice gauge theory</a></h3>
+        <li class="paper" id="sweep-spectrum">
+          <h3 id="sweep-spectrum-title"><a href="/research/yang-mills-lattice/#sweep-spectrum">Action-density fluctuations and spectral filtering in Wilson lattice gauge theory</a></h3>
           <p>The paper bounds the variance of SU(2) block actions after wall conditioning, identifies a white-noise component, and gives a sufficient criterion for a physical spectral threshold.</p>
-          <a href="https://github.com/nazeeh111/open-physics/blob/main/problems/yang-mills-existence-mass-gap/paper/sweep-spectrum.pdf" aria-label="Spectral-filtering paper PDF">Paper PDF</a>
-          <a href="/research/yang-mills-lattice/#physical-scale">Physical-scale tests</a>
+          <a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/sweep-spectrum.pdf" aria-label="Spectral-filtering paper PDF">Paper PDF</a>
+          <a aria-describedby="sweep-spectrum-title" href="/research/yang-mills-lattice/#physical-scale">Physical-scale tests</a>
+          <a class="permalink" href="#sweep-spectrum" aria-describedby="sweep-spectrum-title">Permalink</a>
         </li>
       </ul>
     </section>
+    <footer>
+      <a href="#top">Back to top</a>
+      <a href="https://github.com/nazeeh111/open-mathematics">Open Mathematics</a>
+      <a href="https://github.com/nazeeh111/open-physics">Open Physics</a>
+    </footer>
   </main>
 </body>
 </html>
