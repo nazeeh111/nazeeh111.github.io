@@ -44,6 +44,11 @@ async function run(browser) {
     assert.equal(await papers.count(), total);
     await query.fill("avoid 45863");
     assert.equal(await papers.getAttribute("id"), "state-avoidance");
+    // A pending anchor event can arrive after the reader has started a
+    // new search. Reproduce that event order explicitly on every viewport.
+    await page.evaluate(() => window.dispatchEvent(new HashChangeEvent("hashchange")));
+    assert.equal(await query.inputValue(), "avoid 45863");
+    assert.equal(await papers.count(), 1);
     await papers.getByRole("link", {name: "Try a word"}).press("Enter");
     await page.waitForURL("**/state-avoidance/#experiment");
     const verdict = page.getByRole("status");

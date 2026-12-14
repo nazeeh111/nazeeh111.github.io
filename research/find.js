@@ -43,7 +43,13 @@ function clearSearch() {
   field.focus();
 }
 
-field.addEventListener("input", update);
+// Hash changes are delivered asynchronously. If typing resumed at the new
+// URL, its pending navigation must not clear the reader's newer query.
+let typedAt;
+field.addEventListener("input", () => {
+  typedAt = location.hash;
+  update();
+});
 field.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     event.preventDefault();
@@ -68,8 +74,12 @@ function revealTarget() {
     target.scrollIntoView();
   }
 }
-window.addEventListener("hashchange", revealTarget);
+window.addEventListener("hashchange", () => {
+  if (typedAt !== location.hash) revealTarget();
+  typedAt = undefined;
+});
 window.addEventListener("pageshow", () => {
+  typedAt = undefined;
   update();
   revealTarget();
 });
