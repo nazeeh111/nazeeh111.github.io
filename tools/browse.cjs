@@ -1,0 +1,73 @@
+// Exercise the actual static pages. Requires Chrome and playwright-core for testing only.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const { chromium } = require("playwright-core");
+
+async function run(browser) {
+  const baseURL = process.argv[2] || "http://127.0.0.1:8000";
+  const faults = [];
+  for (const width of [320, 390, 768, 1440]) {
+    const page = await browser.newPage({
+      baseURL, viewport: { width, height: 900 },
+      colorScheme: width === 390 || width === 1440 ? "dark" : "light",
+      reducedMotion: "reduce",
+    });
+    page.setDefaultTimeout(5000);
+    page.on("pageerror", error => faults.push(error.message));
+    await page.goto(width === 390 ? "/research/" : "/");
+    const papers = page.locator(".paper:visible");
+    const total = await papers.count();
+    assert(total > 0);
+    const noOverflow = async () =>
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+             "Horizontal overflow at " + width + " on " + page.url());
+    await noOverflow();
+    if (process.env.PAPER_SCREENS) {
+      fs.mkdirSync(process.env.PAPER_SCREENS, { recursive: true });
+      await page.screenshot({ path: process.env.PAPER_SCREENS + "/" + width + ".png" });
+    }
+    const query = page.getByRole("searchbox");
+    await page.keyboard.press("Tab");
+    assert(await query.evaluate(el => el === document.activeElement));
+    await query.fill("golay 164");
+    assert.equal(await papers.count(), 1);
+    await query.fill("zzzxq");
+    assert.equal(await papers.count(), 0);
+    assert.equal(await page.getByRole("status").innerText(), "No results");
+    await query.press("Escape");
+    assert.equal(await papers.count(), total);
+    assert(await query.evaluate(el => el === document.activeElement));
+    await query.fill("adam tournament");
+    assert.equal(await papers.getAttribute("id"), "adams-tournaments");
+    await page.getByText("Browse by subject", { exact: true }).click();
+    await page.getByRole("navigation", { name: "Subjects" }).getByText("Quantum information").click();
+    assert.equal(await papers.count(), total);
+    await query.fill("cluster dimer");
+    await papers.getByText("Permalink").click();
+    await page.waitForURL("**/#phaseglass-quantum");
+    await papers.getByRole("heading").getByRole("link").click();
+    await page.getByText("Exact verifier").waitFor();
+    await noOverflow();
+    await page.emulateMedia({media: "print", colorScheme: "dark"});
+    const style = await page.locator(".links a").first().evaluate(el => {
+      const s = getComputedStyle(el);
+      return [s.color, s.backgroundColor];
+    });
+    assert.deepEqual(style, ["rgb(0, 0, 0)", "rgb(255, 255, 255)"]);
+    console.log(width, "px, keyboard, search, empty state, navigation and certificate links passed");
+    await page.close();
+  }
+  const plain = await browser.newPage({baseURL, javaScriptEnabled: false});
+  await plain.goto("/research/");
+  assert.equal(await plain.locator("search:visible").count(), 0);
+  assert((await plain.locator(".paper:visible").count()) > 0);
+  await plain.getByText("Browse by subject").click();
+  await plain.getByRole("navigation", { name: "Subjects" }).getByText("Graph theory").click();
+  await plain.waitForURL("**/#topic-graph-theory");
+  assert.deepEqual(faults, []);
+}
+
+(async () => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  try { await run(browser); } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });
