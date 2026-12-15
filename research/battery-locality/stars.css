@@ -1,0 +1,30 @@
+#experiment {
+  margin-block: 1.6rem;
+  padding: clamp(.8rem, 3vw, 1.45rem);
+  background: var(--panel);
+  font-variant-numeric: tabular-nums;
+}
+.control { display: flex; align-items: center; gap: .7rem; }
+.control label { font-weight: 650; }
+.control output { display: inline-block; min-width: 2ch; text-align: right; }
+.control input { width: 100%; min-height: 2.7rem; padding: 0; accent-color: var(--accent); cursor: pointer; }
+.graphs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .6rem; }
+figure { margin: 0; text-align: center; }
+svg { display: block; width: 100%; max-width: 15rem; margin-inline: auto; }
+.graphs .base { stroke: var(--edge); stroke-width: 1; }
+.graphs .marked { stroke: var(--accent); stroke-width: 2.8; }
+.graphs .vertex { fill: var(--paper); stroke: var(--ink); stroke-width: 1.7; }
+.graphs .center { fill: var(--accent); stroke: var(--accent); }
+figcaption { font-size: .95rem; color: var(--muted); }
+figcaption strong { color: var(--ink); }
+#comparison { margin-top: 1.4rem; border-top: 1px solid var(--edge); }
+#comparison p { font-size: .95rem; }
+dl { display: flex; margin: 0; justify-content: space-between; gap: .9rem; }
+dt { font-size: .92rem; color: var(--muted); }
+dd { margin: 0; font-weight: 650; font-size: 1.3rem; }
+@media (max-width: 40rem) {
+  dl { display: grid; gap: .4rem; }
+  dl div { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+  dd { font-size: 1rem; }
+}
+@media print { .control input { display: none; } #experiment { break-inside: avoid; } }

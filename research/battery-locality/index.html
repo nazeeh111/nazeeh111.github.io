@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A uniform square-root bound on the charging commutator of a quantum battery. Vary the complete graph and compare two batteries under the same charger.">
+  <title>Square-root battery locality in quantum charging bounds</title>
+  <link rel="stylesheet" href="/research/style.css">
+  <link rel="stylesheet" href="stars.css">
+  <script src="stars.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article class="proof-article">
+      <header class="page-heading">
+        <p class="subject">Quantum information</p>
+        <h1>Square-root battery locality in quantum charging bounds</h1>
+        <p class="result">How much more instantaneous power can a quantum battery support when its interactions reach more qubits? At fixed local energy scale and charging resources, the largest possible rate grows as the square root of the interaction size.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/a4306aae32b7a252a975100bfa75282d0cbd9afb/problems/battery-locality/paper/locality.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/a4306aae32b7a252a975100bfa75282d0cbd9afb/problems/battery-locality/paper/arxiv/locality.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/a4306aae32b7a252a975100bfa75282d0cbd9afb/problems/battery-locality">Proof and checks</a></li>
+        </ul>
+      </header>
+      <section>
+        <h2>The result</h2>
+        <p>Let <var>k</var> count the most battery sites in any one battery interaction. Divide the commutator norm by three quantities. These are the most battery sites touched by one charging term, the greatest sum of interaction norms through a single site, and the operator norm of the entire charger. Call the supremum of this ratio <var>F</var>(<var>k</var>).</p>
+        <p class="formula"><strong>F(k) = Θ(√k)</strong> &nbsp; for arbitrary finite qubit batteries and finite auxiliary systems.</p>
+        <p><a href="https://github.com/nazeeh111/open-physics/blob/a4306aae32b7a252a975100bfa75282d0cbd9afb/problems/battery-locality/paper/locality.pdf#page=2">Theorem 1.1</a> gives F(1) = 2. For k ≥ 2 it gives √(k + 1) ≤ F(k) ≤ 30720√k. The upper constant is loose. <a href="https://github.com/vexpaer/justsomepaper/blob/96660ab7ce6bb0fe7b3a596ee1e30bcb54357fb9/papers/po4-battery-locality-partial-bounds/PO4_Battery_Locality_Manuscript.md">Ximing Wang’s earlier linear bound</a> is tighter for small k. The best asymptotic constant remains unknown.</p>
+      </section>
+      <section id="example">
+        <h2>Two batteries on the same graph</h2>
+        <p>In <a href="https://arxiv.org/abs/2609.06104v1">Sheryl Mathew’s example</a>, every edge holds a qubit. A battery term acts on all the edges at one vertex, called a star. The charger pairs the vertices and acts on just the edge joining each pair, together with an auxiliary system.</p>
+        <div id="experiment" hidden>
+          <div class="control">
+            <label for="vertices">Vertices <output id="count" for="vertices">16</output></label>
+            <input id="vertices" type="range" min="4" max="32" step="2" value="16">
+          </div>
+          <div class="graphs">
+            <figure>
+              <svg id="battery" viewBox="0 0 244 244" role="img" aria-labelledby="star-caption"></svg>
+              <figcaption id="star-caption">One battery term<br><strong id="star-size"></strong></figcaption>
+            </figure>
+            <figure>
+              <svg id="charger" viewBox="0 0 244 244" role="img" aria-labelledby="matching-caption"></svg>
+              <figcaption id="matching-caption">Charging terms<br><strong id="matching-size"></strong></figcaption>
+            </figure>
+          </div>
+          <div id="comparison" aria-live="polite" aria-atomic="true">
+            <p id="sizes"></p>
+            <dl>
+              <div><dt>Commuting ratio</dt><dd>2</dd></div>
+              <div><dt>Noncommuting ratio</dt><dd id="ratio"></dd></div>
+              <div><dt>Relative to commuting</dt><dd id="factor"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <p>For example, 16 vertices give 120 qubits, and each star has 15 edges. Using the same charger, the commuting stars attain a normalized value of 2. Changing the Pauli operators so that every two stars anticommute gives 4. That is twice the commuting ceiling. The two numbers 4 and 2 answer different questions.</p>
+        <p>With an even number M of vertices the noncommuting ratio is √M and the enhancement factor is √M/2. The preprint also gives a <a href="https://github.com/nazeeh111/open-physics/blob/a4306aae32b7a252a975100bfa75282d0cbd9afb/problems/battery-locality/paper/locality.pdf#page=4">cycle construction</a> that works with odd or even M ≥ 3.</p>
+      </section>
+      <section>
+        <h2>Why the upper bound is difficult</h2>
+        <p>Charging terms can cancel when added. Bounding each term separately can overestimate the power by a factor that grows with the size of the system. The proof instead conjugates the whole charger by a short imaginary-time evolution.</p>
+        <p>An expansion of the battery exponential gives products of projections supported on disjoint sets. An extra binary register for each projection lets the proof recover the conjugation from a family of norm contractions. Each side of a matrix entry uses at most one occupied set per charged site. This count survives even when many interactions share a qubit.</p>
+        <p>The bound concerns the largest instantaneous rate allowed by the joint operator. Which rates are accessible from a prescribed initial state is a separate problem.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/a4306aae32b7a252a975100bfa75282d0cbd9afb/problems/battery-locality/paper/locality.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/a4306aae32b7a252a975100bfa75282d0cbd9afb/problems/battery-locality/checks">Reproduction scripts</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/a4306aae32b7a252a975100bfa75282d0cbd9afb/problems/battery-locality/PRIOR.md">Prior work</a></li>
+          <li><a href="https://openquantumproblems.com/np/PO4">Problem PO4</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
