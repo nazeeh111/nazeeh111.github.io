@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Conditional hardness for weakly proper learning of decision trees under the uniform distribution with adaptive membership queries.">
-  <title>Uniform proper learning of decision trees and gap constraint satisfaction</title>
+  <meta name="description" content="A direct SAT barrier for weakly proper tree learning with uniform error and adaptive membership queries, and sharp approximation bounds for disjoint XORs.">
+  <title>From uniform proper learning of decision trees to exact satisfiability</title>
   <link rel="stylesheet" href="/research/style.css">
 </head>
 <body>
@@ -13,28 +13,55 @@
     <article>
       <header class="page-heading">
         <p class="subject">Computational learning theory</p>
-        <h1>Uniform proper learning of decision trees and gap constraint satisfaction</h1>
-        <p class="result">A polynomial-time learner for <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a.html">Blanc, Lange, Qiao and Tan’s Open Problem 1</a> would give a randomized algorithm for distinguishing satisfiable binary constraint systems from systems of sufficiently small value in time 2<sup>O(N/log N)</sup> times a polynomial in the input length.</p>
+        <h1>From uniform proper learning of decision trees to exact satisfiability</h1>
+        <p class="result">A polynomial-time solution to <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a.html">Blanc, Lange, Qiao and Tan’s Open Problem 1</a> would find a satisfying assignment to any satisfiable 3-CNF on m variables in randomized time 2<sup>O(m/log m)</sup> times a polynomial in the input length.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/direct-sat.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/direct-sat.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/direct-sat.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/verification.md">Verification and contributions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/literature.md">Literature check</a></li>
+        </ul>
+      </header>
+      <section id="conditional-hardness">
+        <h2>What the SAT hypothesis rules out</h2>
+        <p>The implication above is unconditional. <a href="https://hexagonmath.org/pdf/2610.00613v2#page=11">Li’s Hypothesis 2.14 at rate 3/4</a> would rule out the resulting SAT algorithm. This gives a conditional negative answer using just one conjecture. The earlier proof also needed an assumption about Label Cover.</p>
+        <p>The learner can choose any input after seeing earlier answers. The error is measured on independent uniform bits. The reduction uses balanced n-bit targets with at most n leaves and asks for error at most 1/n with probability at least 2/3. Any explicit tree the learner can write in polynomial time is allowed.</p>
+        <p>The reduction answers every query without knowing a satisfying assignment. If the formula is satisfiable, a small set cover gives an exact tree. A shallow leaf of an accurate polynomial-size output reveals a cover in turn. On a good random draw the decoder recovers an assignment, which it checks against every input clause.</p>
+        <p>The barrier persists with the full Walsh expansion and the real and binary multilinear polynomials supplied together. It also applies when the realizing depth may exceed log n by any factor tending to infinity. Unconditional hardness and the constant-error problem remain open.</p>
+        <p>Lean 4 checks the finite reduction, adaptive query model and witness recovery. The running-time analysis and the SAT hypothesis are outside the formal proof. A separate check of the ICML 2026 greedy bound shows why conditioning on a rare branch can invalidate a mean-depth estimate.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/barrier/lean/AdaptiveAcceptance.lean">Adaptive Lean statement</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/code/independent.py">Independent certificate check</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/code/test_interface.py">Larger output tree test</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/mixed-depth.md">Mixed-depth counterexample</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49488072601/job/152347627060">Kernel replay</a></li>
+        </ul>
+      </section>
+      <section id="disjoint-xor">
+        <h2>Sharp simultaneous approximation of small trees by disjoint XORs</h2>
+        <p>How close can one n-leaf target come to the error curve (1 − b/n)/2 at every width b? The approximants combine functions on disjoint sets of at most b bits each by XOR. At powers of two, the smallest possible maximum deviation has order n<sup>−1/3</sup>. At other dimensions one must add the relative distance to the nearest power of two. The same order holds even with only two factors.</p>
+        <p>The proof gives a limiting curve and its maximum, (3 − 2√2)/2. An arbitrary target can be embedded into a balanced tree near this optimum. Each simulated query takes at most one original query. Two learner attempts and a validation sample recover a tree for the original target with probability at least 47/64.</p>
+        <p>The approximation theorem and learning transfer are unconditional. The hardness consequences use the same SAT hypothesis as the first paper. Lean checks the finite transfer at cubic powers of two. The approximation estimates are proved in the paper.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/profile/disjoint-xor.pdf">Companion PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/profile/disjoint-xor.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/profile/disjoint-xor.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/profile/README.md">Results and verification</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/profile/code/phase.py">Twelve-leaf calculation</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/barrier/lean/ProfileAcceptance.lean">Lean transfer</a></li>
+        </ul>
+      </section>
+      <section id="gap-constraints">
+        <h2>Uniform proper learning of decision trees and gap constraint satisfaction</h2>
+        <p>The earlier paper derives a faster algorithm for distinguishing satisfiable binary constraint systems from systems of sufficiently small value over a fixed alphabet. Its SAT consequence uses Li’s hypothesis and the <a href="https://arxiv.org/pdf/2403.02212v2#page=12">small-soundness linear-size Label Cover conjecture</a>.</p>
+        <p>It also gives an unconditional polynomial-time learner for balanced targets admitting a tree of mean depth at most three. The direct SAT paper shows under Li’s hypothesis alone that no larger constant suffices at every accuracy. For a fixed probability m/2<sup>t</sup> strictly between zero and one, with m odd, the threshold is 2 + 2<sup>1−t</sup>.</p>
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/23-decision-tree-learning/barrier/uniform-learning.pdf">Paper PDF</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/23-decision-tree-learning/barrier/uniform-learning.tex">LaTeX source</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/23-decision-tree-learning/barrier/uniform-learning.tar.gz">arXiv source bundle</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4dba2eeb891071248ba964091c4be5c1b0bc9095/problems/23-decision-tree-learning/barrier/verification.md">Verification</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4dba2eeb891071248ba964091c4be5c1b0bc9095/problems/23-decision-tree-learning/barrier/literature.md">Literature check</a></li>
-        </ul>
-      </header>
-      <section id="conditional-hardness">
-        <h2>What the reduction proves</h2>
-        <p>Here N counts variables and the alphabet is fixed. The implication is unconditional. It rules out the requested learner if both <a href="https://hexagonmath.org/pdf/2610.00613v2#page=11">Li’s length-based SAT hypothesis at rate 3/4</a> and the <a href="https://arxiv.org/pdf/2403.02212v2#page=12">small-soundness linear-size Label Cover conjecture</a> hold.</p>
-        <p>The learner can query any input, choosing each query after seeing earlier answers. Error is measured on uniform independent bits. Even when a balanced target has an exact tree with at most n leaves, the conditional lower bound applies at error 1/n with any polynomial number of output leaves. Unconditional hardness and the constant-error case remain open.</p>
-        <p>Each row in a cover proposes a list of candidate events. One comparison can discard an entire list, even if the two lists overlap. On low-value instances, every sufficiently shallow restriction of the unbalanced function on a good sample still admits a positive completion. An accurate explicit tree would expose a verifiable zero certificate.</p>
-        <p>Even a learner given the complete Fourier expansion faces the conditional barrier. Other versions supply a short DNF or a low-degree polynomial over the binary field. The output may use parity tests or consist of a partition into labeled affine subspaces.</p>
-        <p>A separate reduction puts arbitrary learning instances into balanced targets that depend on almost every bit. At each block width b, the error of the best XOR of disjoint functions on at most b bits each approaches (1 − b/n)/2. A pruning argument shows that this limit is sharp.</p>
-        <h2>When mean depth alone suffices</h2>
-        <p>For balanced targets there is a polynomial-time learner when a realizing tree has mean depth at most three. It respects the original leaf budget. Under the same two conjectures no larger constant suffices at all accuracies. For any fixed probability m/2<sup>t</sup> strictly between zero and one, with m odd, the corresponding threshold is 2 + 2<sup>1−t</sup>.</p>
-        <p>Appendix A checks the greedy split bounds in the ICML 2026 proceedings. That counterexample is independent of the hardness reduction.</p>
-        <p>Lean 4 checks the balanced tree gap, the search for a shallow zero certificate on the raw oracle, the choice of parameters and the decision procedure using two learner calls and fresh validation samples. The time bounds, stronger output models, fixed-bias and XOR results and greedy appendix are proved on paper. The two conjectures remain assumptions.</p>
-        <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4dba2eeb891071248ba964091c4be5c1b0bc9095/problems/23-decision-tree-learning/barrier/lean/Barrier/Uniform.lean">Lean theorem</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4dba2eeb891071248ba964091c4be5c1b0bc9095/problems/23-decision-tree-learning/barrier/code/replay.py">Certificate replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4dba2eeb891071248ba964091c4be5c1b0bc9095/problems/23-decision-tree-learning/barrier/code/threshold.py">Learner near the mean-depth threshold</a></li>
