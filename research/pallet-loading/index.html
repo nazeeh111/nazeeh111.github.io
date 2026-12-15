@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a short certificate for TOPP 55. Find a single tile in a cyclic array, read the waste bounds and see which binary pallet-loading cases remain open.">
+  <title>Uniform waste bounds and short certificates for pallet loading</title>
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pallet-loading/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="tiles.css">
+  <script src="tiles.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/#pallet-loading">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Packing and tiling · TOPP 55</p>
+        <h1>Uniform waste bounds and short certificates for pallet loading</h1>
+        <p class="result">Twenty-five rectangles measuring 8 × 7 fit on a 38 × 37 pallet. Six unit squares remain empty. Can we certify a packing just as concisely when even listing its tiles would take exponential space?</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/pallet.pdf">Paper PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/pallet-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/verification.md">Reproduce the checks</a></li>
+        </ul>
+      </header>
+      <section aria-labelledby="experiment">
+        <h2 id="experiment">Find one tile</h2>
+        <p>The word <strong>11100</strong> repeats along each row, starting one step later as you go up. A one places the long side horizontally. A zero turns the tile. Counting the ones before an index gives the tile’s exact position.</p>
+        <div id="reader" hidden>
+          <label for="example">Packing</label>
+          <select id="example">
+            <option value="figure">38 × 37 pallet · Figure 2</option>
+            <option value="3">7 tiles per row · 49 tiles</option>
+            <option value="16">65,535 tiles per row</option>
+            <option value="64">2⁶⁴ − 1 tiles per row</option>
+            <option value="256">2²⁵⁶ − 1 tiles per row</option>
+          </select>
+          <p id="range"></p>
+          <div class="layout">
+            <figure>
+              <svg id="tiles" role="img" aria-label="Cyclic packing with a highlighted tile" aria-describedby="caption" viewBox="0 0 1000 1000"></svg>
+              <figcaption id="caption"></figcaption>
+            </figure>
+            <div class="inspector">
+              <form id="lookup">
+                <div class="pair">
+                  <div><label for="column">Column <i>i</i></label><input id="column" inputmode="numeric" maxlength="80" aria-describedby="entry-range error" autocomplete="off"></div>
+                  <div><label for="row">Row <i>j</i></label><input id="row" inputmode="numeric" maxlength="80" aria-describedby="entry-range error" autocomplete="off"></div>
+                </div>
+                <p id="entry-range"></p>
+                <p id="error" role="alert"></p>
+                <button type="submit">Locate tile</button>
+                <div class="jump">
+                  <button type="button" id="first">First</button>
+                  <button type="button" id="middle">Center</button>
+                  <button type="button" id="last">Last</button>
+                </div>
+              </form>
+              <p id="announcement" class="sr-only" role="status" aria-atomic="true"></p>
+              <div class="answer">
+                <strong id="orientation"></strong>
+                <dl>
+                  <dt>Lower-left corner</dt><dd id="point"></dd>
+                  <dt>Width × height</dt><dd id="dimensions"></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <details>
+            <summary>Exact board, count and six parameters</summary>
+            <dl>
+              <dt>Board width × height</dt><dd id="size"></dd>
+              <dt>Tiles</dt><dd id="count"></dd>
+              <dt>Uncovered area</dt><dd id="waste"></dd>
+              <dt>Parameters (R, T, N, D, M, C₀)</dt><dd id="parameters"></dd>
+            </dl>
+          </details>
+          <p>Choose an example, then select a tile in the diagram or enter its two indices. The reader computes at most 25 positions at a time. Only the drawing is rounded.</p>
+        </div>
+        <noscript><p>For the 38 × 37 pallet, tile (2, 2) starts at (15, 15) and measures 7 × 8. Figure 2 in the paper shows all 25 tiles. Enable JavaScript to look up other indices.</p></noscript>
+        <p>The large examples use one horizontal tile followed by a run of vertical tiles in each period. For this family, every explicit list of filled rectangular grids needs exponentially many entries. Six integers still determine the whole array.</p>
+      </section>
+      <section aria-labelledby="coverage">
+        <h2 id="coverage">What the proofs cover</h2>
+        <p>The five inputs are the two pallet lengths, the two tile lengths and the number of copies, all in binary. Each tile may turn by 90°. Boundaries may touch. Divide all lengths by the greatest common divisor of the tile sides and round the pallet dimensions down to obtain <i>W</i> and <i>H</i>. Call the resulting tile sides <i>a</i> ≤ <i>b</i>.</p>
+        <ul class="claims">
+          <li><strong>Large pallets.</strong> For <i>p</i> = <i>ab</i>, 2 ≤ <i>a</i> &lt; <i>b</i> and <i>C</i> = 10¹⁰, Barnes’s bound gives the exact optimum when both dimensions are at least <i>Cp</i> and the area is at least 5<i>C</i>²<i>ap</i>². Two families show why both scales matter.</li>
+          <li><strong>Strips and short sides.</strong> There is a polynomial-time test if the shorter pallet dimension is below 2<i>b</i>, or if <i>a</i> is at most two.</li>
+          <li><strong>Short lists.</strong> The number of grids can be bounded by a polynomial in the number of rectangular waste pieces, or separately in 1 + ⌊<i>W</i>/<i>b</i>⌋ + ⌊<i>H</i>/<i>b</i>⌋.</li>
+          <li><strong>Cyclic arrays.</strong> Assume each pallet length has at most one expression <i>ia</i> + <i>jb</i> with nonnegative integer coefficients. With positive waste below <i>a</i>, an array certificate exists exactly when the tiles fit. <a href="https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/lean/Normalize.lean">Lean 4 checks this equivalence</a> for real placements on the original pallet. The paper also treats simultaneous equality of the two bar bounds and gives further tests with only one unique length.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="open">
+        <h2 id="open">What remains open</h2>
+        <p><a href="https://topp.openproblem.net/p55">TOPP 55</a> asks about every five-integer input. Both grid bounds can be exponential in the input length. The constructions above give no general bound on the number of distinct pieces in a recursive certificate. Membership in NP remains open.</p>
+        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/prior-work.md">Prior work and open status</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/classify.py">Test five integers</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/pallet.tex">Read the source</a></p>
+        <p class="credit">Nazeeh Abdul-Hadi selected the problem and directed the investigation. The paper describes the AI-assisted research, automated review and limits of formal verification.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

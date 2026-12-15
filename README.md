@@ -23,6 +23,17 @@ node tools/check-avoidance.cjs
 node tools/check-avoidance.cjs ../open-mathematics/problems/05-state-avoidance
 ```
 
+## Locate a single tile
+
+[Read the cyclic pallet certificate](https://nazeeh111.github.io/research/pallet-loading/#experiment). Choose the largest example and jump to the last tile. Each lookup uses exact integers and displays up to 25 tiles. The small example fits 25 rectangles into 38 × 37 with six unit gaps. This is a reader for a proved family. General NP membership remains open.
+
+The first check covers geometry, invalid indices and bounded displays. The optional second check compares the original five inputs and sampled positions to the [paper’s Python implementation](https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/cyclic.py) in a neighboring checkout.
+
+```sh
+node tools/check-pallet.cjs
+node tools/check-pallet.cjs ../open-mathematics/problems/14-pallet-loading
+```
+
 ## Publish a paper entry
 
 GitHub Pages serves the repository root. The complete index works without scripts. Search runs locally over subjects, titles, summaries and link text. When you open a local article, its originating search stays in that browser history entry so Back can restore the results. The query stays out of the URL.

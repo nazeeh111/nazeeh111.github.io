@@ -1,0 +1,53 @@
+#reader { margin-block: 1.35rem; }
+#reader label { display: block; font-weight: 650; }
+#reader input, #reader select {
+  display: block;
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: .2rem;
+  font: inherit;
+  padding: .55rem;
+  margin-top: .3rem;
+}
+#reader select { width: min(100%, 23rem); }
+#range, #entry-range, figcaption, .credit { color: var(--muted); font-size: .94rem; }
+#range { margin-top: .6rem; }
+.layout { display: grid; gap: 1.15rem 1.7rem; }
+figure { margin: 0; min-width: 0; }
+#tiles { display: block; width: 100%; max-height: 24rem; margin: auto; background: var(--paper); }
+#tiles rect { cursor: pointer; stroke: var(--paper); stroke-width: 3; }
+#tiles rect.wide { fill: #246492; }
+#tiles rect.tall { fill: #87bdd0; }
+#tiles rect.active { fill: #f6bb4c; stroke: #14283f; stroke-width: 8; }
+#tiles rect:hover { stroke: var(--ink); stroke-width: 6; }
+figcaption { margin-top: .5rem; line-height: 1.4; }
+.inspector, .pair > div { min-width: 0; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+#entry-range, #error { margin: .38rem 0 .75rem; }
+#error { color: #a72312; }
+#error:empty { display: none; }
+.jump { display: inline-flex; flex-wrap: wrap; column-gap: .56rem; margin: .2rem 0 .2rem .2rem; }
+.jump button { padding: .5rem .05rem; background: transparent; color: var(--accent); }
+.answer { margin-top: .8rem; padding: .9rem 1rem; background: var(--panel); }
+#reader dl { margin: 0; }
+#reader dt { color: var(--muted); font-size: .9rem; margin-top: .55rem; }
+#reader dd { margin: 0; font-family: ui-monospace, monospace; font-size: .925rem; line-height: 1.55; }
+#reader details { margin-top: 1rem; }
+#reader summary { color: var(--accent); padding-block: .5rem; }
+.claims { padding-left: 1.2rem; }
+.claims li + li { margin-top: .8rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 47rem) {
+  .layout { grid-template-columns: 1.07fr 1fr; align-items: start; }
+}
+@media (prefers-color-scheme: dark) {
+  #tiles rect.wide { fill: #3d7cab; }
+  #tiles rect.active { stroke: #ffedc3; }
+  #error { color: #ffafa1; }
+}
+@media print {
+  #lookup, #example, label[for=example] { display: none; }
+  #tiles { print-color-adjust: exact; }
+}
