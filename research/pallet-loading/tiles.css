@@ -1,6 +1,6 @@
 #reader { margin-block: 1.35rem; }
-#reader label { display: block; font-weight: 650; }
-#reader input, #reader select {
+#reader label, #grid-test label { display: block; font-weight: 650; }
+#reader input, #reader select, #grid-test input {
   display: block;
   width: 100%;
   background: var(--paper);
@@ -48,6 +48,15 @@ figcaption { margin-top: .5rem; line-height: 1.4; }
   #error { color: #ffafa1; }
 }
 @media print {
-  #lookup, #example, label[for=example] { display: none; }
+  #lookup, #grid-test, #example, label[for=example] { display: none; }
   #tiles { print-color-adjust: exact; }
+}
+#grid-test { margin-block: 1.35rem; }
+.sizes { margin-bottom: 1rem; }
+#grid-math { margin: .4rem 0 0; }
+#grid-math:empty { display: none; }
+#grid-test .answer { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+#grid-test input[aria-invalid="true"] { border-color: #c2410c; }
+@media (min-width: 50rem) {
+  .sizes { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }

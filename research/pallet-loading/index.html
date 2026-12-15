@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="tiles.css">
   <script src="tiles.js" defer></script>
+  <script src="bound.js" defer></script>
 </head>
 <body>
   <main class="page">
@@ -19,9 +20,9 @@
         <h1>Uniform waste bounds and short certificates for pallet loading</h1>
         <p class="result">Twenty-five rectangles measuring 8 × 7 fit on a 38 × 37 pallet. Six unit squares remain empty. Can we certify a packing just as concisely when even listing its tiles would take exponential space?</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/pallet.pdf">Paper PDF</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/pallet-arxiv.tar.gz">LaTeX bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/verification.md">Reproduce the checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/643fabb8dca7606a00e84796e14115c239659d80/problems/14-pallet-loading/pallet.pdf">Paper PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/643fabb8dca7606a00e84796e14115c239659d80/problems/14-pallet-loading/pallet-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/643fabb8dca7606a00e84796e14115c239659d80/problems/14-pallet-loading/verification.md">Reproduce the checks</a></li>
         </ul>
       </header>
       <section aria-labelledby="experiment">
@@ -81,20 +82,40 @@
         <noscript><p>For the 38 × 37 pallet, tile (2, 2) starts at (15, 15) and measures 7 × 8. Figure 2 in the paper shows all 25 tiles. Enable JavaScript to look up other indices.</p></noscript>
         <p>The large examples use one horizontal tile followed by a run of vertical tiles in each period. For this family, every explicit list of filled rectangular grids needs exponentially many entries. Six integers still determine the whole array.</p>
       </section>
+      <section aria-labelledby="grid">
+        <h2 id="grid">Can every position be used?</h2>
+        <p>The shorter tile side gives an upper bound on the count. On the 38 × 37 pallet it gives five positions in each direction. Try changing the width to 37. There are still 25 positions, but the long sides now need more room than the pallet allows.</p>
+        <form id="grid-test" hidden>
+          <div class="pair sizes">
+            <div><label for="pallet-w">Pallet width</label><input inputmode="numeric" id="pallet-w" value="38" autocomplete="off"></div>
+            <div><label for="pallet-h">Pallet height</label><input inputmode="numeric" id="pallet-h" value="37" autocomplete="off"></div>
+            <div><label for="side-a">First tile side</label><input inputmode="numeric" id="side-a" value="8" autocomplete="off"></div>
+            <div><label for="side-b">Second tile side</label><input inputmode="numeric" id="side-b" value="7" autocomplete="off"></div>
+          </div>
+          <button type="submit">Check the bound</button>
+          <div class="answer" role="status" aria-atomic="true">
+            <strong id="grid-result"></strong>
+            <p id="grid-math"></p>
+          </div>
+        </form>
+        <p>In a full row, count how many tiles can put their long edge across the pallet. Do the same for the long edge in a full column. The sum of these two allowances over all rows and columns must reach the number of positions. Proposition 12.1 proves that this condition also suffices, by giving a placement formula. <a href="https://github.com/nazeeh111/open-mathematics/blob/643fabb8dca7606a00e84796e14115c239659d80/problems/14-pallet-loading/lean/FullGrid.lean">Lean 4 checks both directions</a> for unequal sides and real coordinates.</p>
+      </section>
       <section aria-labelledby="coverage">
         <h2 id="coverage">What the proofs cover</h2>
         <p>The five inputs are the two pallet lengths, the two tile lengths and the number of copies, all in binary. Each tile may turn by 90°. Boundaries may touch. Divide all lengths by the greatest common divisor of the tile sides and round the pallet dimensions down to obtain <i>W</i> and <i>H</i>. Call the resulting tile sides <i>a</i> ≤ <i>b</i>.</p>
         <ul class="claims">
           <li><strong>Large pallets.</strong> For <i>p</i> = <i>ab</i>, 2 ≤ <i>a</i> &lt; <i>b</i> and <i>C</i> = 10¹⁰, Barnes’s bound gives the exact optimum when both dimensions are at least <i>Cp</i> and the area is at least 5<i>C</i>²<i>ap</i>². Two families show why both scales matter.</li>
+          <li><strong>Saving space on both axes.</strong> The earlier cyclic formula uses a 103 × 102 board for a particular family of 7 × 5 tiles. Ten grids pack 130 tiles on just 68 × 67 by shortening both dimensions by 35. This leaves six empty cells. <a href="https://github.com/nazeeh111/open-mathematics/blob/643fabb8dca7606a00e84796e14115c239659d80/problems/14-pallet-loading/test_staircase.py">Replay the example</a>.</li>
+          <li><strong>Approximation.</strong> For <i>C</i>′ = 10¹³, the paper gets within ⌈82<i>a</i>/<i>b</i>⌉ tiles of Barnes’s upper count when both lengths reach <i>C</i>′<i>p</i> and the area reaches 512(<i>C</i>′<i>p</i>)²⌈log₂(<i>a</i> + 1)⌉. Under an additional condition on the residues and area, the bound is exact.</li>
           <li><strong>Strips and short sides.</strong> There is a polynomial-time test if the shorter pallet dimension is below 2<i>b</i>, or if <i>a</i> is at most two.</li>
           <li><strong>Short lists.</strong> The number of grids can be bounded by a polynomial in the number of rectangular waste pieces, or separately in 1 + ⌊<i>W</i>/<i>b</i>⌋ + ⌊<i>H</i>/<i>b</i>⌋.</li>
-          <li><strong>Cyclic arrays.</strong> Assume each pallet length has at most one expression <i>ia</i> + <i>jb</i> with nonnegative integer coefficients. With positive waste below <i>a</i>, an array certificate exists exactly when the tiles fit. <a href="https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/lean/Normalize.lean">Lean 4 checks this equivalence</a> for real placements on the original pallet. The paper also treats simultaneous equality of the two bar bounds and gives further tests with only one unique length.</li>
+          <li><strong>Cyclic arrays.</strong> For <i>a</i> &lt; <i>b</i>, assume each pallet length has at most one expression <i>ia</i> + <i>jb</i> with nonnegative integer coefficients. With positive waste below <i>a</i>, an array certificate exists exactly when the tiles fit. <a href="https://github.com/nazeeh111/open-mathematics/blob/643fabb8dca7606a00e84796e14115c239659d80/problems/14-pallet-loading/lean/Normalize.lean">Lean 4 checks this equivalence</a> for real placements on the original pallet. The paper also treats simultaneous equality of the two bar bounds and gives further tests with only one unique length.</li>
         </ul>
       </section>
       <section aria-labelledby="open">
         <h2 id="open">What remains open</h2>
         <p><a href="https://topp.openproblem.net/p55">TOPP 55</a> asks about every five-integer input. Both grid bounds can be exponential in the input length. The constructions above give no general bound on the number of distinct pieces in a recursive certificate. Membership in NP remains open.</p>
-        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/prior-work.md">Prior work and open status</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/classify.py">Test five integers</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/pallet.tex">Read the source</a></p>
+        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/643fabb8dca7606a00e84796e14115c239659d80/problems/14-pallet-loading/prior-work.md">Prior work and open status</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/643fabb8dca7606a00e84796e14115c239659d80/problems/14-pallet-loading/classify.py">Test five integers</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/643fabb8dca7606a00e84796e14115c239659d80/problems/14-pallet-loading/pallet.tex">Read the source</a></p>
         <p class="credit">Nazeeh Abdul-Hadi selected the problem and directed the investigation. The paper describes the AI-assisted research, automated review and limits of formal verification.</p>
       </section>
     </article>

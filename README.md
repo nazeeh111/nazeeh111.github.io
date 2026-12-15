@@ -27,11 +27,14 @@ node tools/check-avoidance.cjs ../open-mathematics/problems/05-state-avoidance
 
 [Read the cyclic pallet certificate](https://nazeeh111.github.io/research/pallet-loading/#experiment). Choose the largest example and jump to the last tile. Each lookup uses exact integers and displays up to 25 tiles. The small example fits 25 rectangles into 38 × 37 with six unit gaps. This is a reader for a proved family. General NP membership remains open.
 
-The first check covers geometry, invalid indices and bounded displays. The optional second check compares the original five inputs and sampled positions to the [paper’s Python implementation](https://github.com/nazeeh111/open-mathematics/blob/18fe18ab1e45fd2a02b9067265c97a4922db2920/problems/14-pallet-loading/cyclic.py) in a neighboring checkout.
+[Check the short-side grid count](https://nazeeh111.github.io/research/pallet-loading/#grid) computes the exact full-count criterion on four positive lengths. It uses integer arithmetic and distinguishes a strict upper bound from an attained maximum. The browser form accepts up to 160 decimal digits per length.
+
+The first check covers geometry, invalid indices and bounded displays. The optional second check compares the original five inputs and sampled positions to the [paper’s Python implementation](https://github.com/nazeeh111/open-mathematics/blob/643fabb8dca7606a00e84796e14115c239659d80/problems/14-pallet-loading/cyclic.py) in a neighboring checkout.
 
 ```sh
 node tools/check-pallet.cjs
 node tools/check-pallet.cjs ../open-mathematics/problems/14-pallet-loading
+node tools/check-grid-bound.cjs ../open-mathematics/problems/14-pallet-loading
 ```
 
 ## Publish a paper entry
