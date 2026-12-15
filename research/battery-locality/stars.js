@@ -6,7 +6,7 @@
   const format = number => Number(number.toFixed(3)).toString();
   function draw(svg, m, star) {
     const points = Array.from({length: m}, (_, j) => {
-      const t = j * 2 * Math.PI / m - Math.PI / 2;
+      const t = (j + (star ? 0 : 0.5)) * 2 * Math.PI / m - Math.PI / 2;
       return [122 + 108 * Math.cos(t), 122 + 108 * Math.sin(t)];
     });
     const fragment = document.createDocumentFragment();
@@ -19,7 +19,7 @@
     for (let i = 0; i < m; i++) {
       for (let j = i + 1; j < m; j++) {
         const line = "M" + points[i].join(" ") + "L" + points[j].join(" ");
-        if (star ? i === 0 : i % 2 === 0 && j === i + 1) highlight += line;
+        if (star ? i === 0 : j === m - 1 - i) highlight += line;
         else base += line;
       }
     }
@@ -40,6 +40,8 @@
     get("matching-size").textContent = (m/2) + " pairs";
     get("sizes").textContent = m * (m-1)/2 + " battery qubits. Each battery term acts on " +
       (m-1) + " qubits. Each charging term acts on one battery qubit.";
+    get("sizes").textContent += " The site load is 2, the charger norm is √" + (m/2) +
+      " and the denominator is " + format(Math.sqrt(2*m)) + ".";
     get("ratio").textContent = format(Math.sqrt(m));
     get("factor").textContent = format(Math.sqrt(m)/2) + "×";
   }
