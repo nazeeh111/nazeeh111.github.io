@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A conditional barrier to weakly proper learning at depth log₂ n, even with uniform inputs, adaptive membership queries and an exact unambiguous DNF.">
-  <title>Uniform proper learning at logarithmic decision tree depth</title>
+  <meta name="description" content="Exact decision tree learning at small unambiguous DNF width, conditional hardness beyond the threshold and a uniform lower bound for graph partitions.">
+  <title>A sharp width threshold for uniform proper learning</title>
   <link rel="stylesheet" href="/research/style.css">
 </head>
 <body>
@@ -13,8 +13,37 @@
     <article>
       <header class="page-heading">
         <p class="subject">Computational learning theory</p>
-        <h1>Uniform proper learning at logarithmic decision tree depth</h1>
-        <p class="result">Even on balanced targets of depth at most log₂ n, a polynomial-time learner with uniform error 1/n would give randomized 3-SAT search in time 2<sup>O(m/log m)</sup> times a polynomial in the input length for m variables. This is a conditional negative answer to <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a.html">Blanc, Lange, Qiao and Tan’s Open Problem 1</a> under <a href="https://hexagonmath.org/pdf/2610.00613v2#page=11">Li’s length hypothesis at rate 3/4</a>.</p>
+        <h1>A sharp width threshold for uniform proper learning</h1>
+        <p class="result">At what width does a hidden unambiguous DNF become hard to turn into a decision tree? For uniform error 1/n, the threshold is √(log n). The positive result is unconditional. The lower bound assumes <a href="https://hexagonmath.org/pdf/2610.00613v2#page=11">Li’s SAT hypothesis at rate 3/4</a>.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fa0e6bd6861e4ed7db3265ff66eaaca2297b9f7b/problems/23-decision-tree-learning/quadratic/quadratic.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fa0e6bd6861e4ed7db3265ff66eaaca2297b9f7b/problems/23-decision-tree-learning/quadratic/quadratic.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fa0e6bd6861e4ed7db3265ff66eaaca2297b9f7b/problems/23-decision-tree-learning/quadratic/quadratic.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fa0e6bd6861e4ed7db3265ff66eaaca2297b9f7b/problems/23-decision-tree-learning/quadratic/verification.md">Verification and contributions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fa0e6bd6861e4ed7db3265ff66eaaca2297b9f7b/problems/23-decision-tree-learning/direct/literature.md">Literature check</a></li>
+        </ul>
+      </header>
+      <section id="width-threshold">
+        <h2>What changes at the threshold?</h2>
+        <p>An unambiguous DNF is a list of rules for predicting one. Each rule checks a group of bits, and at most one rule can hold on any input. Width is the largest number of bits checked by one rule.</p>
+        <p>If the width is at most a fixed constant times √(log n), an algorithm can recover an exact decision tree in polynomial time without seeing the rules. It chooses all its membership queries before the first answer. It then recovers the Fourier expansion and builds the tree one group of variables at a time.</p>
+        <p>If that multiplier tends to infinity, the SAT hypothesis rules out a polynomial-time learner that succeeds on every such target at error 1/n, even if the learner receives the exact rules and three full algebraic expansions. It can ask adaptive queries and write any tree that fits its clock. The targets can be balanced and have depth at most log₂ n.</p>
+        <p>For <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a.html">Blanc, Lange, Qiao and Tan’s open problem</a>, this gives a conditional barrier to a general-purpose learner. The lower bound still holds when the output can partition the cube into regions described by arbitrary functions of freely chosen bits. Unconditional computational hardness and the constant-error case remain open.</p>
+        <h2>Queries and computation</h2>
+        <p>At width w the exact algorithm needs only 2<sup>O(w)</sup> log(n + 1) queries. For a range of widths above the threshold, the paper gives matching quadratic exponents in w for the time to learn a tree, with the lower bound conditional on SAT.</p>
+        <p>Lean 4 checks the adaptive learner’s success probability and query budget. It also proves that one fixed table of queries works for every target in the width class with a decoder of unrestricted cost. The efficient deterministic algorithm and the two-level hardness reduction are proved in the paper. These are unrefereed results.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fa0e6bd6861e4ed7db3265ff66eaaca2297b9f7b/problems/23-decision-tree-learning/quadratic/code/nonadaptive.py">Deterministic learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fa0e6bd6861e4ed7db3265ff66eaaca2297b9f7b/problems/23-decision-tree-learning/quadratic/code/learner.py">Adaptive learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fa0e6bd6861e4ed7db3265ff66eaaca2297b9f7b/problems/23-decision-tree-learning/quadratic/code/audit.py">Cyclic tests</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fa0e6bd6861e4ed7db3265ff66eaaca2297b9f7b/problems/23-decision-tree-learning/barrier/lean/LearnAcceptance.lean">Adaptive theorem in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fa0e6bd6861e4ed7db3265ff66eaaca2297b9f7b/problems/23-decision-tree-learning/barrier/lean/ExactAcceptance.lean">Fixed table in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49764368932/job/153306976366">Kernel replay</a></li>
+        </ul>
+      </section>
+      <section id="logarithmic-depth">
+        <h2>Uniform proper learning at logarithmic decision tree depth</h2>
+        <p>Even on balanced targets of depth at most log₂ n, a polynomial-time learner with uniform error 1/n would give randomized 3-SAT search in time 2<sup>O(m/log m)</sup> times a polynomial in the input length for m variables. This is a conditional negative answer to <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a.html">Blanc, Lange, Qiao and Tan’s Open Problem 1</a> under <a href="https://hexagonmath.org/pdf/2610.00613v2#page=11">Li’s length hypothesis at rate 3/4</a>.</p>
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/log-depth/log-depth.pdf">Paper PDF</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/log-depth/log-depth.tex">LaTeX source</a></li>
@@ -22,13 +51,10 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/log-depth/verification.md">Verification and contributions</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/direct/literature.md">Literature check</a></li>
         </ul>
-      </header>
-      <section id="logarithmic-depth">
-        <h2>How much information can the learner have?</h2>
         <p>The learner may make membership queries at any input, choosing each query after seeing the earlier answers. It can also start with an exact formula in which at most one term holds at a time, the full Walsh expansion and two exact multilinear polynomials. It must succeed with probability at least two thirds. Any explicit polynomial-size output tree is allowed.</p>
         <p>The depth bound stays the same for every output exponent. Given a small cover, three rounds of tests reduce a list of candidates to at most one. Only that survivor needs a full check. This bounds the length of every path, even on an input designed to keep many candidates alive.</p>
         <p>An accurate prediction also reveals a small cover. This works even if the learner lists disjoint affine subspaces with a label on each. The proof splits those subspaces while keeping enough independent bits to expose a missed element. The constant-error problem remains open.</p>
-        <p>Lean 4 verifies the single test used in each batch and the affine refinement. The combination of three levels and the running-time bounds are proved in the paper. The combined kernel replay checked 1,793 safe declarations in 71 modules.</p>
+        <p>Lean 4 verifies the single test used in each batch and the affine refinement. The combination of three levels and the running-time bounds are proved in the paper. The earlier combined kernel replay checked 1,793 safe declarations in 71 modules.</p>
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/barrier/lean/GateAcceptance.lean">Batch theorem in Lean</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/log-depth/code/check.py">Three-level checks</a></li>
