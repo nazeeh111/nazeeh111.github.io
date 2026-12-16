@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can seven qubits protect one qutrit? See what every possible code must satisfy and try exact encoders that miss just one of the 210 Pauli tests.">
+  <title>Can seven qubits protect one qutrit?</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="qutrit.css">
+  <script src="test.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article class="proof-article">
+      <header class="page-heading">
+        <p class="subject">Quantum error correction</p>
+        <h1>Can seven qubits protect one qutrit?</h1>
+        <p class="result">Seven qubits can protect a two-dimensional quantum state from an error on any one qubit. Four dimensions are impossible. Whether they can protect three dimensions, enough for a qutrit, remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/379f6869e28662053b50de4e5c01353c09987537/problems/seven-qubit-qutrit/paper/qutrit.pdf">Read the paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/379f6869e28662053b50de4e5c01353c09987537/problems/seven-qubit-qutrit/checks">Exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/379f6869e28662053b50de4e5c01353c09987537/problems/seven-qubit-qutrit/lean">Lean proofs</a></li>
+        </ul>
+      </header>
+      <section>
+        <h2>Every test matters</h2>
+        <p>An encoding matrix V has 128 rows, one for each bit string of length seven. Its columns must be orthonormal. For each of 210 Pauli operators E, the smaller matrix V†EV must be a scalar times the identity. Its off-diagonal entries must vanish and its diagonal entries must agree.</p>
+        <p><strong>Drop any one test and the maximum dimension becomes four.</strong> Two explicit constructions, with a change of qubit order and local bases, cover all 210 choices. Each also gives a three-column example that fails exactly the missing test.</p>
+        <div class="example" id="experiment" hidden>
+          <p class="brief">Choose the test to omit. The calculation builds the columns, then checks the full list, including the omitted operator.</p>
+          <div class="controls">
+            <label>Omitted Pauli
+              <select id="omit"></select>
+            </label>
+            <label>Columns
+              <select id="columns">
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </label>
+          </div>
+          <div role="status">
+            <p class="measure"><strong id="count"></strong> scalar tests pass</p>
+            <p id="detail"></p>
+          </div>
+          <div class="controls">
+            <label>Inspect E
+              <select id="inspect"></select>
+            </label>
+            <button type="button" id="jump">Show failure</button>
+          </div>
+          <div class="output" aria-live="polite" aria-atomic="true">
+            <div class="equation"><span id="equation"></span> = <table id="result-matrix"></table></div>
+            <div><strong id="verdict"></strong><p id="explanation"></p></div>
+          </div>
+          <p class="data"><a id="save" download></a> (JSON). <span id="norm"></span></p>
+        </div>
+        <p>The letters X, Y and Z act on individual qubits. I leaves a qubit alone. The list has 21 strings acting on one site and 189 acting on two. In the downloaded rows the first letter acts on the least significant bit. Each pair of integers gives the real and imaginary parts of an amplitude before normalization.</p>
+        <p>To check the three-column examples independently, run the <a href="https://github.com/nazeeh111/open-physics/blob/379f6869e28662053b50de4e5c01353c09987537/problems/seven-qubit-qutrit/checks/candidate.py">matrix checker</a> on the downloaded file. It reports the one failed test. The <a href="https://github.com/nazeeh111/open-physics/blob/379f6869e28662053b50de4e5c01353c09987537/problems/seven-qubit-qutrit/lean/Q733/Deletion.lean">formal proof</a> establishes the exact maximum after each deletion.</p>
+      </section>
+      <section>
+        <h2>What a full solution would require</h2>
+        <p>Apply the identity and each single-qubit Pauli to each of the three encoding columns. All 66 resulting vectors would have to be linearly independent. The proof allows arbitrary complex entries and nonzero scalar responses. This rules out degeneracy caused by dependent error images.</p>
+        <p>No nonzero codeword could lie in any two-dimensional stabilizer subspace, even after changing the basis on every qubit. The <a href="https://arxiv.org/abs/0803.3232">earlier exclusion of codeword-stabilized codes</a> assumed a description of the entire code. Here one common vector suffices for a contradiction.</p>
+      </section>
+      <section>
+        <h2>What the polynomial tests miss</h2>
+        <p>A sum-of-squares proof could rule out a code by expressing −1 as a sum of squares plus multiples of the encoding equations. An exact rational assignment to moments rules out such a proof through degree eight in the original real and imaginary amplitudes. This assignment leaves a gap between consistent low-degree moments and an actual encoding matrix.</p>
+      </section>
+      <section>
+        <h2>Sources and verification</h2>
+        <ul class="links">
+          <li><a href="https://qiqc-op.com/problem/op_4765bc6f2ac91d46/">Open problem</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/379f6869e28662053b50de4e5c01353c09987537/problems/seven-qubit-qutrit/PRIOR.md">Earlier results</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/379f6869e28662053b50de4e5c01353c09987537/problems/seven-qubit-qutrit/paper/qutrit.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/379f6869e28662053b50de4e5c01353c09987537/problems/seven-qubit-qutrit/paper/arxiv/qutrit.tar.gz">Source archive</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/379f6869e28662053b50de4e5c01353c09987537/problems/seven-qubit-qutrit/search">Numerical search</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

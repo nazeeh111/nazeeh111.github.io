@@ -1,0 +1,81 @@
+.example {
+  margin-block: 1.5rem 1rem;
+  border-block: 1px solid var(--edge);
+  padding-block: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+.example p { margin: 0; }
+.example .brief, .data { color: var(--muted); }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.1rem;
+  align-items: end;
+  margin-block: 1.15rem;
+}
+.controls label { display: grid; gap: .2rem; font-weight: 600; }
+.controls select {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: .2rem;
+  font: 1rem ui-monospace, monospace;
+  letter-spacing: .05em;
+  padding: .5rem;
+  height: 2.78rem;
+}
+#omit { min-width: 10rem; }
+#columns { min-width: 5rem; }
+#jump { min-height: 2.78rem; }
+#jump:disabled { opacity: .64; text-decoration: none; cursor: default; }
+.example [role=status] {
+  padding: .9rem 1rem;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 1rem;
+}
+.measure { display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; }
+.measure strong { font: 600 1.55rem Georgia,serif; }
+#detail { margin-top: .15rem; color: var(--muted); }
+.output {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  min-height: 8rem;
+  margin: .5rem auto 1.3rem;
+}
+.output > div:last-child { flex: 1 1 12rem; }
+#explanation { color: var(--muted); }
+.equation {
+  font: 1.24rem Georgia,serif;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: .15rem 0;
+}
+#result-matrix {
+  font: 1.1rem Georgia, serif;
+  text-align: center;
+  border: solid currentColor;
+  border-width: 0 2px;
+  background: linear-gradient(currentColor,currentColor) left top / .3rem 2px,
+              linear-gradient(currentColor,currentColor) right top / .3rem 2px,
+              linear-gradient(currentColor,currentColor) left bottom / .3rem 2px,
+              linear-gradient(currentColor,currentColor) right bottom / .3rem 2px;
+  background-repeat: no-repeat;
+  border-spacing: .25rem;
+  padding: 0 .15rem;
+}
+#result-matrix td { width: 1.8rem; height: 1.65rem; color: var(--muted); }
+#result-matrix .nonzero { background: var(--panel); color: var(--ink); font-weight: 600; }
+.data { font-size: .94rem; }
+@media (max-width: 24rem) {
+  #result-matrix td { width: 1.5rem; }
+  .controls { gap: .65rem; }
+  .equation { font-size: 1.12rem; }
+}
+@media print {
+  .example { break-inside: avoid; }
+  .data, .brief, #jump { display: none; }
+}
