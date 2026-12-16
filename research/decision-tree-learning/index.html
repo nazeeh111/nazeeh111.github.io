@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Exact decision tree learning at small unambiguous DNF width, conditional hardness beyond the threshold and a uniform lower bound for graph partitions.">
+  <meta name="description" content="Wang’s conditional answer to the uniform decision tree problem and a sharp width threshold for balanced targets at logarithmic depth.">
   <title>A sharp width threshold for uniform proper learning</title>
   <link rel="stylesheet" href="/research/style.css">
 </head>
@@ -15,28 +15,42 @@
         <p class="subject">Computational learning theory</p>
         <h1>A sharp width threshold for uniform proper learning</h1>
         <p class="result">At what width does a hidden unambiguous DNF become hard to turn into a decision tree? For uniform error 1/n, the threshold is √(log n). The positive result is unconditional. The lower bound assumes <a href="https://hexagonmath.org/pdf/2610.00613v2#page=11">Li’s SAT hypothesis at rate 3/4</a>.</p>
+        <p>Molei Wang’s preprint gives a conditional answer to the general problem. The width result here asks how simple the target can be while the learning task remains hard.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7da498b47b4ef25248c2aae6dd80790b42d5f996/problems/23-decision-tree-learning/quadratic/quadratic.pdf">Paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7da498b47b4ef25248c2aae6dd80790b42d5f996/problems/23-decision-tree-learning/quadratic/quadratic.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7da498b47b4ef25248c2aae6dd80790b42d5f996/problems/23-decision-tree-learning/quadratic/quadratic.tar.gz">arXiv source bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7da498b47b4ef25248c2aae6dd80790b42d5f996/problems/23-decision-tree-learning/quadratic/verification.md">Verification and contributions</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7da498b47b4ef25248c2aae6dd80790b42d5f996/problems/23-decision-tree-learning/direct/literature.md">Literature check</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/quadratic.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/quadratic.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/quadratic.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/verification.md">Verification and contributions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/direct/literature.md">Literature check</a></li>
         </ul>
       </header>
+      <section id="uniform-barrier">
+        <h2>What is known about the original problem?</h2>
+        <p><a href="https://proceedings.mlr.press/v178/open-problem-blanc22a/open-problem-blanc22a.pdf">Blanc, Lange, Qiao and Tan</a> ask for a polynomial-time algorithm that learns a Boolean decision tree with at most s leaves. It may ask for the label of any input after seeing earlier answers. It must return a tree, which may be larger, with low error on independent fair bits.</p>
+        <p><a href="https://github.com/Lixiaoyiao/learning-theory-lean/blob/cb1a551860214020d9894b7d89ecf31aeef668ca/papers/09_cost_of_returning_decision_tree.pdf">Molei Wang’s Theorem 1.1 and Appendix B</a> give a conditional negative answer. A learner succeeding with probability two thirds at error 1/s would find a clique with one vertex in each row of a k by k graph in randomized time 2<sup>o(k log k)</sup>. Every returned clique can be checked. Wang’s randomized grid-clique hypothesis rules out that running time.</p>
+        <p>Specializing Wang’s proof to three-variable constraints already gives the SAT running time below. Our direct proof uses a different code and a random sampling argument. The width result adds worst-case depth at most log₂ n, balance and a narrow formula supplied to the learner. Unconditional hardness remains open.</p>
+        <p>The accompanying audit checks the reduction and includes a fresh replay of Wang’s Lean 4 proofs. The replay verifies finite statements, including some with graph and code hypotheses. The construction of all the required data and the asymptotic running time still require the paper argument.</p>
+        <ul class="links">
+          <li><a href="https://github.com/Lixiaoyiao/learning-theory-lean/blob/cb1a551860214020d9894b7d89ecf31aeef668ca/papers/09_cost_of_returning_decision_tree.pdf">Wang’s preprint</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
       <section id="width-threshold">
         <h2>What changes at the threshold?</h2>
         <p>An unambiguous DNF is a list of rules for predicting one. Each rule checks a group of bits, and at most one rule can hold on any input. Width is the largest number of bits checked by one rule.</p>
         <p>If the width is at most a fixed constant times √(log n), an algorithm can recover an exact decision tree in polynomial time without seeing the rules. It chooses all its membership queries before the first answer. It then recovers the Fourier expansion and builds the tree one group of variables at a time.</p>
         <p>If that multiplier tends to infinity, the SAT hypothesis rules out a polynomial-time learner that succeeds on every such target at error 1/n, even if the learner receives the exact rules and three full algebraic expansions. It can ask adaptive queries and write any tree that fits its clock. The targets can be balanced and have depth at most log₂ n.</p>
-        <p>For <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a.html">Blanc, Lange, Qiao and Tan’s open problem</a>, this gives a conditional barrier to a general-purpose learner. The lower bound still holds when the output can partition the cube into regions described by arbitrary functions of freely chosen bits. Unconditional computational hardness and the constant-error case remain open.</p>
+        <p>The lower bound under Li’s hypothesis still holds when the output can partition the cube into regions described by arbitrary functions of freely chosen bits. The proof uses vanishing error. Wang discusses a separate assumption for fixed error in Appendix D.</p>
         <h2>Queries and computation</h2>
         <p>At width w the exact algorithm needs only 2<sup>O(w)</sup> log(n + 2) queries. For a range of widths above the threshold, the paper gives matching quadratic exponents in w for the time to learn a tree, with the lower bound conditional on SAT.</p>
         <p>Lean 4 checks the adaptive learner’s success probability and query budget. It also proves that one fixed table of queries works for every target in the width class with a decoder of unrestricted cost. The efficient deterministic algorithm and the two-level hardness reduction are proved in the paper. These are unrefereed results.</p>
         <p>A separate unconditional theorem shows that even an approximate prediction can require exponentially many regions as a function of the square of the width. In this example there is no promise of a small tree. Lean checks the construction and the lower bound for all positive multiples of 1,024 as the bucket size.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7da498b47b4ef25248c2aae6dd80790b42d5f996/problems/23-decision-tree-learning/quadratic/code/nonadaptive.py">Deterministic learner</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7da498b47b4ef25248c2aae6dd80790b42d5f996/problems/23-decision-tree-learning/quadratic/code/learner.py">Adaptive learner</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7da498b47b4ef25248c2aae6dd80790b42d5f996/problems/23-decision-tree-learning/quadratic/code/audit.py">Cyclic tests</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/code/nonadaptive.py">Deterministic learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/code/learner.py">Adaptive learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/code/audit.py">Cyclic tests</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7da498b47b4ef25248c2aae6dd80790b42d5f996/problems/23-decision-tree-learning/barrier/lean/LearnAcceptance.lean">Adaptive theorem in Lean</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7da498b47b4ef25248c2aae6dd80790b42d5f996/problems/23-decision-tree-learning/barrier/lean/ExactAcceptance.lean">Fixed table in Lean</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7da498b47b4ef25248c2aae6dd80790b42d5f996/problems/23-decision-tree-learning/barrier/lean/WindowAcceptance.lean">Graph separation in Lean</a></li>
@@ -48,11 +62,11 @@
         <h2>Uniform proper learning at logarithmic decision tree depth</h2>
         <p>Even on balanced targets of depth at most log₂ n, a polynomial-time learner with uniform error 1/n would give randomized 3-SAT search in time 2<sup>O(m/log m)</sup> times a polynomial in the input length for m variables. This is a conditional negative answer to <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a.html">Blanc, Lange, Qiao and Tan’s Open Problem 1</a> under <a href="https://hexagonmath.org/pdf/2610.00613v2#page=11">Li’s length hypothesis at rate 3/4</a>.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/log-depth/log-depth.pdf">Paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/log-depth/log-depth.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/log-depth/log-depth.tar.gz">arXiv source bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/log-depth/verification.md">Verification and contributions</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/direct/literature.md">Literature check</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/log-depth/log-depth.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/log-depth/log-depth.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/log-depth/log-depth.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/log-depth/verification.md">Verification and contributions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/direct/literature.md">Literature check</a></li>
         </ul>
         <p>The learner may make membership queries at any input, choosing each query after seeing the earlier answers. It can also start with an exact formula in which at most one term holds at a time, the full Walsh expansion and two exact multilinear polynomials. It must succeed with probability at least two thirds. Any explicit polynomial-size output tree is allowed.</p>
         <p>The depth bound stays the same for every output exponent. Given a small cover, three rounds of tests reduce a list of candidates to at most one. Only that survivor needs a full check. This bounds the length of every path, even on an input designed to keep many candidates alive.</p>
@@ -60,8 +74,8 @@
         <p>Lean 4 verifies the single test used in each batch and the affine refinement. The combination of three levels and the running-time bounds are proved in the paper. The earlier combined kernel replay checked 1,793 safe declarations in 71 modules.</p>
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/barrier/lean/GateAcceptance.lean">Batch theorem in Lean</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/log-depth/code/check.py">Three-level checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/log-depth/code/variations.py">Variation checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/log-depth/code/check.py">Three-level checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/log-depth/code/variations.py">Variation checks</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49512526298/job/152430682656">Kernel replay</a></li>
         </ul>
       </section>
@@ -69,13 +83,13 @@
         <h2>From uniform proper learning of decision trees to exact satisfiability</h2>
         <p>A polynomial-time solution to <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a.html">Blanc, Lange, Qiao and Tan’s Open Problem 1</a> would find a satisfying assignment to any satisfiable 3-CNF on m variables in randomized time 2<sup>O(m/log m)</sup> times a polynomial in the input length.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/direct-sat.pdf">Paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/direct-sat.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/direct-sat.tar.gz">arXiv source bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/verification.md">Verification and contributions</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/literature.md">Literature check</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/direct/direct-sat.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/direct/direct-sat.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/direct/direct-sat.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/direct/verification.md">Verification and contributions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/direct/literature.md">Literature check</a></li>
         </ul>
-        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/barrier/lean/LengthAcceptance.lean">The general CNF proof in Lean</a> handles long and empty clauses and checks the length and clock inequalities. The <a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/direct/verification.md">updated verification record</a> explains which steps are formal.</p>
+        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/8aecce84c078c8732b65b288fa8aa27b291e2425/problems/23-decision-tree-learning/barrier/lean/LengthAcceptance.lean">The general CNF proof in Lean</a> handles long and empty clauses and checks the length and clock inequalities. The <a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/direct/verification.md">updated verification record</a> explains which steps are formal.</p>
         <p>The reduction from learning to SAT is unconditional. <a href="https://hexagonmath.org/pdf/2610.00613v2#page=11">Li’s Hypothesis 2.14 at rate 3/4</a> would rule out the resulting SAT algorithm. This gives a conditional negative answer using just one conjecture. The earlier proof also needed an assumption about Label Cover.</p>
         <p>The learner can choose any input after seeing earlier answers. The error is measured on independent uniform bits. The reduction uses balanced n-bit targets with at most n leaves and asks for error at most 1/n with probability at least 2/3. Any explicit tree the learner can write in polynomial time is allowed.</p>
         <p>The reduction answers every query without knowing a satisfying assignment. If the formula is satisfiable, a small set cover gives an exact tree. A shallow leaf of an accurate polynomial-size output reveals a cover in turn. On a good random draw the decoder recovers an assignment, which it checks against every input clause.</p>
@@ -83,9 +97,9 @@
         <p>Lean 4 checks the finite reduction, adaptive query model and witness recovery. The running-time analysis and the SAT hypothesis are outside the formal proof. A separate check of the ICML 2026 greedy bound shows why conditioning on a rare branch can invalidate a mean-depth estimate.</p>
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/barrier/lean/AdaptiveAcceptance.lean">Adaptive Lean statement</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/code/independent.py">Independent certificate check</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/code/test_interface.py">Larger output tree test</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/direct/mixed-depth.md">Mixed-depth counterexample</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/direct/code/independent.py">Independent certificate check</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/direct/code/test_interface.py">Larger output tree test</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/direct/mixed-depth.md">Mixed-depth counterexample</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49488072601/job/152347627060">Kernel replay</a></li>
         </ul>
       </section>
@@ -95,11 +109,11 @@
         <p>The proof gives a limiting curve and its maximum, (3 − 2√2)/2. An arbitrary target can be embedded into a balanced tree near this optimum. Each simulated query takes at most one original query. Two learner attempts and a validation sample recover a tree for the original target with probability at least 47/64.</p>
         <p>The approximation theorem and learning transfer are unconditional. The hardness consequences use the same SAT hypothesis. The <a href="#logarithmic-depth">logarithmic-depth result</a> also applies to the cubic construction. Lean checks the finite transfer at cubic powers of two. The approximation estimates are proved in the paper.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/profile/disjoint-xor.pdf">Companion PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/profile/disjoint-xor.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/profile/disjoint-xor.tar.gz">arXiv source bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/profile/README.md">Results and verification</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/profile/code/phase.py">Twelve-leaf calculation</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/profile/disjoint-xor.pdf">Companion PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/profile/disjoint-xor.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/profile/disjoint-xor.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/profile/README.md">Results and verification</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/profile/code/phase.py">Twelve-leaf calculation</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27c0316075ccf38905f2c43c28c63955bd7aec9c/problems/23-decision-tree-learning/barrier/lean/ProfileAcceptance.lean">Lean transfer</a></li>
         </ul>
       </section>
