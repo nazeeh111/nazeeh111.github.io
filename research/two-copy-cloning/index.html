@@ -20,8 +20,8 @@
       </header>
       <section>
         <h2>Unrestricted strategies</h2>
-        <p>Every strategy scores at most 5749500014697400826842006797/10<sup>28</sup> &lt; 0.574950002, and hence below 23/40. Together with the known cubic strategy, this leaves a gap of about 0.0001348. Lean checks the numerical implication under explicit hypotheses; the certificate expansion is checked by separate exact programs.</p>
-        <p>For each challenge, take a vector accepted by its tests. The proof varies the four vectors and the players’ response gates together. A bound on three challenges, applied twice, controls how the total squared norm is split between the four vectors. Two independent calculations agree on all 345,296 coefficients of the <a href="https://github.com/nazeeh111/open-physics/tree/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/certificate">integer certificate</a> before elimination.</p>
+        <p>Every strategy scores at most 5749500014697400826842006797/10<sup>28</sup> &lt; 0.574950002, and hence below 23/40. Together with the known cubic strategy, this leaves a gap of about 0.0001348. Lean checks the numerical implication under explicit hypotheses; the certificate expansion is recomputed with separate code (not a third-party check).</p>
+        <p>For each challenge, take a vector accepted by its tests. The proof varies the four vectors and the players’ response gates together. A bound on three challenges, applied twice, controls how the total squared norm is split between the four vectors. Two separate calculations (both by the author) agree on all 345,296 coefficients of the <a href="https://github.com/nazeeh111/open-physics/tree/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/certificate">integer certificate</a> before elimination.</p>
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/variational.pdf">Variational bound (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/variational.tex">LaTeX source</a></li>
@@ -137,7 +137,7 @@
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/schmidt.tex">LaTeX source</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/arxiv/schmidt.tar.gz">Source archive</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/checks/schmidt.py">Earlier certificate check</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/checks/schmidt_cross.py">Earlier independent expansion</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/checks/schmidt_cross.py">Earlier separate expansion (not a third-party check)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/checks/centered.py">Centered moment check</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/checks/centered_cross.py">Independent moment check</a></li>
         </ul>
@@ -196,7 +196,7 @@
         <h2>Prior work and verification</h2>
         <p><a href="https://arxiv.org/abs/2608.00930v1">Naig and Fenner</a> gave the original bounds. <a href="https://doi.org/10.5281/zenodo.25004547">Chucheng Xiang</a> and <a href="https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21">Ronak Patel</a> obtained the cubic lower value. Xiang identified commuting tests in his construction. Patel supplied a permutation strategy and an upper certificate. <a href="https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf">Magicalliuning</a> credits skippyssk with the three-cycle strategy. The linked proofs also credit npnelson for the fixed-player dual and signed Pauli methods.</p>
         <p>Our <a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/accepted.pdf">earlier Gram bound</a> applied directly to every tuple of accepted vectors. The variational bound improves on the <a href="https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73">0.57524568562765334 reported by Magicalliuning</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/PRIOR.md">verification record</a> distinguishes the earlier results and their checks.</p>
-        <p>Lean checks the numerical implication under explicit hypotheses; the certificate expansion is checked by separate exact programs. The exact unrestricted value is still open.</p>
+        <p>Lean checks the numerical implication under explicit hypotheses; the certificate expansion is recomputed with separate code (not a third-party check). The exact unrestricted value is still open.</p>
         <p><a href="https://github.com/nazeeh111/open-physics/tree/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
       </section>
     </article>

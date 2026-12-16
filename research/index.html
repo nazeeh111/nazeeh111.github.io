@@ -53,18 +53,21 @@
           <p>A 20,481-state binary synchronizing automaton refutes Conjecture 5 of Kisielewicz, Kowalski and Szykuła (arXiv:1607.04025), which says every state of a synchronizing automaton on n states has an avoiding word of length at most 2n−2. The refutation is Lean-verified, and so is the lower bound of 43,531 letters for the shortest avoiding word of the target state, against 2n−2 = 40,960.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/05-state-avoidance/paper.pdf" aria-label="Paper PDF for Superlinear state avoidance in binary synchronizing automata">Paper PDF</a>
           <a href="/research/state-avoidance/#experiment">Try a word</a>
+          <a aria-describedby="state-avoidance-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/state-avoidance-v1.0.0">GitHub release</a>
           <a class="permalink" href="#state-avoidance" aria-describedby="state-avoidance-title">Permalink</a>
         </li>
         <li class="paper" id="five-cut-tangrams">
           <h3 id="five-cut-tangrams-title"><a href="/research/five-cut-tangrams/">Five-cut tangram avoidance</a></h3>
-          <p>Every four-letter word of length 32 contains a tangram of cut number at most five, and there is an infinite five-letter word avoiding all such tangrams; consequently t(5) = 5. Partial. A Lean 4 formalization is included, but it has not been confirmed by a complete rebuild, so the result is not claimed as Lean-verified; it rests on the independent Python and C++ re-enumerations.</p>
+          <p>Every four-letter word of length 32 contains a tangram of cut number at most five, and there is an infinite five-letter word avoiding all such tangrams; consequently t(5) = 5. Partial. A Lean 4 formalization is included, but it has not been confirmed by a complete rebuild, so the result is not claimed as Lean-verified; it rests on separate Python and C++ re-enumerations (both by the author).</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/03-five-cut-tangrams/paper.pdf" aria-label="Paper PDF for Five-cut tangram avoidance">Paper PDF</a>
+          <a aria-describedby="five-cut-tangrams-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/tangram-v1.0.0">GitHub release</a>
           <a class="permalink" href="#five-cut-tangrams" aria-describedby="five-cut-tangrams-title">Permalink</a>
         </li>
         <li class="paper" id="binary-formula-avoidability">
           <h3 id="binary-formula-avoidability-title"><a href="/research/binary-formula-avoidability/">Binary avoidability of ABCDADC.CDADCBA</a></h3>
           <p>An explicit infinite binary morphic word avoids the formula ABCDADC.CDADCBA, which shows that the formula’s avoidability index is 2. The proof was replayed by two implementations, both written by the author. Lean 4 checks supporting lemmas only, not the full theorem.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/02-formula-avoidability/paper.pdf" aria-label="Paper PDF for Binary avoidability of ABCDADC.CDADCBA">Paper PDF</a>
+          <a aria-describedby="binary-formula-avoidability-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/formula-avoidability-v1.0.0">GitHub release</a>
           <a class="permalink" href="#binary-formula-avoidability" aria-describedby="binary-formula-avoidability-title">Permalink</a>
         </li>
         <li class="paper" id="map-folding">
@@ -72,6 +75,7 @@
           <p>Deciding static flat foldability of a fully mountain–valley-labelled 3×n square-grid map is NP-complete, in the static layer-order model of Morgan’s thesis on map folding. The statement is Lean-verified in Lean’s one-tape machine model of NP.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/09-map-folding/grid-hardness.pdf" aria-label="Paper PDF for three-row map folding">Paper PDF</a>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/b9b71bb55e35ccc5892c3ce6ddcf085acd02de58/problems/09-map-folding/changing-page.pdf" aria-label="Counting paper for three-row map folding">Counting paper</a>
+          <a aria-describedby="map-folding-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/map-folding-v1.0.0">GitHub release</a>
           <a class="permalink" href="#map-folding" aria-describedby="map-folding-title">Permalink</a>
         </li>
       </ul>
@@ -81,8 +85,9 @@
       <ul class="papers">
         <li class="paper" id="real-gtz">
           <h3 id="real-gtz-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/paper.pdf">Selecting three rows from six in a real isometry</a></h3>
-          <p>Every real 6×3 matrix with orthonormal columns has a 3×3 row submatrix with smallest singular value at least 1/√6, by a computer-assisted proof. The preprint classifies the four equality classes of this case. The mathematical reduction is Lean-checked conditional on one finite computation, 0 &lt; GTZ.Grid.check 121, which is evaluated by compiled code and reproduced by the repository’s C++ verifier. This does not settle rank 3 in general or the Goreinov–Tyrtyshnikov–Zamarashkin conjecture. The weighted (6,3) case remains open.</p>
+          <p>Every real 6×3 matrix with orthonormal columns has a 3×3 row submatrix with smallest singular value at least 1/√6, by a computer-assisted proof. This is the smallest open case of the Goreinov–Tyrtyshnikov–Zamarashkin conjecture (1997), and the preprint classifies the four equality classes. The mathematical reduction is Lean-checked conditional on one finite computation, 0 &lt; GTZ.Grid.check 121, which is evaluated by compiled code and reproduced by the repository’s C++ verifier. Earlier partial cases are due to Sengupta–Pautov, Sun, Nesterenko and Holden, and Sun (arXiv:2611.34506) recorded (6,3) as open; the weighted (6,3) case and general rank 3 remain open, and this is an unrefereed preprint.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/paper.pdf" aria-label="Paper PDF for Selecting three rows from six">Paper PDF</a>
+          <a aria-describedby="real-gtz-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/real-gtz-v1.0.0">GitHub release</a>
           <a class="permalink" href="#real-gtz" aria-describedby="real-gtz-title">Permalink</a>
         </li>
       </ul>
@@ -115,21 +120,22 @@
           <h3 id="two-generator-exponent-title"><a href="/research/two-generator-exponent/">A finite group of exponent 240 with no two-generated subgroup of exponent 240</a></h3>
           <p>A finite group of exponent 240 with no two-generated subgroup of exponent 240 gives a negative answer to Problem 20.49 of the Kourovka Notebook, posed by A. Lucchini. There is no end-to-end Lean theorem: Lean 4 checks supporting lemmas only, and its deduction theorem is conditional on the power laws.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/15-two-generator-exponent/paper.pdf" aria-label="Paper PDF for the exponent-240 counterexample">Paper PDF</a>
+          <a aria-describedby="two-generator-exponent-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/kourovka-20-49-v1.0.0">GitHub release</a>
           <a class="permalink" href="#two-generator-exponent" aria-describedby="two-generator-exponent-title">Permalink</a>
         </li>
         <li class="paper" id="relation-algebra-61-65">
           <h3 id="relation-algebra-61-65-title"><a href="/research/relation-algebra-61-65/">A 21-point representation of relation algebra 61₆₅</a></h3>
           <p>The distance relations of the line graph of the Heawood graph represent the relation algebra 61₆₅ on 21 points, which answers Question 7.2 of Atkins (arXiv:2605.14190) in the negative. The existence of a representation on fewer than 27 points is Lean-verified in Lean 4. The minimal number of points is not determined.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/01-relation-algebra-61-65/paper.pdf" aria-label="Paper PDF for A 21-point representation of relation algebra 61₆₅">Paper PDF</a>
+          <a aria-describedby="relation-algebra-61-65-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/relation-algebra-61-65-v1.0.0">GitHub release</a>
           <a class="permalink" href="#relation-algebra-61-65" aria-describedby="relation-algebra-61-65-title">Permalink</a>
         </li>
-        <li class="paper" id="golay-lengths">
-          <h3 id="golay-lengths-title"><a href="/research/golay-lengths/">Binary aperiodic Golay pairs do not exist at lengths 164, 212 or 244</a></h3>
-          <p>The possible lengths through 169 are exactly the known products of 2, 10 and 26. The next undecided length is 170.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/10-golay-pairs/length164/golay164.pdf" aria-label="Paper PDF on the exclusion at length 164">Length 164 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/89d0a5e49b922f0f814f0455d3dc43f3462ce342/problems/10-golay-pairs/fourprime/fourprime.pdf" aria-label="Paper PDF on lengths 212 and 244">Lengths 212 and 244 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/10-golay-pairs/filter-descent.pdf" aria-label="Companion PDF, Inverse length descent for binary Golay pairs from finite-field sign languages">Companion paper PDF</a>
-          <a class="permalink" href="#golay-lengths" aria-describedby="golay-lengths-title">Permalink</a>
+        <li class="paper" id="latin-square-imbalance">
+          <h3 id="latin-square-imbalance-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/9e370f9007efd167b4b3524d967d9963dfd6dd23/problems/30-latin-square-imbalance/imbalance.pdf">Latin Squares of Small Imbalance</a></h3>
+          <p>Xia, Gomes, Selman and Szeider showed that Latin squares of order n ≡ 1 (mod 3) have imbalance at least 4n(n−1)/9 and asked whether the bound is always attained. Using permutations collected by Trlstanc and retiredrats, with a new certificate at order 82, this unrefereed preprint shows it is attained at every eligible order up to 85, and at order 97. These certificate results are Lean-verified in Lean 4. The first open order is 88. Orders n ≤ 52 were covered earlier by arXiv:2603.08322, Theorem 6.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/9e370f9007efd167b4b3524d967d9963dfd6dd23/problems/30-latin-square-imbalance/imbalance.pdf" aria-label="Paper PDF for Latin Squares of Small Imbalance">Paper PDF</a>
+          <a aria-describedby="latin-square-imbalance-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/latin-square-imbalance-v1.0.0">GitHub release</a>
+          <a class="permalink" href="#latin-square-imbalance" aria-describedby="latin-square-imbalance-title">Permalink</a>
         </li>
       </ul>
     </section>
@@ -149,8 +155,11 @@
       <ul class="papers">
         <li class="paper" id="irving-leather-power-of-two">
           <h3 id="irving-leather-power-of-two-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/irving-leather-power-of-two/delay/paper.pdf">An upper bound for the number of stable matchings</a></h3>
-          <p>Under a complete-reach condition on intervals of the exchange history, which general strict preferences need not satisfy, the number M(n) of stable matchings in an instance with n men and n women satisfies M(n) &lt; (1307/500)<sup>n</sup> = 2.614<sup>n</sup> for every n ≥ 1. Lean 4 checks supporting lemmas only (the meeting-time lemma and finite tables).</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/irving-leather-power-of-two/delay/paper.pdf" aria-label="Paper PDF for the upper bound on the number of stable matchings">Paper PDF</a>
+          <p>The number M(n) of stable matchings in an instance with n men and n women satisfies M(n) &lt; (1307/500)<sup>n</sup> = 2.614<sup>n</sup> for every n ≥ 1.</p>
+          <p>A preprint by Nazeeh Abdul-Hadi argues that, for every complete strict preference profile on 2<sup>k</sup> couples, the sum over stable matchings of q raised to the men’s total partner rank is at most that of the Irving–Leather construction whenever 0 &lt; q ≤ 1/2 or q ≥ 2, with equality only for hierarchical profiles. The ordinary count at q = 1 is not decided. Lean checks the reduction lemmas and finite numerical estimates but not the main inductions.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/irving-leather-power-of-two/delay/paper.pdf" aria-label="Paper PDF for the upper bound on the number of stable matchings">Upper bound (PDF)</a>
+          <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/irving-leather-power-of-two/rank/paper.pdf">Rank sums (PDF)</a>
+          <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/stable-matchings-v1.0.0">GitHub release</a>
           <a class="permalink" href="#irving-leather-power-of-two" aria-describedby="irving-leather-power-of-two-title">Permalink</a>
         </li>
       </ul>
@@ -160,7 +169,7 @@
       <ul class="papers">
         <li class="paper" id="extremal-persistence">
           <h3 id="extremal-persistence-title"><a href="/research/extremal-persistence/">A 12-vertex counterexample to the extremal-persistence conjecture</a></h3>
-          <p>An edgewise filtration of the complete graph on twelve vertices through K<sub>5,7</sub> has total first-homology persistence 520 over every field, while every Section 7 extremal filtration of Beers and Botnan has total 519, which disproves Conjecture 34 of their SoCG paper (Conjecture 2 in arXiv:2502.02788). Lean 4 checks supporting lemmas only: the finite rank computations, while the link to homology is argued in the manuscript and was independently confirmed.</p>
+          <p>An edgewise filtration of the complete graph on twelve vertices through K<sub>5,7</sub> has total first-homology persistence 520 over every field, while every Section 7 extremal filtration of Beers and Botnan has total 519, which disproves Conjecture 34 of their SoCG paper (Conjecture 2 in arXiv:2502.02788). Lean 4 checks supporting lemmas only: the finite rank computations, while the link to homology is argued in the manuscript, not formalized.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/06-extremal-persistence/paper.pdf" aria-label="Paper PDF for A 12-vertex counterexample to the extremal-persistence conjecture">Paper PDF</a>
           <a class="permalink" href="#extremal-persistence" aria-describedby="extremal-persistence-title">Permalink</a>
         </li>
@@ -177,6 +186,7 @@
           <a aria-describedby="battery-locality-title" href="https://github.com/nazeeh111/open-physics/blob/e41f6fdf8f0a5e0d82cf5a5e224c0fd07c619802/problems/battery-locality/paper/arxiv/locality.tar.gz">LaTeX source package</a>
           <a aria-describedby="battery-locality-title" href="https://github.com/nazeeh111/open-physics/tree/e41f6fdf8f0a5e0d82cf5a5e224c0fd07c619802/problems/battery-locality/lean">Lean 4 proof</a>
           <a aria-describedby="battery-locality-title" href="https://github.com/nazeeh111/open-physics/tree/e41f6fdf8f0a5e0d82cf5a5e224c0fd07c619802/problems/battery-locality">Proof and checks</a>
+          <a aria-describedby="battery-locality-title" href="https://github.com/nazeeh111/open-physics/releases/tag/battery-locality-v1.0.0">GitHub release</a>
           <a class="permalink" href="#battery-locality" aria-describedby="battery-locality-title">Permalink</a>
         </li>
         <li class="paper" id="seven-qubit-qutrit">
@@ -188,7 +198,7 @@
         </li>
         <li class="paper" id="two-copy-cloning">
           <h3 id="two-copy-cloning-title"><a href="/research/two-copy-cloning/">Bounds for the two-copy quantum cloning game</a></h3>
-          <p>The unrestricted value of two parallel copies of the two-player quantum cloning game is at most 5749500014697400826842006797/10<sup>28</sup> &lt; 0.574950002, and hence below 23/40. Together with the known cubic strategy of value τ/16 ≈ 0.574815156, the exact value remains open. Lean checks the numerical implication under explicit hypotheses; the certificate expansion is checked by separate exact programs. With rational certificates, the score is strictly below 0.574815 when the largest-to-smallest ratio of the positive Schmidt coefficients is at most 17/12.</p>
+          <p>The unrestricted value of two parallel copies of the two-player quantum cloning game is at most 5749500014697400826842006797/10<sup>28</sup> &lt; 0.574950002, and hence below 23/40. Together with the known cubic strategy of value τ/16 ≈ 0.574815156, the exact value remains open. Lean checks the numerical implication under explicit hypotheses; the certificate expansion is recomputed with separate code (not a third-party check). With rational certificates, the score is strictly below 0.574815 when the largest-to-smallest ratio of the positive Schmidt coefficients is at most 17/12.</p>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/two-copy-cloning/paper/variational.pdf">Upper bound (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/two-copy-cloning/paper/schmidt.pdf">Schmidt spectra (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/two-copy-cloning/paper/accepted.pdf">Earlier Gram bound (PDF)</a>
@@ -198,6 +208,7 @@
           <h3 id="three-ququart-states-title"><a href="/research/three-ququart-states/">Three classical messages suffice to distinguish three orthogonal maximally entangled ququart states</a></h3>
           <p>Every triple of mutually orthogonal maximally entangled states on C⁴⊗C⁴ is perfectly distinguishable by one-copy LOCC with at most three classical messages. Whether two messages suffice is open. Lean checks supporting lemmas only; the full theorem is not formalized.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/12-locc-triples/paper/main.pdf" aria-label="Paper PDF for Three classical messages suffice to distinguish three orthogonal maximally entangled ququart states">Paper PDF</a>
+          <a aria-describedby="three-ququart-states-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/locc-triples-v1.0.0">GitHub release</a>
           <a class="permalink" href="#three-ququart-states" aria-describedby="three-ququart-states-title">Permalink</a>
         </li>
         <li class="paper" id="phaseglass-quantum">
@@ -219,12 +230,14 @@
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">Degree four (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/marked-contacts.pdf">Marked contacts (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/four-passages.pdf">Four contacts (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/hamiltonian-tetrahedralization-v1.0.0">GitHub release</a>
           <a class="permalink" href="#tetrahedralizations" aria-describedby="tetrahedralizations-title">Permalink</a>
         </li>
         <li class="paper" id="integer-lattice-tiles">
           <h3 id="integer-lattice-tiles-title"><a href="/research/integer-lattice-tiles/">A strict surface-area gap for convex integer lattice tiles</a></h3>
           <p>Convex bodies tiling ℝⁿ by integer translates have surface area asymptotically at least 1.4191… times that of the equal-volume ball, strictly above the √2 that Novaga and Song showed is achievable when the lattice may vary. This answers negatively the fixed-lattice question of Novaga and Song (Question 16 of arXiv:2611.34898v1, Question 15 in v2). Lean 4 checks supporting lemmas only.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/ef9c3941f2391b4411ecccaed8cb848c9a66689f/problems/19-integer-lattice-tiles/paper.pdf" aria-label="Paper PDF for A strict surface-area gap for convex integer lattice tiles">Paper PDF</a>
+          <a aria-describedby="integer-lattice-tiles-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/lattice-tiles-v1.0.0">GitHub release</a>
           <a class="permalink" href="#integer-lattice-tiles" aria-describedby="integer-lattice-tiles-title">Permalink</a>
         </li>
       </ul>
@@ -254,6 +267,7 @@
           <a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/81a59f8e7696eb99922a8192f31dbc5bd712c091/problems/22-multi-unit-prophet-inequality/two-choice-kernel/two.pdf">Two selections (PDF)</a>
           <a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/81a59f8e7696eb99922a8192f31dbc5bd712c091/problems/22-multi-unit-prophet-inequality/two-choice/transfer.pdf">Adjacent decrease (PDF)</a>
           <a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/81a59f8e7696eb99922a8192f31dbc5bd712c091/problems/22-multi-unit-prophet-inequality/two-choice-tail/transfer.pdf">Companion decrease (PDF)</a>
+          <a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/prophet-two-choice-v0.2.0">GitHub release</a>
           <a class="permalink" href="#prophet-inequality" aria-describedby="prophet-inequality-title">Permalink</a>
         </li>
       </ul>
@@ -262,7 +276,7 @@
       <h2 id="topic-learning">Computational learning theory</h2>
       <ul class="papers">
         <li class="paper" id="decision-tree-learning">
-          <h3 id="decision-tree-learning-title"><a href="/research/decision-tree-learning/#parity-extensions">Small decision trees and parity extensions on the uniform cube</a></h3>
+          <h3 id="decision-tree-learning-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/23-decision-tree-learning/paper.pdf">Small Decision Trees and Parity Extensions on the Uniform Cube</a></h3>
           <p>The best correlation between small decision trees and sign functions that extend a fixed parity character on a subspace is exactly t/2<sup>k</sup>, where t is fixed by a binary-digit count. This limits certain approaches to properly learning decision trees in polynomial time; it does not resolve that problem. Lean 4 checks supporting lemmas only.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/23-decision-tree-learning/paper.pdf" aria-label="Paper PDF for small decision trees and parity extensions">Paper PDF</a>
           <a class="permalink" href="#decision-tree-learning" aria-describedby="decision-tree-learning-title">Permalink</a>
@@ -272,9 +286,15 @@
     <section class="topic" aria-labelledby="topic-lattice-gauge">
       <h2 id="topic-lattice-gauge">Yang–Mills theory</h2>
       <ul class="papers">
+        <li class="paper" id="ward-gap">
+          <h3 id="ward-gap-title"><a href="https://github.com/nazeeh111/open-physics/blob/bc8674e06329415e7b04e124ef47a57aa0d20e52/problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf">From the Energy Density to the Full Vacuum Gap (Yang–Mills ward-gap)</a></h3>
+          <p>Under explicit Euclidean slab, spectrum and translation Ward hypotheses, including a unique vacuum, this unrefereed preprint proves the conditional comparison 0 ≤ m ≤ M ≤ 2m &lt; ∞ between the full vacuum gap m and the energy-density spectral edge M; a free massive scalar shows the factor 2 is sharp. L. Peng's note of Dec 12, 2026 gives a closely related comparison by a different, real-time route. No interacting 4D theory, including Yang–Mills, is shown to meet the hypotheses. Concurrent work: Liuning Peng's public research note of 12 December 2026 (<a href="https://gist.github.com/Magicalliuning/f82c6c8e697f44584fb7d79e40320b01">https://gist.github.com/Magicalliuning/f82c6c8e697f44584fb7d79e40320b01</a>) proves the closely related comparison Δ ≤ M₁₂ = M₀₁ ≤ 2Δ, with M₀₀ = M₀₁ = M₁₂ for a conserved stress tensor and the same free-scalar sharpness, in a real-time Wightman setting with local momentum charges; this preprint, posted publicly on 11 December 2026 (commit 6dcffbb), works from Euclidean slab and translation Ward hypotheses; neither of these two notes cites the other.</p>
+          <a href="https://github.com/nazeeh111/open-physics/blob/bc8674e06329415e7b04e124ef47a57aa0d20e52/problems/yang-mills-existence-mass-gap/paper/ward-gap.pdf" aria-label="Paper PDF for From the Energy Density to the Full Vacuum Gap (Yang–Mills ward-gap)">Paper PDF</a>
+          <a class="permalink" href="#ward-gap" aria-describedby="ward-gap-title">Permalink</a>
+        </li>
         <li class="paper" id="spin-two">
           <h3 id="spin-two-title"><a href="/research/yang-mills-lattice/#spin-two">The spin-two threshold of a stress tensor and the vacuum mass gap</a></h3>
-          <p>Under local translation and reconstruction hypotheses, the spin-two edge lies between the full vacuum threshold and twice that threshold.</p>
+          <p>Under local translation and reconstruction hypotheses, the spin-two edge lies between the full vacuum threshold and twice that threshold. A closely related bound appears in Liuning Peng's public note of 12 December 2026 (<a href="https://gist.github.com/Magicalliuning/ca0892771c57d149035c48c5167474ea">https://gist.github.com/Magicalliuning/ca0892771c57d149035c48c5167474ea</a>). Not independently reviewed.</p>
           <a aria-describedby="spin-two-title" href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/spin-two.pdf">Paper PDF</a>
           <a aria-describedby="spin-two-title" href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/spin-two.tex">LaTeX</a>
           <a class="permalink" href="#spin-two" aria-describedby="spin-two-title">Permalink</a>

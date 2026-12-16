@@ -1,7 +1,7 @@
 "use strict";
 
 // Verify every selectable omission in both dimensions. The optional
-// independent Python comparison reads the publication's candidate.py.
+// separate Python comparison, not a third-party check, reads the publication's candidate.py.
 const assert = require("node:assert/strict");
 const {execFileSync} = require("node:child_process");
 const {tests,evaluate,encoder,compression} = require("../research/seven-qubit-qutrit/test.js");
