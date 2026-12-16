@@ -29,7 +29,7 @@ node tools/check-avoidance.cjs ../open-mathematics/problems/05-state-avoidance
 
 [Check the short-side grid count](https://nazeeh111.github.io/research/pallet-loading/#grid) computes the exact full-count criterion on four positive lengths. It uses integer arithmetic and distinguishes a strict upper bound from an attained maximum. The browser form accepts up to 160 decimal digits per length.
 
-The first check covers geometry, invalid indices and bounded displays. The optional second check compares the original five inputs and sampled positions to the [paper’s Python implementation](https://github.com/nazeeh111/open-mathematics/blob/643fabb8dca7606a00e84796e14115c239659d80/problems/14-pallet-loading/cyclic.py) in a neighboring checkout.
+The first check covers geometry, invalid indices and bounded displays. The optional second check compares the original five inputs and sampled positions to the [paper’s Python implementation](https://github.com/nazeeh111/open-mathematics/blob/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/cyclic.py) in a neighboring checkout.
 
 ```sh
 node tools/check-pallet.cjs
