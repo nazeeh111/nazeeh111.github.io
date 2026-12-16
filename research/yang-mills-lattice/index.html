@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Eight papers on tests of the Yang–Mills vacuum gap, momentum bands, the stress trace, and Wilson lattice observables.">
+  <meta name="description" content="Spectral tests, thermal estimates and finite-volume Wilson results for the Yang–Mills existence and mass gap problem.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Yang–Mills observables and the mass-gap problem">
   <meta property="og:description" content="Tests of the full vacuum threshold using nonzero momentum, the continuum stress trace, and Wilson lattice observables.">
@@ -19,18 +19,75 @@
       <header class="page-heading">
         <p class="subject">Yang–Mills theory</p>
         <h1>Yang–Mills observables and the mass-gap problem</h1>
-        <p class="result">These eight papers study how lattice observables, the continuum stress tensor, and nonzero-momentum probes constrain the physical spectrum. The construction of a nontrivial four-dimensional continuum theory with a finite positive mass gap remains open.</p>
+        <p class="result">The physical Yang–Mills mass gap remains open. These selected papers compare the full vacuum spectrum with stress correlations and give estimates for Wilson lattice systems. The research index links the complete collection and identifies the hypotheses of each result.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/main/research-index.md">All papers and proof packages</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/main/README.md">Open estimates and order of limits</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/main/audit/sources.md">Construction and source review</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/main/audit/README.md">Reproducibility</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/main/lean/README.md">Lean coverage</a></li>
+        </ul>
       </header>
+      <section aria-labelledby="spin-two">
+        <h2 id="spin-two">The spin-two threshold of a stress tensor and the vacuum mass gap</h2>
+        <p>Under local translation and reconstruction hypotheses, the spin-two edge lies between the full vacuum threshold and twice that threshold.</p>
+        <p>The proof uses the stress tensor as a generator of translations on a dense family of states. A positive lower bound on the spin-two edge for the chosen Yang–Mills phase would therefore give a gap on the full vacuum complement. That bound is open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/spin-two.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/spin-two.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/arxiv/spin-two.tar.gz">Source archive</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="temporal-gradients">
+        <h2 id="temporal-gradients">Temporal gradients and one-step prediction on Wilson lattices</h2>
+        <p>A bound on prediction across one time step reduces a sufficient gap test to a spatial estimate on a band of physical momenta.</p>
+        <p>The estimate uses the actual marginal on two opposed bonds of the periodic system. It would suffice to prove a strict energy margin above the light cone after cutoff removal and the volume limit, with the stated correspondence to the selected phase. The finite-coupling correction alone gives no such margin.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/temporal-gradients.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/temporal-gradients.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/arxiv/temporal-gradients.tar.gz">Source archive</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="spatial-tilt">
+        <h2 id="spatial-tilt">Local operations in a selected vacuum and the Wilson thermal trace</h2>
+        <p>The thermal pressure of a periodic system bounds the information from a measurement in a chosen vacuum, even when that phase has zero probability.</p>
+        <p>Given the stated stress and approximation hypotheses, a gapless vacuum forces a positive lower bound on the rescaled thermal pressure at a large set of low temperatures. The required upper bound on the calibrated Wilson sequence remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/spatial-tilt.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/spatial-tilt.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/arxiv/spatial-tilt.tar.gz">Source archive</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="cyclic-interface">
+        <h2 id="cyclic-interface">Cyclic entropy bounds for tunneling in lattice gauge theory</h2>
+        <p>For SU(q) with a short spatial circle, exactly q low levels occur in the stated weak-coupling regime, including the vacuum.</p>
+        <p>The paper combines a comparison of periodic path measures with an interface estimate to determine the leading logarithm of the splittings. The other q minus one low levels carry nontrivial electric center characters. The small circle shrinks in physical units along logarithmic tuning. This result does not settle the mass gap on four-dimensional space.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/cyclic-interface.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/cyclic-interface.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/arxiv/cyclic-interface.tar.gz">Source archive</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="sharp-interface">
+        <h2 id="sharp-interface">Sharp tunneling exponents for the Wilson transfer</h2>
+        <p>An explicit integral of the Wilson holonomy potential gives the leading cost of transitions between neighboring center values.</p>
+        <p>The proof controls transitions over arbitrary durations in a lattice cylinder. A separate lower bound on the transfer kernel gives the matching exponent, with a wider range obtained in the cyclic entropy paper. These energies are measured per lattice step.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/sharp-interface.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/sharp-interface.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/arxiv/sharp-interface.tar.gz">Source archive</a></li>
+        </ul>
+      </section>
       <section aria-labelledby="slab-transfer">
         <h2 id="slab-transfer">Temporal blocking and the physical transfer gap in anisotropic Wilson theory</h2>
         <p>The paper proves a positive physical gap and the existence of a finite-energy excitation for interacting Wilson theory with continuous time and three spatial lattice directions, in a range of anisotropic couplings. The bounds hold uniformly as the spatial volume grows.</p>
         <p>The proof treats any fixed compact connected simple gauge group. For SU(2) it gives explicit upper and lower thresholds in the paper’s time units. The spatial lattice spacing remains fixed, and the four-dimensional continuum mass gap remains open.</p>
         <p>At weak coupling a direct exchange of two SU(2) links becomes rare. Exchanging the fluctuations around their local staple directions has acceptance tending to one. The paper proves both statements for an individual link. Repeating only these exchanges can preserve a winding-loop signal for many sweeps. The physical continuum gap remains open.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/slab_test/raw_swap.py">Weak-coupling link-exchange calculation</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/slab-transfer.pdf">Anisotropic transfer paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/slab-transfer.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/slab_test">Reproduce the spectral enclosures</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/slab_test/raw_swap.py">Weak-coupling link-exchange calculation</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/slab-transfer.pdf">Anisotropic transfer paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/slab-transfer.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/tree/216e67c29ec7c66a5f5297116ea59f87c213a2ad/slab_test">Reproduce the spectral enclosures</a></li>
         </ul>
       </section>
       <section aria-labelledby="phase-threshold">
@@ -38,9 +95,9 @@
         <p>The paper uses local insertions separated in time to select the phase that realizes the Yang–Mills observables from the periodic lattice mixture, even if it has zero probability in the mixture.</p>
         <p>A reflected time difference cancels the vacuum and retains every positive energy seen by the original word. On a suitably chosen sequence of lattices, the decay rate of a weighted sum gives the selected phase’s threshold. The argument supplies no positive lower bound on that rate. The finite SU(2) experiments measure physical time-slice correlations on two small lattices.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/phase-threshold.pdf">Selected-phase paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/phase-threshold.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/sweep_test/physical">Physical-time measurements and raw data</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/phase-threshold.pdf">Selected-phase paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/phase-threshold.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/tree/216e67c29ec7c66a5f5297116ea59f87c213a2ad/sweep_test/physical">Physical-time measurements and raw data</a></li>
         </ul>
       </section>
       <section aria-labelledby="cubic-gap">
@@ -49,10 +106,10 @@
         <p>For each local product of fields, 24 translated and rotation-averaged versions together detect the spectral support of its vacuum vector. Testing the full threshold requires a generating family of these products. A single trace correlator probes only the states it creates. In the assessed phase decomposition, continuity and full support pass an exact spectral exclusion from the mixture to the selected phase when the probes match and generate that phase’s band. The required four-dimensional Wilson sweep estimate above the light-cone threshold remains unproved.</p>
         <p>Ordering Wilson updates by time slice gives a sharper decay criterion. A comparison model retains a free massive scalar even when slow auxiliary modes defeat a bound on the whole sampler. The open Wilson estimate concerns the overlap of these modes with the physical observables. A separate two-boundary estimate measures how accurately neighboring slices predict the middle one. On finite four-dimensional SU(2) lattices, spatially smeared probes retained more correlation after an update than bare plaquettes. A bound for the complete physical family in the continuum remains open.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/sweep_test">Wilson experiments, raw chains and exact checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/cubic-gap.pdf">Cubic-average paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/cubic-gap.tex">Cubic-average LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/cubic_check.py">Reproduce the cubic-orbit checks</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/tree/216e67c29ec7c66a5f5297116ea59f87c213a2ad/sweep_test">Wilson experiments, raw chains and exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/cubic-gap.pdf">Cubic-average paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/cubic-gap.tex">Cubic-average LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/cubic_check.py">Reproduce the cubic-orbit checks</a></li>
         </ul>
       </section>
       <section aria-labelledby="trace-spectrum">
@@ -60,8 +117,8 @@
         <p>Assuming the continuum stress tensor and short-distance trace correlator in the cited Yang–Mills assessment, this paper constrains the invariant masses created from the vacuum by the stress trace. It uses the established Källén–Lehmann representation for a conserved stress tensor. The trace carries no massless spectral weight on the light cone away from its tip. After subtracting any constant from zero four-momentum, its connected Euclidean correlator decays faster than 1/<i>r</i><sup>6</sup> at large separation <i>r</i>.</p>
         <p>At large squared invariant mass <i>s</i>, the paper derives the cumulative spectral weight from the assessment’s short-distance input. Using the free scalar kernel whose massless value is 1/(4π²<i>r</i>²), the measure obeys ρ([0, <i>s</i>]) ∼ dim(𝔤) <i>s</i><sup>3</sup> / (48π² log² <i>s</i>), where dim(𝔤) is the dimension of the gauge Lie algebra. Positive spectral weight may still extend to arbitrarily small masses. Establishing a positive lower threshold for the full Hamiltonian remains open.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/trace-spectrum.pdf">Stress-trace paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/trace-spectrum.tex">Stress-trace LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/trace-spectrum.pdf">Stress-trace paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/trace-spectrum.tex">Stress-trace LaTeX source</a></li>
           <li><a href="https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6">Continuum assessment used as input</a></li>
         </ul>
       </section>
@@ -70,9 +127,9 @@
         <p>For isotropic SU(2) on periodic four-dimensional lattices, let <i>S</i> be the total Wilson action, β the inverse coupling, and <i>V</i> the number of sites. The limiting lower bound for β² Var(<i>S</i>)/<i>V</i> is 9/2 as lattice size and β tend to infinity. A stronger statement holds when β is sampled uniformly on a logarithmic scale from [<i>B</i>, <i>B</i><sup><i>p</i></sup>], with fixed <i>p</i> &gt; 1 and <i>V</i> ≥ <i>p</i> log <i>B</i>. The probability of a deviation from 9/2 larger than any fixed tolerance tends to zero as <i>B</i> grows.</p>
         <p>On dyadic refinements of the unit four-torus attaining 9/2, the paper’s normalized, centered action on width-two cells converges to Gaussian white noise of intensity 9/2. After subtracting the independent local noise of intensity 3/16 isolated in the preceding study, the remaining conditional mean is also white noise, of intensity 69/16. Positive-time and reflected negative-time fluctuations are independent. Consequently this scalar field’s Osterwalder–Schrader reflection space is one-dimensional and contains only the vacuum. A physical Yang–Mills mass gap on ℝ⁴ remains open.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/ward-action.pdf">Wilson action paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/ward-action.tex">Wilson action LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/ward_trace_check.py">Reproduce the flat-Hessian trace checks</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/ward-action.pdf">Wilson action paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/ward-action.tex">Wilson action LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/ward_trace_check.py">Reproduce the flat-Hessian trace checks</a></li>
           <li><a href="#sweep-spectrum">Earlier action-density decomposition</a></li>
         </ul>
       </section>
@@ -80,8 +137,8 @@
         <h2 id="mixed-loops">Separation of mixed-loop laws in anisotropic Wilson lattice gauge theory</h2>
         <p>Split the four lattice directions into two pairs. Couplings within each pair can be arbitrarily large. If couplings across pairs are bounded, the holonomy of a simple loop turning between the pairs has a density bounded above and below relative to Haar probability. An isotropic elementary plaquette concentrates near the group identity at weak coupling. The total variation distance between the two laws tends to one, uniformly in the periodic lattice sizes and the mixed loop’s size.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/mixed-loop-laws.pdf">Mixed-loop paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/mixed-loop-laws.tex">Mixed-loop LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/mixed-loop-laws.pdf">Mixed-loop paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/mixed-loop-laws.tex">Mixed-loop LaTeX source</a></li>
         </ul>
       </section>
       <section aria-labelledby="thin-graphs">
@@ -89,8 +146,8 @@
         <p>On edge-disjoint paths, select at least <i>k</i> links per path, with at most one selected link on any plaquette. Fix every other link. For a fixed compact connected Lie group, the path transports are conditionally independent. If the plaquette couplings touching the selected links are bounded by <i>b</i>, each conditional density approaches one relative to Haar probability exponentially in <i>k</i>/(1 + <i>b</i>).</p>
         <p>The bound is uniform in the fixed links and the lattice volume. It also controls the joint density on growing graphs when the number of paths times the single-path density error tends to zero. The theorem applies to coarse straight-edge grids and families of parallel paths. On fixed dyadic graphs strictly on one side of a time reflection, the limiting inner product of bare cylinder observables has rank one. Only the vacuum survives in that observable algebra.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/thin-graph-laws.pdf">Thin-graph paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/thin-graph-laws.tex">Thin-graph LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/thin-graph-laws.pdf">Thin-graph paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/thin-graph-laws.tex">Thin-graph LaTeX source</a></li>
         </ul>
       </section>
       <section aria-labelledby="sweep-spectrum">
@@ -101,9 +158,9 @@
         <p>A sweep resamples every link once, in groups that can be updated independently. For the symmetrized sweep, a gauge-invariant sampling gap γ gives exponential decay of local correlations at a rate proportional to √γ in lattice units. If γ is bounded below by a fixed multiple of the squared spacing, the bound survives in physical units under the stated reconstruction and convergence assumptions. Establishing this estimate for four-dimensional Wilson theory remains open.</p>
         <p>A Gaussian field realizes this quadratic scaling exactly. In two-dimensional SO(3) heat-kernel theory, global flux changes exponentially slowly under single-link sampling on a fixed-area torus, even though the physical transfer Hamiltonian on a circle has a positive gap.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/sweep-spectrum.pdf">Spectral-filtering paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/paper/sweep-spectrum.tex">Spectral-filtering LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/so3-flux.md">SO(3) flux calculation</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/sweep-spectrum.pdf">Spectral-filtering paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/paper/sweep-spectrum.tex">Spectral-filtering LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/so3-flux.md">SO(3) flux calculation</a></li>
         </ul>
       </section>
       <section aria-labelledby="physical-scale">
@@ -111,19 +168,19 @@
         <p>The second paper partitions space into cells and conditions on the histories of their walls. At a fixed physical time lag, a transfer bound follows if the cells are conditionally independent, correlations across each cell contract uniformly, and the walls leave a uniform fraction of every physical observable’s variance unexplained. A massive Gaussian field gives two-sided bounds for that fraction. It vanishes as the Gaussian mass tends to zero at fixed cell size even while the conditioned cells continue to contract. Establishing uniform bounds for four-dimensional Yang–Mills remains open.</p>
         <p>On an isotropic SU(2) tube with one spatial square, the ratio of the first excited transfer eigenvalue to the vacuum eigenvalue tends to (3 − √8)² at weak coupling. Its excitation energy therefore diverges as the time step shrinks.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/su2-plaquette.md">SU(2) plaquette variance estimate</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/bin-action.md">SU(2) slab variance estimate</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/wall-variance.md">Wall variance and Gaussian calculation</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/tube.md">SU(2) tube and strip derivations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/tube_check.py">Reproduce the tube calculation</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/su2-plaquette.md">SU(2) plaquette variance estimate</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/bin-action.md">SU(2) slab variance estimate</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/wall-variance.md">Wall variance and Gaussian calculation</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/tube.md">SU(2) tube and strip derivations</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/tube_check.py">Reproduce the tube calculation</a></li>
         </ul>
       </section>
       <section aria-labelledby="verification">
         <h2 id="verification">Verification</h2>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap">Research record and open estimates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/check_cells.py">Finite lattice checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/2c278f5ca161b0364e753707de70a0ba34a56465/problems/yang-mills-existence-mass-gap/lean">Lean proofs and verification scope</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/tree/216e67c29ec7c66a5f5297116ea59f87c213a2ad">Research record and open estimates</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/blob/216e67c29ec7c66a5f5297116ea59f87c213a2ad/check_cells.py">Finite lattice checks</a></li>
+          <li><a href="https://github.com/nazeeh111/yang-mills-existence-mass-gap/tree/216e67c29ec7c66a5f5297116ea59f87c213a2ad/lean">Lean proofs and verification scope</a></li>
         </ul>
       </section>
     </article>
