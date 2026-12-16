@@ -60,3 +60,22 @@ figcaption { margin-top: .5rem; line-height: 1.4; }
 @media (min-width: 50rem) {
   .sizes { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
+#strip-example {
+  display: block;
+  width: 100%;
+  max-width: 25rem;
+  margin: auto;
+  background: var(--paper);
+  outline: 1px solid var(--edge);
+  print-color-adjust: exact;
+}
+#strip-example rect { stroke: var(--paper); stroke-width: .12; }
+#strip-example .wide { fill: #246492; }
+#strip-example .tall { fill: #87bdd0; }
+#strip-example + figcaption { margin-bottom: .35rem; }
+@media (min-width: 47rem) {
+  [aria-labelledby="strip"] .layout > div > p:first-child { margin-top: 0; }
+}
+@media (prefers-color-scheme: dark) {
+  #strip-example .wide { fill: #3d7cab; }
+}

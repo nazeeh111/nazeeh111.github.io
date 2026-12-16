@@ -29,12 +29,15 @@ node tools/check-avoidance.cjs ../open-mathematics/problems/05-state-avoidance
 
 [Check the short-side grid count](https://nazeeh111.github.io/research/pallet-loading/#grid) computes the exact full-count criterion on four positive lengths. It uses integer arithmetic and distinguishes a strict upper bound from an attained maximum. The browser form accepts up to 160 decimal digits per length.
 
-The first check covers geometry, invalid indices and bounded displays. The optional second check compares the original five inputs and sampled positions to the [paper’s Python implementation](https://github.com/nazeeh111/open-mathematics/blob/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/cyclic.py) in a neighboring checkout.
+[Why 24 fit and 25 do not](https://nazeeh111.github.io/research/pallet-loading/#strip) uses a 32 × 26 pallet and 3 × 11 rectangles. The check reads the diagram, tests the geometry, replays the obstruction and compares all 24 positions with the strip solver.
+
+The first check covers geometry, invalid indices and bounded displays. The optional second check compares the original five inputs and sampled positions to the [paper’s Python implementation](https://github.com/nazeeh111/open-mathematics/blob/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/cyclic.py) in a neighboring checkout.
 
 ```sh
 node tools/check-pallet.cjs
 node tools/check-pallet.cjs ../open-mathematics/problems/14-pallet-loading
 node tools/check-grid-bound.cjs ../open-mathematics/problems/14-pallet-loading
+python3 tools/check_strip.py ../open-mathematics/problems/14-pallet-loading
 ```
 
 ## Publish a paper entry
