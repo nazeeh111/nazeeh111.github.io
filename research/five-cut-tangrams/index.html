@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Avoiding all tangrams with at most five cuts takes exactly five letters for an infinite word, and four letters get you only to length 31.">
+  <meta name="description" content="Every four-letter word of length 32 contains a tangram of cut number at most five, and there is an infinite five-letter word avoiding all such tangrams; consequently t(5) = 5.">
   <title>Five-cut tangram avoidance</title>
   <link rel="stylesheet" href="/research/style.css">
 </head>
@@ -14,14 +14,12 @@
       <header class="page-heading">
         <p class="subject">Words and automata</p>
         <h1>Five-cut tangram avoidance</h1>
-        <p class="result">Avoiding all tangrams with at most five cuts takes exactly five letters for an infinite word, and four letters get you only to length 31.</p>
+        <p class="result">Every four-letter word of length 32 contains a tangram of cut number at most five, and there is an infinite five-letter word avoiding all such tangrams; consequently t(5) = 5. Ochem and Pierron (arXiv:2502.20774) had shown 4 ≤ t(5) ≤ 6. The result is computer-checked by independent Python and C++ re-enumerations.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/03-five-cut-tangrams/paper.pdf">Paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/03-five-cut-tangrams/paper.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/b4b7fa4a2bb6e12f2361a2e462746e3c1005b7ce/problems/03-five-cut-tangrams/">Proof and verification</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/03-five-cut-tangrams/paper.pdf">Paper PDF</a></li>
         </ul>
       </header>
-      <p>A tangram is a word that can be cut into pieces and rearranged into two identical halves. Here the bound is on the number of cuts, and length 32 over four letters forces a tangram with at most five cuts.</p>
+      <p>Partial. A Lean 4 formalization is included, but it has not been confirmed by a complete rebuild, so the result is not claimed as Lean-verified; it rests on the independent Python and C++ re-enumerations.</p>
     </article>
   </main>
 </body>

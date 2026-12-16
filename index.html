@@ -50,32 +50,28 @@
       <ul class="papers">
         <li class="paper" id="state-avoidance">
           <h3 id="state-avoidance-title"><a href="/research/state-avoidance/">Superlinear state avoidance in binary synchronizing automata</a></h3>
-          <p>On a 20,481-state automaton, Lean proves a lower bound of 43,531, disproving the 2n − 2 conjecture.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/05-state-avoidance/paper.pdf" aria-label="Original PDF for Superlinear state avoidance in binary synchronizing automata">Original PDF</a>
+          <p>A 20,481-state binary synchronizing automaton refutes Conjecture 5 of Kisielewicz, Kowalski and Szykuła (arXiv:1607.04025), which says every state of a synchronizing automaton on n states has an avoiding word of length at most 2n−2. The refutation is Lean-verified, and so is the lower bound of 43,531 letters for the shortest avoiding word of the target state, against 2n−2 = 40,960.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/05-state-avoidance/paper.pdf" aria-label="Paper PDF for Superlinear state avoidance in binary synchronizing automata">Paper PDF</a>
           <a href="/research/state-avoidance/#experiment">Try a word</a>
           <a class="permalink" href="#state-avoidance" aria-describedby="state-avoidance-title">Permalink</a>
         </li>
         <li class="paper" id="five-cut-tangrams">
           <h3 id="five-cut-tangrams-title"><a href="/research/five-cut-tangrams/">Five-cut tangram avoidance</a></h3>
-          <p>Avoiding all tangrams with at most five cuts takes exactly five letters for an infinite word, and four letters get you only to length 31.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/03-five-cut-tangrams/paper.pdf" aria-label="Paper PDF for Five-cut tangram avoidance">Paper PDF</a>
+          <p>Every four-letter word of length 32 contains a tangram of cut number at most five, and there is an infinite five-letter word avoiding all such tangrams; consequently t(5) = 5. Partial. A Lean 4 formalization is included, but it has not been confirmed by a complete rebuild, so the result is not claimed as Lean-verified; it rests on the independent Python and C++ re-enumerations.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/03-five-cut-tangrams/paper.pdf" aria-label="Paper PDF for Five-cut tangram avoidance">Paper PDF</a>
           <a class="permalink" href="#five-cut-tangrams" aria-describedby="five-cut-tangrams-title">Permalink</a>
         </li>
         <li class="paper" id="binary-formula-avoidability">
           <h3 id="binary-formula-avoidability-title"><a href="/research/binary-formula-avoidability/">Binary avoidability of ABCDADC.CDADCBA</a></h3>
-          <p>The formula ABCDADC.CDADCBA has avoidability index 2: an infinite binary word avoids it.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/02-formula-avoidability/paper.pdf" aria-label="Paper PDF for Binary avoidability of ABCDADC.CDADCBA">Paper PDF</a>
+          <p>An explicit infinite binary morphic word avoids the formula ABCDADC.CDADCBA, which shows that the formula’s avoidability index is 2. The proof was replayed by two implementations, both written by the author. Lean 4 checks supporting lemmas only, not the full theorem.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/02-formula-avoidability/paper.pdf" aria-label="Paper PDF for Binary avoidability of ABCDADC.CDADCBA">Paper PDF</a>
           <a class="permalink" href="#binary-formula-avoidability" aria-describedby="binary-formula-avoidability-title">Permalink</a>
         </li>
         <li class="paper" id="map-folding">
-          <h3 id="map-folding-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/8f53919406220fa2dc15a8b7e7d5ab4cc0705634/problems/09-map-folding/">Flat foldability of three-row maps is NP-complete</a></h3>
-          <p>Map folding asks whether a grid of squares admits a flat stack without crossings that respects every mountain and valley label. For 3 × n grids this is NP-complete. Even with both seams fixed at each input length, six labels per bit suffice to encode any language in NP.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/8f53919406220fa2dc15a8b7e7d5ab4cc0705634/problems/09-map-folding/grid-hardness.pdf" aria-label="Paper PDF for three-row map folding">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/8f53919406220fa2dc15a8b7e7d5ab4cc0705634/problems/09-map-folding/grid-hardness.tex" aria-label="LaTeX source for three-row map folding">LaTeX source</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/8f53919406220fa2dc15a8b7e7d5ab4cc0705634/problems/09-map-folding/grid-hardness-arxiv.tar.gz" aria-label="Source package for three-row map folding">Source package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/8f53919406220fa2dc15a8b7e7d5ab4cc0705634/problems/09-map-folding/lean/MachineCompleteness.lean" aria-label="Lean proof for three-row map folding">Lean proof</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/8f53919406220fa2dc15a8b7e7d5ab4cc0705634/problems/09-map-folding/verification.md" aria-label="Verification for three-row map folding">Verification</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/09-map-folding/changing-page.pdf" aria-label="Earlier counting paper for three-row map folding">Earlier counting paper</a>
+          <h3 id="map-folding-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/09-map-folding/grid-hardness.pdf">Flat foldability of three-row maps is NP-complete</a></h3>
+          <p>Deciding static flat foldability of a fully mountain–valley-labelled 3×n square-grid map is NP-complete, in the static layer-order model of Morgan’s thesis on map folding. The statement is Lean-verified in Lean’s one-tape machine model of NP.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/09-map-folding/grid-hardness.pdf" aria-label="Paper PDF for three-row map folding">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b9b71bb55e35ccc5892c3ce6ddcf085acd02de58/problems/09-map-folding/changing-page.pdf" aria-label="Counting paper for three-row map folding">Counting paper</a>
           <a class="permalink" href="#map-folding" aria-describedby="map-folding-title">Permalink</a>
         </li>
       </ul>
@@ -84,14 +80,9 @@
       <h2 id="topic-linear-algebra">Numerical linear algebra</h2>
       <ul class="papers">
         <li class="paper" id="real-gtz">
-          <h3 id="real-gtz-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/6404034ccf8f49d2ee892cbefea54b44e0fca7bd/problems/31-real-gtz/">Selecting three rows from six in a real isometry</a></h3>
-          <p>Every real 6 × 3 matrix with orthonormal columns has a three-row submatrix with smallest singular value at least 1/√6. The Lean 4 proof of this sharp GTZ bound classifies all four equality cases and checks the finite cover in the kernel. Every nonsingular triple is sharp in an equality case. Six distinct nonzero row directions give strict inequality.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/6404034ccf8f49d2ee892cbefea54b44e0fca7bd/problems/31-real-gtz/paper.pdf" aria-label="Paper PDF for Selecting three rows from six">Paper PDF</a>
-          <a aria-describedby="real-gtz-title" href="https://github.com/nazeeh111/open-mathematics/blob/6404034ccf8f49d2ee892cbefea54b44e0fca7bd/problems/31-real-gtz/arxiv.tar.gz">LaTeX and exact checks</a>
-          <a aria-describedby="real-gtz-title" href="https://github.com/nazeeh111/open-mathematics/blob/6404034ccf8f49d2ee892cbefea54b44e0fca7bd/problems/31-real-gtz/verification.md">Verification guide</a>
-          <a aria-describedby="real-gtz-title" href="https://github.com/nazeeh111/open-mathematics/tree/6404034ccf8f49d2ee892cbefea54b44e0fca7bd/problems/31-real-gtz/certificate/">Finite certificate</a>
-          <a aria-describedby="real-gtz-title" href="https://github.com/nazeeh111/open-mathematics/blob/6404034ccf8f49d2ee892cbefea54b44e0fca7bd/problems/31-real-gtz/lean/GTZ/Theorem.lean">Lean theorem</a>
-          <a aria-describedby="real-gtz-title" href="https://github.com/nazeeh111/open-mathematics/blob/6404034ccf8f49d2ee892cbefea54b44e0fca7bd/problems/31-real-gtz/lean/Audit.lean">Axiom audit</a>
+          <h3 id="real-gtz-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/paper.pdf">Selecting three rows from six in a real isometry</a></h3>
+          <p>Every real 6×3 matrix with orthonormal columns has a 3×3 row submatrix with smallest singular value at least 1/√6, by a computer-assisted proof. The preprint classifies the four equality classes of this case. The mathematical reduction is Lean-checked conditional on one finite computation, 0 &lt; GTZ.Grid.check 121, which is evaluated by compiled code and reproduced by the repository’s C++ verifier. This does not settle rank 3 in general or the Goreinov–Tyrtyshnikov–Zamarashkin conjecture. The weighted (6,3) case remains open.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/paper.pdf" aria-label="Paper PDF for Selecting three rows from six">Paper PDF</a>
           <a class="permalink" href="#real-gtz" aria-describedby="real-gtz-title">Permalink</a>
         </li>
       </ul>
@@ -116,20 +107,20 @@
         </li>
         <li class="paper" id="universal-four-involution-group">
           <h3 id="universal-four-involution-group-title"><a href="/research/universal-four-involution-group/">The order of the universal four-involution group</a></h3>
-          <p>The universal group in Lytkina’s Problem 20.50 has order 2<sup>268</sup> and nilpotency class ten.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/08-universal-involution-group/paper.pdf" aria-label="Paper PDF for the universal four-involution group">Paper PDF</a>
+          <p>A computer-assisted proof shows that the universal group generated by four involutions in which (xy)<sup>4</sup> = 1 for every pair of involutions has order 2<sup>268</sup> and nilpotency class ten (Kourovka Notebook Problem 20.50). Lean 4 verifies components, not the full order theorem.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/9e370f9007efd167b4b3524d967d9963dfd6dd23/problems/08-universal-involution-group/paper.pdf" aria-label="Paper PDF for the universal four-involution group">Paper PDF</a>
           <a class="permalink" href="#universal-four-involution-group" aria-describedby="universal-four-involution-group-title">Permalink</a>
         </li>
         <li class="paper" id="two-generator-exponent">
           <h3 id="two-generator-exponent-title"><a href="/research/two-generator-exponent/">A finite group of exponent 240 with no two-generated subgroup of exponent 240</a></h3>
-          <p>The construction proves that three generators can be necessary to preserve the exponent.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/15-two-generator-exponent/paper.pdf" aria-label="Paper PDF for the exponent-240 counterexample">Paper PDF</a>
+          <p>A finite group of exponent 240 with no two-generated subgroup of exponent 240 gives a negative answer to Problem 20.49 of the Kourovka Notebook, posed by A. Lucchini. There is no end-to-end Lean theorem: Lean 4 checks supporting lemmas only, and its deduction theorem is conditional on the power laws.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/15-two-generator-exponent/paper.pdf" aria-label="Paper PDF for the exponent-240 counterexample">Paper PDF</a>
           <a class="permalink" href="#two-generator-exponent" aria-describedby="two-generator-exponent-title">Permalink</a>
         </li>
         <li class="paper" id="relation-algebra-61-65">
           <h3 id="relation-algebra-61-65-title"><a href="/research/relation-algebra-61-65/">A 21-point representation of relation algebra 61₆₅</a></h3>
-          <p>Atkins’s 27 points are unnecessary: relation algebra 61₆₅ has a 21-point representation, answering his Question 7.2.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/01-relation-algebra-61-65/paper.pdf" aria-label="Paper PDF for A 21-point representation of relation algebra 61₆₅">Paper PDF</a>
+          <p>The distance relations of the line graph of the Heawood graph represent the relation algebra 61₆₅ on 21 points, which answers Question 7.2 of Atkins (arXiv:2605.14190) in the negative. The existence of a representation on fewer than 27 points is Lean-verified in Lean 4. The minimal number of points is not determined.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/01-relation-algebra-61-65/paper.pdf" aria-label="Paper PDF for A 21-point representation of relation algebra 61₆₅">Paper PDF</a>
           <a class="permalink" href="#relation-algebra-61-65" aria-describedby="relation-algebra-61-65-title">Permalink</a>
         </li>
         <li class="paper" id="golay-lengths">
@@ -146,32 +137,9 @@
       <h2 id="topic-graph-theory">Graph theory</h2>
       <ul class="papers">
         <li class="paper" id="adams-tournaments">
-          <h3 id="adams-tournaments-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/e0085402bd76ffa56cf5a235046981e5c2686afb/problems/adams-tournaments/">Arc reversal and the number of directed cycles in tournaments</a></h3>
-          <p>Every nontransitive tournament through order thirteen admits an arc reversal that decreases the total number of simple directed cycles counted up to rotation. The proof classifies nine failures of a more restrictive choice. All nine tournaments have proper modules. In arbitrary orders, sufficiently long backward arcs relative to local backward degree also force descent. The arc removing the most triangles can increase the total even in a prime tournament. Ádám’s tournament conjecture remains open.</p>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/e0085402bd76ffa56cf5a235046981e5c2686afb/problems/adams-tournaments/thirteen.pdf">Order thirteen (PDF)</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/e0085402bd76ffa56cf5a235046981e5c2686afb/problems/adams-tournaments/thirteen-arxiv.tar.gz">LaTeX and census</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/e0085402bd76ffa56cf5a235046981e5c2686afb/problems/adams-tournaments/span.pdf">Backward spans (PDF)</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/e0085402bd76ffa56cf5a235046981e5c2686afb/problems/adams-tournaments/span-arxiv.tar.gz">LaTeX and span tests</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/e0085402bd76ffa56cf5a235046981e5c2686afb/problems/adams-tournaments/gap-pair.pdf">Opposite signs (PDF)</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/e0085402bd76ffa56cf5a235046981e5c2686afb/problems/adams-tournaments/gap-pair-arxiv.tar.gz">LaTeX and paired examples</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/e0085402bd76ffa56cf5a235046981e5c2686afb/problems/adams-tournaments/score-gaps.pdf">Outdegree rule (PDF)</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/e0085402bd76ffa56cf5a235046981e5c2686afb/problems/adams-tournaments/score-gaps-arxiv.tar.gz">LaTeX and score tests</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/e0085402bd76ffa56cf5a235046981e5c2686afb/problems/adams-tournaments/components.pdf">Strong components (PDF)</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/e0085402bd76ffa56cf5a235046981e5c2686afb/problems/adams-tournaments/components-arxiv.tar.gz">LaTeX and component tests</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/e0085402bd76ffa56cf5a235046981e5c2686afb/problems/adams-tournaments/reversal-status.md">Open status and sources</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/e0085402bd76ffa56cf5a235046981e5c2686afb/problems/adams-tournaments/lean/dense/README.md">Formal proofs and scope</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/dense-cuts.pdf">First paper (PDF)</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/dense-cuts-arxiv.tar.gz">LaTeX and certificates</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/dense-cuts.md">Verification and Lean</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/unbounded-shores.pdf">Local bounds (PDF)</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/unbounded-shores-arxiv.tar.gz">LaTeX and local tests</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/unbounded-shores.md">Local proof and checks</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/chain-packing.pdf">Transitive chains (PDF)</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/chain-packing-arxiv.tar.gz">LaTeX and chain tests</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/chain-packing.md">Prime examples and checks</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/long-arcs.pdf">Long backward arcs (PDF)</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/long-arcs-arxiv.tar.gz">LaTeX and interval tests</a>
-          <a aria-describedby="adams-tournaments-title" href="https://github.com/nazeeh111/open-mathematics/blob/1d8aa55fb9e5a62bce7b8f0fda2e447549b9ccd3/problems/adams-tournaments/long-arcs.md">Bounds, examples and Lean</a>
+          <h3 id="adams-tournaments-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/adams-tournaments/gap-pair.pdf">Identical scores and opposite effects of arc reversal in prime tournaments</a></h3>
+          <p>For all sufficiently large m, there is a pair of strong prime tournaments on n = 6200m + 21 vertices with the same labelled outdegrees and the same unique arc maximizing the drop in triangles, such that reversing this arc increases every upper tail of cycle lengths in one tournament and decreases every upper tail in the other. This is an asymptotic disproof of a general score rule, not a published conjecture; Adam’s conjecture itself remains open for tournaments. Lean 4 checks supporting lemmas only (sign and scaling tables).</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/adams-tournaments/gap-pair.pdf" aria-label="Paper PDF for opposite effects of arc reversal">Paper PDF</a>
           <a class="permalink" href="#adams-tournaments" aria-describedby="adams-tournaments-title">Permalink</a>
         </li>
       </ul>
@@ -180,32 +148,9 @@
       <h2 id="topic-matching">Stable matchings</h2>
       <ul class="papers">
         <li class="paper" id="irving-leather-power-of-two">
-          <h3 id="irving-leather-power-of-two-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/abcaa1aefb31d66f7b8a8956ae34d66f29948d00/problems/irving-leather-power-of-two">The maximum number of stable matchings</a></h3>
-          <p>For complete strict preferences, eight people on each side can have at most 268 stable matchings. Exactly six profiles attain this count up to relabeling. A general bound gives fewer than 2.614<sup>n</sup> stable matchings for every positive number n of people per side. At sixteen, the maximum is 195,472 when the rotations can be arranged into full layers of even cycles. The maximum over all lattices remains open between 195,472 and 1,032,648.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/irving-leather-power-of-two/paper.pdf" aria-label="Paper PDF for the maximum number of stable matchings at order eight">Order eight (PDF)</a>
-          <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/ad286b759a40ad398c7a4c96075c83cbb8684dd9/problems/irving-leather-power-of-two/marked-cut.md">Proof replay and verification scope</a>
-          <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/irving-leather-power-of-two/arxiv.tar.gz">Order eight LaTeX package</a>
-          <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/irving-leather-power-of-two/delay/paper.pdf">General upper bound (PDF)</a>
-          <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/irving-leather-power-of-two/delay/arxiv.tar.gz">Upper bound LaTeX package</a>
-          <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/irving-leather-power-of-two/delay-verify.md">Upper bound verification</a>
-          <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/abcaa1aefb31d66f7b8a8956ae34d66f29948d00/problems/irving-leather-power-of-two/rounds/paper.pdf">Full layers at sixteen (PDF)</a>
-          <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/abcaa1aefb31d66f7b8a8956ae34d66f29948d00/problems/irving-leather-power-of-two/rounds/arxiv.tar.gz">Even cycles LaTeX package</a>
-          <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/abcaa1aefb31d66f7b8a8956ae34d66f29948d00/problems/irving-leather-power-of-two/rounds-verify.md">Even cycles verification</a>
-          <details>
-            <summary>Classification, translations and rank sums</summary>
-            <p>At sixteen, exactly 2,373,632 profile classes attain the bound for even cycles. These are the profiles with the canonical stable lattice. The bound covers every ordering of the translations of a group of order sixteen. At every power of two, the conjectured maximum holds for ordered translations of abelian groups. For arbitrary rankings at powers of two, the rank-sum bounds cover two ranges of weights.</p>
-            <div class="links">
-              <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/9f7c26aaff68b02ff0f5cb228621b0a29bc8f48f/problems/irving-leather-power-of-two/weighted/paper.pdf">Classification and weighted bounds (PDF)</a>
-              <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/9f7c26aaff68b02ff0f5cb228621b0a29bc8f48f/problems/irving-leather-power-of-two/weighted/arxiv.tar.gz">Classification LaTeX package</a>
-              <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/9f7c26aaff68b02ff0f5cb228621b0a29bc8f48f/problems/irving-leather-power-of-two/weighted-verify.md">Verification and orbit counts</a>
-              <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/434a633235c4f7127c819c9886a6f241f70c6617/problems/irving-leather-power-of-two/interval/paper.pdf">Abelian translations (PDF)</a>
-              <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/434a633235c4f7127c819c9886a6f241f70c6617/problems/irving-leather-power-of-two/interval/arxiv.tar.gz">Abelian translations LaTeX package</a>
-              <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/434a633235c4f7127c819c9886a6f241f70c6617/problems/irving-leather-power-of-two/interval-verify.md">Abelian translations verification</a>
-              <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/0347c89148833420ced1249aa6c7652c4bcea6ad/problems/irving-leather-power-of-two/rank/paper.pdf">Rank sums (PDF)</a>
-              <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/0347c89148833420ced1249aa6c7652c4bcea6ad/problems/irving-leather-power-of-two/rank/arxiv.tar.gz">Rank sums LaTeX package</a>
-              <a aria-describedby="irving-leather-power-of-two-title" href="https://github.com/nazeeh111/open-mathematics/blob/0347c89148833420ced1249aa6c7652c4bcea6ad/problems/irving-leather-power-of-two/rank-verify.md">Rank sums verification</a>
-            </div>
-          </details>
+          <h3 id="irving-leather-power-of-two-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/irving-leather-power-of-two/delay/paper.pdf">An upper bound for the number of stable matchings</a></h3>
+          <p>Under a complete-reach condition on intervals of the exchange history, which general strict preferences need not satisfy, the number M(n) of stable matchings in an instance with n men and n women satisfies M(n) &lt; (1307/500)<sup>n</sup> = 2.614<sup>n</sup> for every n ≥ 1. Lean 4 checks supporting lemmas only (the meeting-time lemma and finite tables).</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/irving-leather-power-of-two/delay/paper.pdf" aria-label="Paper PDF for the upper bound on the number of stable matchings">Paper PDF</a>
           <a class="permalink" href="#irving-leather-power-of-two" aria-describedby="irving-leather-power-of-two-title">Permalink</a>
         </li>
       </ul>
@@ -215,8 +160,8 @@
       <ul class="papers">
         <li class="paper" id="extremal-persistence">
           <h3 id="extremal-persistence-title"><a href="/research/extremal-persistence/">A 12-vertex counterexample to the extremal-persistence conjecture</a></h3>
-          <p>Beers–Botnan Conjecture 34 is false: a 12-vertex clique filtration has total first-homology persistence 520, beating the conjectured extremum of 519 over every field.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/06-extremal-persistence/paper.pdf" aria-label="Paper PDF for A 12-vertex counterexample to the extremal-persistence conjecture">Paper PDF</a>
+          <p>An edgewise filtration of the complete graph on twelve vertices through K<sub>5,7</sub> has total first-homology persistence 520 over every field, while every Section 7 extremal filtration of Beers and Botnan has total 519, which disproves Conjecture 34 of their SoCG paper (Conjecture 2 in arXiv:2502.02788). Lean 4 checks supporting lemmas only: the finite rank computations, while the link to homology is argued in the manuscript and was independently confirmed.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/06-extremal-persistence/paper.pdf" aria-label="Paper PDF for A 12-vertex counterexample to the extremal-persistence conjecture">Paper PDF</a>
           <a class="permalink" href="#extremal-persistence" aria-describedby="extremal-persistence-title">Permalink</a>
         </li>
       </ul>
@@ -226,8 +171,8 @@
       <ul class="papers">
         <li class="paper" id="battery-locality">
           <h3 id="battery-locality-title"><a href="/research/battery-locality/">Square-root battery locality in quantum charging bounds</a></h3>
-          <p>When a battery interaction touches at most k qubits, the largest normalized charging commutator grows as √k. The upper bound allows any finite auxiliary system. A complete graph gives √(k + 1) for every k ≥ 2. The optimal constant remains open.</p>
-          <a aria-describedby="battery-locality-title" href="https://github.com/nazeeh111/open-physics/blob/e41f6fdf8f0a5e0d82cf5a5e224c0fd07c619802/problems/battery-locality/paper/locality.pdf">Paper PDF</a>
+          <p>For qubit batteries with interaction size at most k, supplied decompositions and an arbitrary finite auxiliary, this preprint proves F(1) = 2 and, for every integer k ≥ 2, max{2, √(k+1)} ≤ F(k) ≤ min{2(k−1+1/k), 30720√k}, hence F(k) = Θ(√k). The theorem is Lean-verified for qubit batteries. The optimal leading constant remains open.</p>
+          <a aria-describedby="battery-locality-title" href="https://github.com/nazeeh111/open-physics/blob/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/battery-locality/paper/locality.pdf">Paper PDF</a>
           <a aria-describedby="battery-locality-title" href="/research/battery-locality/#example">Explore the graph</a>
           <a aria-describedby="battery-locality-title" href="https://github.com/nazeeh111/open-physics/blob/e41f6fdf8f0a5e0d82cf5a5e224c0fd07c619802/problems/battery-locality/paper/arxiv/locality.tar.gz">LaTeX source package</a>
           <a aria-describedby="battery-locality-title" href="https://github.com/nazeeh111/open-physics/tree/e41f6fdf8f0a5e0d82cf5a5e224c0fd07c619802/problems/battery-locality/lean">Lean 4 proof</a>
@@ -243,21 +188,16 @@
         </li>
         <li class="paper" id="two-copy-cloning">
           <h3 id="two-copy-cloning-title"><a href="/research/two-copy-cloning/">Bounds for the two-copy quantum cloning game</a></h3>
-          <p>The best known strategy wins both Bell tests with probability about 0.5748151562. An exact certificate puts every strategy below 0.574899679. Block permutations attain their optimum at the first value. Four permutations followed by a fixed decoder suffice to approximate the unrestricted value. We also know the exact value whenever the referee uses at most three questions. Clifford responses have a smaller optimum. Two rank-one mixed branches cannot reach the best known score, even if their success probabilities differ.</p>
-          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/variational.pdf">Upper bound (PDF)</a>
-          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/failures.pdf">Single failures (PDF)</a>
-          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/permutations.pdf">Signed matrices (PDF)</a>
-          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/faces.pdf">Three questions (PDF)</a>
-          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/schmidt.pdf">Schmidt spectra (PDF)</a>
-          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/blocks.pdf">Block permutations (PDF)</a>
-          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/clifford.pdf">Clifford responses (PDF)</a>
-          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/prices.pdf">Polynomial bounds (PDF)</a>
+          <p>The unrestricted value of two parallel copies of the two-player quantum cloning game is at most 5749500014697400826842006797/10<sup>28</sup> &lt; 0.574950002, and hence below 23/40. Together with the known cubic strategy of value τ/16 ≈ 0.574815156, the exact value remains open. Lean checks the numerical implication under explicit hypotheses; the certificate expansion is checked by separate exact programs. With rational certificates, the score is strictly below 0.574815 when the largest-to-smallest ratio of the positive Schmidt coefficients is at most 17/12.</p>
+          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/two-copy-cloning/paper/variational.pdf">Upper bound (PDF)</a>
+          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/two-copy-cloning/paper/schmidt.pdf">Schmidt spectra (PDF)</a>
+          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/two-copy-cloning/paper/accepted.pdf">Earlier Gram bound (PDF)</a>
           <a class="permalink" href="#two-copy-cloning" aria-describedby="two-copy-cloning-title">Permalink</a>
         </li>
         <li class="paper" id="three-ququart-states">
           <h3 id="three-ququart-states-title"><a href="/research/three-ququart-states/">Three classical messages suffice to distinguish three orthogonal maximally entangled ququart states</a></h3>
-          <p>With one copy and no additional shared entanglement, three classical messages always suffice.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/12-locc-triples/paper/main.pdf" aria-label="Paper PDF for Three classical messages suffice to distinguish three orthogonal maximally entangled ququart states">Paper PDF</a>
+          <p>Every triple of mutually orthogonal maximally entangled states on C⁴⊗C⁴ is perfectly distinguishable by one-copy LOCC with at most three classical messages. Whether two messages suffice is open. Lean checks supporting lemmas only; the full theorem is not formalized.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/12-locc-triples/paper/main.pdf" aria-label="Paper PDF for Three classical messages suffice to distinguish three orthogonal maximally entangled ququart states">Paper PDF</a>
           <a class="permalink" href="#three-ququart-states" aria-describedby="three-ququart-states-title">Permalink</a>
         </li>
         <li class="paper" id="phaseglass-quantum">
@@ -272,65 +212,19 @@
       <h2 id="topic-geometry">Convex geometry</h2>
       <ul class="papers">
         <li class="paper" id="tetrahedralizations">
-          <h3 id="tetrahedralizations-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/README.md">Hamiltonian tetrahedralizations of convex three-polytopes</a></h3>
-          <p>TOPP 29 remains open. In general position, suppose the interior sites of a vertex projection induce a triangulated polygon with all its sites on its boundary. If each reflex corner has at least two neighbors on the outer rim, the polytope admits a tetrahedralization with a Hamiltonian dual cycle. The paper also treats polygonal facets.</p>
-          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/inner-polygon.pdf">Inner polygon (PDF)</a>
-          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/inner-polygon.tex">Inner polygon LaTeX</a>
-          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/polygon/README.md">Selection proof and exact meshes</a>
-          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/pendant-cycles.pdf">Pendant cycles (PDF)</a>
-          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/pendant-cycles.tex">Pendant cycles LaTeX</a>
-          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/pendant/README.md">Nine exact meshes and Lean scope</a>
-          <details>
-            <summary>Earlier papers and verification</summary>
-            <p>Fix a vertex and consider the graph on vertices that share no facet with it. A Hamiltonian tetrahedralization exists if that graph consists of a forest and simple cycles, each meeting the forest in one vertex and otherwise disjoint. The construction handles polygonal facets and coplanarities.</p>
-            <p>A vertex of any degree can be inserted if the smaller hull has a tetrahedralization with at most one interior edge. Polygonal facets are allowed. Even a single degree-four insertion can force the loss of one third of the old tetrahedra when the old dual is a path.</p>
-            <p>At three vertices of degree five, a missed tetrahedron can be restored under explicit geometric conditions. For one, two and three visits the sharp bounds are 12, 13 and 14 cells, with an alignment exception for three visits. In two examples every local filling fails with the exterior fixed. One exterior flip gives a Hamiltonian path on each whole hull.</p>
-            <p>For a cone over a disk with two interior vertices and true spokes, all visits to a suitable triangulation of the rim can be lifted when the rim has at most five sides. Six sides also work in general position. One coplanar quadruple can prevent this at every length from six onward. The full examples still have Hamiltonian paths.</p>
-            <p>In a family of five-connected polytopes, the dual of every pulling tetrahedralization requires linearly many vertex-disjoint paths. Local flips produce a Hamiltonian cycle in every realization. On the 1,601-vertex example, 77 flips give a cycle through 3,270 tetrahedra. For general convex three-polytopes, some tetrahedralization has a spanning cycle cover exactly when two vertices share no facet.</p>
-            <p>A Hamiltonian path is known for maximum degree four and for vertices on two planes. The four-contact theorem tests whether two prescribed cycles can be joined through a tree of tetrahedra, including when facets are polygonal.</p>
-            <div class="links">
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/fan-insertion.pdf">Vertex insertion (PDF)</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/fan-insertion.tex">Insertion LaTeX</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/insertion/README.md">Exact tests and Lean proofs</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/punctured-traversals.pdf">Repairing a missed cell (PDF)</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/punctured-traversals.tex">Three-star LaTeX</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/punctures/README.md">907 fillings and Lean checks</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/neighboring-stars.pdf">Two interior vertices (PDF)</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/neighboring-stars.tex">Two-site LaTeX</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/neighbors/README.md">Rational examples and Lean checks</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/five-connected.pdf">Five-connected polytopes (PDF)</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/five-connected.tex">Five-connected LaTeX</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/pentagons/README.md">1,601-vertex certificate</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/star-routing.pdf">Edge stars (PDF)</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/star-routing.tex">Edge stars LaTeX</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/stars/README.md">Edge star checks</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/four-passages.pdf">Four contacts (PDF)</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/four-passages.tex">Four contacts LaTeX</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/flat/README.md">Classifier and exact certificates</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/section-routing.pdf">Triangular sections (PDF)</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/section-routing.tex">Gluing theorem LaTeX</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/sections/README.md">Gluing tests and certificates</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/cycle-covers.pdf">Cycle covers (PDF)</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/cycle-covers.tex">Cycle covers LaTeX</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/covers/README.md">Exact construction and checks</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/double-caps.pdf">General-position contacts (PDF)</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/double-caps.tex">Contact theorem LaTeX</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">Degree-four theorem (PDF)</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/noncofacial.tex">Degree-four LaTeX</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/pentagonal-strips.pdf">Pentagonal gluing (PDF)</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/pentagonal-strips.tex">Pentagonal LaTeX</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/marked-contacts.pdf">Earlier contact theorem (PDF)</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/marked-contacts.tex">Earlier LaTeX</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/joint/README.md">Cycle certificates</a>
-              <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/c483bd59c40f63bfcb75b5b4c4b3778a3f646b15/problems/16-hamiltonian-tetrahedralization/routing/README.md">Earlier checks</a>
-            </div>
-          </details>
+          <h3 id="tetrahedralizations-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">Hamiltonian tetrahedralizations of convex three-polytopes</a></h3>
+          <p>Every convex 3-polytope of maximum vertex degree at most four has a tetrahedralization on its own vertices whose dual has a Hamiltonian path, with no general-position assumption. This is the maximum-degree-four case of TOPP Problem 29, which remains open in general. Lean 4 checks supporting lemmas only, namely a finite parity enumeration.</p>
+          <p>Every convex three-polytope whose graph is triangle-free and has maximum degree at most four has a tetrahedralization on its own vertices whose face-adjacency graph has a Hamiltonian path, with all tetrahedra sharing one degree-three vertex. This is partial progress on TOPP Problem 29. Lean checks only a small example and a local degree bound.</p>
+          <p>For convex three-polytopes with at least five vertices that admit a tetrahedralization with tree dual and four marked triangular facets, two disjoint paths covering the dual can always pair the four marks. The preprint does not settle TOPP Problem 29. The geometric reductions are written proofs; the Lean exclusion file was not run.</p>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">Degree four (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/marked-contacts.pdf">Marked contacts (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/four-passages.pdf">Four contacts (PDF)</a>
           <a class="permalink" href="#tetrahedralizations" aria-describedby="tetrahedralizations-title">Permalink</a>
         </li>
         <li class="paper" id="integer-lattice-tiles">
           <h3 id="integer-lattice-tiles-title"><a href="/research/integer-lattice-tiles/">A strict surface-area gap for convex integer lattice tiles</a></h3>
-          <p>This answers negatively the fixed-lattice question of Novaga and Song (Question 16 of arXiv:2611.34898v1, Question 15 in v2). The asymptotic surface-area ratio for convex integer-lattice tiles is bounded below by 1.41912764…, strictly above √2.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/19-integer-lattice-tiles/paper.pdf" aria-label="Paper PDF for A strict surface-area gap for convex integer lattice tiles">Paper PDF</a>
+          <p>Convex bodies tiling ℝⁿ by integer translates have surface area asymptotically at least 1.4191… times that of the equal-volume ball, strictly above the √2 that Novaga and Song showed is achievable when the lattice may vary. This answers negatively the fixed-lattice question of Novaga and Song (Question 16 of arXiv:2611.34898v1, Question 15 in v2). Lean 4 checks supporting lemmas only.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/ef9c3941f2391b4411ecccaed8cb848c9a66689f/problems/19-integer-lattice-tiles/paper.pdf" aria-label="Paper PDF for A strict surface-area gap for convex integer lattice tiles">Paper PDF</a>
           <a class="permalink" href="#integer-lattice-tiles" aria-describedby="integer-lattice-tiles-title">Permalink</a>
         </li>
       </ul>
@@ -340,7 +234,7 @@
       <ul class="papers">
         <li class="paper" id="pallet-loading">
           <h3 id="pallet-loading-title"><a href="/research/pallet-loading/">Uniform waste bounds and short certificates for pallet loading</a></h3>
-          <p>TOPP 55 asks whether binary pallet loading belongs to NP. For sufficiently large pallets, the paper decides every count below the area floor and shows why the last tile can fail. It also gives exact tests for strips and some smaller pallets. Lean verifies two restricted criteria. The general question remains open.</p>
+          <p>TOPP 55 asks whether binary pallet loading belongs to NP. For sufficiently large pallets, the paper decides every count below the area floor and shows why the last tile can fail. It also gives exact tests for strips and some smaller pallets. The general question remains open.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/pallet.pdf" aria-label="Pallet loading paper PDF">Paper PDF</a>
           <a href="/research/pallet-loading/#experiment" aria-describedby="pallet-loading-title">Find one tile</a>
           <a href="/research/pallet-loading/#grid" aria-describedby="pallet-loading-title">Check the grid bound</a>
@@ -354,26 +248,12 @@
       <h2 id="topic-probability">Probability and optimal stopping</h2>
       <ul class="papers">
         <li class="paper" id="prophet-inequality">
-          <h3 id="prophet-inequality-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/">Adjacent horizons in the multi-unit i.i.d. prophet inequality</a></h3>
-          <p>At every capacity, the worst-case ratio of online reward to the prophet’s reward falls strictly with each additional draw. Each horizon has its own infimum over known i.i.d. laws. Lean verifies all horizons for one, two and three choices, the first three steps at every capacity, and a stronger bound for large budgets. A separate formal proof classifies when preserving every prophet level suffices to compare two laws.</p>
-          <ul class="links">
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/monotonicity/monotonicity.pdf">All capacities and horizons (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/threshold-duality/duality.pdf">Threshold duality (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/layer-matching/layers.pdf">Matching reward levels (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/monotonicity/lean/Prophet58/MatchComplete.lean">Layer matching in Lean</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/early-steps/early.pdf">First three steps (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/two-choice-kernel/two.pdf">Two choices in Lean (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/three-choice-kernel/three.pdf">Three choices in Lean (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/large-budgets/bulk.pdf">Large budgets in Lean (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/one-choice-kernel/one.pdf">One choice and the asymptotic drop (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/tree/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/monotonicity/">Proof and verification</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/finite-reduction/transfer.pdf">Finite reduction (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/two-choice/transfer.pdf">Two choices (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/three-choice/three.pdf">Three choices (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/four-choice/four.pdf">Four choices (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/growing-budgets/transfer.pdf">Growing budgets (PDF)</a></li>
-            <li><a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/cc6e345c87d1e2dbc39240200bab4f8883d9f4d9/problems/22-multi-unit-prophet-inequality/horizon-expansion/comparison.pdf">Horizon expansion (PDF)</a></li>
-          </ul>
+          <h3 id="prophet-inequality-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/81a59f8e7696eb99922a8192f31dbc5bd712c091/problems/22-multi-unit-prophet-inequality/two-choice-kernel/two.pdf">Strict horizon monotonicity for two i.i.d. prophet selections</a></h3>
+          <p>For two selections in the i.i.d. prophet inequality with a known nonnegative law, the worst-case ratio of the optimal online reward to the expected sum of the two largest of n draws strictly decreases in n, by more than 1/(500n(n−1)) for every n ≥ 2. The full statement, including the identification of the value with the infimum over laws, is Lean-verified in Lean 4 with only the standard axioms.</p>
+          <p>For two selections, the stated adjacent-horizon decrease r<sub>n</sub> − r<sub>n+1</sub> ≥ 10⁻³/(n+1)² for every n ≥ 2 follows from that Lean-verified bound. A second companion states an adjacent-horizon decrease that follows from the same bound. Their own Lean folders are partial, with no end-to-end Lean proof of their own.</p>
+          <a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/81a59f8e7696eb99922a8192f31dbc5bd712c091/problems/22-multi-unit-prophet-inequality/two-choice-kernel/two.pdf">Two selections (PDF)</a>
+          <a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/81a59f8e7696eb99922a8192f31dbc5bd712c091/problems/22-multi-unit-prophet-inequality/two-choice/transfer.pdf">Adjacent decrease (PDF)</a>
+          <a aria-describedby="prophet-inequality-title" href="https://github.com/nazeeh111/open-mathematics/blob/81a59f8e7696eb99922a8192f31dbc5bd712c091/problems/22-multi-unit-prophet-inequality/two-choice-tail/transfer.pdf">Companion decrease (PDF)</a>
           <a class="permalink" href="#prophet-inequality" aria-describedby="prophet-inequality-title">Permalink</a>
         </li>
       </ul>
@@ -382,15 +262,9 @@
       <h2 id="topic-learning">Computational learning theory</h2>
       <ul class="papers">
         <li class="paper" id="decision-tree-learning">
-          <h3 id="decision-tree-learning-title"><a href="/research/decision-tree-learning/">A sharp width threshold for uniform proper learning</a></h3>
-          <p>Wang gives a conditional negative answer to the uniform learning problem. At error 1/n the threshold for unambiguous DNF width is √(log n). The algorithm is unconditional. The lower bound assumes a SAT hypothesis and holds even for balanced trees of depth at most log₂ n.</p>
-          <a aria-describedby="decision-tree-learning-title" href="/research/decision-tree-learning/#uniform-barrier">Problem and prior proof</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/quadratic.pdf" aria-label="Paper PDF for the width threshold in uniform proper learning">Paper PDF</a>
-          <a aria-describedby="decision-tree-learning-title" href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/verification.md">Verification</a>
-          <a aria-describedby="decision-tree-learning-title" href="/research/decision-tree-learning/#logarithmic-depth">Logarithmic depth</a>
-          <a aria-describedby="decision-tree-learning-title" href="/research/decision-tree-learning/#conditional-hardness">Direct SAT proof</a>
-          <a aria-describedby="decision-tree-learning-title" href="/research/decision-tree-learning/#disjoint-xor">Disjoint XORs</a>
-          <a aria-describedby="decision-tree-learning-title" href="/research/decision-tree-learning/#gap-constraints">Earlier papers</a>
+          <h3 id="decision-tree-learning-title"><a href="/research/decision-tree-learning/#parity-extensions">Small decision trees and parity extensions on the uniform cube</a></h3>
+          <p>The best correlation between small decision trees and sign functions that extend a fixed parity character on a subspace is exactly t/2<sup>k</sup>, where t is fixed by a binary-digit count. This limits certain approaches to properly learning decision trees in polynomial time; it does not resolve that problem. Lean 4 checks supporting lemmas only.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/23-decision-tree-learning/paper.pdf" aria-label="Paper PDF for small decision trees and parity extensions">Paper PDF</a>
           <a class="permalink" href="#decision-tree-learning" aria-describedby="decision-tree-learning-title">Permalink</a>
         </li>
       </ul>

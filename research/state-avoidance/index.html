@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Check all 20,481 starts and see what changes when one clock is removed.">
+  <meta name="description" content="A 20,481-state binary synchronizing automaton refutes Conjecture 5 of Kisielewicz, Kowalski and Szykuła. The refutation and the lower bound of 43,531 letters are Lean-verified.">
   <title>Superlinear state avoidance in binary synchronizing automata</title>
   <link rel="stylesheet" href="/research/style.css">
   <link rel="stylesheet" href="replay.css">
@@ -16,10 +16,9 @@
       <header class="page-heading">
         <p class="subject">Words and automata</p>
         <h1>Superlinear state avoidance in binary synchronizing automata</h1>
-        <p class="result">Which word keeps every starting state away from 0 at the end?</p>
+        <p class="result">A 20,481-state binary synchronizing automaton refutes Conjecture 5 of Kisielewicz, Kowalski and Szykuła (arXiv:1607.04025), which says every state of a synchronizing automaton on n states has an avoiding word of length at most 2n−2. The refutation is Lean-verified, and so is the lower bound of 43,531 letters for the shortest avoiding word of the target state, against 2n−2 = 40,960.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7e5100ef74b8fb4e3584e7eb10f23d26eb50544e/problems/05-state-avoidance/minimum/avoidance.pdf">New preprint</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/7e5100ef74b8fb4e3584e7eb10f23d26eb50544e/problems/05-state-avoidance/minimum/">Reproduce the count</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/05-state-avoidance/paper.pdf">Paper PDF</a></li>
         </ul>
       </header>
       <section aria-labelledby="experiment">
@@ -54,18 +53,11 @@
           </div>
         </div>
         <p>The worked word <code>0 9200 1 9183 2 9151 3 9098 9216</code> ends in seven states and avoids 0. Change 9098 to 9097 and the image still has seven states, but 38 starts now reach 0. The first is 32.</p>
-        <p>A replay checks one word. Proving minimality takes a separate argument. The <a href="https://github.com/nazeeh111/open-mathematics/blob/7e5100ef74b8fb4e3584e7eb10f23d26eb50544e/problems/05-state-avoidance/minimum/avoidance.tex">new manuscript</a> bounds the possible runs, and <a href="https://github.com/nazeeh111/open-mathematics/blob/7e5100ef74b8fb4e3584e7eb10f23d26eb50544e/problems/05-state-avoidance/minimum/counts.txt">two searches</a> exhaust the remaining cases. Both rely on that reduction.</p>
+        <p>A replay checks one word.</p>
       </section>
       <section>
         <h2>What has been proved?</h2>
-        <p>The conjecture predicted that 2<i>n</i> − 2 letters always suffice. That would allow 40,960 letters here. For this strongly connected synchronizing binary automaton, the original Lean proof gives a lower bound of 43,531.</p>
-        <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/05-state-avoidance/paper.pdf">Original paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/05-state-avoidance/paper.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/8572a80b1b2732a6e8a3b1ef1b581386b39c0ab9/problems/05-state-avoidance/resolution/">Proof and verification</a></li>
-        </ul>
-        <p>The new preprint gives a family for every sufficiently large <i>n</i>. The ratio of the shortest length to <i>n</i> log<sub>2</sub> <i>n</i> tends to 1/4. It also gives a written counterexample on 4,033 states and a computer-assisted one on 2,305 states.</p>
-        <p>The follow-up, including the exact minimum, is unrefereed and outside the original formal proof. The smallest counterexample and the best universal constant remain open.</p>
+        <p>The same preprint gives a written proof, not machine-checked, that an explicit infinite family has single-state avoidance distance Ω(n log n) along its state counts. The earlier lower bound of 2n−3 is due to Ferens, Szykuła and Vorel (MFCS 2021).</p>
       </section>
     </article>
   </main>

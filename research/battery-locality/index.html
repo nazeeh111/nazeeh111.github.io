@@ -18,7 +18,7 @@
         <h1>Square-root battery locality in quantum charging bounds</h1>
         <p class="result">How much more instantaneous power can a quantum battery support when its interactions reach more qubits? At fixed local energy scale and charging resources, the largest possible rate grows as the square root of the interaction size.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/e41f6fdf8f0a5e0d82cf5a5e224c0fd07c619802/problems/battery-locality/paper/locality.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/7b1196e005ca0e0e2be8f9eecfc1a80f99d78b27/problems/battery-locality/paper/locality.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/e41f6fdf8f0a5e0d82cf5a5e224c0fd07c619802/problems/battery-locality/paper/arxiv/locality.tar.gz">LaTeX package</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/tree/e41f6fdf8f0a5e0d82cf5a5e224c0fd07c619802/problems/battery-locality">Proof and checks</a></li>
         </ul>
@@ -27,8 +27,8 @@
         <h2>The result</h2>
         <p>Each battery interaction acts on at most <var>k</var> qubits. Let <var>g</var> be the largest sum of interaction norms through any one battery site and <var>q</var> the largest number of battery sites touched by a single charging term. Auxiliary sites do not count toward <var>q</var>.</p>
         <p>For each pair of supplied decompositions, divide the commutator norm by <var>q</var> × <var>g</var> × the operator norm of the whole charger. The supremum over all finite systems with positive denominator is <var>F</var>(<var>k</var>).</p>
-        <p class="formula"><strong>F(k) = Θ(√k)</strong> &nbsp; for arbitrary finite qubit batteries and finite auxiliary systems.</p>
-        <p><a href="https://github.com/nazeeh111/open-physics/blob/e41f6fdf8f0a5e0d82cf5a5e224c0fd07c619802/problems/battery-locality/paper/locality.pdf#page=2">Theorem 1.1</a> gives F(1) = 2. For k ≥ 2 it gives max{2, √(k + 1)} ≤ F(k) ≤ 30720√k. The upper constant is loose. <a href="https://github.com/vexpaer/justsomepaper/blob/96660ab7ce6bb0fe7b3a596ee1e30bcb54357fb9/papers/po4-battery-locality-partial-bounds/PO4_Battery_Locality_Manuscript.md">Ximing Wang’s earlier bound</a> of 2(k − 1 + 1/k) is tighter for small k. The best asymptotic constant remains unknown.</p>
+        <p class="formula"><strong>F(k) = Θ(√k)</strong> for qubit batteries, supplied decompositions and an arbitrary finite auxiliary.</p>
+        <p>The theorem is Lean-verified for qubit batteries. It gives F(1) = 2 and, for every integer k ≥ 2, max{2, √(k+1)} ≤ F(k) ≤ min{2(k−1+1/k), 30720√k}. The result is asymptotic and the constant is loose. The optimal leading constant remains open. The paper’s remark that the upper bound extends to arbitrary finite local dimensions is not formalized or checked.</p>
       </section>
       <section id="example">
         <h2>Two batteries on the same graph</h2>
@@ -64,7 +64,7 @@
         <h2>Why the upper bound is difficult</h2>
         <p>Charging terms can cancel when added. Bounding each term separately can overestimate the power by a factor that grows with the size of the system. The proof instead conjugates the whole charger by a short imaginary-time evolution.</p>
         <p>An expansion of the battery exponential gives products of projections supported on disjoint sets. An extra binary register for each projection lets the proof recover the conjugation from a family of norm contractions. Each side of a matrix entry uses at most one occupied set per charged site. This count survives even when many interactions share a qubit.</p>
-        <p><a href="https://github.com/nazeeh111/open-physics/tree/e41f6fdf8f0a5e0d82cf5a5e224c0fd07c619802/problems/battery-locality/lean">The Lean 4 proof</a> verifies every bound in Theorem 1.1 for the stated supremum, including the cycle construction and the sharper linear estimate. The final theorem and its dependencies passed a <a href="https://github.com/nazeeh111/open-physics/actions/runs/49483654565">clean build and axiom audit</a>.</p>
+        <p>The theorem is Lean-verified for qubit batteries (Battery.Qubit.theorem_1_1, standard axioms).</p>
         <p>The bound concerns the largest instantaneous rate allowed by the joint operator. Which rates are accessible from a prescribed initial state is a separate problem.</p>
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/e41f6fdf8f0a5e0d82cf5a5e224c0fd07c619802/problems/battery-locality/paper/locality.tex">LaTeX source</a></li>

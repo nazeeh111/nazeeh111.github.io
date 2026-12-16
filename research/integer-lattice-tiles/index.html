@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="This answers negatively the fixed-lattice question of Novaga and Song (Question 16 of arXiv:2611.34898v1, Question 15 in v2). The asymptotic surface-area ratio for convex integer-lattice tiles is bounded below by 1.41912764…, strictly above √2.">
+  <meta name="description" content="Convex bodies tiling by integer translates have surface area asymptotically at least 1.4191… times that of the equal-volume ball. This answers negatively the fixed-lattice question of Novaga and Song (Question 16 of arXiv:2611.34898v1, Question 15 in v2).">
   <title>A strict surface-area gap for convex integer lattice tiles</title>
   <link rel="stylesheet" href="/research/style.css">
 </head>
@@ -14,15 +14,12 @@
       <header class="page-heading">
         <p class="subject">Convex geometry</p>
         <h1>A strict surface-area gap for convex integer lattice tiles</h1>
-        <p class="result">This answers negatively the fixed-lattice question of Novaga and Song (Question 16 of arXiv:2611.34898v1, Question 15 in v2). The asymptotic surface-area ratio for convex integer-lattice tiles is bounded below by 1.41912764…, strictly above √2.</p>
+        <p class="result">Convex bodies tiling ℝ<sup>n</sup> by integer translates have surface area asymptotically at least 1.4191… times that of the equal-volume ball, strictly above the √2 that Novaga and Song showed is achievable when the lattice may vary. This answers negatively the fixed-lattice question of Novaga and Song (Question 16 of arXiv:2611.34898v1, Question 15 in v2).</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/19-integer-lattice-tiles/paper.pdf">Paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7370af78e91f6cfa08383c29aa84557293e987f2/problems/19-integer-lattice-tiles/paper.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/7370af78e91f6cfa08383c29aa84557293e987f2/problems/19-integer-lattice-tiles/">Proof and verification</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ef9c3941f2391b4411ecccaed8cb848c9a66689f/problems/19-integer-lattice-tiles/paper.pdf">Paper PDF</a></li>
         </ul>
       </header>
-      <p>For any sequence of convex ℤ<sup>n</sup>-tiles, the limit inferior of the surface area divided by that of an equal-volume Euclidean ball is at least √(2(1 − 2 log q)). Here q is the probability that a centered Gaussian with variance 1/(4πe) lies in [−1/2, 1/2]. The gap comes from a Gaussian entropy comparison that uses the fixed integer lattice.</p>
-      <p>The manuscript gives the full proof. Lean checks the centered-lattice distance and covering-radius lemmas and the scalar entropy inequalities.</p>
+      <p>Lean 4 checks supporting lemmas only. The sharp constant and the Naor–Regev O(√n) question remain open.</p>
     </article>
   </main>
 </body>

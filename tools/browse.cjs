@@ -119,7 +119,7 @@ async function run(browser) {
   await plain.goto("/research/state-avoidance/");
   assert(!await plain.locator("#lab").isVisible());
   await plain.getByText(/38 starts now reach 0/).waitFor();
-  await plain.getByRole("link", {name: "Reproduce the count"}).waitFor();
+  await plain.getByRole("link", {name: "Paper PDF"}).waitFor();
   await plain.close();
   assert.deepEqual(faults, []);
 }

@@ -14,16 +14,16 @@
       <header class="page-heading">
         <p class="subject">Finite group theory</p>
         <h1>A finite group of exponent 240 with no two-generated subgroup of exponent 240</h1>
-        <p class="result">The group gives a counterexample to Kourovka Problem 20.49 and proves that three generators can be necessary to preserve the exponent.</p>
+        <p class="result">A finite group of exponent 240 with no two-generated subgroup of exponent 240 gives a negative answer to Problem 20.49 of the Kourovka Notebook, posed by A. Lucchini.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/15-two-generator-exponent/paper.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/15-two-generator-exponent/paper.pdf">Paper PDF</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5494c62874a2688121f8e3ae85b5cb670c40dfe9/problems/15-two-generator-exponent/paper.tex">LaTeX source</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/ae85707009542e1fb2e802e3329a3eb8aecd3134/problems/15-two-generator-exponent/local-test/nonsplit/scaling/fixed-parity">Certificate and replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/ae85707009542e1fb2e802e3329a3eb8aecd3134/problems/15-two-generator-exponent/lean">Lean verification scope</a></li>
         </ul>
       </header>
       <p>The exponent of a finite group is the least common multiple of its element orders. Here three permutations generate a group of exponent 240. Every subgroup of the same exponent maps onto an affine group that requires three generators, so every pair generates a subgroup of smaller exponent.</p>
-      <p>The certificate separates a permutation of order 16 from all lifts above 3,916 quotient elements. A standalone C++ checker verifies each case. Lean checks the certificate in a separate executable and verifies parts of the group-theoretic proof in its kernel. The full theorem has a written, computer-assisted proof.</p>
+      <p>Kernel twists were exhaustively checked by computer (all 3,916 bad images), given the hand-proved cost formula. There is no end-to-end Lean theorem: Lean 4 checks supporting lemmas only, and its deduction theorem is conditional on the power laws.</p>
     </article>
   </main>
 </body>
