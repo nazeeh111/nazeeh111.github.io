@@ -29,7 +29,7 @@ async function run(browser) {
     const query = page.getByRole("searchbox");
     await page.keyboard.press("Tab");
     assert(await query.evaluate(el => el === document.activeElement));
-    await query.fill("golay 164");
+    await query.fill("latin imbalance");
     assert.equal(await papers.count(), 1);
     await query.fill("zzzxq");
     assert.equal(await papers.count(), 0);
