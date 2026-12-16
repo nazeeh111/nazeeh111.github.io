@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Replay the geometry and the two column bounds in the 32 by 26 example."""
+from itertools import product
+from pathlib import Path
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+
+def check(source=None):
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "research/pallet-loading/index.html").read_text(encoding="utf8")
+    example = re.search(r'<svg id="strip-example".*?</svg>', html, flags=re.S)
+    svg = ET.fromstring(example[0])
+    assert svg.get("viewBox") == "0 0 32 26"
+    group = svg.find("g")
+    assert group.get("transform") == "translate(0 26) scale(1 -1)"
+    observed = set()
+    tiles = set()
+    for r in group.findall("rect"):
+        x, y, w, h = (int(r.get(a)) for a in ("x", "y", "width", "height"))
+        assert sorted((w, h)) == [3, 11]
+        assert r.get("class") == ("wide" if w == 11 else "tall")
+        cells = set(product(range(x, x + w), range(y, y + h)))
+        assert observed.isdisjoint(cells)
+        observed |= cells
+        tiles.add((x, y, w, h))
+    empty = set(product(range(22, 32), range(3))) | {(x, 14) for x in range(11, 21)}
+    assert len(tiles) == 24 and sum(w == 11 for x, y, w, h in tiles) == 10
+    assert observed == set(product(range(32), range(26))) - empty
+    for u, v in product(range(9), range(3)):
+        if 3*u + 11*v <= 26:
+            assert u + 3*v <= 8 and u + 4*v <= 9
+    candidates = [(x, 25-x) for x in range(26)
+                  if 11*x + 9*(25-x) <= 256 and 11*x + 12*(25-x) <= 288]
+    assert candidates == [(12, 13), (13, 12), (14, 11), (15, 10)]
+    survivors = []
+    for x, y in candidates:
+        bounds = [min((8*d-x)//3, (9*d-x)//4) for d in [3]*10 + [2]]
+        if sum(bounds) >= 3*y:
+            survivors.append((x, y))
+            assert bounds[10] == 0 and sum(bounds[i] for i in (2, 5, 8)) < y
+            for left in range(30):
+                group_ids = {j % 11 for j in range(left, left + 3)}
+                assert 10 in group_ids or group_ids.intersection((2, 5, 8))
+    assert survivors == [(15, 10)]
+    if source:
+        sys.path.insert(0, str(Path(source).resolve(strict=True)))
+        from three import optimal_strip
+        plan = optimal_strip(32, 26, 3, 11)
+        assert plan.count == len(tiles)
+        expected = set()
+        for j in range(plan.slots):
+            g = plan.grid_at(j)
+            expected.update((g.x+i*g.w, g.y+k*g.h, g.w, g.h)
+                            for i, k in product(range(g.columns), range(g.rows)))
+        assert tiles == expected
+    return "24 tiles, two gaps, 25 excluded" + (", solver matched" if source else "")
+
+
+if __name__ == "__main__":
+    print(check(*sys.argv[1:]))

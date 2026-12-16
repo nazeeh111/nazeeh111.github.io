@@ -20,9 +20,9 @@
         <h1>Uniform waste bounds and short certificates for pallet loading</h1>
         <p class="result">Twenty-five rectangles measuring 8 × 7 fit on a 38 × 37 pallet. Six unit squares remain empty. Can we certify a packing just as concisely when even listing its tiles would take exponential space?</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/pallet.pdf">Paper PDF</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/pallet-arxiv.tar.gz">LaTeX bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/verification.md">Reproduce the checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/pallet.pdf">Paper PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/pallet-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/verification.md">Reproduce the checks</a></li>
         </ul>
       </header>
       <section aria-labelledby="experiment">
@@ -98,25 +98,72 @@
             <p id="grid-math"></p>
           </div>
         </form>
-        <p>In a full row, count how many tiles can put their long edge across the pallet. Do the same for the long edge in a full column. The sum of these two allowances over all rows and columns must reach the number of positions. Proposition 12.1 proves that this condition also suffices, by giving a placement formula. <a href="https://github.com/nazeeh111/open-mathematics/blob/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/lean/FullGrid.lean">Lean 4 checks both directions</a> for unequal sides and real coordinates.</p>
+        <p>In a full row, count how many tiles can put their long edge across the pallet. Do the same for the long edge in a full column. The sum of these two allowances over all rows and columns must reach the number of positions. Proposition 12.1 proves that this condition also suffices, by giving a placement formula. <a href="https://github.com/nazeeh111/open-mathematics/blob/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/lean/FullGrid.lean">Lean 4 checks both directions</a> for unequal sides and real coordinates.</p>
+      </section>
+      <section aria-labelledby="strip">
+        <h2 id="strip">Why 24 fit and 25 do not</h2>
+        <p>A 32 × 26 pallet has area 832. Twenty-five tiles measuring 3 × 11 would use 825. Can the seven spare squares absorb every gap?</p>
+        <div class="layout">
+          <figure>
+            <svg id="strip-example" role="img" aria-labelledby="strip-picture" aria-describedby="strip-caption" viewBox="0 0 32 26">
+              <title id="strip-picture">A 32 by 26 pallet filled with 24 rectangles in five grids</title>
+              <g transform="translate(0 26) scale(1 -1)">
+                <rect class="wide" x="0" y="0" width="11" height="3"/>
+                <rect class="wide" x="11" y="0" width="11" height="3"/>
+                <rect class="wide" x="0" y="3" width="11" height="3"/>
+                <rect class="wide" x="0" y="6" width="11" height="3"/>
+                <rect class="wide" x="0" y="9" width="11" height="3"/>
+                <rect class="wide" x="0" y="12" width="11" height="3"/>
+                <rect class="wide" x="21" y="14" width="11" height="3"/>
+                <rect class="wide" x="21" y="17" width="11" height="3"/>
+                <rect class="wide" x="21" y="20" width="11" height="3"/>
+                <rect class="wide" x="21" y="23" width="11" height="3"/>
+                <rect class="tall" x="0" y="15" width="3" height="11"/>
+                <rect class="tall" x="3" y="15" width="3" height="11"/>
+                <rect class="tall" x="6" y="15" width="3" height="11"/>
+                <rect class="tall" x="9" y="15" width="3" height="11"/>
+                <rect class="tall" x="12" y="15" width="3" height="11"/>
+                <rect class="tall" x="15" y="15" width="3" height="11"/>
+                <rect class="tall" x="18" y="15" width="3" height="11"/>
+                <rect class="tall" x="11" y="3" width="3" height="11"/>
+                <rect class="tall" x="14" y="3" width="3" height="11"/>
+                <rect class="tall" x="17" y="3" width="3" height="11"/>
+                <rect class="tall" x="20" y="3" width="3" height="11"/>
+                <rect class="tall" x="23" y="3" width="3" height="11"/>
+                <rect class="tall" x="26" y="3" width="3" height="11"/>
+                <rect class="tall" x="29" y="3" width="3" height="11"/>
+              </g>
+            </svg>
+            <figcaption id="strip-caption">Ten horizontal and fourteen vertical tiles leave 40 squares empty. The two gaps measure 10 × 3 and 10 × 1.</figcaption>
+          </figure>
+          <div>
+            <p>Suppose 25 fit. We can move their corners to integer points while keeping each pair separated along one axis. For each axis, record those required separations and move each tile to the earliest allowed position.</p>
+            <p>Call the horizontal and vertical totals <i>X</i> and <i>Y</i>. In one unit column the corresponding counts <i>u</i> and <i>v</i> satisfy 3<i>u</i> + 11<i>v</i> ≤ 26. For <i>v</i> = 0, 1 or 2, the largest <i>u</i> is 8, 5 or 1.</p>
+          </div>
+        </div>
+        <p>Thus <i>u</i> + 3<i>v</i> ≤ 8 and <i>u</i> + 4<i>v</i> ≤ 9. Sum each inequality over 32 columns. Each horizontal tile meets 11 columns and each vertical tile meets three.</p>
+        <p class="formula">11<i>X</i> + 9<i>Y</i> ≤ 256 &nbsp; and &nbsp; 11<i>X</i> + 12<i>Y</i> ≤ 288.</p>
+        <p>Since <i>X</i> + <i>Y</i> = 25, this gives 12 ≤ <i>X</i> ≤ 15. Now number the columns from 0 to 31 and group them by remainder modulo 11. Every horizontal tile meets each group exactly once. Ten groups have three columns each. In each such group the sum of <i>v</i> is at most ⌊(27 − <i>X</i>)/4⌋ ≤ 3. Group 10 has two columns, so its sum is at most ⌊(16 − <i>X</i>)/3⌋ ≤ 1.</p>
+        <p>Consequently 3<i>Y</i> ≤ 31, forcing <i>Y</i> = 10 and <i>X</i> = 15. Group 10 now allows no vertical tile. Each vertical tile therefore meets three consecutive remainders between 0 and 9, including one of 2, 5 or 8. Those three groups can take only nine vertical tiles. That rules out 25.</p>
+        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/three.py">The strip solver</a> applies the general argument of Section 22 to every pallet whose shorter side is less than three long tile sides.</p>
       </section>
       <section aria-labelledby="coverage">
         <h2 id="coverage">What the proofs cover</h2>
         <p>The five inputs are the two pallet lengths, the two tile lengths and the number of copies, all in binary. Each tile may turn by 90°. Boundaries may touch. Divide all lengths by the greatest common divisor of the tile sides and round the pallet dimensions down to obtain <i>W</i> and <i>H</i>. Call the resulting tile sides <i>a</i> ≤ <i>b</i>.</p>
         <ul class="claims">
           <li><strong>Large pallets.</strong> For <i>p</i> = <i>ab</i>, 2 ≤ <i>a</i> &lt; <i>b</i> and <i>C</i> = 10¹⁰, Barnes’s bound gives the exact optimum when both dimensions are at least <i>Cp</i> and the area is at least 5<i>C</i>²<i>ap</i>². Two families show why both scales matter.</li>
-          <li><strong>Saving space on both axes.</strong> The earlier cyclic formula uses a 103 × 102 board for a particular family of 7 × 5 tiles. Ten grids pack 130 tiles on just 68 × 67 by shortening both dimensions by 35. This leaves six empty cells. <a href="https://github.com/nazeeh111/open-mathematics/blob/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/test_staircase.py">Replay the example</a>.</li>
-          <li><strong>The last tile.</strong> The area floor is ⌊<i>WH</i>/<i>p</i>⌋. Take <i>D</i> = 10²⁰ and let <i>L</i> be the number of binary digits of <i>a</i>. For 2 ≤ <i>a</i> &lt; <i>b</i>, if both lengths reach <i>Dp</i> and the area reaches (<i>Dp</i>)²(<i>L</i> + 1), Barnes’s bound decides every count strictly below that floor. If the bound allows the last tile, the optimum is either the floor or one less. Both outcomes occur. <a href="https://github.com/nazeeh111/open-mathematics/blob/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/one_tile.py">Check the threshold</a>.</li>
-          <li><strong>One more period saved.</strong> With tiles of size 35 × 22, a split array fits 1,104 copies on a 1,152 × 738 pallet. Its 35 grids leave ten small gaps with total area 96. Theorem 19.1 gives an exact test for a family that includes this example. <a href="https://github.com/nazeeh111/open-mathematics/blob/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/test_layers.py">Replay the grids</a>.</li>
-          <li><strong>Strips and short sides.</strong> There is a polynomial-time test if the shorter pallet dimension is below 2<i>b</i>, or if <i>a</i> is at most two.</li>
+          <li><strong>Saving space on both axes.</strong> The earlier cyclic formula uses a 103 × 102 board for a particular family of 7 × 5 tiles. Ten grids pack 130 tiles on just 68 × 67 by shortening both dimensions by 35. This leaves six empty cells. <a href="https://github.com/nazeeh111/open-mathematics/blob/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/test_staircase.py">Replay the example</a>.</li>
+          <li><strong>The last tile.</strong> The area floor is ⌊<i>WH</i>/<i>p</i>⌋. Take <i>D</i> = 10²⁰ and let <i>L</i> be the number of binary digits of <i>a</i>. For 2 ≤ <i>a</i> &lt; <i>b</i>, if both lengths reach <i>Dp</i> and the area reaches (<i>Dp</i>)²(<i>L</i> + 1), Barnes’s bound decides every count strictly below that floor. If the bound allows the last tile, the optimum is either the floor or one less. Both outcomes occur. <a href="https://github.com/nazeeh111/open-mathematics/blob/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/one_tile.py">Check the threshold</a>.</li>
+          <li><strong>One more period saved.</strong> With tiles of size 35 × 22, a split array fits 1,104 copies on a 1,152 × 738 pallet. Its 35 grids leave ten small gaps with total area 96. Theorem 19.1 gives an exact test for a family that includes this example. <a href="https://github.com/nazeeh111/open-mathematics/blob/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/test_layers.py">Replay the grids</a>.</li>
+          <li><strong>Strips and short sides.</strong> There is a polynomial-time test if the shorter pallet dimension is below 3<i>b</i>, or if <i>a</i> is at most two. For two families of taller strips, the solver can also locate a specified grid without listing every layer.</li>
           <li><strong>Short lists.</strong> The number of grids can be bounded by a polynomial in the number of rectangular waste pieces, or separately in 1 + ⌊<i>W</i>/<i>b</i>⌋ + ⌊<i>H</i>/<i>b</i>⌋.</li>
-          <li><strong>Cyclic arrays.</strong> For <i>a</i> &lt; <i>b</i>, assume each pallet length has at most one expression <i>ia</i> + <i>jb</i> with nonnegative integer coefficients. With positive waste below <i>a</i>, an array certificate exists exactly when the tiles fit. <a href="https://github.com/nazeeh111/open-mathematics/blob/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/lean/Normalize.lean">Lean 4 checks this equivalence</a> for real placements on the original pallet. The paper also treats simultaneous equality of the two bar bounds and gives further tests with only one unique length.</li>
+          <li><strong>Cyclic arrays.</strong> For <i>a</i> &lt; <i>b</i>, assume each pallet length has at most one expression <i>ia</i> + <i>jb</i> with nonnegative integer coefficients. Assume also that the waste is positive and either below <i>a</i> or equal to both bar bounds. Then an array certificate exists exactly when the tiles fit. <a href="https://github.com/nazeeh111/open-mathematics/blob/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/lean/TightArray.lean">Lean 4 checks both cases</a> for real placements on the original pallet. The paper gives further tests with only one unique length.</li>
         </ul>
       </section>
       <section aria-labelledby="open">
         <h2 id="open">What remains open</h2>
         <p><a href="https://topp.openproblem.net/p55">TOPP 55</a> asks about every five-integer input. Both grid bounds can be exponential in the input length. The constructions above give no general bound on the number of distinct pieces in a recursive certificate. Membership in NP remains open.</p>
-        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/prior-work.md">Prior work and open status</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/classify.py">Test five integers</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/c5b3af5cedd6f5b44b2e6c779e627cc4ee6a6926/problems/14-pallet-loading/pallet.tex">Read the source</a></p>
+        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/prior-work.md">Prior work and open status</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/classify.py">Test five integers</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/pallet.tex">Read the source</a></p>
         <p class="credit">Nazeeh Abdul-Hadi selected the problem and directed the investigation. The paper describes the AI-assisted research, automated review and limits of formal verification.</p>
       </section>
     </article>
