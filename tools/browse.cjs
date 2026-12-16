@@ -42,24 +42,24 @@ async function run(browser) {
     await page.getByText("Browse by subject", { exact: true }).click();
     await page.getByRole("navigation", { name: "Subjects" }).getByText("Quantum information").click();
     assert.equal(await papers.count(), total);
-    await query.fill("avoid 45863");
+    await query.fill("avoid 43531");
     assert.equal(await papers.getAttribute("id"), "state-avoidance");
     // A pending anchor event can arrive after the reader has started a
     // new search. Reproduce that event order explicitly on every viewport.
     await page.evaluate(() => window.dispatchEvent(new HashChangeEvent("hashchange")));
-    assert.equal(await query.inputValue(), "avoid 45863");
+    assert.equal(await query.inputValue(), "avoid 43531");
     assert.equal(await papers.count(), 1);
     await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", {persisted: true})));
-    assert.equal(await query.inputValue(), "avoid 45863");
+    assert.equal(await query.inputValue(), "avoid 43531");
     await papers.getByRole("link", {name: "Try a word"}).press("Enter");
     await page.waitForURL("**/state-avoidance/#experiment");
     await page.goBack();
-    await page.waitForFunction(() => document.querySelector("#query")?.value === "avoid 45863");
+    await page.waitForFunction(() => document.querySelector("#query")?.value === "avoid 43531");
     assert.equal(await papers.count(), 1);
     await page.evaluate(() => { location.hash = "#topic-graph-theory"; });
     await page.locator("#topic-graph-theory").waitFor({state: "visible"});
     assert.equal(await papers.count(), total);
-    await query.fill("avoid 45863");
+    await query.fill("avoid 43531");
     await papers.getByRole("link", {name: "Try a word"}).press("Enter");
     await page.waitForURL("**/state-avoidance/#experiment");
     const verdict = page.getByRole("status");
@@ -68,7 +68,7 @@ async function run(browser) {
     const shorten = page.getByRole("button", {name: "Load shorter example"});
     const check = page.getByRole("button", {name: "Check word"});
     await shorten.waitFor();
-    assert.equal(await verdict.innerText(), "Avoids 0. 45,863 letters. 7 final states.");
+    assert.equal(await verdict.innerText(), "Avoids 0. 7 final states.");
     assert.equal(await rows.count(), 9);
     await noOverflow();
     await shorten.press("Enter");
@@ -91,7 +91,7 @@ async function run(browser) {
     assert.equal(await rows.count(), 2);
     await noOverflow();
     await page.getByRole("button", {name: "Restore example"}).press("Enter");
-    assert.equal(await verdict.innerText(), "Avoids 0. 45,863 letters. 7 final states.");
+    assert.equal(await verdict.innerText(), "Avoids 0. 7 final states.");
     console.log(width, "px, 20,481 starts, one-clock edit, failure recovery and focus passed");
     await page.goto("/");
     await query.fill("cluster dimer");

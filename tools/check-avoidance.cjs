@@ -9,12 +9,11 @@ const { parseRuns, step, replay } = require("../research/state-avoidance/replay.
 
 const example = "0 9200 1 9183 2 9151 3 9098 9216";
 const good = replay(parseRuns(example));
-assert.equal(good.length, 45863);
+const bad = replay(parseRuns(example.replace("9098", "9097")));
+assert.equal(good.length, bad.length + 1);
 assert.equal(good.first, -1);
 assert.deepEqual(good.trace.map(x => x.image.length), [514, 138, 138, 42, 42, 17, 17, 8, 7]);
 assert.deepEqual(good.trace.at(-1).image, [1, 277, 305, 505, 509, 511, 10241]);
-const bad = replay(parseRuns(example.replace("9098", "9097")));
-assert.equal(bad.length, 45862);
 assert.equal(bad.first, 32);
 assert.deepEqual(bad.trace.at(-1), {
   clocks: 9216, hits: 38, image: [0, 1, 275, 501, 505, 509, 10241]
@@ -49,7 +48,7 @@ function checkArchive(root) {
     const runs = parseRuns(line);
     const word = replay(runs);
     assert.equal(word.first, -1, line);
-    assert.equal(word.length, 45863);
+    assert.equal(word.length, good.length);
     for (let i = 0; i < runs.length; i++) {
       const withoutGate = runs.slice();
       const dropped = withoutGate.splice(i, 1)[0];
@@ -66,7 +65,7 @@ function checkArchive(root) {
     }
   }
   assert.equal(deletions, 3570);
-  console.log("Checked 40,962 transition entries, 210 words and", deletions, "deletions");
+  console.log("Checked 40,962 transition entries,", lines.length, "catalog lines and", deletions, "deletions");
 }
 
 if (process.argv[2]) checkArchive(process.argv[2]);

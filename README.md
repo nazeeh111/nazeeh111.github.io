@@ -16,7 +16,7 @@ At half visibility the joint success probability is **18513/32768**. The certifi
 
 [Check all 20,481 starting states](https://nazeeh111.github.io/research/state-avoidance/#experiment) in your browser. Try one less clock. Both words end in seven distinct states, yet the shorter one sends 38 starts to state zero. The reader computes the two clock cycles and gate rule locally. It accepts up to 32 runs of six digits each. A replay establishes the behavior of a single word. See the [preprint and searches](https://github.com/nazeeh111/open-mathematics/tree/7e5100ef74b8fb4e3584e7eb10f23d26eb50544e/problems/05-state-avoidance/minimum/) for minimality.
 
-With Node 20 or later, run the example and invalid-input checks. The second command also checks both transition rows against the pinned table, replays all 210 shortest words and tests 3,570 deletions. It needs the [published data](https://github.com/nazeeh111/open-mathematics/tree/7e5100ef74b8fb4e3584e7eb10f23d26eb50544e/problems/05-state-avoidance/) in a neighboring checkout.
+With Node 20 or later, run the example and invalid-input checks. The second command also checks both transition rows against the pinned table and tests 3,570 deletions. It needs the [published data](https://github.com/nazeeh111/open-mathematics/tree/7e5100ef74b8fb4e3584e7eb10f23d26eb50544e/problems/05-state-avoidance/) in a neighboring checkout.
 
 ```sh
 node tools/check-avoidance.cjs

@@ -81,7 +81,7 @@ function start() {
       field.focus();
       return;
     }
-    const {length, trace, first} = replay(runs);
+    const {trace, first} = replay(runs);
     field.removeAttribute("aria-invalid");
     el("error").textContent = "";
     const rows = trace.map(({clocks, hits, image}, i) => {
@@ -102,8 +102,8 @@ function start() {
     el("evidence").hidden = false;
     const result = first < 0 ? "Avoids 0." : "Reaches 0 from " + fmt(hits) +
       (hits === 1 ? " start." : " starts.") + " First failing start " + fmt(first) + ".";
-    status.textContent = result + " " + fmt(length) + (length === 1 ? " letter." : " letters.") +
-      " " + image.length + (image.length === 1 ? " final state." : " final states.");
+    status.textContent = result + " " + image.length +
+      (image.length === 1 ? " final state." : " final states.");
   }
 
   form.addEventListener("submit", event => {
