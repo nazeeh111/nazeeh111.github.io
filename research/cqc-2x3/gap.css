@@ -32,14 +32,18 @@
 .reader .bar-label span + span { font-weight: 650; }
 .track { background: var(--paper); height: .85rem; margin-block: .32rem; }
 .track span { display: block; height: 100%; background: var(--accent); }
-#measured-bar { background: var(--muted); }
+#measured-bar, #r-share-bar { background: var(--muted); }
 .reader dl { margin: 1.4rem 0 0; display: flex; gap: 1rem 2rem; flex-wrap: wrap; }
 .reader dt { color: var(--muted); }
 .reader dd { margin: 0; font-weight: 650; font-size: clamp(1rem, 4vw, 1.2rem); }
+#tradeoff .links { margin-block-end: 1.7rem; }
+#tradeoff summary { color: var(--accent); }
+#prior-help, #trade-status, #weights-help { font-size: .95rem; color: var(--muted); }
+#trade-status { margin-bottom: 0; }
 @media (max-width: 24rem) {
   .reader table { font-size: .89rem; }
 }
 @media print {
   .reader { break-inside: avoid; }
-  .reader :is(input, .ticks, #range-help, .track) { display: none; }
+  .reader :is(input, .ticks, #range-help, #prior-help, #weights-help, .track) { display: none; }
 }
