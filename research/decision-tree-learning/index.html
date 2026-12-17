@@ -17,6 +17,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#few-relevant">Few relevant variables</a></li>
           <li><a href="#overlapping-terms">Overlapping terms</a></li>
           <li><a href="#short-certificates">Short certificates</a></li>
           <li><a href="#one-input">Explaining a prediction</a></li>
@@ -35,6 +36,22 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="few-relevant">
+        <h2>Uniform proper learning with few relevant variables</h2>
+        <p>Suppose a decision tree has depth at most <i>D</i> and depends on <i>Dh</i> input bits. When <i>h</i> is bounded, an exact tree can be learned in polynomial time in 2<sup><i>D</i></sup> in the two dimension regimes of the paper. What if <i>h</i> grows very slowly?</p>
+        <p>For terms testing at most <i>w</i> bits with at most <i>t</i> matches per input, the time exponent is the smaller of <i>tw</i>² and <i>D</i> log₂ <i>h</i> in the range of Theorem 1.2. The upper bound uses only membership queries. The conditional lower bound uses randomized grid-clique hardness and allows the formula, its algebraic expansions and all short minimal certificates to be supplied.</p>
+        <p>Every relevant bit can have influence close to the largest possible average. The proof stores many tests as parities of a common set of bits. Lean 4 checks simultaneous assignments to these tests, equal output counts and a finite influence bound. The asymptotic reduction is a paper proof. This manuscript is unrefereed.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3ed28939e3ecca5d65ebdf158c7792ee1288ce85/problems/23-decision-tree-learning/few-inputs/few.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3ed28939e3ecca5d65ebdf158c7792ee1288ce85/problems/23-decision-tree-learning/few-inputs/few.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3ed28939e3ecca5d65ebdf158c7792ee1288ce85/problems/23-decision-tree-learning/few-inputs/few.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3ed28939e3ecca5d65ebdf158c7792ee1288ce85/problems/23-decision-tree-learning/few-inputs/code/storage.py">Shared storage checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3ed28939e3ecca5d65ebdf158c7792ee1288ce85/problems/23-decision-tree-learning/few-inputs/code/window.py">Adaptive completion tests</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3ed28939e3ecca5d65ebdf158c7792ee1288ce85/problems/23-decision-tree-learning/barrier/lean/PoolAcceptance.lean">Lean statement</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3ed28939e3ecca5d65ebdf158c7792ee1288ce85/problems/23-decision-tree-learning/few-inputs/verification.md">Verification and contributions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/50048039748/job/154287011997">Kernel replay</a></li>
         </ul>
       </section>
       <section id="overlapping-terms">
