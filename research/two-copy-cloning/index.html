@@ -15,19 +15,25 @@
         <p class="subject">Quantum information</p>
         <h1>Bounds for the two-copy quantum cloning game</h1>
         <p class="result">Two players learn which of them must pass each of two Bell tests. They can coordinate in advance and share an arbitrary quantum state, but they cannot communicate after learning the challenge. How often can they pass both tests?</p>
-        <p class="formula">τ/16 ≤ ω₂ &lt; 0.574950002 &lt; 23/40</p>
-        <p>The unrestricted value is at most 5749500014697400826842006797/10<sup>28</sup>. The exact value remains open. The known cubic strategy has value τ/16 ≈ 0.574815156, where τ is the largest real root of <span aria-label="t cubed minus fourteen t squared plus forty-seven t minus twenty-six">t³ − 14t² + 47t − 26</span>.</p>
+        <p class="formula">τ/16 ≤ ω₂ &lt; 0.57489967225</p>
+        <p>The exact unrestricted value remains open. The known cubic strategy has value τ/16 ≈ 0.574815156, where τ is the largest real root of <span aria-label="t cubed minus fourteen t squared plus forty-seven t minus twenty-six">t³ − 14t² + 47t − 26</span>.</p>
       </header>
       <section>
         <h2>Unrestricted strategies</h2>
-        <p>Every strategy scores at most 5749500014697400826842006797/10<sup>28</sup> &lt; 0.574950002, and hence below 23/40. Together with the known cubic strategy, this leaves a gap of about 0.0001348. Lean checks the numerical implication under explicit hypotheses; the certificate expansion is recomputed with separate code (not a third-party check).</p>
-        <p>For each challenge, take a vector accepted by its tests. The proof varies the four vectors and the players’ response gates together. A bound on three challenges, applied twice, controls how the total squared norm is split between the four vectors. Two separate calculations (both by the author) agree on all 345,296 coefficients of the <a href="https://github.com/nazeeh111/open-physics/tree/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/certificate">integer certificate</a> before elimination.</p>
+        <p>The new working paper bounds the score by 24433235845659522190276468280757901<wbr>/42499999609000000000000000000000000 for arbitrary finite systems and coupled responses. The gap above the known strategy is between 0.00008451604014115654 and 0.00008451604014115655.</p>
+        <p>For each challenge, take a vector accepted by its tests. The proof varies the four vectors and the players’ response gates together. A bound on three challenges, applied twice, controls how the total squared norm is split between the four vectors. Two separate calculations (both by the author) agree on all 345,296 coefficients of the <a href="https://github.com/nazeeh111/open-physics/tree/b62918851064409f2c54fc28200cfac92c61fa8d/problems/two-copy-cloning/certificate">integer certificate</a> before elimination.</p>
+        <p>After cancellation, each remaining term has two question labels. They tell us how many Bell pairs switch from one player to the other. A switch in one direction cuts the possible overlap in half. Two switches in the same direction cut it to one quarter. Keeping these cases separate reduces the final error.</p>
         <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/b62918851064409f2c54fc28200cfac92c61fa8d/problems/two-copy-cloning/paper/charges.pdf">Residual bounds (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/b62918851064409f2c54fc28200cfac92c61fa8d/problems/two-copy-cloning/paper/charges.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/b62918851064409f2c54fc28200cfac92c61fa8d/problems/two-copy-cloning/paper/arxiv/charges.tar.gz">Source archive</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/b62918851064409f2c54fc28200cfac92c61fa8d/problems/two-copy-cloning/checks/reprice.py">Exact counts and comparison</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/b62918851064409f2c54fc28200cfac92c61fa8d/problems/two-copy-cloning/lean/Cloning/ResidualPrice.lean">Lean proofs for the error estimate</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/variational.pdf">Variational bound (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/variational.tex">LaTeX source</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/arxiv/variational.tar.gz">Source archive</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/certificate/replay.txt">Reproduction commands and exact results</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/checks/interval-example.json">Seven exact threshold comparisons</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/b62918851064409f2c54fc28200cfac92c61fa8d/problems/two-copy-cloning/checks/interval-example.json">Eight exact threshold comparisons</a></li>
         </ul>
       </section>
       <section>
@@ -195,9 +201,9 @@
       <section>
         <h2>Prior work and verification</h2>
         <p><a href="https://arxiv.org/abs/2608.00930v1">Naig and Fenner</a> gave the original bounds. <a href="https://doi.org/10.5281/zenodo.25004547">Chucheng Xiang</a> and <a href="https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21">Ronak Patel</a> obtained the cubic lower value. Xiang identified commuting tests in his construction. Patel supplied a permutation strategy and an upper certificate. <a href="https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf">Magicalliuning</a> credits skippyssk with the three-cycle strategy. The linked proofs also credit npnelson for the fixed-player dual and signed Pauli methods.</p>
-        <p>Our <a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/accepted.pdf">earlier Gram bound</a> applied directly to every tuple of accepted vectors. The variational bound improves on the <a href="https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73">0.57524568562765334 reported by Magicalliuning</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/PRIOR.md">verification record</a> distinguishes the earlier results and their checks.</p>
-        <p>Lean checks the numerical implication under explicit hypotheses; the certificate expansion is recomputed with separate code (not a third-party check). The exact unrestricted value is still open.</p>
-        <p><a href="https://github.com/nazeeh111/open-physics/tree/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
+        <p>Our <a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/accepted.pdf">earlier Gram bound</a> applied directly to every tuple of accepted vectors. The variational argument and its refinement improve on the <a href="https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73">0.57524568562765334 reported by Magicalliuning</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/b62918851064409f2c54fc28200cfac92c61fa8d/problems/two-copy-cloning/PRIOR.md">verification record</a> distinguishes the earlier results and their checks.</p>
+        <p>Lean proves that the cubic strategy attains its score and that the unrestricted value is below 0.577956458392242. For the tighter bound, Lean checks parts of the error estimate and numerical implications under explicit hypotheses. The variational argument is written out in the papers. The two certificate programs are separate implementations by the author. They provide no third-party verification.</p>
+        <p><a href="https://github.com/nazeeh111/open-physics/tree/b62918851064409f2c54fc28200cfac92c61fa8d/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
       </section>
     </article>
   </main>
