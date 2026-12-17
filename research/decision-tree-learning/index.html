@@ -17,6 +17,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#overlapping-terms">Overlapping terms</a></li>
           <li><a href="#short-certificates">Short certificates</a></li>
           <li><a href="#one-input">Explaining a prediction</a></li>
           <li><a href="#width-threshold">Width threshold</a></li>
@@ -34,6 +35,24 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="overlapping-terms">
+        <h2>Learning decision trees from overlapping terms</h2>
+        <p>A term checks whether a specified set of bits has given values. Suppose each term checks at most <i>w</i> bits and at most <i>t</i> terms match any input. Even if the terms and the rule for combining the matches are hidden, membership queries suffice to build an exact tree of depth at most <i>tw</i>².</p>
+        <p>The algorithm finds a block of bits from the binary polynomial, asks all its bits and repeats. Counting how many blocks can occur on one path improves the leading constant to <i>e</i>/4 as the width grows. This constant is sharp for the rule that always chooses a largest monomial and branches on the entire block.</p>
+        <p>Under the randomized grid-clique hypothesis, the time exponent <i>tw</i>² is necessary in the range of Theorem 1.3. The targets are balanced and have shallow trees. The learner can start with the formula, three algebraic descriptions and all minimal certificates through the width specified in the paper. The parity case allows either normal form as well as tree output.</p>
+        <p>Lean 4 checks the finite depth bound, a randomized membership-query program and an estimate for overlapping predictions. The asymptotic hardness and the sharpness example are paper proofs. This manuscript is unrefereed.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a9d5aa6cce691137d32dd3cbd229a9c789f1ed65/problems/23-decision-tree-learning/bounded-overlap/overlap.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a9d5aa6cce691137d32dd3cbd229a9c789f1ed65/problems/23-decision-tree-learning/bounded-overlap/overlap.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a9d5aa6cce691137d32dd3cbd229a9c789f1ed65/problems/23-decision-tree-learning/bounded-overlap/overlap.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a9d5aa6cce691137d32dd3cbd229a9c789f1ed65/problems/23-decision-tree-learning/bounded-overlap/code/learn.py">Learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a9d5aa6cce691137d32dd3cbd229a9c789f1ed65/problems/23-decision-tree-learning/bounded-overlap/code/blocks.py">Block counts</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a9d5aa6cce691137d32dd3cbd229a9c789f1ed65/problems/23-decision-tree-learning/bounded-overlap/code/arrays.py">Erasure checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a9d5aa6cce691137d32dd3cbd229a9c789f1ed65/problems/23-decision-tree-learning/barrier/lean/OverlapAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a9d5aa6cce691137d32dd3cbd229a9c789f1ed65/problems/23-decision-tree-learning/bounded-overlap/verification.md">Verification and contributions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/50022296438/job/154198557980">Kernel replay</a></li>
         </ul>
       </section>
       <section id="short-certificates">

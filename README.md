@@ -37,6 +37,8 @@ The same command `node tools/check-cqc.cjs` reconstructs the two probability tab
 
 ## Locate a single tile
 
+[One tile side stays fixed](https://nazeeh111.github.io/research/pallet-loading/#fixed-side) compares the 45-tile and 57-tile packings. The strip check reads the rectangles from each diagram, reconstructs both 5 × 6 gaps and compares the second packing with the [grid extension](https://github.com/nazeeh111/open-mathematics/blob/8983f741cb72e21d12c7cab8c3d9eaf05cd90a94/problems/14-pallet-loading/stretch.py).
+
 [Read the cyclic pallet certificate](https://nazeeh111.github.io/research/pallet-loading/#experiment). Choose the largest example and jump to the last tile. Each lookup uses exact integers and displays up to 25 tiles. The small example fits 25 rectangles into 38 × 37 with six unit gaps. This is a reader for a proved family. General NP membership remains open.
 
 [Check the short-side grid count](https://nazeeh111.github.io/research/pallet-loading/#grid) computes the exact full-count criterion on four positive lengths. It uses integer arithmetic and distinguishes a strict upper bound from an attained maximum. The browser form accepts up to 160 decimal digits per length.
@@ -45,7 +47,7 @@ The same command `node tools/check-cqc.cjs` reconstructs the two probability tab
 
 [How 62 tiles fit](https://nazeeh111.github.io/research/pallet-loading/#sixty-two) shows a packing of an 81 × 27 board with 5 × 7 tiles. The same strip check reads its 62 rectangles, verifies the 17 empty squares and compares every position with the program.
 
-The first check covers geometry, invalid indices and bounded displays. The optional second check compares the original five inputs and sampled positions to the [paper’s Python implementation](https://github.com/nazeeh111/open-mathematics/blob/cb76cf3e0f0e9e24a51a4085bc439b8958e90469/problems/14-pallet-loading/cyclic.py) in a neighboring checkout.
+The first check covers geometry, invalid indices and bounded displays. The optional second check compares the original five inputs and sampled positions to the [paper’s Python implementation](https://github.com/nazeeh111/open-mathematics/blob/8983f741cb72e21d12c7cab8c3d9eaf05cd90a94/problems/14-pallet-loading/cyclic.py) in a neighboring checkout.
 
 ```sh
 node tools/check-pallet.cjs
