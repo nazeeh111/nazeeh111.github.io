@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An entropy criterion for a strict upper bound on the Shannon capacity of the seven-cycle. The hypothesis remains open.">
+  <title>A One-Parameter Entropy Criterion for Strictness of the Lovász Bound</title>
+  <link rel="stylesheet" href="/research/style.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Graph theory</p>
+        <h1>A One-Parameter Entropy Criterion for Strictness of the Lovász Bound</h1>
+        <p class="result">Nazeeh Abdul-Hadi proves that a positive entropy excess at one fixed parameter along a sequence of near-minimizers would put the Shannon capacity of the seven-cycle strictly below the Lovász bound. The entropy hypothesis remains open. Unrefereed preprint.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/004f591a8f2dcf05e36ddf692dcf8927b6a3be93/problems/40-shannon-capacity-c7/energy/main.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/004f591a8f2dcf05e36ddf692dcf8927b6a3be93/problems/40-shannon-capacity-c7/energy/arxiv.tar.gz">LaTeX and tests</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/004f591a8f2dcf05e36ddf692dcf8927b6a3be93/problems/40-shannon-capacity-c7/energy">Proof and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/004f591a8f2dcf05e36ddf692dcf8927b6a3be93/problems/40-shannon-capacity-c7/lean/Renyi.lean">Finite inequalities in Lean 4</a></li>
+        </ul>
+      </header>
+      <h2>The condition</h2>
+      <p>For a distribution on words, draw two independent samples. Give the pair weight zero if some coordinate distinguishes the words. Otherwise give it weight <i>s</i><sup><i>j</i></sup>, where <i>j</i> counts the coordinates that differ. Its mean weight is the energy. Add the logarithm of the energy to the entropy and divide by the word length to obtain the entropy excess per coordinate.</p>
+      <p>Fix 1/(2 cos(π/7)) &lt; <i>s</i> ≤ 1. Suppose there is a sequence of increasing lengths along which the log energy per coordinate approaches its minimum while the excess has a positive upper limit. The paper then gives a quantitative strict upper bound. No curvature assumption is needed. Establishing the premise for the seven-cycle would still require an argument across powers.</p>
+      <h2>What was checked</h2>
+      <p>If equality with the Lovász bound holds, the information per letter of every such near-minimizing sequence must concentrate exponentially. Examples on the five-cycle show that the uniform entropy orders and tail constants in the paper are sharp. Lean 4 checks the finite algebraic estimates at rational weights. The limit arguments are written proofs. The <a href="/research/seven-cycle-matching/">companion lower bound</a> is unconditional.</p>
+      <p>The entropy proposal comes from <a href="https://github.com/Casey-allard/shannon/blob/363fcdf0ca37c87b65b4e632828847cf85b9c6aa/research/c7_discovery_lab/BEST_BET.md">Casey-allard’s research notes</a>. OpenAI Codex assisted with the proof, examples, checks and writing. The linked revision is on the research branch.</p>
+      <pre>@misc{abdulhadi2026entropy,
+  author = {Nazeeh Abdul-Hadi},
+  title = {A One-Parameter Entropy Criterion for Strictness of the Lovász Bound},
+  year = {2026},
+  note = {Unrefereed preprint},
+  url = {https://github.com/nazeeh111/open-mathematics/blob/004f591a8f2dcf05e36ddf692dcf8927b6a3be93/problems/40-shannon-capacity-c7/energy/main.pdf}}</pre>
+    </article>
+  </main>
+</body>
+</html>
