@@ -31,9 +31,9 @@ Run `node tools/check-cqc.cjs` to compare all 36 settings with a direct calculat
 
 ## Compare two qutrit readouts
 
-[Change the signal probabilities and the measurement weights](https://nazeeh111.github.io/research/cqc-2x3/#tradeoff). With equal weights, the sum of the measured informations approaches 1 + 1/√3 times the entropy of a label encoded by orthogonal signals. Both readouts learn about the same label. The [paper](https://github.com/nazeeh111/open-physics/blob/a75be5ff1285cf35dd9966f7e953cb7e1e3d3366/problems/cqc-2x3/paper/exclusion.pdf) covers arbitrary qutrit ensembles.
+[Change the signal probabilities and the measurement weights](https://nazeeh111.github.io/research/cqc-2x3/#tradeoff). With equal weights, the sum of the measured informations approaches 1 + 1/√3 times the entropy of a label encoded by orthogonal signals. Both readouts learn about the same label. The [paper](https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/exclusion.pdf) covers arbitrary qutrit ensembles.
 
-The same command `node tools/check-cqc.cjs` reconstructs the two probability tables and checks all 12,928 settings against an independent relative entropy calculation. The exact proof and [integer checks](https://github.com/nazeeh111/open-physics/tree/a75be5ff1285cf35dd9966f7e953cb7e1e3d3366/problems/cqc-2x3/checks/exclusion) are separate.
+The same command `node tools/check-cqc.cjs` reconstructs the two probability tables and checks all 12,928 settings against an independent relative entropy calculation. The exact proof and [integer checks](https://github.com/nazeeh111/open-physics/tree/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/checks/exclusion) are separate.
 
 ## Locate a single tile
 
