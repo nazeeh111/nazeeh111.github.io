@@ -1,0 +1,45 @@
+.reader {
+  margin-block: 1.25rem;
+  padding: clamp(.8rem, 3vw, 1.5rem);
+  background: var(--panel);
+  font-variant-numeric: tabular-nums;
+}
+.reader .control, .reader .ticks, .reader .bar-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .1rem .7rem;
+}
+.reader .control { font-weight: 650; }
+.reader output { color: var(--accent); font-size: 1.3rem; }
+.reader input {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.reader .ticks { font-size: .87rem; color: var(--muted); }
+.reader #range-help, .reader #readout { color: var(--muted); font-size: .95rem; margin-bottom: 0; }
+.reader button { color: var(--accent); background: transparent; padding: 0; text-decoration: underline; text-underline-offset: .15em; }
+.reader table { width: 100%; margin-block: 1.6rem; border-collapse: collapse; text-align: right; }
+.reader caption { text-align: left; font-weight: 650; margin-bottom: .35rem; }
+.reader th:first-child { text-align: left; }
+.reader :is(td, th) { border-bottom: 1px solid var(--edge); padding-block: .4rem; }
+.reader .bar-label { margin-top: .9rem; }
+.reader .bar-label span + span { font-weight: 650; }
+.track { background: var(--paper); height: .85rem; margin-block: .32rem; }
+.track span { display: block; height: 100%; background: var(--accent); }
+#measured-bar { background: var(--muted); }
+.reader dl { margin: 1.4rem 0 0; display: flex; gap: 1rem 2rem; flex-wrap: wrap; }
+.reader dt { color: var(--muted); }
+.reader dd { margin: 0; font-weight: 650; font-size: clamp(1rem, 4vw, 1.2rem); }
+@media (max-width: 24rem) {
+  .reader table { font-size: .89rem; }
+}
+@media print {
+  .reader { break-inside: avoid; }
+  .reader :is(input, .ticks, #range-help, .track) { display: none; }
+}

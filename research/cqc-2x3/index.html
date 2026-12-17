@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The excess in the qubit–qutrit complementary correlations inequality is strictly below 0.005 bit. Explore a mixed state where a lower bound changes sign.">
+  <title>Complementary correlations at a fixed qubit marginal</title>
+  <link rel="stylesheet" href="/research/style.css">
+  <link rel="stylesheet" href="gap.css">
+  <script src="gap.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article class="proof-article">
+      <header class="page-heading">
+        <p class="subject">Quantum information</p>
+        <h1>Complementary correlations at a fixed qubit marginal</h1>
+        <p class="result">Two pairs of measurements give two tables of correlations. Can their sum exceed the quantum mutual information of a qubit and a qutrit? The question remains open. Any excess must be strictly less than <strong>0.005 bit</strong>.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3">Proofs and checks</a></li>
+        </ul>
+      </header>
+      <section>
+        <h2>What the two tables measure</h2>
+        <p>Alice has a qubit and Bob has a qutrit. They measure one copy of the state in bases <var>Z</var> and <var>Q</var>, then use <var>X</var> and <var>R</var> on a fresh copy. Each party’s two bases are mutually unbiased. Switching bases on an eigenstate of the first measurement gives equal probabilities for all outcomes of the second.</p>
+        <p>Compute the classical mutual information in each table and subtract their sum from the quantum mutual information of the original state. In bits the question is whether this gap is always nonnegative.</p>
+        <p class="formula"><strong>Gap</strong> = S(A) + S(B) − S(AB) − I(Z:Q) − I(X:R)</p>
+        <p>The zero bound holds if either qutrit measurement gives three equally likely outcomes, or if a single outcome of either qutrit measurement has probability at least 0.7. It also holds for every mixture of two product states. The arguments allow zero eigenvalues.</p>
+      </section>
+      <section id="experiment">
+        <h2>When a negative estimate is inconclusive</h2>
+        <p>In a mixed state of rank four, two natural ways of applying data processing give the same lower bound. At <var>a</var> = 0.20 that bound is negative. Computing the entropies directly gives a positive gap of about 0.00171047 bit. A different choice of auxiliary measurements gives a positive lower bound.</p>
+        <div class="reader" id="reader" hidden>
+          <div class="control">
+            <label for="strength">Correlation parameter <var>a</var></label>
+            <output id="chosen" for="strength"></output>
+          </div>
+          <input type="range" id="strength" min="0" max="35" value="20" step="1" aria-describedby="range-help">
+          <div class="ticks" aria-hidden="true"><span>0</span><span>0.35</span></div>
+          <p id="range-help">At zero the state is a product. Move the slider to change both tables, or <button type="button" id="reset">return to 0.20</button>.</p>
+          <table>
+            <caption>Joint probabilities in either setting</caption>
+            <thead><tr><th scope="col">Alice</th><th scope="col">Bob 0</th><th scope="col">Bob 1</th><th scope="col">Bob 2</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">+1</th><td id="p0"></td><td>0.125</td><td>0.125</td></tr>
+              <tr><th scope="row">−1</th><td id="p1"></td><td>0.125</td><td>0.125</td></tr>
+            </tbody>
+          </table>
+          <div class="bar-label"><span>Quantum mutual information</span><span id="total"></span></div>
+          <div class="track" aria-hidden="true"><span id="total-bar"></span></div>
+          <div class="bar-label"><span>Sum of the two tables</span><span id="measured"></span></div>
+          <div class="track" aria-hidden="true"><span id="measured-bar"></span></div>
+          <div class="ticks" aria-hidden="true"><span>0</span><span>0.25 bit</span></div>
+          <dl aria-live="polite" aria-atomic="true">
+            <div><dt>Gap</dt><dd id="actual"></dd></div>
+            <div><dt>Lower bound</dt><dd id="bound"></dd></div>
+          </dl>
+          <p id="readout"></p>
+        </div>
+        <p>These values use the formulas in <a href="https://github.com/nazeeh111/open-physics/blob/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3/paper/complementary.pdf#page=17">Section 7</a>. Bob’s state is supported on the span of the first computational and Fourier rays. Two eigenvalues of the joint state are exactly zero. The slider rounds the values for display. The <a href="https://github.com/nazeeh111/open-physics/blob/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3/checks/anc/obstruction.py">rational calculation</a> certifies both signs at 0.20.</p>
+      </section>
+      <section>
+        <h2>Why dimension matters</h2>
+        <p>With a four-dimensional partner, two orthogonal records can be distinguished perfectly in both bases. The two tables can then count the same information twice. For a fixed qubit state the paper determines the largest possible excess over all finite extensions and measurements of the partner. Optimizing the qubit as well gives about 0.02336234 bit.</p>
+        <p>Three dimensions rule out that construction. If a positive excess exists on a qubit and a qutrit, every state attaining its maximum has rank six and both tables have all six entries positive. At least one table must have three distinct conditional probabilities for Alice’s positive outcome. The proof leaves open whether any state violates the inequality.</p>
+      </section>
+      <section>
+        <h2>Earlier results and verification</h2>
+        <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
+        <p>Nazeeh Abdul-Hadi directed this investigation. OpenAI Codex developed arguments, performed computations and formalization, and drafted the paper. The Lean 4 proofs cover selected entropy inequalities and reductions. The paper and integer checks carry the other steps.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

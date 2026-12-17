@@ -23,6 +23,12 @@ node tools/check-avoidance.cjs
 node tools/check-avoidance.cjs ../open-mathematics/problems/05-state-avoidance
 ```
 
+## Compare two entropy gaps
+
+[Adjust a qubit–qutrit state](https://nazeeh111.github.io/research/cqc-2x3/#experiment). At zero the state is a product. At 0.20 a lower bound is negative while the gap between the quantum mutual information and the sum of the two measured mutual informations is positive. The general inequality remains open.
+
+Run `node tools/check-cqc.cjs` to compare all 36 settings with a direct calculation from the probability tables and the spectrum, including its two zero eigenvalues.
+
 ## Locate a single tile
 
 [Read the cyclic pallet certificate](https://nazeeh111.github.io/research/pallet-loading/#experiment). Choose the largest example and jump to the last tile. Each lookup uses exact integers and displays up to 25 tiles. The small example fits 25 rectangles into 38 × 37 with six unit gaps. This is a reader for a proved family. General NP membership remains open.

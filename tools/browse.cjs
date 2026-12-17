@@ -93,6 +93,23 @@ async function run(browser) {
     await page.getByRole("button", {name: "Restore example"}).press("Enter");
     assert.equal(await verdict.innerText(), "Avoids 0. 7 final states.");
     console.log(width, "px, 20,481 starts, one-clock edit, failure recovery and focus passed");
+    await page.goto("/research/");
+    await query.fill("cqc qutrit");
+    assert.equal(await papers.getAttribute("id"), "cqc-2x3");
+    await papers.getByRole("link", {name: "Compare the gaps"}).click();
+    await page.waitForURL("**/research/cqc-2x3/#experiment");
+    const strength = page.getByRole("slider");
+    const gap = page.locator("#actual");
+    assert.equal(await gap.textContent(), "0.00171047 bit");
+    assert.equal(await page.locator("#bound").textContent(), "−0.00002061 bit");
+    await noOverflow();
+    await strength.press("Home");
+    assert.equal(await gap.textContent(), "0 bit");
+    await page.getByRole("button", {name: "return to 0.20"}).click();
+    assert.equal(await gap.textContent(), "0.00171047 bit");
+    assert(await strength.evaluate(el => el === document.activeElement));
+    await noOverflow();
+    console.log(width, "px, complementary correlations, product and rank-four state passed");
     await page.goto("/");
     await query.fill("cluster dimer");
     await papers.getByText("Permalink").click();
@@ -120,6 +137,9 @@ async function run(browser) {
   assert(!await plain.locator("#lab").isVisible());
   await plain.getByText(/38 starts now reach 0/).waitFor();
   await plain.getByRole("link", {name: "Paper PDF"}).waitFor();
+  await plain.goto("/research/cqc-2x3/");
+  assert(!await plain.locator("#reader").isVisible());
+  await plain.getByText(/0.00171047 bit/).waitFor();
   await plain.close();
   assert.deepEqual(faults, []);
 }
