@@ -21,9 +21,10 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/defd941ab5e4cff752b478ba207c7c7beb852e9d/problems/cqc-2x3">Proofs and checks</a></li>
           <li><a href="#tradeoff">Qutrit information bound</a></li>
           <li><a href="#hellinger">Qutrit distances</a></li>
+          <li><a href="#signals">Tests using the two tables</a></li>
         </ul>
       </header>
       <section>
@@ -128,14 +129,31 @@
           <li><a href="https://github.com/nazeeh111/open-physics/blob/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3/lean/Roots.md">Lean 4 coverage</a></li>
         </ul>
       </section>
+      <section id="signals">
+        <h2>Complementary correlations with small conditional signals</h2>
+        <p>The two probability tables can sometimes settle the sign of the gap without reconstructing the state. Code Alice’s outcomes as +1 and −1. Her mean <var>m</var> is the probability of +1 minus the probability of −1. For each of Bob’s outcomes with positive probability, compute Alice’s mean within that column. Let <var>d</var> be the largest absolute change from <var>m</var>.</p>
+        <p>Use the same test on both tables. The gap is nonnegative for every compatible qubit–qutrit state if any one of these tests passes in both settings.</p>
+        <ul>
+          <li>The magnitude of <var>m</var> and the change <var>d</var> are both at most <strong>0.1</strong>.</li>
+          <li>The change <var>d</var> is at most 10<sup>−6</sup> times the variance 1 − <var>m</var>².</li>
+          <li>The change <var>d</var> is at most 10<sup>−14</sup>, regardless of the mean.</li>
+        </ul>
+        <p>In the <a href="#experiment">rank-four example</a>, Alice’s conditional means are 2<var>a</var>, 0 and 0 in both settings. This gives <var>m</var> = <var>d</var> = <var>a</var>. At <var>a</var> = 0.10 the first test still applies. At 0.20 all three tests are inconclusive, although direct calculation gives a positive gap.</p>
+        <p>The cutoffs concern exact probabilities. No lower bound is needed on the mass of an occupied column. The article includes examples at every rank from one to six and proves a sharp factor of 1/9 for a separate inequality on qutrit observables.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/defd941ab5e4cff752b478ba207c7c7beb852e9d/problems/cqc-2x3/paper/signals.pdf">Fourth preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/defd941ab5e4cff752b478ba207c7c7beb852e9d/problems/cqc-2x3/paper/arxiv/signals.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/defd941ab5e4cff752b478ba207c7c7beb852e9d/problems/cqc-2x3/checks/signals">Exact checks</a></li>
+        </ul>
+      </section>
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
+        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/defd941ab5e4cff752b478ba207c7c7beb852e9d/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/defd941ab5e4cff752b478ba207c7c7beb852e9d/problems/cqc-2x3/checks">Exact calculations</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/tree/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/defd941ab5e4cff752b478ba207c7c7beb852e9d/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>

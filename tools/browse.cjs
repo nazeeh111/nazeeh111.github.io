@@ -111,6 +111,15 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, complementary correlations, product and rank-four state passed");
     await page.goto("/research/");
+    await query.fill("small conditional signals");
+    assert.equal(await papers.getAttribute("id"), "conditional-signals");
+    await papers.getByRole("link", {name: "Check the conditions"}).click();
+    await page.waitForURL("**/research/cqc-2x3/#signals");
+    const signals = page.locator("#signals");
+    assert.equal(await signals.locator("strong").innerText(), "0.1");
+    assert.equal(await signals.locator("sup").allTextContents().then(xs => xs.join(",")), "−6,−14");
+    await noOverflow();
+    await page.goto("/research/");
     await query.fill("sharp qutrit exclusion");
     assert.equal(await papers.getAttribute("id"), "qutrit-exclusion");
     await papers.getByRole("link", {name: "Adjust the signals"}).click();
