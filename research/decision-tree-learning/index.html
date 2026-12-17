@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Wang’s conditional answer to the uniform decision tree problem and a sharp width threshold for balanced targets at logarithmic depth.">
-  <title>A sharp width threshold for uniform proper learning</title>
+  <meta name="description" content="Wang’s conditional obstruction, a width threshold for returning decision trees, and sharp counts of minimal explanations for Boolean predictions.">
+  <title>Proper learning of decision trees under uniform error</title>
   <link rel="stylesheet" href="/research/style.css">
 </head>
 <body>
@@ -13,15 +13,14 @@
     <article>
       <header class="page-heading">
         <p class="subject">Computational learning theory</p>
-        <h1>A sharp width threshold for uniform proper learning</h1>
-        <p class="result">At what width does a hidden unambiguous DNF become hard to turn into a decision tree? For uniform error 1/n, the threshold is √(log n). The positive result is unconditional. The lower bound assumes <a href="https://hexagonmath.org/pdf/2610.00613v2#page=11">Li’s SAT hypothesis at rate 3/4</a>.</p>
-        <p>Molei Wang’s preprint gives a conditional answer to the general problem. The width result here asks how simple the target can be while the learning task remains hard.</p>
+        <h1>Proper learning of decision trees under uniform error</h1>
+        <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/quadratic.pdf">Paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/quadratic.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/quadratic.tar.gz">arXiv source bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/verification.md">Verification and contributions</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/direct/literature.md">Literature check</a></li>
+          <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#short-certificates">Short certificates</a></li>
+          <li><a href="#one-input">Explaining a prediction</a></li>
+          <li><a href="#width-threshold">Width threshold</a></li>
+          <li><a href="#conditional-hardness">SAT reduction</a></li>
         </ul>
       </header>
       <section id="uniform-barrier">
@@ -37,8 +36,43 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
         </ul>
       </section>
+      <section id="short-certificates">
+        <h2>Short certificates and the cost of learning balanced decision trees</h2>
+        <p>A prime certificate is a minimal set of bit values that forces a prediction. Suppose the polynomial for the target over the two-element field has degree at most <i>a</i>. At most (<i>a</i> + 2)<sup>t</sup> prime certificates use at most <i>t</i> bits. The paper gives an algorithm to list all of them, for both predictions.</p>
+        <p>Even a complete list of short certificates can leave the task of producing a decision tree computationally hard. The lower bound assumes randomized grid-clique hardness. The learner may also receive the disjoint rules and three coefficient lists. The paper states the ranges of width and error where the time bounds match.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/0eaf1389aff8e28a5dd7e18623be5b6fb75ebeeb/problems/23-decision-tree-learning/normal/normal.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/0eaf1389aff8e28a5dd7e18623be5b6fb75ebeeb/problems/23-decision-tree-learning/normal/normal.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/0eaf1389aff8e28a5dd7e18623be5b6fb75ebeeb/problems/23-decision-tree-learning/normal/normal.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/0eaf1389aff8e28a5dd7e18623be5b6fb75ebeeb/problems/23-decision-tree-learning/normal/code/weighted.py">Listing algorithm</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/2f19f493e1ec2e23875a59b415f0318fe7f5b051/problems/23-decision-tree-learning/barrier/lean/FlowAcceptance.lean">Search guarantees in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/2f19f493e1ec2e23875a59b415f0318fe7f5b051/problems/23-decision-tree-learning/barrier/lean/PredicateAcceptance.lean">Adaptive reduction in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/0eaf1389aff8e28a5dd7e18623be5b6fb75ebeeb/problems/23-decision-tree-learning/normal/verification.md">Verification and contributions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49987949208/job/154084424900">Kernel replay</a></li>
+        </ul>
+      </section>
+      <section id="one-input">
+        <h2>How many explanations can a prediction have?</h2>
+        <p>At one input, a tree of depth three can have six different minimal explanations. The average over all inputs is at most four. This matters for <a href="https://www.cril.univ-artois.fr/~marquis/audemard-bellart-bounia-koriche-lagniez-marquis-DKE22.pdf#page=12">Proposition 1 of Audemard and coauthors</a>, which would require at least five at every input of one such tree.</p>
+        <p>Their recurrence gives the exact maximum at a single input. The paper proves a mean bound that excludes the simultaneous guarantee at every depth from three onward. The calculations and the original source comparison are included.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/0eaf1389aff8e28a5dd7e18623be5b6fb75ebeeb/problems/23-decision-tree-learning/normal/normal.pdf#page=9">Counting proof</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/0eaf1389aff8e28a5dd7e18623be5b6fb75ebeeb/problems/23-decision-tree-learning/normal/code/depth.py">Exact census</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/2f19f493e1ec2e23875a59b415f0318fe7f5b051/problems/23-decision-tree-learning/barrier/lean/DepthAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/0eaf1389aff8e28a5dd7e18623be5b6fb75ebeeb/problems/23-decision-tree-learning/normal/verification.md#one-input-versus-all-inputs">Source comparison</a></li>
+        </ul>
+      </section>
       <section id="width-threshold">
-        <h2>What changes at the threshold?</h2>
+        <h2>A sharp width threshold for uniform proper learning</h2>
+        <p>At what width does a hidden unambiguous DNF become hard to turn into a decision tree? For uniform error 1/n, the threshold is √(log n). The positive result is unconditional. The lower bound assumes <a href="https://hexagonmath.org/pdf/2610.00613v2#page=11">Li’s SAT hypothesis at rate 3/4</a>.</p>
+        <p>Molei Wang’s preprint gives a conditional answer to the general problem. The width result here asks how simple the target can be while the learning task remains hard.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/quadratic.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/quadratic.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/quadratic.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/quadratic/verification.md">Verification and contributions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/direct/literature.md">Literature check</a></li>
+        </ul>
         <p>An unambiguous DNF is a list of rules for predicting one. Each rule checks a group of bits, and at most one rule can hold on any input. Width is the largest number of bits checked by one rule.</p>
         <p>If the width is at most a fixed constant times √(log n), an algorithm can recover an exact decision tree in polynomial time without seeing the rules. It chooses all its membership queries before the first answer. It then recovers the Fourier expansion and builds the tree one group of variables at a time.</p>
         <p>If that multiplier tends to infinity, the SAT hypothesis rules out a polynomial-time learner that succeeds on every such target at error 1/n, even if the learner receives the exact rules and three full algebraic expansions. It can ask adaptive queries and write any tree that fits its clock. The targets can be balanced and have depth at most log₂ n.</p>
