@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="gap.css">
   <script src="gap.js" defer></script>
   <script src="exclusion.js" defer></script>
+  <script src="biases.js" defer></script>
 </head>
 <body>
   <main class="page">
@@ -21,10 +22,11 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/defd941ab5e4cff752b478ba207c7c7beb852e9d/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/4b4770cb3888f7f25d06df1231014fd7303e3b73/problems/cqc-2x3">Proofs and checks</a></li>
           <li><a href="#tradeoff">Qutrit information bound</a></li>
           <li><a href="#hellinger">Qutrit distances</a></li>
           <li><a href="#signals">Tests using the two tables</a></li>
+          <li><a href="#biases">A test using two qubit means</a></li>
         </ul>
       </header>
       <section>
@@ -147,14 +149,66 @@
           <li><a href="https://github.com/nazeeh111/open-physics/blob/2729332df8e5de9267a0db312b847df04703b114/problems/cqc-2x3/lean/Signals.md">Lean 4 coverage</a></li>
         </ul>
       </section>
+      <section id="biases">
+        <h2>A bias threshold for qubit–qutrit complementary correlations</h2>
+        <p>Let <var>x</var> and <var>z</var> be Alice’s means in the two settings, using +1 and −1 as outcome values. If their absolute values add to at least <strong>1.20</strong>, the gap is at least 1/40,000 of the quantum mutual information. The statement includes mixed states and zero eigenvalues.</p>
+        <p class="formula">|<var>x</var>| + |<var>z</var>| ≥ 1.20 &nbsp;⇒&nbsp; I(Z:Q) + I(X:R) ≤ (39,999/40,000) I(A:B)</p>
+        <p>For example, an 80% probability of +1 in each setting gives two means of 0.60. That puts the pair exactly on the threshold. The horizontal and vertical coordinates below are the absolute means. The circular arc bounds the possible pairs because <var>x</var>² + <var>z</var>² ≤ 1. The shaded part between the line and the arc is the region covered by the theorem.</p>
+        <div class="reader" id="bias-reader" hidden>
+          <div class="bias-grid">
+            <svg viewBox="-13 -11 127 128" class="bias-map" role="img" aria-labelledby="bias-title bias-desc">
+              <title id="bias-title">The two absolute qubit means</title>
+              <desc id="bias-desc">A point follows the chosen means. The theorem covers the circular segment above the line where the two coordinates add to 1.20.</desc>
+              <path class="possible" d="M0 100V0A100 100 0 0 1 100 100Z"/>
+              <path class="covered" d="M22.583426 2.583426 A100 100 0 0 1 97.416574 77.416574Z"/>
+              <path class="bias-cut" d="M22.583426 2.583426L97.416574 77.416574"/>
+              <path id="bias-guide" d="M0 40H60V100"/>
+              <circle id="bias-point" cx="60" cy="40" r="3.2"/>
+              <text x="-4" y="108" text-anchor="end">0</text>
+              <text x="100" y="110" text-anchor="middle">1</text>
+              <text x="-4" y="3" text-anchor="end">1</text>
+              <text x="50" y="111" text-anchor="middle">|x|</text>
+              <text x="-8" y="52" text-anchor="middle">|z|</text>
+            </svg>
+            <div>
+              <div class="control">
+                <label for="prob-x">Chance of +1 in X</label>
+                <output id="shown-x" for="prob-x"></output>
+              </div>
+              <input type="range" id="prob-x" min="0" max="100" value="80" step="1" aria-describedby="bias-help">
+              <div class="control">
+                <label for="prob-z">Chance of +1 in Z</label>
+                <output id="shown-z" for="prob-z"></output>
+              </div>
+              <input type="range" id="prob-z" min="0" max="100" value="80" step="1" aria-describedby="bias-help">
+              <p id="bias-help">Each mean equals twice the probability of +1 minus one. <button type="button" id="reset-bias">Restore 80% for both</button></p>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <dl>
+              <div><dt>Absolute X mean</dt><dd id="abs-x"></dd></div>
+              <div><dt>Absolute Z mean</dt><dd id="abs-z"></dd></div>
+              <div><dt>Sum</dt><dd id="bias-sum"></dd></div>
+            </dl>
+            <p id="bias-note"></p>
+          </div>
+        </div>
+        <p>The inputs represent exact probabilities. A finite sample needs its own uncertainty analysis. At the same two means of 0.60 a four-dimensional partner can violate the original bound. Section 5 gives both calculations.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4b4770cb3888f7f25d06df1231014fd7303e3b73/problems/cqc-2x3/paper/biases.pdf">Fifth preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4b4770cb3888f7f25d06df1231014fd7303e3b73/problems/cqc-2x3/paper/arxiv/biases.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/4b4770cb3888f7f25d06df1231014fd7303e3b73/problems/cqc-2x3/checks/biases">Exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4b4770cb3888f7f25d06df1231014fd7303e3b73/problems/cqc-2x3/lean/Biases.md">Lean 4 coverage</a></li>
+        </ul>
+      </section>
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/defd941ab5e4cff752b478ba207c7c7beb852e9d/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
+        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/4b4770cb3888f7f25d06df1231014fd7303e3b73/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/defd941ab5e4cff752b478ba207c7c7beb852e9d/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/2729332df8e5de9267a0db312b847df04703b114/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/defd941ab5e4cff752b478ba207c7c7beb852e9d/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/4b4770cb3888f7f25d06df1231014fd7303e3b73/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/4b4770cb3888f7f25d06df1231014fd7303e3b73/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4b4770cb3888f7f25d06df1231014fd7303e3b73/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>

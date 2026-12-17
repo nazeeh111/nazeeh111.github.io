@@ -160,3 +160,59 @@ assert.equal(weights.value, "50");
 assert.equal(rarity.value, "8");
 assert.equal(element("trade-limit").textContent, "0.788675");
 console.log("Checked 12,928 qutrit settings from separate spectral and KL calculations and exercised both controls.");
+
+// Check the probability cutoff independently using the more likely outcome.
+// For each setting the larger probability is (1 + |mean|) / 2.
+const { classifyBias } = require("../research/cqc-2x3/biases.js");
+const xChance = element("prob-x"), zChance = element("prob-z");
+assert.match(markup, /src="biases\.js" defer/);
+for (const name of ["prob-x", "prob-z"]) {
+  assert(markup.includes('id="' + name + '" min="0" max="100" value="80" step="1"'));
+}
+assert.equal(element("bias-reader").hidden, true);
+vm.runInNewContext(fs.readFileSync(path.join(directory, "biases.js"), "utf8"),
+                   { document: { getElementById: element } });
+assert.equal(element("bias-reader").hidden, false);
+assert.equal(element("bias-sum").textContent, "1.20");
+const categories = new Set();
+for (let i = 0; i <= 100; i++) {
+  for (let j = 0; j <= 100; j++) {
+    const a = Math.max(i, 100-i), b = Math.max(j, 100-j);
+    // For the qubit with vanishing unmeasured mean, the determinant
+    // scaled by 10,000 is a(100-a) - (b-50)^2.
+    const determinant = a * (100-a) - (b-50)**2;
+    const outcome = determinant < 0 ? "outside" : !determinant ? "pure" :
+      a + b >= 160 ? "threshold" : a === 50 || b === 50 ? "fair" : "undecided";
+    const info = classifyBias(i,j);
+    assert.equal(info.result, outcome);
+    assert.equal(info.x, 2*(a-50));
+    assert.equal(info.z, 2*(b-50));
+    assert.equal(info.sum, 2*(a+b-100));
+    categories.add(info.result);
+    xChance.value = String(i);
+    zChance.value = String(j);
+    (j % 2 ? xChance : zChance).listeners.input();
+    assert.equal(element("bias-note").textContent, info.explanation);
+    assert.equal(element("bias-sum").textContent, (info.sum/100).toFixed(2));
+    assert.equal(element("abs-x").textContent, (info.x/100).toFixed(2));
+    assert.equal(element("abs-z").textContent, (info.z/100).toFixed(2));
+    assert.equal(element("bias-point").cx, String(info.x));
+    assert.equal(element("bias-point").cy, String(100-info.z));
+    assert.equal(element("shown-x").value, i + "%");
+    assert.equal(element("shown-z").value, j + "%");
+    assert.equal(xChance["aria-valuetext"], i + " percent");
+    assert.equal(zChance["aria-valuetext"], j + " percent");
+  }
+}
+assert.equal(categories.size, 5);
+for (const arg of [-1,101,0.1,NaN,Infinity,null,"80"]) {
+  assert.throws(() => classifyBias(arg,80), RangeError);
+  assert.throws(() => classifyBias(80,arg), RangeError);
+}
+element("reset-bias").listeners.click();
+assert.equal(xChance.value, "80");
+assert.equal(zChance.value, "80");
+assert.equal(xChance.focused, true);
+assert.equal(element("bias-guide").d, "M0 40 H60 V100");
+assert.match(element("bias-note").textContent, /1\/40,000/);
+console.log("Checked 10,201 pairs of binary probabilities, disk membership and the bias threshold.");

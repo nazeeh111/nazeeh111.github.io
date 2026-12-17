@@ -47,3 +47,21 @@
   .reader { break-inside: avoid; }
   .reader :is(input, .ticks, #range-help, #prior-help, #weights-help, .track) { display: none; }
 }
+.bias-grid { display: grid; grid-template-columns: 42% 1fr; gap: 1.2rem; align-items: center; }
+.bias-map { width: 100%; max-width: 17rem; margin-inline: auto; display: block; }
+.bias-map path { fill: none; stroke: var(--edge); stroke-width: .65; }
+.bias-map .possible { fill: var(--paper); }
+.bias-map .covered { fill: var(--accent); fill-opacity: .28; stroke: none; }
+.bias-map .bias-cut { stroke: var(--accent); stroke-width: 1; }
+.bias-map text { font: 7px system-ui, sans-serif; fill: var(--ink); }
+#bias-point { fill: var(--ink); stroke: var(--paper); stroke-width: 1; }
+#bias-guide { stroke: var(--muted); stroke-dasharray: 2 2; }
+#bias-help { font-size: .95rem; color: var(--muted); margin: .45rem 0 0; }
+#bias-note { margin-bottom: 0; }
+@media (max-width: 36rem) {
+  .bias-grid { grid-template-columns: 1fr; gap: .7rem; }
+  .bias-map { max-width: 13rem; }
+}
+@media print {
+  #bias-help { display: none; }
+}
