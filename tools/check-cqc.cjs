@@ -182,7 +182,8 @@ for (let i = 0; i <= 100; i++) {
     // scaled by 10,000 is a(100-a) - (b-50)^2.
     const determinant = a * (100-a) - (b-50)**2;
     const outcome = determinant < 0 ? "outside" : !determinant ? "pure" :
-      a + b >= 160 ? "threshold" : a === 50 || b === 50 ? "fair" : "undecided";
+      a + b >= 160 ? "threshold" : a === 50 || b === 50 ? "fair" :
+      Math.max(a,b) <= 55 ? "central" : "undecided";
     const info = classifyBias(i,j);
     assert.equal(info.result, outcome);
     assert.equal(info.x, 2*(a-50));
@@ -204,7 +205,19 @@ for (let i = 0; i <= 100; i++) {
     assert.equal(zChance["aria-valuetext"], j + " percent");
   }
 }
-assert.equal(categories.size, 5);
+assert.equal(categories.size, 6);
+assert.match(markup, /d="M0 100V90H10V100Z"/);
+for (const a of [45,55]) {
+  for (const b of [45,55]) assert.equal(classifyBias(a,b).result, "central");
+}
+assert.equal(classifyBias(44,55).result, "undecided");
+assert.equal(classifyBias(45,56).result, "undecided");
+assert.equal(classifyBias(50,55).result, "fair");
+element("near-bias").listeners.click();
+assert.equal(xChance.value, "55");
+assert.equal(zChance.value, "55");
+assert.equal(element("bias-guide").d, "M0 90 H10 V100");
+assert.match(element("bias-note").textContent, /45% and 55%/);
 for (const arg of [-1,101,0.1,NaN,Infinity,null,"80"]) {
   assert.throws(() => classifyBias(arg,80), RangeError);
   assert.throws(() => classifyBias(80,arg), RangeError);
@@ -215,4 +228,4 @@ assert.equal(zChance.value, "80");
 assert.equal(xChance.focused, true);
 assert.equal(element("bias-guide").d, "M0 40 H60 V100");
 assert.match(element("bias-note").textContent, /1\/40,000/);
-console.log("Checked 10,201 pairs of binary probabilities, disk membership and the bias threshold.");
+console.log("Checked 10,201 pairs of binary probabilities, disk membership and both bias tests.");
