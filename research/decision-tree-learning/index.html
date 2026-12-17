@@ -17,6 +17,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#near-maximum">Maximum influence</a></li>
           <li><a href="#few-relevant">Few relevant variables</a></li>
           <li><a href="#overlapping-terms">Overlapping terms</a></li>
           <li><a href="#short-certificates">Short certificates</a></li>
@@ -36,6 +37,25 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="near-maximum">
+        <h2>Learning decision trees near maximum influence</h2>
+        <p>A bit’s influence is the probability that flipping it changes the answer. A tree of depth at most <i>D</i> has total influence at most <i>D</i>. If its total falls short by <i>Δ</i>, the answer agrees with a parity on <i>D</i> bits or its complement except on at most <i>Δ</i>/2 of the inputs, provided at least <i>D</i> bits are available.</p>
+        <p>This estimate lets the exact learner restrict several levels of its search to a set it can identify from membership queries. At a random input, a shorter search finds a certificate by starting with all bits that change the label when flipped.</p>
+        <p>Theorems 1.2 and 1.4 give corresponding time bounds near the largest possible total or minimum influence. The conditional lower bounds use randomized grid-clique hardness. They allow adaptive queries and, for global learning, any explicit output tree. The paper also bounds the largest possible minimum influence between the dimensions of exact equality.</p>
+        <p>Lean 4 checks the finite tree search, the certificate guarantee and parts of the reduction. The running times and asymptotic hardness are paper proofs. The manuscript is unrefereed.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/47680e4fc674373a6fa3e4a3c187f17dc7744b5f/problems/23-decision-tree-learning/stability/stability.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/47680e4fc674373a6fa3e4a3c187f17dc7744b5f/problems/23-decision-tree-learning/stability/stability.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/47680e4fc674373a6fa3e4a3c187f17dc7744b5f/problems/23-decision-tree-learning/stability/stability.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/47680e4fc674373a6fa3e4a3c187f17dc7744b5f/problems/23-decision-tree-learning/stability/code/learner.py">Learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/47680e4fc674373a6fa3e4a3c187f17dc7744b5f/problems/23-decision-tree-learning/stability/code/exhaust.py">Small functions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/47680e4fc674373a6fa3e4a3c187f17dc7744b5f/problems/23-decision-tree-learning/stability/code/graft.py">Transfer tests</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/47680e4fc674373a6fa3e4a3c187f17dc7744b5f/problems/23-decision-tree-learning/stability/code/allocate.py">Address allocation</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/47680e4fc674373a6fa3e4a3c187f17dc7744b5f/problems/23-decision-tree-learning/barrier/lean/StabilityAcceptance.lean">Lean statement</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/47680e4fc674373a6fa3e4a3c187f17dc7744b5f/problems/23-decision-tree-learning/stability/verification.md">Verification and contributions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/50061248280/job/154332315157">Kernel replay</a></li>
         </ul>
       </section>
       <section id="few-relevant">
