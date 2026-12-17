@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The excess in the qubit–qutrit complementary correlations inequality is strictly below 0.005 bit. Explore a mixed state where a lower bound changes sign.">
+  <meta name="description" content="The excess in the qubit–qutrit complementary correlations inequality is strictly below 0.005 bit. Compare a rank-four state and explore a sharp information bound for two qutrit readouts.">
   <title>Complementary correlations at a fixed qubit marginal</title>
   <link rel="stylesheet" href="/research/style.css">
   <link rel="stylesheet" href="gap.css">
   <script src="gap.js" defer></script>
+  <script src="exclusion.js" defer></script>
 </head>
 <body>
   <main class="page">
@@ -20,7 +21,8 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/a75be5ff1285cf35dd9966f7e953cb7e1e3d3366/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="#tradeoff">Qutrit information bound</a></li>
         </ul>
       </header>
       <section>
@@ -67,14 +69,58 @@
         <p>With a four-dimensional partner, two orthogonal records can be distinguished perfectly in both bases. The two tables can then count the same information twice. For a fixed qubit state the paper determines the largest possible excess over all finite extensions and measurements of the partner. Optimizing the qubit as well gives about 0.02336234 bit.</p>
         <p>Three dimensions rule out that construction. If a positive excess exists on a qubit and a qutrit, every state attaining its maximum has rank six and both tables have all six entries positive. At least one table must have three distinct conditional probabilities for Alice’s positive outcome. The proof leaves open whether any state violates the inequality.</p>
       </section>
+      <section id="tradeoff">
+        <h2>Sharp information exclusion for two qutrit bases</h2>
+        <p>Suppose a sender chooses a label <var>J</var> and sends Bob one qutrit. How much can he learn by choosing <var>Q</var> on some trials and <var>R</var> on others? Let χ be the entropy of the average state less the average of the individual entropies. The second paper gives the best possible bound for any choice of weights.</p>
+        <p class="formula">I(J:Q) + I(J:R) ≤ (1 + 1/√3) χ</p>
+        <p>Here both readouts concern the same label. In the original question Alice measures two different qubit observables. Applying the weighted bound separately to each observable limits any excess to about 8.11% of the smaller measured information. Its sign remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/a75be5ff1285cf35dd9966f7e953cb7e1e3d3366/problems/cqc-2x3/paper/exclusion.pdf">Second preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/a75be5ff1285cf35dd9966f7e953cb7e1e3d3366/problems/cqc-2x3/paper/arxiv/exclusion.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/a75be5ff1285cf35dd9966f7e953cb7e1e3d3366/problems/cqc-2x3/checks/exclusion">Exact checks</a></li>
+        </ul>
+        <h3>How two signals approach the bound</h3>
+        <p>Use two orthogonal signals. The common signal can never give outcome zero in either basis. Choose the rarer signal to maximize the weighted probability of that outcome. Because the signals are orthogonal, χ equals the label entropy. With equal weights and a rare signal sent once in 256 trials on average, the two readouts together recover about 1.477 times that entropy. The limiting factor is about 1.577.</p>
+        <div class="reader" id="trade-reader" hidden>
+          <div class="control">
+            <label for="q-weight">Weights for Q and R</label>
+            <output id="weights" for="q-weight"></output>
+          </div>
+          <input type="range" id="q-weight" min="0" max="100" value="50" step="1" aria-describedby="weights-help">
+          <div class="ticks" aria-hidden="true"><span>R only</span><span>Equal</span><span>Q only</span></div>
+          <p id="weights-help">Changing the weights also changes the rare signal. Both bases stay fixed.</p>
+          <div class="control">
+            <label for="rarity">Rare signal probability</label>
+            <output id="prior" for="rarity"></output>
+          </div>
+          <input type="range" id="rarity" min="1" max="128" value="8" step="1" aria-describedby="prior-help">
+          <div class="ticks" aria-hidden="true"><span>One in two</span><span>Rarer →</span></div>
+          <p id="prior-help">Each step to the right halves the probability. <button type="button" id="restore-signals">Restore equal weights and one in 256</button>.</p>
+          <div class="bar-label"><span>Label entropy recovered by Q</span><span id="q-share"></span></div>
+          <div class="track" aria-hidden="true"><span id="q-share-bar"></span></div>
+          <div class="bar-label"><span>Label entropy recovered by R</span><span id="r-share"></span></div>
+          <div class="track" aria-hidden="true"><span id="r-share-bar"></span></div>
+          <div class="ticks" aria-hidden="true"><span>0%</span><span>100%</span></div>
+          <dl aria-live="polite" aria-atomic="true">
+            <div><dt>Weighted fraction</dt><dd id="trade-ratio"></dd></div>
+            <div><dt>Sharp upper bound</dt><dd id="trade-limit"></dd></div>
+          </dl>
+          <p id="trade-status"></p>
+        </div>
+        <details>
+          <summary>Check the two signals and the probabilities</summary>
+          <p>Use the computational and Fourier bases. Write <var>q</var> and <var>r</var> for their first unit vectors. The common signal is (0, 1, −1)/√2. The rare signal is a top eigenvector of the weighted sum of the projectors onto <var>q</var> and <var>r</var>. Its eigenvalue is the sharp bound for the weighted fraction.</p>
+          <p>In either basis the rare signal gives probabilities (s, (1 − s)/2, (1 − s)/2), where <var>s</var> is its probability of outcome zero. The common signal gives (0, 1/2, 1/2). If the rare signal has prior <var>p</var>, the readout gives h(ps) − p h(s) bits and χ = h(p), where h is binary entropy. As <var>p</var> falls toward zero the fraction tends to <var>s</var>. At zero there would be no label uncertainty left to divide by.</p>
+        </details>
+      </section>
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>Nazeeh Abdul-Hadi directed this investigation. OpenAI Codex developed arguments, performed computations and formalization, and drafted the paper. The Lean 4 proofs cover selected entropy inequalities and reductions. The paper and integer checks carry the other steps.</p>
+        <p>Nazeeh Abdul-Hadi directed this investigation. OpenAI Codex developed arguments, performed computations and formalization, and drafted the two papers. The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps.</p>
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/tree/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3/checks">Exact calculations</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/tree/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/a75be5ff1285cf35dd9966f7e953cb7e1e3d3366/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>

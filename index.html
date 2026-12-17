@@ -164,11 +164,27 @@
     <section class="topic" aria-labelledby="topic-graph-theory">
       <h2 id="topic-graph-theory">Graph theory</h2>
       <ul class="papers">
+        <li class="paper" id="even-cycle-decompositions">
+          <h3 id="even-cycle-decompositions-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/4d0fd7ac368a05bdb1de25c71ebb4278bce44e94/problems/37-even-cycle-decompositions/separators">Separating triples and even-cycle decompositions of quartic graphs</a></h3>
+          <p>Every simple triangle-free 4-regular graph with edge connectivity at least four on at most 30 vertices decomposes into simple even cycles. A counterexample to Markström’s question needs at least 31 vertices. The general question remains open. Lean 4 checks two sufficient conditions and parts of the proof. The order bound uses separate computational certificates.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/4d0fd7ac368a05bdb1de25c71ebb4278bce44e94/problems/37-even-cycle-decompositions/separators/paper.pdf" aria-describedby="even-cycle-decompositions-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/4d0fd7ac368a05bdb1de25c71ebb4278bce44e94/problems/37-even-cycle-decompositions/separators/arxiv.tar.gz" aria-describedby="even-cycle-decompositions-title">LaTeX and ancillary programs</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/4d0fd7ac368a05bdb1de25c71ebb4278bce44e94/problems/37-even-cycle-decompositions/separators/checks/record.md" aria-describedby="even-cycle-decompositions-title">Verification and credit</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/4d0fd7ac368a05bdb1de25c71ebb4278bce44e94/problems/37-even-cycle-decompositions/separators/lean" aria-describedby="even-cycle-decompositions-title">Lean coverage</a>
+          <a class="permalink" href="#even-cycle-decompositions" aria-describedby="even-cycle-decompositions-title">Permalink</a>
+        </li>
         <li class="paper" id="adams-tournaments">
           <h3 id="adams-tournaments-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/adams-tournaments/gap-pair.pdf">Identical scores and opposite effects of arc reversal in prime tournaments</a></h3>
           <p>For all sufficiently large m, there is a pair of strong prime tournaments on n = 6200m + 21 vertices with the same labelled outdegrees and the same unique arc maximizing the drop in triangles, such that reversing this arc increases every upper tail of cycle lengths in one tournament and decreases every upper tail in the other. This is an asymptotic disproof of a general score rule, not a published conjecture; Adam’s conjecture itself remains open for tournaments. Lean 4 checks supporting lemmas only (sign and scaling tables).</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/adams-tournaments/gap-pair.pdf" aria-label="Paper PDF for opposite effects of arc reversal">Paper PDF</a>
           <a class="permalink" href="#adams-tournaments" aria-describedby="adams-tournaments-title">Permalink</a>
+        </li>
+        <li class="paper" id="seven-cycle-matching">
+          <h3 id="seven-cycle-matching-title"><a href="/research/seven-cycle-matching/">Matching First and Second Marks in Codes for the Seven-Cycle</a></h3>
+          <p>Nazeeh Abdul-Hadi proves Θ(C₇) &gt; 3.258850451860 by matching positions across a finite tree of codes. The construction builds on Mira’s marked codes. The exact capacity remains open, with Lovász’s upper bound near 3.31766721. Unrefereed preprint.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/96ced9ee1512ef5e6b21acbf79b919a367b4ae0f/problems/40-shannon-capacity-c7/matching/main.pdf" aria-label="Paper PDF for Matching First and Second Marks in Codes for the Seven-Cycle">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/96ced9ee1512ef5e6b21acbf79b919a367b4ae0f/problems/40-shannon-capacity-c7/matching" aria-describedby="seven-cycle-matching-title">Certificate and checks</a>
+          <a class="permalink" href="#seven-cycle-matching" aria-describedby="seven-cycle-matching-title">Permalink</a>
         </li>
         <li class="paper" id="seven-cycle-rank-rigidity">
           <h3 id="seven-cycle-rank-rigidity-title"><a href="/research/seven-cycle-rank-rigidity/">Rank Rigidity for Strong Powers of the Seven-Cycle</a></h3>
@@ -259,8 +275,16 @@
           <p>Can two complementary measurements on a qubit and a qutrit count more correlation than the state contains? Any excess is below 0.005 bit. A uniform qutrit readout or any qutrit outcome of probability at least 0.7 rules out an excess. The general CQC inequality remains open.</p>
           <a aria-describedby="cqc-2x3-title" href="https://github.com/nazeeh111/open-physics/blob/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3/paper/complementary.pdf">Preprint (PDF)</a>
           <a aria-describedby="cqc-2x3-title" href="/research/cqc-2x3/#experiment">Compare the gaps</a>
-          <a aria-describedby="cqc-2x3-title" href="https://github.com/nazeeh111/open-physics/tree/21bcee51ee828ad0c5ae1ff3aeffd945ef66bf32/problems/cqc-2x3">Proofs and checks</a>
+          <a aria-describedby="cqc-2x3-title" href="https://github.com/nazeeh111/open-physics/tree/a75be5ff1285cf35dd9966f7e953cb7e1e3d3366/problems/cqc-2x3">Proofs and checks</a>
           <a class="permalink" href="#cqc-2x3" aria-describedby="cqc-2x3-title">Permalink</a>
+        </li>
+        <li class="paper" id="qutrit-exclusion">
+          <h3 id="qutrit-exclusion-title"><a href="/research/cqc-2x3/#tradeoff">Sharp information exclusion for two qutrit bases</a></h3>
+          <p>When two mutually unbiased measurements read the same label encoded in a qutrit, the two mutual informations sum to at most (1 + 1/√3) times the Holevo information. Two orthogonal signals approach this factor as one becomes rare. The paper gives the optimal bound for every nonnegative weighting.</p>
+          <a aria-describedby="qutrit-exclusion-title" href="https://github.com/nazeeh111/open-physics/blob/a75be5ff1285cf35dd9966f7e953cb7e1e3d3366/problems/cqc-2x3/paper/exclusion.pdf">Preprint (PDF)</a>
+          <a aria-describedby="qutrit-exclusion-title" href="/research/cqc-2x3/#tradeoff">Adjust the signals</a>
+          <a aria-describedby="qutrit-exclusion-title" href="https://github.com/nazeeh111/open-physics/tree/a75be5ff1285cf35dd9966f7e953cb7e1e3d3366/problems/cqc-2x3/checks/exclusion">Exact checks</a>
+          <a class="permalink" href="#qutrit-exclusion" aria-describedby="qutrit-exclusion-title">Permalink</a>
         </li>
         <li class="paper" id="seven-qubit-qutrit">
           <h3 id="seven-qubit-qutrit-title"><a href="/research/seven-qubit-qutrit/">Can seven qubits protect one logical qutrit?</a></h3>
