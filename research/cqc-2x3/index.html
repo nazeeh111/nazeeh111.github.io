@@ -21,8 +21,9 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3">Proofs and checks</a></li>
           <li><a href="#tradeoff">Qutrit information bound</a></li>
+          <li><a href="#hellinger">Qutrit distances</a></li>
         </ul>
       </header>
       <section>
@@ -113,13 +114,27 @@
           <p>In either basis the rare signal gives probabilities (s, (1 − s)/2, (1 − s)/2), where <var>s</var> is its probability of outcome zero. The common signal gives (0, 1/2, 1/2). If the rare signal has prior <var>p</var>, the readout gives h(ps) − p h(s) bits and χ = h(p), where h is binary entropy. As <var>p</var> falls toward zero the fraction tends to <var>s</var>. At zero there would be no label uncertainty left to divide by.</p>
         </details>
       </section>
+      <section id="hellinger">
+        <h2>Hellinger distance and an entropy remainder for two qutrit measurements</h2>
+        <p>Take two states of a qutrit and measure both in the same basis. For each outcome, subtract the square roots of the two probabilities. Square the differences and add them up. This is the convention for squared Hellinger distance in the third paper.</p>
+        <p>Repeat the comparison in the other basis. The sum of the two squared distances is at most 1 + 1/√3 times the squared distance between the original state square roots, measured with the Hilbert–Schmidt norm. This factor is best possible. The theorem also gives the best factor when one basis counts more than the other.</p>
+        <h3>When the correction changes the conclusion</h3>
+        <p>For relative entropy, the bound improves when the two input density matrices fail to commute. The correction depends on the squared norm of the difference between their products in opposite orders, called the commutator.</p>
+        <p>In the full-rank qubit–qutrit example in Section 6, every column of each matched table gives a different conditional mean for Alice. The earlier estimate for the information gap is about −0.000092 bit. The correction raises the certified lower bound above <strong>0.000010 bit</strong>. This proves the conjectured sign for that state. The general case remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3/paper/roots.pdf">Third preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3/paper/arxiv/roots.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3/checks/roots">Exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3/lean/Roots.md">Lean 4 coverage</a></li>
+        </ul>
+      </section>
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
+        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
