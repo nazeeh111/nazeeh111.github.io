@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the two strip diagrams and their optimality arguments."""
+"""Replay the strip diagrams and the change in the long tile side."""
 from itertools import product
 from pathlib import Path
 import re
@@ -91,6 +91,45 @@ def check_middle(source=None):
     return "62 tiles, 17 empty squares, 63 excluded" + (", solver matched" if source else "")
 
 
+def check_lift(source=None):
+    """Recover both drawings and the common hole from the SVG coordinates."""
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "research/pallet-loading/index.html").read_text(encoding="utf8")
+    seen = {}
+    for b, w, h, n in ((8, 37, 30, 45), (11, 49, 39, 57)):
+        example = re.search(fr'<svg id="lift-{b}".*?</svg>', html, flags=re.S)
+        svg = ET.fromstring(example[0])
+        assert svg.get("viewBox") == f"0 0 {w} {h}"
+        group = svg.find("g")
+        assert group.get("transform") == f"translate(0 {h}) scale(1 -1)"
+        tiles, free = set(), set(product(range(w), range(h)))
+        for box in group.findall("rect"):
+            x, y, u, v = (int(box.get(a)) for a in ("x", "y", "width", "height"))
+            assert sorted((u, v)) == [3, b]
+            assert box.get("class") == ("wide" if u == b else "tall")
+            cells = set(product(range(x, x+u), range(y, y+v)))
+            assert cells <= free
+            free -= cells
+            tiles.add((x, y, u, v))
+        assert len(tiles) == n
+        assert free == set(product(range(2*b, 2*b+5), range(3*b, 3*b+6)))
+        seen[b] = tiles
+    assert 58*3*11 > 49*39
+    if source:
+        sys.path.insert(0, str(Path(source).resolve(strict=True)))
+        from cyclic import Grid, verify_grids
+        from stretch import Seed, extend
+        first = Seed(37, 30, 3, 8, tuple(Grid(*t, 1, 1) for t in sorted(seen[8])))
+        plan = extend(49, 39, 3, 11, first)
+        assert verify_grids(49, 39, 3, 11, 57, plan)
+        assert not verify_grids(49, 39, 3, 11, 58, plan)
+        expected = {(g.x+i*g.w, g.y+j*g.h, g.w, g.h) for g in plan
+                    for i, j in product(range(g.columns), range(g.rows))}
+        assert expected == seen[11]
+    return "45 and 57 tiles, both 5 by 6 gaps verified" + (", lift matched" if source else "")
+
+
 if __name__ == "__main__":
     print(check(*sys.argv[1:]))
     print(check_middle(*sys.argv[1:]))
+    print(check_lift(*sys.argv[1:]))

@@ -60,7 +60,7 @@ figcaption { margin-top: .5rem; line-height: 1.4; }
 @media (min-width: 50rem) {
   .sizes { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
-:is(#strip-example, #middle-example) {
+:is(#strip-example, #middle-example, #lift-8, #lift-11) {
   display: block;
   width: 100%;
   max-width: 25rem;
@@ -69,14 +69,27 @@ figcaption { margin-top: .5rem; line-height: 1.4; }
   outline: 1px solid var(--edge);
   print-color-adjust: exact;
 }
-:is(#strip-example, #middle-example) rect { stroke: var(--paper); stroke-width: .12; }
-:is(#strip-example, #middle-example) .wide { fill: #246492; }
-:is(#strip-example, #middle-example) .tall { fill: #87bdd0; }
-:is(#strip-example, #middle-example) + figcaption { margin-bottom: .35rem; }
+:is(#strip-example, #middle-example, #lift-8, #lift-11) rect { stroke: var(--paper); stroke-width: .12; }
+:is(#strip-example, #middle-example, #lift-8, #lift-11) .wide { fill: #246492; }
+:is(#strip-example, #middle-example, #lift-8, #lift-11) .tall { fill: #87bdd0; }
+:is(#strip-example, #middle-example, #lift-8, #lift-11) + figcaption { margin-bottom: .35rem; }
 @media (min-width: 47rem) {
   [aria-labelledby="strip"] .layout > div > p:first-child { margin-top: 0; }
 }
 @media (prefers-color-scheme: dark) {
-  :is(#strip-example, #middle-example) .wide { fill: #3d7cab; }
+  :is(#strip-example, #middle-example, #lift-8, #lift-11) .wide { fill: #3d7cab; }
 }
 #middle-example { max-width: none; }
+.lift-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 37fr) minmax(0, 49fr);
+  gap: clamp(1rem, 4vw, 2.2rem);
+  align-items: end;
+  margin-block: 1.5rem;
+}
+.lift-pair figcaption { text-align: center; }
+#lift-8, #lift-11 { max-width: none; }
+@media (max-width: 38rem) {
+  .lift-pair { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  #lift-8 { width: 75.51%; }
+}
