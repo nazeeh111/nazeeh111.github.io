@@ -129,7 +129,59 @@ def check_lift(source=None):
     return "45 and 57 tiles, both 5 by 6 gaps verified" + (", lift matched" if source else "")
 
 
+def check_square(source=None):
+    """Read the drawn tiles, ten sample lines and 25 marked intersections."""
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "research/pallet-loading/index.html").read_text(encoding="utf8")
+    example = re.search(r'<svg id="sample-square".*?</svg>', html, flags=re.S)
+    svg = ET.fromstring(example[0])
+    assert svg.get("viewBox") == "0 0 62 62"
+    group, marks = svg.findall("g")
+    assert group.get("transform") == marks.get("transform") == "translate(0 62) scale(1 -1)"
+    tiles, free = set(), set(product(range(62), repeat=2))
+    for r in group.findall("rect"):
+        x, y, w, h = (int(r.get(a)) for a in ("x", "y", "width", "height"))
+        assert sorted((w, h)) == [3, 13]
+        assert r.get("class") == ("wide" if w == 13 else "tall")
+        cells = set(product(range(x, x+w), range(y, y+h)))
+        assert cells <= free
+        free -= cells
+        tiles.add((x, y, w, h))
+    assert len(tiles) == 97 and len(free) == 61
+    xs, ys = range(4, 62, 13), range(5, 62, 13)
+    assert [p.get("d") for p in marks.findall("path")] == (
+        [f"M{i}.5 0v62" for i in xs] + [f"M0 {j}.5h62" for j in ys])
+    assert [(c.get("cx"), c.get("cy")) for c in marks.findall("circle")] == [
+        (f"{i}.5", f"{j}.5") for i, j in product(xs, ys)]
+    assert free.isdisjoint(product(xs, ys))
+    cols = [sum(x <= i < x+w and h == 13 for x, y, w, h in tiles) for i in xs]
+    rows = [sum(y <= j < y+h and w == 13 for x, y, w, h in tiles) for j in ys]
+    assert cols == [2, 2, 4, 4, 4] and rows == [2, 2, 2, 1, 2]
+    assert sum(cols+rows) == 25
+    samples = [set(product(range(i, 62, 13), range(j, 62, 13)))
+               for i, j in product(range(10), repeat=2)]
+    assert all(len(t) == 25 for t in samples) and len(set.union(*samples)) == 2500
+    assert 62*62 - 98*3*13 == 22 < len(samples)
+    capacities = [(62-13*i)//3 for i in range(5)]
+    assert capacities == [20, 16, 12, 7, 3]
+    assert [sum(capacities[i] for i in a) for a in (cols, rows)] == [33, 64]
+    assert all(2*c+9*i <= 42 for i, c in enumerate(capacities))
+    assert 42*10-9*25 < 2*98
+    if source:
+        sys.path.insert(0, str(Path(source).resolve(strict=True)))
+        from four import packing_bounds, verify_plan
+        from samples import excluded
+        raw = 62, 62, 3, 13
+        upper, grids = packing_bounds(*raw)
+        assert upper == 97 and len(grids) == 10 and verify_plan(*raw, 97, grids)
+        assert excluded(*raw, 98) and not excluded(*raw, 97)
+        assert tiles == {(g.x+i*g.w, g.y+j*g.h, g.w, g.h) for g in grids
+                         for i, j in product(range(g.columns), range(g.rows))}
+    return "97 tiles, 25 full intersections, 98 excluded" + (", solver matched" if source else "")
+
+
 if __name__ == "__main__":
+    print(check_square(*sys.argv[1:]))
     print(check(*sys.argv[1:]))
     print(check_middle(*sys.argv[1:]))
     print(check_lift(*sys.argv[1:]))
