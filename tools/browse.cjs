@@ -98,7 +98,7 @@ async function run(browser) {
     assert.equal(await papers.getAttribute("id"), "cqc-2x3");
     await papers.getByRole("link", {name: "Compare the gaps"}).click();
     await page.waitForURL("**/research/cqc-2x3/#experiment");
-    const strength = page.getByRole("slider");
+    const strength = page.locator("#strength");
     const gap = page.locator("#actual");
     assert.equal(await gap.textContent(), "0.00171047 bit");
     assert.equal(await page.locator("#bound").textContent(), "−0.00002061 bit");
@@ -110,6 +110,32 @@ async function run(browser) {
     assert(await strength.evaluate(el => el === document.activeElement));
     await noOverflow();
     console.log(width, "px, complementary correlations, product and rank-four state passed");
+    await page.goto("/research/");
+    await query.fill("sharp qutrit exclusion");
+    assert.equal(await papers.getAttribute("id"), "qutrit-exclusion");
+    await papers.getByRole("link", {name: "Adjust the signals"}).click();
+    await page.waitForURL("**/research/cqc-2x3/#tradeoff");
+    const weight = page.locator("#q-weight"), odds = page.locator("#rarity");
+    const fraction = page.locator("#trade-ratio");
+    assert.equal(await fraction.textContent(), "0.738524");
+    await odds.press("End");
+    assert.equal(await fraction.textContent(), "0.785014");
+    await noOverflow();
+    await weight.press("Home");
+    assert.equal(await page.locator("#r-share").textContent(), "100.00%");
+    await weight.press("End");
+    assert.equal(await page.locator("#q-share").textContent(), "100.00%");
+    await page.getByRole("button", {name: /Restore equal weights/}).click();
+    assert.equal(await fraction.textContent(), "0.738524");
+    assert(await weight.evaluate(el => el === document.activeElement));
+    if (process.env.PAPER_SCREENS) {
+      await page.locator("#trade-reader").screenshot({
+        path: process.env.PAPER_SCREENS + "/qutrit-" + width + ".png"
+      });
+    }
+    await page.locator("#tradeoff summary").click();
+    await noOverflow();
+    console.log(width, "px, sharp qutrit bound, rare prior and single-setting limits passed");
     await page.goto("/");
     await query.fill("cluster dimer");
     await papers.getByText("Permalink").click();
@@ -139,6 +165,8 @@ async function run(browser) {
   await plain.getByRole("link", {name: "Paper PDF"}).waitFor();
   await plain.goto("/research/cqc-2x3/");
   assert(!await plain.locator("#reader").isVisible());
+  assert(!await plain.locator("#trade-reader").isVisible());
+  await plain.getByText(/limiting factor is about 1.577/).waitFor();
   await plain.getByText(/0.00171047 bit/).waitFor();
   await plain.close();
   assert.deepEqual(faults, []);

@@ -87,3 +87,76 @@ assert.equal(slider.focused, true);
 assert.equal(element("chosen").value, "0.20");
 assert.equal(element("p0").textContent, "0.350");
 console.log("Checked initialization, live values, bar extents and reset against the article.");
+// Reconstruct the two signal laws from the eigenvector of the actual
+// weighted projections. Evaluate mutual information as a KL sum. Using
+// log1p here preserves the common signal contribution even for p < 2^-53.
+const { exclusion } = require("../research/cqc-2x3/exclusion.js");
+for (let weight = 0; weight <= 100; weight++) {
+  const a = weight / 100, b = 1 - a;
+  const top = (1 + Math.sqrt(1 - 8 * a * b / 3)) / 2;
+  const s = top - 2 * b / 3, t = b * Math.SQRT2 / 3;
+  const norm = Math.hypot(s, t);
+  const v = [s / norm, t / (Math.SQRT2 * norm), t / (Math.SQRT2 * norm)];
+  const sumV = sum(v);
+  v.forEach((x, k) => close((k ? 0 : a * x) + b * sumV / 3, top * x));
+  close(sum(v.map(x => x * x)), 1);
+  close(v[1] - v[2], 0);
+  const Q = v.map(x => x * x);
+  const R = [0, 1, 2].map(j => {
+    const w = k => 2 * Math.PI * j * k / 3;
+    return (sum(v.map((x,k) => x * Math.cos(w(k)))) ** 2 +
+            sum(v.map((x,k) => x * Math.sin(w(k)))) ** 2) / 3;
+  });
+  close(sum(R), 1);
+  close(Q[1], Q[2]);
+  close(R[1], R[2]);
+  close(a * Q[0] + b * R[0], top);
+  let previous = 0;
+  for (let e = 1; e <= 128; e++) {
+    const p = 2 ** -e;
+    const chi = p * e - (1 - p) * Math.log1p(-p) / Math.LN2;
+    function readout(law) {
+      let info = p * law[0] * e;
+      for (const rare of law.slice(1)) {
+        const logAverage = Math.log1p(p * (2 * rare - 1));
+        info -= (1 - p) / 2 * logAverage / Math.LN2;
+        if (rare > 0) info += p * rare * (Math.log(2 * rare) - logAverage) / Math.LN2;
+      }
+      return info;
+    }
+    const x = exclusion(weight, e);
+    close(x.q, Q[0]);
+    close(x.r, R[0]);
+    close(x.chi / chi, 1);
+    close(x.Q / chi, readout(Q) / chi);
+    close(x.R / chi, readout(R) / chi);
+    close(x.limit, top);
+    close(x.ratio, (a * readout(Q) + b * readout(R)) / chi);
+    assert(x.ratio >= previous - 1e-14 && x.ratio <= x.limit + 1e-14);
+    if (a * b > 0) assert(x.ratio < x.limit);
+    previous = x.ratio;
+  }
+}
+for (const pair of [[-1,2],[1.2,1],[101,1],[1,0],[40,1.1],[20,129],[0,NaN],["0",5]]) {
+  assert.throws(() => exclusion(...pair), RangeError);
+}
+assert.match(markup, /src="exclusion\.js" defer/);
+assert.equal(element("trade-reader").hidden, true);
+vm.runInNewContext(fs.readFileSync(path.join(directory, "exclusion.js"), "utf8"),
+                   {document: {getElementById: element}});
+assert.equal(element("trade-reader").hidden, false);
+assert.equal(element("trade-ratio").textContent, "0.738524");
+const rarity = element("rarity"), weights = element("q-weight");
+rarity.value = "128";
+rarity.listeners.input();
+assert.equal(element("trade-ratio").textContent, "0.785014");
+weights.value = "0";
+weights.listeners.input();
+assert.equal(element("trade-ratio").textContent, "1.000000");
+assert.equal(element("r-share-bar").style.width, "100%");
+element("restore-signals").listeners.click();
+assert.equal(weights.focused, true);
+assert.equal(weights.value, "50");
+assert.equal(rarity.value, "8");
+assert.equal(element("trade-limit").textContent, "0.788675");
+console.log("Checked 12,928 qutrit settings from separate spectral and KL calculations and exercised both controls.");
