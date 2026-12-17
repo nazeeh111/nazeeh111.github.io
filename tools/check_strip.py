@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the geometry and the two column bounds in the 32 by 26 example."""
+"""Replay the two strip diagrams and their optimality arguments."""
 from itertools import product
 from pathlib import Path
 import re
@@ -58,5 +58,39 @@ def check(source=None):
     return "24 tiles, two gaps, 25 excluded" + (", solver matched" if source else "")
 
 
+def check_middle(source=None):
+    """Read the diagram itself, independently of the program that drew it."""
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "research/pallet-loading/index.html").read_text(encoding="utf8")
+    example = re.search(r'<svg id="middle-example".*?</svg>', html, flags=re.S)
+    svg = ET.fromstring(example[0])
+    assert svg.get("viewBox") == "0 0 81 27"
+    group = svg.find("g")
+    assert group.get("transform") == "translate(0 27) scale(1 -1)"
+    tiles, free = set(), set(product(range(81), range(27)))
+    for r in group.findall("rect"):
+        x, y, w, h = (int(r.get(a)) for a in ("x", "y", "width", "height"))
+        assert sorted((w, h)) == [5, 7]
+        assert r.get("class") == ("wide" if w == 7 else "tall")
+        cells = set(product(range(x, x + w), range(y, y + h)))
+        assert cells <= free
+        free -= cells
+        tiles.add((x, y, w, h))
+    assert len(tiles) == 62 and sum(w == 7 for x, y, w, h in tiles) == 42
+    assert len(free) == 17 and 81*27 < 63*5*7
+    if source:
+        sys.path.insert(0, str(Path(source).resolve(strict=True)))
+        from four import packing_bounds, verify_plan
+        request = (81, 27, 5, 7)
+        upper, plan = packing_bounds(*request)
+        assert upper == 62 and verify_plan(*request, 62, plan)
+        assert not verify_plan(*request, 63, plan)
+        expected = {(g.x+i*g.w, g.y+k*g.h, g.w, g.h) for g in plan
+                    for i, k in product(range(g.columns), range(g.rows))}
+        assert tiles == expected
+    return "62 tiles, 17 empty squares, 63 excluded" + (", solver matched" if source else "")
+
+
 if __name__ == "__main__":
     print(check(*sys.argv[1:]))
+    print(check_middle(*sys.argv[1:]))

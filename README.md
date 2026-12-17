@@ -37,7 +37,9 @@ Run `node tools/check-cqc.cjs` to compare all 36 settings with a direct calculat
 
 [Why 24 fit and 25 do not](https://nazeeh111.github.io/research/pallet-loading/#strip) uses a 32 × 26 pallet and 3 × 11 rectangles. The check reads the diagram, tests the geometry, replays the obstruction and compares all 24 positions with the strip solver.
 
-The first check covers geometry, invalid indices and bounded displays. The optional second check compares the original five inputs and sampled positions to the [paper’s Python implementation](https://github.com/nazeeh111/open-mathematics/blob/16e22f322d14a1f3d6fb3139d13360d9a910aa8b/problems/14-pallet-loading/cyclic.py) in a neighboring checkout.
+[How 62 tiles fit](https://nazeeh111.github.io/research/pallet-loading/#sixty-two) shows a packing of an 81 × 27 board with 5 × 7 tiles. The same strip check reads its 62 rectangles, verifies the 17 empty squares and compares every position with the program.
+
+The first check covers geometry, invalid indices and bounded displays. The optional second check compares the original five inputs and sampled positions to the [paper’s Python implementation](https://github.com/nazeeh111/open-mathematics/blob/cb76cf3e0f0e9e24a51a4085bc439b8958e90469/problems/14-pallet-loading/cyclic.py) in a neighboring checkout.
 
 ```sh
 node tools/check-pallet.cjs
