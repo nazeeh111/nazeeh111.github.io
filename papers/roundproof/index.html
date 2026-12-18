@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoundProof: Checking Correct Binary32 Rounding in Compiled AArch64 Kernels</title>
+  <meta name="description" content="Standalone checker verifies binary32 correct rounding of compiled AArch64 log1pmx and expm1mx kernels over all 8,388,608 inputs in [2^-15, 2^-14).">
+  <link rel="canonical" href="https://nazeeh111.github.io/papers/roundproof/">
+  <meta name="citation_title" content="Checking Correct Rounding in Compiled Binary32 Residual Kernels">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/17">
+  <meta name="citation_doi" content="10.5281/zenodo.25342926">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/papers/roundproof/kernel-certificates.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/papers/roundproof/">
+  <meta name="citation_language" content="en">
+  <link rel="stylesheet" href="/research/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://nazeeh111.github.io/#nazeeh-abdul-hadi",
+      "name": "Nazeeh Abdul-Hadi",
+      "url": "https://nazeeh111.github.io/",
+      "sameAs": [
+        "https://orcid.org/0009-0002-8713-2577",
+        "https://openalex.org/A5128313052",
+        "https://github.com/nazeeh111"
+      ]
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://nazeeh111.github.io/papers/roundproof/#article",
+      "headline": "Checking Correct Rounding in Compiled Binary32 Residual Kernels",
+      "name": "Checking Correct Rounding in Compiled Binary32 Residual Kernels",
+      "description": "Standalone checker verifies binary32 correct rounding of compiled AArch64 log1pmx and expm1mx kernels over all 8,388,608 inputs in [2^-15, 2^-14).",
+      "author": {
+        "@id": "https://nazeeh111.github.io/#nazeeh-abdul-hadi"
+      },
+      "datePublished": "2026-12-17",
+      "inLanguage": "en",
+      "url": "https://nazeeh111.github.io/papers/roundproof/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "application/pdf",
+        "contentUrl": "https://nazeeh111.github.io/papers/roundproof/kernel-certificates.pdf"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Floating-point arithmetic",
+          "sameAs": "https://www.wikidata.org/wiki/Q189118"
+        },
+        {
+          "@type": "Thing",
+          "name": "Formal verification",
+          "sameAs": "https://www.wikidata.org/wiki/Q5469988"
+        }
+      ],
+      "identifier": "https://doi.org/10.5281/zenodo.25342926",
+      "sameAs": "https://doi.org/10.5281/zenodo.25342926",
+      "isBasedOn": {
+        "@id": "https://nazeeh111.github.io/papers/roundproof/#software"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://nazeeh111.github.io/papers/roundproof/#software",
+      "name": "RoundProof",
+      "description": "Standalone checker for correct binary32 rounding of compiled AArch64 log1pmx and expm1mx residual kernels on [2^-15, 2^-14).",
+      "author": {
+        "@id": "https://nazeeh111.github.io/#nazeeh-abdul-hadi"
+      },
+      "codeRepository": "https://github.com/nazeeh111/RoundProof",
+      "url": "https://nazeeh111.github.io/papers/roundproof/",
+      "programmingLanguage": [
+        "C",
+        "Python"
+      ],
+      "license": "https://opensource.org/licenses/MIT"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <main class="page">
+    <p><a href="/papers/">All indexed papers</a> · <a href="/">Research catalog</a></p>
+    <header class="masthead">
+      <h1>RoundProof: Checking Correct Binary32 Rounding in Compiled AArch64 Kernels</h1>
+      <p>Nazeeh Abdul-Hadi (ORCID <a href="https://orcid.org/0009-0002-8713-2577">0009-0002-8713-2577</a>) · 2026-12-17</p>
+    </header>
+    <section>
+      <h2>Abstract and Scope</h2>
+      <p>This paper presents RoundProof, which generates two AArch64 kernels for binary32 residuals, log1pmx (log(1+x) - x) and expm1mx (exp(x) - 1 - x), and verifies correct rounding directly from the compiled entry bytes across all 8,388,608 inputs in 2^-15 &lt;= x &lt; 2^-14 with 0 rounding errors (67,401 and 11,023 fallbacks) while rejecting 16 Clang 18 and GCC 13 guard-breaking layouts. Scope limit: single binade [2^-15, 2^-14) only, round-to-nearest-even with FPCR zero, the checker has no machine-checked soundness proof, and the CORE-MATH patch is a proposal.</p>
+      <p><strong>Direct PDF (same-host):</strong> <a href="kernel-certificates.pdf">kernel-certificates.pdf</a></p>
+      <p><strong>Zenodo Version DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25342926">https://doi.org/10.5281/zenodo.25342926</a></p>
+      <p><strong>Pinned Repository Source:</strong> <a href="https://github.com/nazeeh111/RoundProof/blob/5982d6d20bf3a5bcbd5205a037af0e3b59a80a5f/output/pdf/kernel-certificates.pdf">nazeeh111/RoundProof @ 5982d6d20bf3</a></p>
+    </section>
+  </main>
+</body>
+</html>
