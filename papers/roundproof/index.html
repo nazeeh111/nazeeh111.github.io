@@ -98,6 +98,7 @@
       <p>This paper presents RoundProof, which generates two AArch64 kernels for binary32 residuals, log1pmx (log(1+x) - x) and expm1mx (exp(x) - 1 - x), and verifies correct rounding directly from the compiled entry bytes across all 8,388,608 inputs in 2^-15 &lt;= x &lt; 2^-14 with 0 rounding errors (67,401 and 11,023 fallbacks) while rejecting 16 Clang 18 and GCC 13 guard-breaking layouts. Scope limit: single binade [2^-15, 2^-14) only, round-to-nearest-even with FPCR zero, the checker has no machine-checked soundness proof, and the CORE-MATH patch is a proposal.</p>
       <p><strong>Direct PDF (same-host):</strong> <a href="kernel-certificates.pdf">kernel-certificates.pdf</a></p>
       <p><strong>Zenodo Version DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25342926">https://doi.org/10.5281/zenodo.25342926</a></p>
+      <p><a href="https://github.com/nazeeh111/RoundProof/releases/tag/v0.1.0">GitHub release v0.1.0</a></p>
       <p><strong>Pinned Repository Source:</strong> <a href="https://github.com/nazeeh111/RoundProof/blob/5982d6d20bf3a5bcbd5205a037af0e3b59a80a5f/output/pdf/kernel-certificates.pdf">nazeeh111/RoundProof @ 5982d6d20bf3</a></p>
     </section>
   </main>

@@ -16,6 +16,8 @@ class PublicationChecks(unittest.TestCase):
         for name in ('404.html', 'index.html'):
             (self.root / name).write_bytes((ROOT / name).read_bytes())
         copytree(ROOT / 'research', self.root / 'research')
+        if (ROOT / 'papers').is_dir():
+            copytree(ROOT / 'papers', self.root / 'papers')
         self.home = self.root / 'index.html'
         self.mirror = self.root / 'research/index.html'
 
