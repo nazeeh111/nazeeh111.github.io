@@ -145,6 +145,23 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, both squares, threshold, invalid pair and reset passed");
     await page.goto("/research/");
+    await query.fill("readout variance million");
+    assert.equal(await papers.getAttribute("id"), "one-readout");
+    await papers.getByRole("link", {name: "Try the variance test"}).click();
+    await page.waitForURL("**/research/cqc-2x3/#one-readout");
+    const amplitude = page.locator("#signal-size");
+    const diagnosis = page.locator("#signal-result");
+    assert.equal(await page.locator("#signal-ratio").textContent(), "1.27919");
+    assert.equal(await page.locator("#signal-cutoff").textContent(), "2.37912");
+    await page.getByRole("button", {name: "Try 54", exact:true}).click();
+    assert(await amplitude.evaluate(el => el === document.activeElement));
+    assert.match(await diagnosis.textContent(), /positive gap/);
+    await amplitude.press("ArrowRight");
+    assert.match(await diagnosis.textContent(), /undecided/);
+    await page.getByRole("button", {name: "Paper example", exact:true}).click();
+    assert.equal(await amplitude.inputValue(), "40");
+    await noOverflow();
+    await page.goto("/research/");
     await query.fill("qutrit purity probabilities");
     assert.equal(await papers.getAttribute("id"), "qutrit-marginal");
     await papers.getByRole("link", {name: "Mix the two examples"}).click();
@@ -224,6 +241,46 @@ async function run(browser) {
     });
     assert.deepEqual(style, ["rgb(0, 0, 0)", "rgb(255, 255, 255)"]);
     console.log(width, "px, keyboard, search, empty state, navigation and certificate links passed");
+    // End the preceding print preview before using the screen-only index search.
+    await page.emulateMedia({media:"screen", colorScheme: width === 390 || width === 1440 ? "dark" : "light"});
+    // AlgoFoundry uses the published weights and fits the small rule in the page.
+    await page.goto("/research/");
+    await query.fill("algofoundry");
+    assert.equal(await papers.getAttribute("id"), "algofoundry");
+    await papers.getByRole("link", {name: "Run AlgoFoundry"}).click();
+    await page.waitForURL("**/research/algofoundry/");
+    const labView = async name => {
+      await noOverflow();
+      assert.equal(await page.locator("#error").isVisible(), false);
+      if (process.env.PAPER_SCREENS) {
+        await page.screenshot({path: process.env.PAPER_SCREENS + "/algo-" + name + "-" + width + ".png",fullPage:true});
+      }
+    };
+    assert.equal(await page.locator("#cost").innerText(), "401");
+    assert.equal(await page.locator("#score-direct b").innerText(), "581");
+    await labView("coast");
+    await page.locator("#map").press("Space");
+    await page.locator("#reset").click();
+    await page.locator("#matching").click();
+    assert.equal(await page.locator("#cost").innerText(), "401");
+    await page.locator("#limit-link").click();
+    await page.locator("#limit").waitFor({state:"visible"});
+    assert.equal(await page.locator("#challenge-cost").innerText(), "24");
+    await page.locator("#try-bit").click();
+    assert.equal(await page.locator("#challenge-cost").innerText(), "23");
+    await labView("limit");
+    await page.locator("#lessons-link").click();
+    await page.locator("#lessons").waitFor({state:"visible"});
+    assert.equal(await page.locator("#fits").innerText(), "30");
+    await labView("lessons");
+    await page.locator("#lesson-2").uncheck();
+    assert.equal(await page.locator("#fits").innerText(), "1,350");
+    await page.locator("#all-lessons").click();
+    await page.locator("#capacity").selectOption("3");
+    assert.equal(await page.locator("#fits").innerText(), "491");
+    assert.equal(await page.locator("#universal").innerText(), "123");
+    await noOverflow();
+    console.log(width, "px, AlgoFoundry mask, obstruction and teaching checks passed");
     await page.close();
   }
   const plain = await browser.newPage({baseURL, javaScriptEnabled: false});
@@ -242,6 +299,7 @@ async function run(browser) {
   assert(!await plain.locator("#trade-reader").isVisible());
   assert(!await plain.locator("#bias-reader").isVisible());
   await plain.getByText(/absolute values add to at least/).waitFor();
+  await plain.locator("#one-readout").getByText("Try the variance test", {exact:true}).waitFor();
   await plain.locator("#marginal").getByText("at most 27/80", {exact:true}).waitFor();
   await plain.locator("#moments").getByText("40% and 60%", {exact:true}).waitFor();
   await plain.locator("#central").getByText("45% and 55%", {exact:true}).waitFor();
