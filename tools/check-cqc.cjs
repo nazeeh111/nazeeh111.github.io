@@ -183,7 +183,7 @@ for (let i = 0; i <= 100; i++) {
     const determinant = a * (100-a) - (b-50)**2;
     const outcome = determinant < 0 ? "outside" : !determinant ? "pure" :
       a + b >= 160 ? "threshold" : a === 50 || b === 50 ? "fair" :
-      Math.max(a,b) <= 55 ? "central" : "undecided";
+      Math.max(a,b) <= 55 ? "central" : Math.max(a,b) <= 60 ? "moments" : "undecided";
     const info = classifyBias(i,j);
     assert.equal(info.result, outcome);
     assert.equal(info.x, 2*(a-50));
@@ -205,13 +205,25 @@ for (let i = 0; i <= 100; i++) {
     assert.equal(zChance["aria-valuetext"], j + " percent");
   }
 }
-assert.equal(categories.size, 6);
+assert.equal(categories.size, 7);
+assert.match(markup, /d="M0 100V80H20V100Z"/);
 assert.match(markup, /d="M0 100V90H10V100Z"/);
 for (const a of [45,55]) {
   for (const b of [45,55]) assert.equal(classifyBias(a,b).result, "central");
 }
-assert.equal(classifyBias(44,55).result, "undecided");
-assert.equal(classifyBias(45,56).result, "undecided");
+assert.equal(classifyBias(44,55).result, "moments");
+assert.equal(classifyBias(45,56).result, "moments");
+for (const a of [40,60]) {
+  for (const b of [40,60]) assert.equal(classifyBias(a,b).result, "moments");
+}
+assert.equal(classifyBias(39,60).result, "undecided");
+assert.equal(classifyBias(40,61).result, "undecided");
+assert.equal(classifyBias(60,50).result, "fair");
+element("moment-bias").listeners.click();
+assert.equal(xChance.value, "60");
+assert.equal(zChance.value, "60");
+assert.equal(element("bias-guide").d, "M0 80 H20 V100");
+assert.match(element("bias-note").textContent, /40% and 60%/);
 assert.equal(classifyBias(50,55).result, "fair");
 element("near-bias").listeners.click();
 assert.equal(xChance.value, "55");
@@ -228,4 +240,4 @@ assert.equal(zChance.value, "80");
 assert.equal(xChance.focused, true);
 assert.equal(element("bias-guide").d, "M0 40 H60 V100");
 assert.match(element("bias-note").textContent, /1\/40,000/);
-console.log("Checked 10,201 pairs of binary probabilities, disk membership and both bias tests.");
+console.log("Checked 10,201 pairs of binary probabilities, disk membership, both probability squares and the bias threshold.");

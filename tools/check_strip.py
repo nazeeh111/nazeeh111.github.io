@@ -180,7 +180,75 @@ def check_square(source=None):
     return "97 tiles, 25 full intersections, 98 excluded" + (", solver matched" if source else "")
 
 
+def check_nine(source=None):
+    """Check the grouped tiles, the column overlay and the one-tile exclusion."""
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "research/pallet-loading/index.html").read_text(encoding="utf8")
+    svg = ET.fromstring(re.search(r'<svg id="nine-board".*?</svg>', html, flags=re.S)[0])
+    assert svg.get("viewBox") == "0 0 54 49"
+    group = svg.find("g")
+    assert group.get("transform") == "translate(0 49) scale(1 -1)"
+    boxes = [g for g in group.findall("g") if g.findall("rect")]
+    assert len(boxes) == 9
+    tiles, free = set(), set(product(range(54), range(49)))
+    paths = []
+    for box in boxes:
+        rects = []
+        for r in box.findall("rect"):
+            x, y, w, h = (int(r.get(a)) for a in ("x", "y", "width", "height"))
+            assert sorted((w, h)) == [4, 11]
+            assert r.get("class") == ("wide" if w == 11 else "tall")
+            cells = set(product(range(x, x+w), range(y, y+h)))
+            assert cells <= free
+            free -= cells
+            rects.append((x, y, w, h))
+            tiles.add((x, y, w, h))
+        assert len({r[2:] for r in rects}) == 1
+        x, y = [min(r[i] for r in rects) for i in (0, 1)]
+        u, v = [max(r[i]+r[i+2] for r in rects) for i in (0, 1)]
+        assert (u-x)*(v-y) == 44*len(rects)
+        paths.append(f"M{x} {y}h{u-x}v{v-y}h-{u-x}Z")
+    assert [p.get("d") for p in group.find("g[@class='frames']")] == paths
+    assert len(tiles) == 59 and len(free) == 50
+    assert free == ({(32, y+i) for i in (0, 19) for y in range(8, 11)}
+                    | {(53, y+i) for i in (0, 19) for y in range(11)}
+                    | set(product(range(52, 54), range(38, 49))))
+    picks = group.find("g[@class='picks']")
+    cols = [i for i in range(54) if i%4 == 2]
+    assert picks.find("path").get("d") == " ".join(f"M{i+.5} 0V49" for i in cols)
+    dots = [(float(p.get("cx")), float(p.get("cy"))) for p in picks.findall("circle")]
+    assert len(dots) == len(set(dots)) == 39
+    tall = [t for t in tiles if t[2] == 4]
+    assert len(tall) == len(dots)
+    for x, y, w, h in tall:
+        assert sum(x <= i < x+w for i in cols) == 1
+        i = next(i for i in cols if x <= i < x+w)
+        assert (i+.5, y+h/2) in dots
+    assert all(sum(x <= i < x+w for x, y, w, h in tall) == 3 for i in cols)
+    # A hypothetical 60-tile packing has only six vacancies.
+    waste = 54*49-60*44
+    sizes = [[len(range(i, z, 11)) for i in range(11)] for z in (54, 49)]
+    assert sizes[0].count(5)*sizes[1].count(5) == 50 > waste
+    low = [(i, j) for i, u in enumerate(sizes[0]) for j, v in enumerate(sizes[1])
+           if u == v == 4]
+    assert low == [(10, j) for j in range(5, 11)] and len(low) == waste
+    assert [(u, v) for u, v in product(range(13), range(5)) if 4*u+11*v == 49] == [(4, 3)]
+    assert 60-5*4 > len(cols)*3
+    if source:
+        sys.path.insert(0, str(Path(source).resolve(strict=True)))
+        from signed_bands import Strip, nine, long_decision
+        from cyclic import verify_grids
+        raw = 54, 49, 4, 11
+        g = nine(Strip(*raw, -1))
+        assert len(g) == 9 and verify_grids(*raw, 59, g)
+        assert long_decision(*raw, 60) is False
+        assert tiles == {(z.x+i*z.w, z.y+j*z.h, z.w, z.h) for z in g
+                         for i, j in product(range(z.columns), range(z.rows))}
+    return "59 tiles, nine grids, 39 vertical marks, 60 excluded" + (", solver matched" if source else "")
+
+
 if __name__ == "__main__":
+    print(check_nine(*sys.argv[1:]))
     print(check_square(*sys.argv[1:]))
     print(check(*sys.argv[1:]))
     print(check_middle(*sys.argv[1:]))
