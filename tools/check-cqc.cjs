@@ -241,3 +241,64 @@ assert.equal(xChance.focused, true);
 assert.equal(element("bias-guide").d, "M0 40 H60 V100");
 assert.match(element("bias-note").textContent, /1\/40,000/);
 console.log("Checked 10,201 pairs of binary probabilities, disk membership, both probability squares and the bias threshold.");
+
+// Check purity by direct multiplication of the two qutrit matrices.
+// Entries of each endpoint are represented by a + b*omega.
+const { marginalTests } = require("../research/cqc-2x3/marginal.js");
+const add = ([a,b], [c,d]) => [a+c,b+d];
+const times = ([a,b], [c,d]) => [a*c-b*d,a*d+b*c-b*d];
+const scaled = (x, [a,b]) => [x*a,x*b];
+const conjugate = ([a,b]) => [a-b,-b];
+const omega = i => [[1,0],[0,1],[-1,-1]][(i%3+3)%3];
+const indices = [0,1,2];
+const vector = [[25,0],[25,0],[1,25]];
+const pure4 = (i,j) => add([i === j ? .5 : 0,0],scaled(-.5/1851,times(vector[i],conjugate(vector[j]))));
+const pure6 = (i,j) => add([i === j ? (1+.09*(1-i))/3 : 0,0],
+  scaled(.01,add([1,0],scaled(-1,omega(2*(i-j))))));
+assert.equal(element("marginal-reader").hidden,true);
+vm.runInNewContext(fs.readFileSync(path.join(directory, "marginal.js"), "utf8"),
+                   {document: {getElementById: element}});
+assert.equal(element("marginal-reader").hidden,false);
+const mixSlider = element("marginal-weight");
+for (let w=0; w<=100; w++) {
+  const test = marginalTests(w);
+  const entry = (i,j) => add(scaled(1-w/100,pure4(i,j)),scaled(w/100,pure6(i,j)));
+  const q = [[0,0],[0,0],[0,0]];
+  let purity = [0,0];
+  for (const i of indices) {
+    close(test.r[i],entry(i,i)[0]);
+    for (const j of indices) {
+      purity = add(purity,times(entry(i,j),entry(j,i)));
+      for (const k of indices) q[k] = add(q[k],scaled(1/3,times(entry(i,j),omega(k*(j-i)))));
+    }
+  }
+  for (const j of indices) {
+    close(test.q[j],q[j][0]);
+    close(q[j][1],0);
+  }
+  close(test.purity,purity[0]);
+  close(purity[1],0);
+  close(sum(test.q),1);
+  close(sum(test.r),1);
+  const h2 = row => 3*sum(row.map(p => (p-1/3)**2));
+  close(test.deviation, Math.max(h2(test.q),h2(test.r)));
+  assert.equal(test.result, w <= 50 ? "readouts" : w >= 92 ? "purity" : "neither");
+  assert.equal(test.rank, w === 0 ? 4 : 6);
+  mixSlider.value = String(w);
+  mixSlider.listeners.input();
+  assert.equal(element("marginal-answer").textContent,test.explanation);
+  assert.equal(element("marginal-percent").value,w+"%");
+  assert.equal(element("marginal-deviation").textContent,test.deviation.toFixed(6));
+  assert.equal(element("marginal-purity").textContent,test.purity.toFixed(6));
+  assert.equal(element("marginal-rank").textContent,String(test.rank));
+  for (const key of ["q","r"]) for (const i of indices) {
+    assert.equal(element("law-"+key+i).textContent,(100*test[key][i]).toFixed(2)+"%");
+  }
+}
+for (const w of [0,70,100]) {
+  element("mix-"+w).listeners.click();
+  assert.equal(mixSlider.value,String(w));
+  assert.equal(mixSlider.focused,true);
+}
+for (const w of [-1,101,2.5,null,"0",Infinity,NaN]) assert.throws(() => marginalTests(w),RangeError);
+console.log("Checked 101 physical mixtures with both probability laws, exact cutoffs and keyboard controls.");
