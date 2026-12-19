@@ -10,6 +10,7 @@
   <script src="gap.js" defer></script>
   <script src="exclusion.js" defer></script>
   <script src="biases.js" defer></script>
+  <script src="balance.js" defer></script>
   <script src="marginal.js" defer></script>
 </head>
 <body>
@@ -23,11 +24,12 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/4582270e413971dc9515fe2b95e40ab8c9adecfc/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3">Proofs and checks</a></li>
           <li><a href="#tradeoff">Qutrit information bound</a></li>
           <li><a href="#hellinger">Qutrit distances</a></li>
           <li><a href="#signals">Tests using the two tables</a></li>
           <li><a href="#biases">Test two qubit means</a></li>
+          <li><a href="#one-readout">One nearly uniform readout</a></li>
           <li><a href="#marginal">Two tests on Bob’s qutrit</a></li>
           <li><a href="#moments">The 40% to 60% range</a></li>
           <li><a href="#central">Two nearly fair readouts</a></li>
@@ -242,6 +244,39 @@
           <li><a href="#biases">Test two probabilities</a></li>
         </ul>
       </section>
+      <section id="one-readout">
+        <h2>Complementary correlations near one uniform qutrit readout</h2>
+        <p>The inequality holds if <strong>each probability in one qutrit measurement differs from 1/3 by at most 0.000001</strong>. The other measurement may have any distribution, even one with a missing outcome. The proof includes mixed and rank-deficient states.</p>
+        <h3>Try the variance test</h3>
+        <p>Keep Alice’s measurement at X and change Bob’s basis. For each outcome of Bob’s measurement, compute Alice’s average score, using +1 and −1. The variance of these three averages, weighted by Bob’s probabilities, measures how much his outcome tells us about her score.</p>
+        <p>When the variance for R is positive, divide the variance for Q by it. The bound holds if the ratio is at most the smallest positive Q probability divided by 360². In the last example of Section 6 that probability is 37/120. Both of Alice’s measurements give +1 with probability 70%.</p>
+        <div class="reader" id="conditional-reader" hidden>
+          <div class="control">
+            <label for="signal-size">Contrast in millionths</label>
+            <output for="signal-size" id="signal-k">40</output>
+          </div>
+          <input type="range" id="signal-size" min="1" max="80" value="40" step="1" aria-describedby="signal-help">
+          <div class="ticks" aria-hidden="true"><span>1</span><span>80</span></div>
+          <p id="signal-help">Change the coefficient η in the rank-four example, keeping both marginal states fixed. The two values below are in millionths. The decision uses exact fractions.</p>
+          <dl>
+            <div><dt>Variance ratio</dt><dd id="signal-ratio"></dd></div>
+            <div><dt>Cutoff</dt><dd id="signal-cutoff"></dd></div>
+          </dl>
+          <p id="signal-result" role="status"></p>
+          <div class="ticks">
+            <button type="button" id="signal-40">Paper example</button>
+            <button type="button" id="signal-54">Try 54</button>
+            <button type="button" id="signal-55">Try 55</button>
+          </div>
+        </div>
+        <p>At η = 40 millionths the ratio is about 0.0000012792. It falls below the cutoff of about 0.0000023791. Direct entropy bounds put the gap between 0.0055910646 and 0.0055910647 bits.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3/paper/balance.pdf">One nearly uniform readout (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3/paper/arxiv/balance.tar.gz">LaTeX and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3/checks/balance">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3/lean/Uniform.md">Lean 4 coverage</a></li>
+        </ul>
+      </section>
       <section id="marginal">
         <h2>Complementary correlations from the qutrit marginal</h2>
         <p>The bound holds if the purity of Bob’s state is <strong>at most 27/80</strong>. Purity is the sum of squared eigenvalues. A second test uses only Bob’s probabilities. If all six are within 1/75 of one third, the bound holds too. Either test suffices, even when both of Alice’s readouts are biased.</p>
@@ -286,11 +321,11 @@
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/4582270e413971dc9515fe2b95e40ab8c9adecfc/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
+        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/4582270e413971dc9515fe2b95e40ab8c9adecfc/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/4582270e413971dc9515fe2b95e40ab8c9adecfc/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/4582270e413971dc9515fe2b95e40ab8c9adecfc/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>

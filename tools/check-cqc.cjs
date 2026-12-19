@@ -302,3 +302,54 @@ for (const w of [0,70,100]) {
 }
 for (const w of [-1,101,2.5,null,"0",Infinity,NaN]) assert.throws(() => marginalTests(w),RangeError);
 console.log("Checked 101 physical mixtures with both probability laws, exact cutoffs and keyboard controls.");
+
+// Recover the projected contrasts directly in Q coordinates.
+// The factor P is I - |1,1,-1><1,1,-1|/3. The arithmetic uses
+// a + b*omega as in the independent check of the mixture calculator.
+{
+  const { conditionalTest } = require("../research/cqc-2x3/balance.js");
+  const matrix = fn => indices.map(i => indices.map(j => fn(i, j)));
+  const sumComplex = a => a.reduce(add, [0,0]);
+  const multiply = (a,b) => matrix((i,j) => sumComplex(indices.map(k => times(a[i][k],b[k][j]))));
+  const p = matrix((i,j) => [Number(i === j) - (i === 2 ? -1 : 1)*(j === 2 ? -1 : 1)/3,0]);
+  const projected = a => multiply(multiply(p,a),p);
+  const d = projected(matrix((i,j) => [i === j ? 1-i : 0,0]));
+  const e = projected(matrix((i,j) => scaled(1/3,add(omega(j-i),scaled(-1,omega(2*(j-i)))))));
+  const tau = matrix((i,j) => add(scaled(.5,p[i][j]),scaled(3/40,d[i][j])));
+  const qlaw = a => indices.map(i => a[i][i][0]);
+  const rlaw = a => indices.map(k => sum(indices.map(i => sum(indices.map(j =>
+    times(a[i][j],omega(k*(i-j)))[0]/3)))));
+  const variance = (a, law) => sum(law(a).map((v,i) => v*v/law(tau)[i]));
+  for (let i=0; i<3; i++) {
+    close(qlaw(tau)[i],[43/120,1/3,37/120][i]);
+    close(rlaw(tau)[i],[37/90,53/180,53/180][i]);
+  }
+  assert.equal(element("conditional-reader").hidden,true);
+  vm.runInNewContext(fs.readFileSync(path.join(directory,"balance.js"),"utf8"),
+    {document:{getElementById:element}});
+  assert.equal(element("conditional-reader").hidden,false);
+  const slider = element("signal-size");
+  for (let k=1; k<=80; k++) {
+    const contrast = matrix((i,j) => add(scaled(.1,e[i][j]),scaled(k/1e6,d[i][j])));
+    const data = conditionalTest(k);
+    close(data.q,variance(contrast,qlaw));
+    close(data.r,variance(contrast,rlaw));
+    close(data.ratio,variance(contrast,qlaw)/variance(contrast,rlaw));
+    close(data.cutoff,Math.min(...qlaw(tau))/360**2);
+    assert.equal(data.passes,k<=54);
+    if (k===40) close(data.ratio,318/248594137);
+    slider.value = String(k);
+    slider.listeners.input();
+    assert.equal(element("signal-k").value,String(k));
+    assert.equal(element("signal-ratio").textContent,(1e6*data.ratio).toFixed(5));
+    assert.equal(element("signal-cutoff").textContent,(1e6*data.cutoff).toFixed(5));
+    assert.equal(element("signal-result").textContent,data.result);
+  }
+  for (const k of [40,54,55]) {
+    element("signal-"+k).listeners.click();
+    assert.equal(slider.value,String(k));
+    assert.equal(slider.focused,true);
+  }
+  for (const k of [-1,0,1.2,81,null,"1",Infinity,NaN]) assert.throws(()=>conditionalTest(k),RangeError);
+  console.log("Checked all 80 variance ratios by multiplying the projected qutrit matrices.");
+}
