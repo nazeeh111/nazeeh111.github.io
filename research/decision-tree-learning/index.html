@@ -17,6 +17,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#degree-splits">Degree splits</a></li>
           <li><a href="#weak-prediction">Weak prediction</a></li>
           <li><a href="#near-maximum">Maximum influence</a></li>
           <li><a href="#few-relevant">Few relevant variables</a></li>
@@ -38,6 +39,24 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="degree-splits">
+        <h2>Which bit can the tree ask for next?</h2>
+        <p>Write the target as a polynomial in the input bits. At each node, keep the terms with at least half the current maximum degree. The tree may ask for any bit in those terms, then recompute the polynomial after seeing the answer. It may even change the field used for its arithmetic.</p>
+        <p>On a 26-bit example, the smallest exact tree has 100 leaves. The half-degree rule raises that minimum to 231. Allowing one exception per path brings it down to 146, and two restore the original 100. Appendix A gives the calculation.</p>
+        <p>At depth <i>D</i>, this rule can force 2<sup>Ω(<i>D</i> log <i>D</i>)</sup> leaves even for error one quarter and up to λ<i>D</i> exceptions per path for any fixed 0 ≤ λ &lt; 1. The paper gives matching bounds and also studies very small prediction advantages.</p>
+        <p>The rule applies to the output tree and the actual target. A general learner can change the splitting criterion or first approximate the target. Lean verifies the upper bounds and finite parts of the lower bound. The preprint is unrefereed.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/73d1db0126db4418f7ba3927a48b4dd7c1edf33b/problems/23-decision-tree-learning/degree-splits/splits.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/73d1db0126db4418f7ba3927a48b4dd7c1edf33b/problems/23-decision-tree-learning/degree-splits/splits.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/73d1db0126db4418f7ba3927a48b4dd7c1edf33b/problems/23-decision-tree-learning/degree-splits/splits.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/73d1db0126db4418f7ba3927a48b4dd7c1edf33b/problems/23-decision-tree-learning/degree-splits/code/compiler.py">Tree compiler</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/73d1db0126db4418f7ba3927a48b4dd7c1edf33b/problems/23-decision-tree-learning/degree-splits/code/check.json">Exact leaf counts</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/73d1db0126db4418f7ba3927a48b4dd7c1edf33b/problems/23-decision-tree-learning/degree-splits/code/histories.py">Adaptive checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/73d1db0126db4418f7ba3927a48b4dd7c1edf33b/problems/23-decision-tree-learning/barrier/lean/BandAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/50531080897/job/155917512580">Linux replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/73d1db0126db4418f7ba3927a48b4dd7c1edf33b/problems/23-decision-tree-learning/degree-splits/verification.md">Verification and contributions</a></li>
         </ul>
       </section>
       <section id="weak-prediction">
