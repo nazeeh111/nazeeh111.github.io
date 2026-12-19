@@ -241,6 +241,8 @@ async function run(browser) {
     });
     assert.deepEqual(style, ["rgb(0, 0, 0)", "rgb(255, 255, 255)"]);
     console.log(width, "px, keyboard, search, empty state, navigation and certificate links passed");
+    // End the preceding print preview before using the screen-only index search.
+    await page.emulateMedia({media:"screen", colorScheme: width === 390 || width === 1440 ? "dark" : "light"});
     // AlgoFoundry uses the published weights and fits the small rule in the page.
     await page.goto("/research/");
     await query.fill("algofoundry");
