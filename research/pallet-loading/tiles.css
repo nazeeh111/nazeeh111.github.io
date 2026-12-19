@@ -104,7 +104,7 @@ figcaption { margin-top: .5rem; line-height: 1.4; }
   font-weight: 650;
   padding-block: .45rem;
 }
-:is(#sample-toggle, #nine-count, #nine-frame) { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+:is(#sample-toggle, #nine-count, #nine-frame) { flex: 0 0 1.1rem; width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
 #sample-square .marks path { fill: none; stroke: #1a2d43; stroke-width: .13; stroke-dasharray: .5 .25; }
 #sample-square .marks circle { fill: #ffbe47; stroke: #13273e; stroke-width: .17; }
 figure:has(#sample-toggle:not(:checked)) .marks { display: none; }
@@ -118,6 +118,7 @@ figure:has(#sample-toggle:not(:checked)) .marks { display: none; }
 figure:has(#nine-count:not(:checked)) .picks,
 figure:has(#nine-frame:not(:checked)) .frames { display: none; }
 [aria-labelledby="nine-grids"] figure label { display: flex; }
+[aria-labelledby="nine-grids"] details { margin-bottom: 1.5rem; }
 [aria-labelledby="nine-grids"] summary { color: var(--accent); font-weight: 650; cursor: pointer; }
 @media (prefers-color-scheme: dark) {
   #nine-board .picks path, #nine-board .frames path { stroke: #ffebbf; }
