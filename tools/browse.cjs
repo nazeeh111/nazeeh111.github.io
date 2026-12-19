@@ -299,7 +299,26 @@ async function run(browser) {
     assert.equal(await page.locator("#fits").innerText(), "491");
     assert.equal(await page.locator("#universal").innerText(), "123");
     await noOverflow();
-    console.log(width, "px, AlgoFoundry mask, obstruction and teaching checks passed");
+    await page.locator("#growth-link").click();
+    await page.locator("#growth").waitFor({state:"visible"});
+    assert.equal(await page.locator("#growth-unsafe").innerText(), "27");
+    assert.equal(await page.locator("#growth-fits").innerText(), "174");
+    await labView("scale");
+    await page.locator("#growth-toggle").click();
+    assert.match(await page.locator("#growth-detail").innerText(), /9 reached, 2 outside/);
+    await page.locator("#growth-full").click();
+    assert.equal(await page.locator("#growth-unsafe").innerText(), "0");
+    assert.equal(await page.locator("#growth-fits").innerText(), "90");
+    assert.match(await page.locator("#growth-detail").innerText(), /18 reached, 1 outside/);
+    await page.locator("#growth-view").selectOption("spoke");
+    assert.match(await page.locator("#growth-detail").innerText(), /18 reached, 2 outside/);
+    await page.locator("#growth-k").press("End");
+    await page.locator("#growth-one").click();
+    assert.equal(await page.locator("#growth-unsafe").innerText(), "48");
+    await page.locator("#growth-base").click();
+    assert.equal(await page.locator("#growth-unsafe").innerText(), "3");
+    await noOverflow();
+    console.log(width, "px, AlgoFoundry mask, obstruction, teaching and scale checks passed");
     await page.close();
   }
   const plain = await browser.newPage({baseURL, javaScriptEnabled: false});
