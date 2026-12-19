@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The excess in the qubit–qutrit complementary correlations inequality is strictly below 0.005 bit. Compare a rank-four state and explore a sharp information bound for two qutrit readouts.">
+  <meta name="description" content="The excess in the qubit–qutrit complementary correlations inequality is strictly below 1/300 bit. Compare a rank-four state and explore a sharp information bound for two qutrit readouts.">
   <title>Complementary correlations at a fixed qubit marginal</title>
   <link rel="stylesheet" href="/research/style.css">
   <link rel="stylesheet" href="gap.css">
@@ -18,11 +18,11 @@
       <header class="page-heading">
         <p class="subject">Quantum information</p>
         <h1>Complementary correlations at a fixed qubit marginal</h1>
-        <p class="result">Two pairs of measurements give two tables of correlations. Can their sum exceed the quantum mutual information of a qubit and a qutrit? The question remains open. Any excess must be strictly less than <strong>0.005 bit</strong>.</p>
+        <p class="result">Two pairs of measurements give two tables of correlations. Can their sum exceed the quantum mutual information of a qubit and a qutrit? The question remains open. Any excess must be strictly less than <strong>1/300 bit</strong>.</p>
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/d0334e1ac272c2637cbfe580bd959adfb8a040ff/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3">Proofs and checks</a></li>
           <li><a href="#tradeoff">Qutrit information bound</a></li>
           <li><a href="#hellinger">Qutrit distances</a></li>
           <li><a href="#signals">Tests using the two tables</a></li>
@@ -152,6 +152,7 @@
       </section>
       <section id="biases">
         <h2>A bias threshold for qubit–qutrit complementary correlations</h2>
+        <p>For every state the two measured mutual informations add up to less than the quantum mutual information plus <strong>1/300 bit</strong>. This improves the first paper’s bound of 1/200 bit. The proof combines 34 pairs of affine bounds. Two independent integer calculations verify that they cover the required regions.</p>
         <p>Let <var>x</var> and <var>z</var> be Alice’s means in the two settings, using +1 and −1 as outcome values. If their absolute values add to at least <strong>1.20</strong>, the gap is at least 1/40,000 of the quantum mutual information. The statement includes mixed states and zero eigenvalues.</p>
         <p class="formula">|<var>x</var>| + |<var>z</var>| ≥ 1.20 &nbsp;⇒&nbsp; I(Z:Q) + I(X:R) ≤ (39,999/40,000) I(A:B)</p>
         <p>For example, an 80% probability of +1 in each setting gives two means of 0.60. That puts the pair exactly on the threshold. The horizontal and vertical coordinates below are the absolute means. The circular arc bounds the possible pairs because <var>x</var>² + <var>z</var>² ≤ 1. The shaded part between the line and the arc shows where the sum reaches 1.20 or more. The small square at the origin marks the <a href="#central">result for nearly fair readouts</a>, where both absolute means are at most 0.10.</p>
@@ -197,11 +198,12 @@
           </div>
         </div>
         <p>The inputs represent exact probabilities. A finite sample needs its own uncertainty analysis. At the same two means of 0.60 a four-dimensional partner can violate the original bound. Section 5 gives both calculations.</p>
+        <p>Why does the general sign remain open? The estimate uses two lists of conditional qubit means. Section 7 gives lists with the same averages for which the estimate stays negative, even with optimized weights. If they came from one state, two conditional qutrit probabilities would differ by more than 7/8. The overlap of the bases limits that difference to √(2/3), about 0.816. The lists therefore give no physical counterexample.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/4b4770cb3888f7f25d06df1231014fd7303e3b73/problems/cqc-2x3/paper/biases.pdf">Fifth preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/4b4770cb3888f7f25d06df1231014fd7303e3b73/problems/cqc-2x3/paper/arxiv/biases.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/4b4770cb3888f7f25d06df1231014fd7303e3b73/problems/cqc-2x3/checks/biases">Exact checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/4b4770cb3888f7f25d06df1231014fd7303e3b73/problems/cqc-2x3/lean/Biases.md">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3/paper/biases.pdf">Revised fifth preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3/paper/arxiv/biases.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3/checks/biases">Exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3/lean/Biases.md">Lean 4 coverage</a></li>
         </ul>
       </section>
       <section id="central">
@@ -222,11 +224,11 @@
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/d0334e1ac272c2637cbfe580bd959adfb8a040ff/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
+        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/d0334e1ac272c2637cbfe580bd959adfb8a040ff/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/d0334e1ac272c2637cbfe580bd959adfb8a040ff/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/d0334e1ac272c2637cbfe580bd959adfb8a040ff/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>
