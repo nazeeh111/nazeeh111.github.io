@@ -17,6 +17,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#weak-prediction">Weak prediction</a></li>
           <li><a href="#near-maximum">Maximum influence</a></li>
           <li><a href="#few-relevant">Few relevant variables</a></li>
           <li><a href="#overlapping-terms">Overlapping terms</a></li>
@@ -37,6 +38,23 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="weak-prediction">
+        <h2>How much better than a coin toss?</h2>
+        <p>Suppose a learner only has to predict the right label a little more than half the time. Wang’s Theorem D.1 connects a fixed advantage to finding an assignment that satisfies a constant fraction of the constraints in a satisfiable system.</p>
+        <p>Theorem 1.1 of this paper gives the same consequence for an advantage as small as 2<sup>−⌈D / 2<sup>w</sup>⌉</sup>. Here <i>D</i> bounds the depth of the hidden tree and <i>w</i> is a power of log₂ <i>D</i> rounded down, with exponent strictly between one half and one. The running time allowed is 2<sup>O(D)</sup>.</p>
+        <p>The learner may start with a short formula for a balanced target. It may even partition the inputs by systems of parity equations and predict a parity or its complement on each part. A second version asks for a short list of bits to fix at one random input.</p>
+        <p>These conclusions use a separate hypothesis about approximation to give lower bounds. Deriving the same grid-clique consequence at fixed error is still open here. Lean checks the affine estimates and parts of the reduction. The manuscript is unrefereed.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7b00d037972d4bbb625fff8f6e1ad67c7cb9396b/problems/23-decision-tree-learning/weak-advantage/weak.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7b00d037972d4bbb625fff8f6e1ad67c7cb9396b/problems/23-decision-tree-learning/weak-advantage/weak.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7b00d037972d4bbb625fff8f6e1ad67c7cb9396b/problems/23-decision-tree-learning/weak-advantage/weak.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7b00d037972d4bbb625fff8f6e1ad67c7cb9396b/problems/23-decision-tree-learning/weak-advantage/code/affine.py">Affine checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7b00d037972d4bbb625fff8f6e1ad67c7cb9396b/problems/23-decision-tree-learning/weak-advantage/code/target.py">Target checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7b00d037972d4bbb625fff8f6e1ad67c7cb9396b/problems/23-decision-tree-learning/barrier/lean/WeakAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/50509134640/job/155849280329">Linux replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7b00d037972d4bbb625fff8f6e1ad67c7cb9396b/problems/23-decision-tree-learning/weak-advantage/verification.md">Verification and contributions</a></li>
         </ul>
       </section>
       <section id="near-maximum">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A finite tree of zero-error codes proves a strict lower bound of 3.258851873685 for the Shannon capacity of the seven-cycle.">
+  <meta name="description" content="A finite tree of zero-error codes proves a strict lower bound of 3.258852000221 for the Shannon capacity of the seven-cycle.">
   <title>Matching First and Second Marks in Codes for the Seven-Cycle</title>
   <link rel="stylesheet" href="/research/style.css">
 </head>
@@ -14,27 +14,28 @@
       <header class="page-heading">
         <p class="subject">Graph theory</p>
         <h1>Matching First and Second Marks in Codes for the Seven-Cycle</h1>
-        <p class="result">Nazeeh Abdul-Hadi proves Θ(C₇) &gt; 3.258851873685 by matching reserved positions and using private coordinates inside two local codes. The construction builds on Mira’s marked codes. The exact capacity remains open, with Lovász’s upper bound near 3.31766721. Unrefereed preprint.</p>
+        <p class="result">Nazeeh Abdul-Hadi proves Θ(C₇) &gt; 3.258852000221 by matching reserved positions and changing the five-letter inputs to joint codes. The construction builds on Mira’s marked codes. The exact capacity remains open, with Lovász’s upper bound near 3.31766721. Unrefereed preprint.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6c45933cdcd97435cec65e444d8c1407e79f3bcc/problems/40-shannon-capacity-c7/matching/main.pdf">Paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6c45933cdcd97435cec65e444d8c1407e79f3bcc/problems/40-shannon-capacity-c7/matching/arxiv.tar.gz">LaTeX and data</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/6c45933cdcd97435cec65e444d8c1407e79f3bcc/problems/40-shannon-capacity-c7/matching">Certificate and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6c45933cdcd97435cec65e444d8c1407e79f3bcc/problems/40-shannon-capacity-c7/lean/Matching.md">Lean coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5cff250eaae912bf14c87a22ccad2adebaceeaa2/problems/40-shannon-capacity-c7/matching/main.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5cff250eaae912bf14c87a22ccad2adebaceeaa2/problems/40-shannon-capacity-c7/matching/arxiv.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/5cff250eaae912bf14c87a22ccad2adebaceeaa2/problems/40-shannon-capacity-c7/matching">Certificate and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5cff250eaae912bf14c87a22ccad2adebaceeaa2/problems/40-shannon-capacity-c7/lean/Matching.md">Lean coverage</a></li>
         </ul>
       </header>
       <h2>How the code works</h2>
       <p>Two messages must differ by at least two steps around the cycle in some coordinate. In a tree of codes, a child can write part of a word at a reserved position in its parent. Delaying a second reservation by one batch ensures that the first words already agree whenever the second locations need to be compared.</p>
-      <p>A block can offer places to children and request places from its parent. The new construction chooses which marks to offer and in what order. It also assigns private coordinates to two local codes. Every copy has 2,100 letters, including all private intervals. Theorem 7.1 specifies a much larger finite length <i>d</i> and a code of size ⌊3.258851873685<sup><i>d</i></sup>⌋ + 1. The proof covers every pair of words given by the recursion.</p>
+      <p>A block can offer places to children and request places from its parent. The code assigns private coordinates to two local codes. The new four-entry products leave one entire entry free in some cases. Changing the five-letter sets preserves their sizes while increasing the number of words compatible with the required roles. Every copy has 2,100 letters, including all private intervals. Theorem 8.1 specifies a much larger finite length <i>d</i> and a code of size ⌊3.258852000221<sup><i>d</i></sup>⌋ + 1. The proof covers every pair of words given by the recursion.</p>
       <h2>What was checked</h2>
-      <p>Two programs check separation of the component codes and the integer totals. A third counts 8,041,846 positive alternatives and agrees on all 36 balances and 297 gain inequalities. The order matters. Sorting the offers by physical position loses 63 of the required comparisons.</p>
-      <p>The <a href="https://github.com/nazeeh111/open-mathematics/tree/876a1cd9646f06bdd9d4d48c38a5d177f0a0bed9/problems/40-shannon-capacity-c7/lean">full Lean 4 proof</a> covers a lower bound above 3.258844060341716 and the classical upper comparison. For the matching construction, Lean verifies the <a href="https://github.com/nazeeh111/open-mathematics/blob/6c45933cdcd97435cec65e444d8c1407e79f3bcc/problems/40-shannon-capacity-c7/lean/Alignment.lean">delayed comparison argument</a> under local hypotheses. The paper verifies the hypotheses and proves the count.</p>
-      <p>The <a href="https://github.com/nazeeh111/open-mathematics/blob/6c45933cdcd97435cec65e444d8c1407e79f3bcc/problems/40-shannon-capacity-c7/marks/main.pdf">earlier tree construction</a> and the <a href="https://github.com/nazeeh111/open-mathematics/blob/6c45933cdcd97435cec65e444d8c1407e79f3bcc/problems/40-shannon-capacity-c7/matching/NOTICE.md">source credits</a> describe the contributions behind this result. OpenAI Codex assisted with the mathematics, search, checks and writing. The linked revision is on the research branch.</p>
+      <p>Two programs check separation of the component codes and the integer totals. A third counts 8,240,096 positive alternatives and agrees on all 36 balances and 297 gain inequalities. A separate reconstruction tests the role of the supply order. Sorting the offers by physical position loses 63 required comparisons.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-mathematics/tree/876a1cd9646f06bdd9d4d48c38a5d177f0a0bed9/problems/40-shannon-capacity-c7/lean">full Lean 4 proof</a> covers a lower bound above 3.258844060341716 and the classical upper comparison. For the matching construction, Lean verifies the <a href="https://github.com/nazeeh111/open-mathematics/blob/5cff250eaae912bf14c87a22ccad2adebaceeaa2/problems/40-shannon-capacity-c7/lean/Alignment.lean">delayed comparison argument</a> under local hypotheses. It also checks <a href="https://github.com/nazeeh111/open-mathematics/blob/5cff250eaae912bf14c87a22ccad2adebaceeaa2/problems/40-shannon-capacity-c7/lean/prices-audit.json">356 arithmetic statements</a> from the expanded table and proves the <a href="https://github.com/nazeeh111/open-mathematics/blob/5cff250eaae912bf14c87a22ccad2adebaceeaa2/problems/40-shannon-capacity-c7/lean/Realization.lean">finite code length and size</a> under the schedule and weight hypotheses. The paper verifies the hypotheses and proves the count.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-mathematics/blob/5cff250eaae912bf14c87a22ccad2adebaceeaa2/problems/40-shannon-capacity-c7/README.md#december-comparisons">December comparisons</a> include independent replays of Devin Wright’s certificate and two by Nakul Tiruviluamala. The increase over the strongest of those thresholds is 0.0000025921059764.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-mathematics/blob/5cff250eaae912bf14c87a22ccad2adebaceeaa2/problems/40-shannon-capacity-c7/marks/main.pdf">earlier tree construction</a> and the <a href="https://github.com/nazeeh111/open-mathematics/blob/5cff250eaae912bf14c87a22ccad2adebaceeaa2/problems/40-shannon-capacity-c7/matching/NOTICE.md">source credits</a> describe the contributions behind this result. OpenAI Codex assisted with the mathematics, search, checks and writing. The linked revision is on the research branch.</p>
       <pre>@misc{abdulhadi2026matchingmarks,
   author = {Nazeeh Abdul-Hadi},
   title = {Matching First and Second Marks in Codes for the Seven-Cycle},
   year = {2026},
   note = {Unrefereed preprint},
-  url = {https://github.com/nazeeh111/open-mathematics/blob/6c45933cdcd97435cec65e444d8c1407e79f3bcc/problems/40-shannon-capacity-c7/matching/main.pdf}}</pre>
+  url = {https://github.com/nazeeh111/open-mathematics/blob/5cff250eaae912bf14c87a22ccad2adebaceeaa2/problems/40-shannon-capacity-c7/matching/main.pdf}}</pre>
     </article>
   </main>
 </body>
