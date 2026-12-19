@@ -241,6 +241,44 @@ async function run(browser) {
     });
     assert.deepEqual(style, ["rgb(0, 0, 0)", "rgb(255, 255, 255)"]);
     console.log(width, "px, keyboard, search, empty state, navigation and certificate links passed");
+    // AlgoFoundry uses the published weights and fits the small rule in the page.
+    await page.goto("/research/");
+    await query.fill("algofoundry");
+    assert.equal(await papers.getAttribute("id"), "algofoundry");
+    await papers.getByRole("link", {name: "Run AlgoFoundry"}).click();
+    await page.waitForURL("**/research/algofoundry/");
+    const labView = async name => {
+      await noOverflow();
+      assert.equal(await page.locator("#error").isVisible(), false);
+      if (process.env.PAPER_SCREENS) {
+        await page.screenshot({path: process.env.PAPER_SCREENS + "/algo-" + name + "-" + width + ".png",fullPage:true});
+      }
+    };
+    assert.equal(await page.locator("#cost").innerText(), "401");
+    assert.equal(await page.locator("#score-direct b").innerText(), "581");
+    await labView("coast");
+    await page.locator("#map").press("Space");
+    await page.locator("#reset").click();
+    await page.locator("#matching").click();
+    assert.equal(await page.locator("#cost").innerText(), "401");
+    await page.locator("#limit-link").click();
+    await page.locator("#limit").waitFor({state:"visible"});
+    assert.equal(await page.locator("#challenge-cost").innerText(), "24");
+    await page.locator("#try-bit").click();
+    assert.equal(await page.locator("#challenge-cost").innerText(), "23");
+    await labView("limit");
+    await page.locator("#lessons-link").click();
+    await page.locator("#lessons").waitFor({state:"visible"});
+    assert.equal(await page.locator("#fits").innerText(), "30");
+    await labView("lessons");
+    await page.locator("#lesson-2").uncheck();
+    assert.equal(await page.locator("#fits").innerText(), "1,350");
+    await page.locator("#all-lessons").click();
+    await page.locator("#capacity").selectOption("3");
+    assert.equal(await page.locator("#fits").innerText(), "491");
+    assert.equal(await page.locator("#universal").innerText(), "123");
+    await noOverflow();
+    console.log(width, "px, AlgoFoundry mask, obstruction and teaching checks passed");
     await page.close();
   }
   const plain = await browser.newPage({baseURL, javaScriptEnabled: false});
