@@ -22,11 +22,12 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/d9dedf387f904e3da886f3a67e0806dabff789d7/problems/cqc-2x3">Proofs and checks</a></li>
           <li><a href="#tradeoff">Qutrit information bound</a></li>
           <li><a href="#hellinger">Qutrit distances</a></li>
           <li><a href="#signals">Tests using the two tables</a></li>
           <li><a href="#biases">Test two qubit means</a></li>
+          <li><a href="#moments">The 40% to 60% range</a></li>
           <li><a href="#central">Two nearly fair readouts</a></li>
         </ul>
       </header>
@@ -155,15 +156,17 @@
         <p>For every state the two measured mutual informations add up to less than the quantum mutual information plus <strong>1/300 bit</strong>. This improves the first paper’s bound of 1/200 bit. The proof combines 34 pairs of affine bounds. Two independent integer calculations verify that they cover the required regions.</p>
         <p>Let <var>x</var> and <var>z</var> be Alice’s means in the two settings, using +1 and −1 as outcome values. If their absolute values add to at least <strong>1.20</strong>, the gap is at least 1/40,000 of the quantum mutual information. The statement includes mixed states and zero eigenvalues.</p>
         <p class="formula">|<var>x</var>| + |<var>z</var>| ≥ 1.20 &nbsp;⇒&nbsp; I(Z:Q) + I(X:R) ≤ (39,999/40,000) I(A:B)</p>
-        <p>For example, an 80% probability of +1 in each setting gives two means of 0.60. That puts the pair exactly on the threshold. The horizontal and vertical coordinates below are the absolute means. The circular arc bounds the possible pairs because <var>x</var>² + <var>z</var>² ≤ 1. The shaded part between the line and the arc shows where the sum reaches 1.20 or more. The small square at the origin marks the <a href="#central">result for nearly fair readouts</a>, where both absolute means are at most 0.10.</p>
+        <p>For example, an 80% probability of +1 in each setting gives two means of 0.60. That puts the pair exactly on the threshold. The horizontal and vertical coordinates below are the absolute means. The circular arc bounds the possible pairs because <var>x</var>² + <var>z</var>² ≤ 1. The shaded part between the line and the arc shows where the sum reaches 1.20 or more. The <a href="#moments">larger square at the origin</a> covers absolute means up to 0.20. The <a href="#central">darker square</a> gives a stronger bound up to 0.10.</p>
         <div class="reader" id="bias-reader" hidden>
           <div class="bias-grid">
             <svg viewBox="-13 -11 127 128" class="bias-map" role="img" aria-labelledby="bias-title bias-desc">
               <title id="bias-title">The two absolute qubit means</title>
-              <desc id="bias-desc">A point follows the chosen means. The shaded segment represents a sum of at least 1.20. The shaded square represents two absolute means no larger than 0.10.</desc>
+              <desc id="bias-desc">A point follows the chosen means. The shaded segment represents a sum of at least 1.20. The larger square marks two absolute means no larger than 0.20. The smaller square marks a stronger estimate up to 0.10.</desc>
               <path class="possible" d="M0 100V0A100 100 0 0 1 100 100Z"/>
               <path class="covered" d="M22.583426 2.583426 A100 100 0 0 1 97.416574 77.416574Z"/>
               <path class="bias-cut" d="M22.583426 2.583426L97.416574 77.416574"/>
+              <path class="covered" d="M0 100V80H20V100Z"/>
+              <path class="bias-cut" d="M0 80H20V100"/>
               <path class="covered" d="M0 100V90H10V100Z"/>
               <path class="bias-cut" d="M0 90H10V100"/>
               <path id="bias-guide" d="M0 40H60V100"/>
@@ -185,7 +188,7 @@
                 <output id="shown-z" for="prob-z"></output>
               </div>
               <input type="range" id="prob-z" min="0" max="100" value="80" step="1" aria-describedby="bias-help">
-              <p id="bias-help">Each mean equals twice the probability of +1 minus one. <button type="button" id="near-bias">Try 55% for both</button> · <button type="button" id="reset-bias">Restore 80% for both</button></p>
+              <p id="bias-help">Each mean equals twice the probability of +1 minus one. <button type="button" id="near-bias">Try 55% for both</button> · <button type="button" id="moment-bias">Try 60% for both</button> · <button type="button" id="reset-bias">Restore 80% for both</button></p>
             </div>
           </div>
           <div aria-live="polite" aria-atomic="true">
@@ -221,14 +224,30 @@
           <li><a href="#biases">Try the two probabilities</a></li>
         </ul>
       </section>
+      <section id="moments">
+        <h2>Mixed moments for qubit–qutrit complementary correlations</h2>
+        <p>If the chance of +1 is between <strong>40% and 60%</strong> in each qubit setting, the two measured mutual informations add up to at most the quantum mutual information. The result covers the endpoints and all ranks. It places no limit on how much the probabilities can change when Bob reveals an outcome.</p>
+        <p>Let <var>x</var> and <var>z</var> be Alice’s means, with outcomes coded as +1 and −1. In each table compute the variance of the conditional means across Bob’s occupied columns, weighting each by its probability. Call these variances <var>a</var>² for X and <var>b</var>² for Z. The gap in bits satisfies</p>
+        <p class="formula">Gap ≥ (<var>z</var>²<var>a</var>² + <var>x</var>²<var>b</var>²) / (4,000 ln 2)</p>
+        <p>When both means are nonzero, a zero gap forces a product state. In the <a href="#central">smaller square</a> the earlier estimate gives twice this lower bound.</p>
+        <h3>A rank-three example at 60%</h3>
+        <p>In Section 6 the unconditional chance of +1 is 60% in each setting. If Bob reports the first column, it becomes 4/5 for X and 55/62 for Z. The entropy calculation gives a positive gap between 0.3204131616 and 0.3204131617 bits. It accounts for three zero eigenvalues exactly. A four-dimensional second system can give a negative gap at the same two unconditional probabilities.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/d9dedf387f904e3da886f3a67e0806dabff789d7/problems/cqc-2x3/paper/moments.pdf">Mixed moments (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/d9dedf387f904e3da886f3a67e0806dabff789d7/problems/cqc-2x3/paper/arxiv/moments.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/d9dedf387f904e3da886f3a67e0806dabff789d7/problems/cqc-2x3/checks/moments">Exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/d9dedf387f904e3da886f3a67e0806dabff789d7/problems/cqc-2x3/lean/Moments.md">Lean 4 coverage</a></li>
+          <li><a href="#biases">Test two probabilities</a></li>
+        </ul>
+      </section>
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
+        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/d9dedf387f904e3da886f3a67e0806dabff789d7/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/d9dedf387f904e3da886f3a67e0806dabff789d7/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/d9dedf387f904e3da886f3a67e0806dabff789d7/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/d9dedf387f904e3da886f3a67e0806dabff789d7/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>
