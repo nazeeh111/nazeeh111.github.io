@@ -60,7 +60,7 @@ figcaption { margin-top: .5rem; line-height: 1.4; }
 @media (min-width: 50rem) {
   .sizes { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
-:is(#strip-example, #middle-example, #sample-square, #lift-8, #lift-11) {
+:is(#strip-example, #middle-example, #sample-square, #nine-board, #lift-8, #lift-11) {
   display: block;
   width: 100%;
   max-width: 25rem;
@@ -69,15 +69,15 @@ figcaption { margin-top: .5rem; line-height: 1.4; }
   outline: 1px solid var(--edge);
   print-color-adjust: exact;
 }
-:is(#strip-example, #middle-example, #sample-square, #lift-8, #lift-11) rect { stroke: var(--paper); stroke-width: .12; }
-:is(#strip-example, #middle-example, #sample-square, #lift-8, #lift-11) .wide { fill: #246492; }
-:is(#strip-example, #middle-example, #sample-square, #lift-8, #lift-11) .tall { fill: #87bdd0; }
-:is(#strip-example, #middle-example, #sample-square, #lift-8, #lift-11) + figcaption { margin-bottom: .35rem; }
+:is(#strip-example, #middle-example, #sample-square, #nine-board, #lift-8, #lift-11) rect { stroke: var(--paper); stroke-width: .12; }
+:is(#strip-example, #middle-example, #sample-square, #nine-board, #lift-8, #lift-11) .wide { fill: #246492; }
+:is(#strip-example, #middle-example, #sample-square, #nine-board, #lift-8, #lift-11) .tall { fill: #87bdd0; }
+:is(#strip-example, #middle-example, #sample-square, #nine-board, #lift-8, #lift-11) + figcaption { margin-bottom: .35rem; }
 @media (min-width: 47rem) {
   [aria-labelledby="strip"] .layout > div > p:first-child { margin-top: 0; }
 }
 @media (prefers-color-scheme: dark) {
-  :is(#strip-example, #middle-example, #sample-square, #lift-8, #lift-11) .wide { fill: #3d7cab; }
+  :is(#strip-example, #middle-example, #sample-square, #nine-board, #lift-8, #lift-11) .wide { fill: #3d7cab; }
 }
 #middle-example { max-width: none; }
 .lift-pair {
@@ -104,10 +104,21 @@ figcaption { margin-top: .5rem; line-height: 1.4; }
   font-weight: 650;
   padding-block: .45rem;
 }
-#sample-toggle { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+:is(#sample-toggle, #nine-count, #nine-frame) { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
 #sample-square .marks path { fill: none; stroke: #1a2d43; stroke-width: .13; stroke-dasharray: .5 .25; }
 #sample-square .marks circle { fill: #ffbe47; stroke: #13273e; stroke-width: .17; }
 figure:has(#sample-toggle:not(:checked)) .marks { display: none; }
 @media (prefers-color-scheme: dark) {
   #sample-square .marks path { stroke: #ffebbf; }
+}
+
+#nine-board .picks path { stroke: #182d44; stroke-width: .12; stroke-dasharray: .55 .32; }
+#nine-board .picks circle { fill: #ffbe47; stroke: #13273e; stroke-width: .16; }
+#nine-board .frames path { stroke: #13273e; fill: none; stroke-width: .31; }
+figure:has(#nine-count:not(:checked)) .picks,
+figure:has(#nine-frame:not(:checked)) .frames { display: none; }
+[aria-labelledby="nine-grids"] figure label { display: flex; }
+[aria-labelledby="nine-grids"] summary { color: var(--accent); font-weight: 650; cursor: pointer; }
+@media (prefers-color-scheme: dark) {
+  #nine-board .picks path, #nine-board .frames path { stroke: #ffebbf; }
 }
