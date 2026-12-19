@@ -18,9 +18,9 @@
         <h1>Can seven qubits protect one qutrit?</h1>
         <p class="result">Seven qubits can protect a two-dimensional quantum state from an error on any one qubit. Four dimensions are impossible. Whether they can protect three dimensions, enough for a qutrit, remains open.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/346b82ef2bdd853fa245fe19a3a2671fc7e96e3c/problems/seven-qubit-qutrit/paper/qutrit.pdf">Read the paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/346b82ef2bdd853fa245fe19a3a2671fc7e96e3c/problems/seven-qubit-qutrit/checks">Exact checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/346b82ef2bdd853fa245fe19a3a2671fc7e96e3c/problems/seven-qubit-qutrit/lean">Lean proofs</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/654b42d9710e99b44f39d06123e142a8f221cbec/problems/seven-qubit-qutrit/paper/qutrit.pdf">Read the paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/654b42d9710e99b44f39d06123e142a8f221cbec/problems/seven-qubit-qutrit/checks">Exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/654b42d9710e99b44f39d06123e142a8f221cbec/problems/seven-qubit-qutrit/lean">Lean proofs</a></li>
         </ul>
       </header>
       <section>
@@ -57,7 +57,7 @@
           <p class="data"><a id="save" download></a> (JSON). <span id="norm"></span></p>
         </div>
         <p>The letters X, Y and Z act on individual qubits. I leaves a qubit alone. The list has 21 strings acting on one site and 189 acting on two. In the downloaded rows the first letter acts on the least significant bit. Each pair of integers gives the real and imaginary parts of an amplitude before normalization.</p>
-        <p>To check the three-column examples independently, run the <a href="https://github.com/nazeeh111/open-physics/blob/346b82ef2bdd853fa245fe19a3a2671fc7e96e3c/problems/seven-qubit-qutrit/checks/candidate.py">matrix checker</a> on the downloaded file. It reports the one failed test. The <a href="https://github.com/nazeeh111/open-physics/blob/346b82ef2bdd853fa245fe19a3a2671fc7e96e3c/problems/seven-qubit-qutrit/lean/Q733/Deletion.lean">formal proof</a> establishes the exact maximum after each deletion.</p>
+        <p>To check the three-column examples independently, run the <a href="https://github.com/nazeeh111/open-physics/blob/654b42d9710e99b44f39d06123e142a8f221cbec/problems/seven-qubit-qutrit/checks/candidate.py">matrix checker</a> on the downloaded file. It reports the one failed test. The <a href="https://github.com/nazeeh111/open-physics/blob/654b42d9710e99b44f39d06123e142a8f221cbec/problems/seven-qubit-qutrit/lean/Q733/Deletion.lean">formal proof</a> establishes the exact maximum after each deletion.</p>
       </section>
       <section>
         <h2>What a full solution would require</h2>
@@ -68,6 +68,11 @@
         <h2>Why the seven sites cannot be interchangeable</h2>
         <p>Arrange the qubits in a circle and move each one forward by one place. Even if this shift can change the encoded logical state, it cannot preserve a three-dimensional code that passes all 210 tests. The same holds if each qubit undergoes its own local rotation.</p>
         <p>The proof considers all sixteen ways the shift could act on three logical basis vectors, up to changing the step size and relabelling. Each case leads to incompatible inequalities. If the symmetries could take any site to any other, their permutations would include a seven-cycle, so at least two sites must play different roles.</p>
+      </section>
+      <section>
+        <h2>What if only five sites move?</h2>
+        <p>Leave two qubits in place and cycle the other five. Even the two fixed qubits can undergo rotations. The two rotations and the action on the three logical basis vectors give 58 cases. Six run out of space for the required independent vectors. Inequalities on two copies exclude 48 more. The last four require a calculation on three copies.</p>
+        <p>It follows that the group of allowed site permutations has order dividing 144. This limits possible symmetries. A code could still have only the identity symmetry.</p>
       </section>
       <section>
         <h2>What happens at each qubit</h2>
@@ -94,10 +99,10 @@
         <h2>Sources and verification</h2>
         <ul class="links">
           <li><a href="https://qiqc-op.com/problem/op_4765bc6f2ac91d46/">Open problem</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/346b82ef2bdd853fa245fe19a3a2671fc7e96e3c/problems/seven-qubit-qutrit/PRIOR.md">Earlier results</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/346b82ef2bdd853fa245fe19a3a2671fc7e96e3c/problems/seven-qubit-qutrit/paper/qutrit.tex">LaTeX</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/346b82ef2bdd853fa245fe19a3a2671fc7e96e3c/problems/seven-qubit-qutrit/paper/arxiv/qutrit.tar.gz">Source archive</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/346b82ef2bdd853fa245fe19a3a2671fc7e96e3c/problems/seven-qubit-qutrit/search">Numerical search</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/654b42d9710e99b44f39d06123e142a8f221cbec/problems/seven-qubit-qutrit/PRIOR.md">Earlier results</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/654b42d9710e99b44f39d06123e142a8f221cbec/problems/seven-qubit-qutrit/paper/qutrit.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/654b42d9710e99b44f39d06123e142a8f221cbec/problems/seven-qubit-qutrit/paper/arxiv/qutrit.tar.gz">Source archive</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/654b42d9710e99b44f39d06123e142a8f221cbec/problems/seven-qubit-qutrit/search">Numerical search</a></li>
         </ul>
       </section>
     </article>
