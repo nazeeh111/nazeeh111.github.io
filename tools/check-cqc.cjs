@@ -667,3 +667,57 @@ console.log("Checked 101 physical mixtures with both probability laws, exact cut
   assert.equal(inside, 14504);
   console.log(count, "fourth-power examples,", inside, "inside the theorem's intervals");
 }
+
+// Section 6. Recover the conditional laws directly in the two bases.
+// The plane eigenvalues below come from a separate Hermitian diagonalization.
+{
+  const { mixingExample }=require("../research/cqc-2x3/mixing.js");
+  const entropy=t=>S([(1+t)/2,(1-t)/2]);
+  const I0=entropy(Math.sqrt(.2))+entropy(1/3)-S(
+      [.078356070894702,.19314278501801,.2522999156181,.476201228469188]);
+  const near=(x,y)=>assert(Math.abs(x-y)<2e-11, x+" versus "+y);
+  const norm=([x,y])=>x*x+y*y;
+  let passes=0, negative=0;
+  for(let j=0;j<=30;j++) {
+    const phase=2*Math.atan(j/60);
+    function conditional(axis,k) {
+      const arg=2*k*Math.PI/3;
+      const amp=(d,n)=>axis==="Z" ? [+(d===k)*Math.cos(n),+(d===k)*Math.sin(n)] :
+        [Math.cos(arg*d-n)/Math.sqrt(3), Math.sin(arg*d-n)/Math.sqrt(3)];
+      const e=amp(0,0), b=amp(1,0), f=amp(2,phase);
+      const line=b.map((x,i)=>.6*x-.8*f[i]);
+      const second=b.map((x,i)=>.8*x+.6*f[i]);
+      const r=(norm(e)+2*norm(second))/3, s=norm(line);
+      const shift=axis==="X"?2*(second[1]*e[0]-second[0]*e[1]):norm(e)-norm(second);
+      return {r,s,shift};
+    }
+    const qr=["X","Z"].map(ax=>[0,1,2].map(k=>conditional(ax,k)));
+    const ratio=a=>Math.min(...a.map(({r,s})=>s/r));
+    near(ratio(qr[1]),0);
+    for(let i=1;i<100;i++) {
+      const q=1-i/100, p=1-q;
+      const {test,c,cost,total,measured,lower,gap}=mixingExample(i,j);
+      const y=ratio(qr[0]), w=Math.log(p+q*y)/Math.log(p);
+      near(y,c);near(cost,w);
+      assert.equal(test,w<=.79);
+      const gain=(a,b)=>entropy(p*a+q*b)-p*entropy(a)-q*entropy(b);
+      const m=entropy(Math.hypot(.4*p+.2*q,.2*p+.6*q))-p*entropy(Math.sqrt(.2))-q*entropy(Math.sqrt(.4));
+      near(total,m+p*I0);
+      near(lower,m-gain(.2,.6)-w*gain(.4,.2));
+      const full=qr.map((a,idx)=>{
+        const x=idx ? .2 : .4, z=idx ? .6 : .2;
+        const col=a.map(({r,s,shift})=>{
+          const mass=r*p+s*q, mean=p*(x*r+shift/25)+q*z*s;
+          return [(mass+mean)/2,(mass-mean)/2];
+        });
+        return S(col.map(sum))+S([0,1].map(t=>sum(col.map(row=>row[t]))))-S(col.flat());
+      });
+      near(measured,sum(full));near(gap,total-sum(full));
+      assert(gap>=lower&&gap>0&&(!test||lower>0));
+      passes+=+test;negative+=+(lower<0);
+    }
+  }
+  assert.equal(passes,1160);assert.equal(negative,1178);
+  for(const [i,j] of [[0,5],[100,1],[2,31],[.2,1],[3,NaN]])assert.throws(()=>mixingExample(i,j),RangeError);
+  console.log("Checked all 3,069 settings of the mixture in the two measurement bases.");
+}

@@ -29,6 +29,10 @@ node tools/check-avoidance.cjs ../open-mathematics/problems/05-state-avoidance
 
 Run `node tools/check-cqc.cjs` to compare all 36 settings with a direct calculation from the probability tables and the spectrum, including its two zero eigenvalues.
 
+## Mix a plane and a line
+
+[Change the probability and the phase of a qutrit mixture](https://nazeeh111.github.io/research/cqc-2x3/#mixing). The display compares the lower bound with the actual entropy gap on a rank-six family. The [orientation theorem](https://github.com/nazeeh111/open-physics/blob/321c1c28fd47f2655cf9a9166fc891e97d263dbf/problems/cqc-2x3/paper/flag.pdf) concerns every mixture on each covered splitting. The unrestricted inequality remains open.
+
 ## Rotate a qutrit plane
 
 [Rotate the support of a mixed state](https://nazeeh111.github.io/research/cqc-2x3/#plane). The qubit and qutrit spectra stay fixed as the measurement probabilities change. At the paper’s setting two simpler estimates are negative while the true gap exceeds 0.0002557 bits. The [plane theorem](https://github.com/nazeeh111/open-physics/blob/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/paper/twin.pdf) covers every orientation. It leaves the general case of a rank-three qutrit marginal open.

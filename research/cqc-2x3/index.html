@@ -10,6 +10,7 @@
   <script src="gap.js" defer></script>
   <script src="exclusion.js" defer></script>
   <script src="biases.js" defer></script>
+  <script src="mixing.js" defer></script>
   <script src="rotation.js" defer></script>
   <script src="plane.js" defer></script>
   <script src="square.js" defer></script>
@@ -29,7 +30,8 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/321c1c28fd47f2655cf9a9166fc891e97d263dbf/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="#mixing">Mix a plane and a line</a></li>
           <li><a href="#trace">Explore the trace bound</a></li>
           <li><a href="#plane">Rotate the qutrit plane</a></li>
           <li><a href="#square">Compare two weightings</a></li>
@@ -88,6 +90,42 @@
         <h2>Why dimension matters</h2>
         <p>With a four-dimensional partner, two orthogonal records can be distinguished perfectly in both bases. The two tables can then count the same information twice. For a fixed qubit state the paper determines the largest possible excess over all finite extensions and measurements of the partner. Optimizing the qubit as well gives about 0.02336234 bit.</p>
         <p>Three dimensions rule out that construction. If a positive excess exists on a qubit and a qutrit, every state attaining its maximum has rank six and both tables have all six entries positive. At least one table must have three distinct conditional probabilities for Alice’s positive outcome. The proof leaves open whether any state violates the inequality.</p>
+      </section>
+      <section id="mixing">
+        <h2>Mutual information under binary mixing and complementary measurements on a qutrit</h2>
+        <p>Choose a line through the origin in Bob’s three-dimensional space. With probability <var>p</var> prepare a joint state on the perpendicular plane. Otherwise prepare Bob on the line and Alice in a separate qubit state. For fixed measurement bases, the inequality holds for all such mixtures on <strong>more than four fifths of line orientations</strong> under uniform complex rotations. This fraction counts lines. It gives no failure rate for the conjecture.</p>
+        <h3>Mix a plane and a line</h3>
+        <p>Change the plane probability and the phase of the line in the rank-six example of Section 6. The weight limits how much the block label can add to the information in the second table. A weight at most 0.79 suffices here for all qubit states with the same qutrit data. At the paper’s setting the weight is about 0.774 and the calculated gap is about 0.03887 bits.</p>
+        <div class="reader" id="mix-reader" hidden>
+          <div class="control">
+            <label for="mix-weight">Plane probability</label>
+            <output id="mix-p" for="mix-weight">40%</output>
+          </div>
+          <input type="range" id="mix-weight" min="1" max="99" step="1" value="40" aria-describedby="mix-help">
+          <div class="control">
+            <label for="mix-phase">Tangent of half the phase</label>
+            <output id="mix-t" for="mix-phase">20/60</output>
+          </div>
+          <input type="range" id="mix-phase" min="0" max="30" step="1" value="20" aria-describedby="mix-help">
+          <p id="mix-help">The weight comparison uses whole numbers. The two gaps below are numerical estimates in bits. The lower bound uses the qubit states in this example.</p>
+          <dl>
+            <div><dt>Weight for the second table</dt><dd id="mix-cost"></dd></div>
+            <div><dt>Lower bound</dt><dd id="mix-lower"></dd></div>
+            <div><dt>Actual gap</dt><dd id="mix-gap"></dd></div>
+          </dl>
+          <p id="mix-result" role="status"></p>
+          <div class="ticks">
+            <button type="button" id="mix-rare">Set phase to zero</button>
+            <button type="button" id="mix-large">Try 95% on the plane</button>
+            <button type="button" id="mix-sample">Restore mixture</button>
+          </div>
+        </div>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/321c1c28fd47f2655cf9a9166fc891e97d263dbf/problems/cqc-2x3/paper/flag.pdf">Mixing theorem (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/321c1c28fd47f2655cf9a9166fc891e97d263dbf/problems/cqc-2x3/paper/arxiv/flag.tar.gz">LaTeX and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/321c1c28fd47f2655cf9a9166fc891e97d263dbf/problems/cqc-2x3/checks/flag">Verify the orientation bound</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/321c1c28fd47f2655cf9a9166fc891e97d263dbf/problems/cqc-2x3/lean/Flag.md">Lean coverage</a></li>
+        </ul>
       </section>
       <section id="trace">
         <h2>A fourth-power trace bound for qubit–qutrit complementary correlations</h2>
