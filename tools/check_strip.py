@@ -247,6 +247,61 @@ def check_nine(source=None):
     return "59 tiles, nine grids, 39 vertical marks, 60 excluded" + (", solver matched" if source else "")
 
 
+def check_pairs(source=None):
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "research/pallet-loading/index.html").read_text(encoding="utf8")
+    svg = ET.fromstring(re.search(r'<svg id="pairs-board".*?</svg>',html,flags=re.S)[0])
+    assert svg.get("viewBox") == "0 0 105 45"
+    group = svg.find("g")
+    assert group.get("transform") == "translate(0 45) scale(1 -1)"
+    free = set(product(range(105),range(45)))
+    tiles = []
+    for tile in group.findall("rect"):
+        x,y,w,h = (int(tile.get(k)) for k in ("x","y","width","height"))
+        assert (w,h) in ((7,12),(12,7))
+        assert tile.get("class") == ("wide" if w==12 else "tall")
+        cells = set(product(range(x,x+w),range(y,y+h)))
+        assert cells <= free
+        free -= cells
+        tiles.append((x,y,w,h))
+    gaps = (set(product([56],range(21))) | set(product(range(56,63),range(21,24)))
+            | set(product(range(60,63),range(24,45))))
+    assert free == gaps and len(tiles)==55
+    for step,first,num in ((12,4,27),(7,3,28)):
+        selection = group.find(f"g[@class='step{step}']")
+        cols = list(range(first,105,step))
+        assert [x.get("d") for x in selection.findall("path")] == [f"M{i}.5 0V45" for i in cols]
+        dots = [(float(p.get("cx")),float(p.get("cy"))) for p in selection.findall("circle")]
+        expected = [(i+.5,y+h/2) for x,y,w,h in tiles if w==step
+                    for i in cols if x<=i<x+w]
+        assert len(set(expected)) == num and sorted(dots)==sorted(expected)
+    assert all(2*u+3*v<=12 and u+2*v<=7 for u,v in product(range(7),range(4))
+               if 7*u+12*v<=45)
+    def peak(X,k):
+        return min((12*k-2*X)//3,(7*k-X)//2)
+    rows = []
+    for Y in range(57):
+        X = 56-Y
+        if 8*X+7*Y>420 or 13*X+14*Y>759:
+            continue
+        cap = 9*peak(X,9) + 3*peak(X,8)
+        rows.append((Y,7*Y,cap))
+        assert 7*Y>cap or 12*X>7*((15*12-3*Y)//2)
+    table = re.search(r'<details id="peak-proof">.*?<tbody>(.*?)</tbody>',html,flags=re.S)[1]
+    assert rows == [tuple(map(int,t)) for t in re.findall(
+        r'<tr><th scope="row">(\d+)</th><td>(\d+)</td><td>(\d+)</td></tr>',table)]
+    assert [y for y,_,_ in rows]==[28,29,30,31]
+    if source:
+        sys.path.insert(0,str(Path(source).resolve(strict=True)))
+        from cyclic import verify_grids,Grid
+        from sample_peaks import projection
+        assert verify_grids(105,45,7,12,55,[Grid(*t,1,1) for t in tiles])
+        assert projection(105,45,7,12,56).excluded()
+        assert projection(105,45,7,12,55).fits(27)
+        assert projection(105+84*2**128,45,7,12,56+45*2**128).excluded()
+    return "55 tiles, 27 and 28 marks, all four splits of 56 excluded"
+
+
 def check_threshold(source=None):
     root = Path(__file__).resolve().parents[1]
     html = (root / "research/pallet-loading/index.html").read_text(encoding="utf8")
@@ -289,6 +344,7 @@ def check_threshold(source=None):
 
 
 if __name__ == "__main__":
+    print(check_pairs(*sys.argv[1:]))
     print(check_threshold(*sys.argv[1:]))
     print(check_nine(*sys.argv[1:]))
     print(check_square(*sys.argv[1:]))
