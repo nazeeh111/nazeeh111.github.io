@@ -726,3 +726,73 @@ console.log("Checked 101 physical mixtures with both probability laws, exact cut
   for(const [i,j] of [[0,5],[100,1],[2,31],[.2,1],[3,NaN]])assert.throws(()=>mixingExample(i,j),RangeError);
   console.log("Checked all 3,069 settings of the mixture in the two measurement bases.");
 }
+
+// Joint spectral bound. Sum the two complete tables and use independent
+// determinants to recover the two active eigenvalue pairs.
+{
+  const { jointExample } = require("../research/cqc-2x3/tail.js");
+  const near = (x,y) => assert(Math.abs(x-y)<8e-14, x+" versus "+y);
+  const canon = [[0,0,15771082231,13692666670,2078415560],
+                 [0,100,15626841586,13462275864,2164565721],
+                 [40,100,15655826630,14100845018,1554981612],
+                 [70,100,15675886139,14313927113,1361959025]];
+  for (const [i,j,...base] of canon) {
+    const {sb,D,gap}=jointExample(i,j);
+    [sb,D,gap].forEach((u,n)=>assert(u*1e10>base[n] && u*1e10<base[n]+1));
+  }
+  let passes=0;
+  for(let i=0;i<=200;i++) for(let j=0;j<=100;j++) {
+    const {joint,bob,tables,measured,sb,sa,sab,D,gap,threshold,lower}=jointExample(i,j);
+    const e=i/1000, d=e/4, p=.675-.075*j/100, w=.5625-.0125*j/100, v=j/5000;
+    const a=p*(1-e), b=1-e-a;
+    assert(joint.every((x,k)=>k<2 ? x>d : x===d));
+    near(sum(joint),1);
+    near(joint[0]*joint[1],a*b-5*v*v);
+    near(sum(bob),1);
+    near(bob[2],2*d+(a-d)*w);
+    near(bob[0]*bob[1],(2*d+(a-d)*(1-w))*(b+d)-5*v*v*(1-w));
+    near(sb,S(bob));near(sab,S(joint));
+    const means=[];
+    const total=tables.map(cols=>{
+      assert(cols.flat().every(x=>x>0));
+      near(sum(cols.flat()),1);
+      const rows=[0,1].map(k=>sum(cols.map(c=>c[k])));
+      means.push(rows[0]-rows[1]);
+      return S(rows)+S(cols.map(sum))-S(cols.flat());
+    });
+    near(sum(total),measured);
+    const radius=Math.hypot(...means);
+    near(sa,S([(1+radius)/2,(1-radius)/2]));
+    near(gap,sa+sb-sab-measured);
+    near(D+gap,sb);
+    const penalty=i<=40 ? 2.85*e : i<=70 ? .114+(e-.04)*2.4 : .186-(e-.07);
+    near(threshold,1.37+S([1-e,e])-penalty);
+    near(lower,sb-threshold);
+    assert(gap>0 && gap>lower && Math.abs(lower)>9e-6);
+    passes+=+(lower>0);
+  }
+  assert.equal(passes,7702);
+  for (const [i,j] of [[-1,2],[201,1],[NaN,3],[0,1.5],[0,-1],[4,101],["0",0]]) {
+    assert.throws(()=>jointExample(i,j), RangeError);
+  }
+  assert(element("tail-reader").hidden);
+  vm.runInNewContext(fs.readFileSync(path.join(directory,"tail.js"),"utf8"),
+                     {document:{getElementById:element}});
+  assert(!element("tail-reader").hidden);
+  assert.equal(element("tail-gap").textContent,"0.2078416");
+  for(const [id,mass] of [["four",40],["seven",70],["twelve",120],["reset",0]]) {
+    element("tail-"+id).listeners.click();
+    assert.equal(element("tail-mass").value,String(mass));
+    assert(element("tail-mass").focused);
+    assert.equal(element("tail-setting").value,mass ? "100" : "0");
+    assert.equal(element("tail-result").textContent.includes("inconclusive"),mass===120);
+  }
+  element("tail-mass").value="200";
+  element("tail-mass").listeners.input();
+  assert.equal(element("tail-rank").textContent,"6");
+  for (const id of ["bob","score","threshold"]) {
+    const width=parseFloat(element("tail-"+id+"-bar").style.width);
+    assert(width>0 && width<100);
+  }
+  console.log("Checked all 20,301 joint spectral settings and all four printed examples.");
+}
