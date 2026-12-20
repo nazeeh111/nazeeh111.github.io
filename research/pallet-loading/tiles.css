@@ -255,3 +255,34 @@ figure:has(#cut-frame:not(:checked)) .frames { display: none; }
   #word-controls { display: none; }
   #word-board { print-color-adjust: exact; }
 }
+
+
+#exchange-form { margin: 1.3rem 0; font-variant-numeric: tabular-nums; }
+#exchange-form fieldset { border: 0; padding: 0; margin: 0 0 1rem; min-inline-size: 0; }
+#exchange-form legend { padding: 0; font-weight: 650; }
+#exchange-form fieldset label { display: inline-flex; gap: .4rem; align-items: center; margin: .45rem .8rem .1rem 0; cursor: pointer; }
+#exchange-form input[type=radio] { accent-color: var(--accent); margin: 0; }
+#exchange-picture { margin: .65rem 0 .85rem; }
+#exchange-board { display: block; width: 100%; max-height: 24rem; background-color: transparent; }
+#exchange-grids { cursor: pointer; }
+#exchange-grids .tall { fill: #93c9d8; }
+#exchange-grids .wide { fill: #246492; }
+#exchange-grids rect { stroke: #162e43; stroke-width: .38; }
+#exchange-grids path { fill: none; stroke: #fff; stroke-width: .24; }
+#exchange-grids .chosen rect { fill: #dc7144; stroke: #09182e; stroke-width: 1.1; }
+#exchange-grids > g:hover rect { stroke-width: .9; }
+#exchange-form label[for] { font-weight: 650; }
+#exchange-form .jump { gap: 0 .65rem; }
+#exchange-number { display: block; padding: .55rem; margin-top: .24rem; width: 100%; border: 1px solid var(--edge); border-radius: .2rem; font: inherit; background: var(--paper); color: var(--ink); }
+#exchange-scale { font-size: .94rem; color: var(--muted); margin: .4rem 0 .6rem; }
+#exchange-error { color: var(--ink); font-weight: 600; }
+#exchange-error:empty { display: none; }
+#exchange-values, #exchange-exact { overflow-wrap: anywhere; }
+#exchange-details { margin-top: .8rem; }
+#exchange-form summary, #exchange-proof summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+#exchange-exact { white-space: pre-wrap; font-size: .88rem; line-height: 1.45; }
+@media print {
+  #exchange-board { print-color-adjust: exact; }
+  #exchange-form fieldset, #exchange-form input, #exchange-form .jump,
+  #exchange-form label[for], #exchange-scale { display: none; }
+}
