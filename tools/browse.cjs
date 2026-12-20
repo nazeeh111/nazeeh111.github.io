@@ -159,7 +159,7 @@ async function run(browser) {
     assert.equal(await page.locator("#plane-gap").textContent(), "0.000247315");
     await page.locator("#plane-turning").click();
     assert.equal(await page.locator("#plane-gap").textContent(), "0.003021411");
-    await page.locator("#plane-example").click();
+    await page.getByRole("button", {name: "Restore plane example", exact: true}).click();
     assert(await planeTurn.evaluate(el=>el===document.activeElement));
     assert.equal(await page.locator("#plane-lower").textContent(), "−0.000004809");
     await noOverflow();
