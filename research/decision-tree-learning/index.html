@@ -17,6 +17,8 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#first-matches">First matches</a></li>
+          <li><a href="#maximum-degree">Maximum degree</a></li>
           <li><a href="#degree-splits">Degree splits</a></li>
           <li><a href="#weak-prediction">Weak prediction</a></li>
           <li><a href="#near-maximum">Maximum influence</a></li>
@@ -39,6 +41,43 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="first-matches">
+        <h2>Which list is hardest to shorten?</h2>
+        <p>A decision list stops at the first rule that matches. Suppose each rule checks at most two bits. On four uniform bits, even the hardest list can keep the original match on half the inputs by retaining just three indices.</p>
+        <p>One example attains the worst case for every budget. Record the positions of the first two ones, or all of them if fewer occur. The three largest groups contain four, two and two inputs. The other eight inputs each have their own group.</p>
+        <p>Theorem 1.1 gives the full answer for any number of bits and any rule width. It also covers rules that test whether a polynomial over a common field is nonzero. Predicting a Boolean label can be easier when several rules have the same label.</p>
+        <p>In the <a href="#uniform-barrier">learning problem</a>, the proof bounds how much information a reduction can encode in one tree path. For <i>q</i> choices from <i>Q</i> values with <i>Q</i> ≥ <i>q</i>, Wang’s order <i>q</i> log <i>Q</i> / log <i>q</i> is optimal under the paper’s conditions on the tests and the list of candidates. Other ways of decoding could use more than one path.</p>
+        <p>Wang’s Appendix U.2 gives the earlier sharp moment inequality and the limiting example. Lean checks the exact comparison for conjunctions and the finite decoding bound. The general matrix proof is in the unrefereed manuscript.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb5d46d2908cd33400adab4fede5a125433c7269/problems/23-decision-tree-learning/first-match/matches.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb5d46d2908cd33400adab4fede5a125433c7269/problems/23-decision-tree-learning/first-match/matches.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb5d46d2908cd33400adab4fede5a125433c7269/problems/23-decision-tree-learning/first-match/matches.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb5d46d2908cd33400adab4fede5a125433c7269/problems/23-decision-tree-learning/first-match/code/scan.py">First matches</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb5d46d2908cd33400adab4fede5a125433c7269/problems/23-decision-tree-learning/first-match/code/blocks.py">Matrix checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb5d46d2908cd33400adab4fede5a125433c7269/problems/23-decision-tree-learning/first-match/code/pins.py">Path examples</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb5d46d2908cd33400adab4fede5a125433c7269/problems/23-decision-tree-learning/barrier/lean/FirstAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/50605253325/job/156149019556">Linux replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb5d46d2908cd33400adab4fede5a125433c7269/problems/23-decision-tree-learning/first-match/verification.md">Verification and contributions</a></li>
+        </ul>
+      </section>
+      <section id="maximum-degree">
+        <h2>How expensive is choosing a top term?</h2>
+        <p>Suppose an ordinary tree needs at most <i>D</i> questions. Write the target as a polynomial. Ask for a bit in any term of maximum degree, then recompute after every answer. The choice of term and even the field used for arithmetic can change at every step.</p>
+        <p>Theorem 1.1 determines the worst-case cost. On <i>n</i> ≥ <i>D</i> bits the logarithm of the number of leaves has order min{<i>n</i>, <i>D</i>²}. Exact prediction always fits this bound. Even a balanced target can force it for prediction just 2<sup>−ξ<i>D</i></sup> better than chance. The bound allows up to λ<i>D</i> exceptions per path for any fixed 0 ≤ λ &lt; 1, with some ξ &gt; 0 depending on λ.</p>
+        <p>If a term can fall <i>g</i> degrees below the maximum, the quadratic part becomes <i>D</i>²/(<i>g</i>+1). This closes the strict case left in the <a href="#degree-splits">earlier split rule</a>. The proof adapts a boundary construction from <a href="https://arxiv.org/abs/2609.20610">Levin’s work on online set cover</a>.</p>
+        <p>The limitation concerns the returned tree on the actual target. An unrestricted learner could first change a small fraction of the labels. Lean verifies the simulation and finite parts of the lower bound. The manuscript is unrefereed.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/peak.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/peak.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/peak.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/code/phases.py">Tree simulation</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/code/markers.py">Boundary checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/code/wagers.py">Forecast checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/barrier/lean/PeakAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/50569534318/job/156037982074">Linux replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/verification.md">Verification and contributions</a></li>
         </ul>
       </section>
       <section id="degree-splits">

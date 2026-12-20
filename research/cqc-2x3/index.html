@@ -10,6 +10,7 @@
   <script src="gap.js" defer></script>
   <script src="exclusion.js" defer></script>
   <script src="biases.js" defer></script>
+  <script src="square.js" defer></script>
   <script src="separation.js" defer></script>
   <script src="weighted.js" defer></script>
   <script src="balance.js" defer></script>
@@ -26,7 +27,8 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="#square">Compare two weightings</a></li>
           <li><a href="#spectrum">Test the eigenvalues</a></li>
           <li><a href="#weighted">Compare additional measurements</a></li>
           <li><a href="#tradeoff">Qutrit information bound</a></li>
@@ -82,6 +84,40 @@
         <h2>Why dimension matters</h2>
         <p>With a four-dimensional partner, two orthogonal records can be distinguished perfectly in both bases. The two tables can then count the same information twice. For a fixed qubit state the paper determines the largest possible excess over all finite extensions and measurements of the partner. Optimizing the qubit as well gives about 0.02336234 bit.</p>
         <p>Three dimensions rule out that construction. If a positive excess exists on a qubit and a qutrit, every state attaining its maximum has rank six and both tables have all six entries positive. At least one table must have three distinct conditional probabilities for Alice’s positive outcome. The proof leaves open whether any state violates the inequality.</p>
+      </section>
+      <section id="square">
+        <h2>Complex squares and information loss in two qutrit bases</h2>
+        <p>Suppose Bob has fixed one measurement. Can we prove a positive gap for <strong>every complementary choice</strong> of his other basis? A bound on the information lost in the second measurement sometimes does this. It uses the conditional quantum states as well as the measured probabilities.</p>
+        <p>The key inequality concerns a complex three by three matrix <var>T</var> with trace of <var>T</var>² equal to zero. Add the absolute values of the six diagonal entries of <var>T</var>² in mutually unbiased bases. The sum is at most √(8/3) times the sum of the squared absolute entries of <var>T</var>. Weighting the two diagonals by 5 and 2 instead gives the sharp factor √(107/3).</p>
+        <h3>When the weights change the conclusion</h3>
+        <p>At signal strength 0.50, equal weights give a negative estimate in both examples from Section 4.1. The weighted test gives lower bounds above 0.0001215 bits at rank four and 0.0002143 bits at rank six. Both estimates hold with either of Bob’s bases fixed. At rank four and strength 0.80 the test is inconclusive even though the actual gap exceeds 0.18 bits.</p>
+        <div class="reader" id="square-reader" hidden>
+          <div class="control">
+            <label for="square-signal">Signal strength <var>s</var></label>
+            <output id="square-value" for="square-signal">0.50</output>
+          </div>
+          <input type="range" id="square-signal" min="20" max="80" value="50" step="1" aria-describedby="square-help">
+          <div class="ticks" aria-hidden="true"><span>0.20</span><span>0.80</span></div>
+          <p id="square-help">Move the slider to vary the state. The buttons restore the examples. All three gap values are numerical estimates in bits. The actual gap uses the coordinate and Fourier bases.</p>
+          <dl>
+            <div><dt>Joint rank</dt><dd id="square-rank"></dd></div>
+            <div><dt>Equal weights</dt><dd id="square-equal"></dd></div>
+            <div><dt>Weights 5 and 2</dt><dd id="square-unequal"></dd></div>
+            <div><dt>Actual gap</dt><dd id="square-actual"></dd></div>
+          </dl>
+          <p id="square-result" role="status"></p>
+          <div class="ticks">
+            <button id="square-four" type="button">Rank 4 example</button>
+            <button id="square-six" type="button">Rank 6 example</button>
+            <button id="square-control" type="button">Try 0.80</button>
+          </div>
+        </div>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3/paper/square.pdf">Complex squares (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3/paper/arxiv/square.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3/checks/square">Exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3/lean/Square.md">Lean 4 coverage</a></li>
+        </ul>
       </section>
       <section id="spectrum">
         <h2>Complementary correlations for separated qutrit eigenvalues</h2>
@@ -401,11 +437,11 @@
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
+        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>

@@ -460,3 +460,79 @@ console.log("Checked 101 physical mixtures with both probability laws, exact cut
   for (const x of [-1,6,1.1,"3",null,Infinity,NaN]) assert.throws(()=>spectralTest(7000,x),RangeError);
   console.log("Checked spectral decisions and both measurement laws on 27,006 inputs.");
 }
+
+{
+  const { squareExample } = require("../research/cqc-2x3/square.js");
+  assert.equal(element("square-reader").hidden, true);
+  vm.runInNewContext(fs.readFileSync(path.join(directory, "square.js"), "utf8"),
+                     {document: {getElementById: element}});
+  assert.equal(element("square-reader").hidden, false);
+  const level = element("square-signal");
+  assert.equal(element("square-unequal").textContent, "0.000121597");
+  assert.equal(element("square-actual").textContent, "0.062415385");
+  const entropy = p => -sum(p.map(z => z > 0 ? z*Math.log2(z) : 0));
+  const binaryEntropy = x => entropy([(1+x)/2,(1-x)/2]);
+  const tiny = (a,b) => assert(Math.abs(a-b) < 2e-13, [a,b]);
+  const displayed = v => v.toFixed(9).replace("-", "−");
+  for (const rank of [4,6]) {
+    element(rank === 4 ? "square-four" : "square-six").listeners.click();
+    assert(level.focused);
+    assert.equal(level.value, "50");
+    assert.equal(element("square-rank").textContent, String(rank));
+    for (let k=20; k<=80; k++) {
+      const s = k/100, t = rank === 4 ? 0 : .02, m = 1-t, eta=.05;
+      // Compute the full six eigenvalues and both marginal entropies.
+      const split = Math.sqrt(9/8) * s * eta;
+      const spectrum = [1,-1].flatMap(a => [1,-1].map(b =>
+        m*(1 + b*Math.sqrt(s*s+eta*eta+a*split))/4)).concat([t/2,t/2]);
+      assert(spectrum.every(x => x >= 0));
+      assert.equal(spectrum.filter(x => x > 0).length, rank);
+      tiny(sum(spectrum), 1);
+      const tau = [m/2,m/2,t], offset = Math.sqrt(6)/4;
+      const laws = [1,-1].map(j => [(1+j*offset)/2,(1-j*offset)/4,(1-j*offset)/4]);
+      const p = [0,1,2].map(i => [m*laws[1][i]/2,m*laws[0][i]/2,i===0?0:t/2]);
+      const radii = p.map(([a,b,f]) => s*Math.hypot(a,b)/(a+b+f));
+      const mass = p.map(sum), avg = s*m/2;
+      const chi = binaryEntropy(Math.SQRT2*avg) -
+          sum(mass.map((v,j) => v*binaryEntropy(radii[j])));
+      function signal(axis) {
+        const cells = p.flatMap((row,i) => [1,-1].map(j => (mass[i]+j*s*row[axis])/2));
+        tiny(sum(cells),1);
+        return entropy(mass) + binaryEntropy(avg) - entropy(cells);
+      }
+      const exact = binaryEntropy(Math.SQRT2*avg)+entropy(tau)-entropy(spectrum)-2*signal(0);
+      const eq = chi-signal(0)-signal(1);
+      // Independent 2 x 2 generalized eigenvalue calculation from the root columns.
+      function gram([a,b,f]) {
+        return [(a+(1+s)*b+f)/2,(a+(1-s)*b+f)/2,(a+Math.sqrt(1-s*s)*b+f)/2];
+      }
+      const G = gram(tau), H = gram(p[0]);
+      const det = ([a,b,c]) => a*b-c*c;
+      const tr = (G[0]*H[1]+G[1]*H[0]-2*G[2]*H[2])/det(G);
+      const spread = Math.sqrt(tr*tr-4*det(H)/det(G));
+      const gamma = (1-Math.hypot(G[0]-G[1],2*G[2]))/2;
+      const bound = eq+(2-Math.SQRT2)*gamma*(5+2*spread-Math.sqrt(107/3))/(5*Math.LN2);
+      const computed = squareExample(k,rank);
+      tiny(computed.actual,exact);
+      tiny(computed.equal,eq);
+      tiny(computed.reversed,eq);
+      tiny(computed.weighted,bound);
+      assert(eq < 0 && exact > 0 && exact >= bound && bound > eq);
+      assert.equal(bound > 0,k <= (rank===4 ? 55 : 59));
+      level.value = String(k);
+      level.listeners.input();
+      assert.equal(level["aria-valuetext"], s.toFixed(2));
+      assert.equal(element("square-equal").textContent, displayed(eq));
+      assert.equal(element("square-unequal").textContent, displayed(bound));
+      assert.equal(element("square-actual").textContent, displayed(exact));
+      assert.match(element("square-result").textContent, bound > 0 ? /positive lower/ : /inconclusive/);
+    }
+  }
+  element("square-control").listeners.click();
+  assert.equal(element("square-unequal").textContent, "−0.002051232");
+  assert.equal(element("square-actual").textContent, "0.183786136");
+  for (const bad of [[19,4],[81,6],[50,5],[50,"4"],[20.1,4],[null,6],[NaN,4],[50,NaN]]) {
+    assert.throws(()=>squareExample(...bad),RangeError);
+  }
+  console.log("Checked all 122 settings of the complex-square example in both ranks.");
+}
