@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Single-entry synthesis for multivariable quantum signal processing</title>
+  <meta name="description" content="Which Laurent polynomials occur in the upper left of a single-qubit multivariable QSP circuit? Try two complements, test the last signal and see why the norm identity can fail to give a circuit.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/multivariable-qsp/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="signals.css">
+  <script src="signals.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article class="proof-article">
+      <header class="page-heading">
+        <p class="subject">Quantum information</p>
+        <h1>Single-entry synthesis for multivariable quantum signal processing</h1>
+        <p class="result">You know one entry of a two-by-two matrix. Can a single qubit produce it in exactly <i>n</i> signal steps? A finite test recovers the missing entry, the signal order and the phases, or rules out every choice.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/8a0d6bd5cee55b0913fed3720b7efacd905ff69f/problems/multivariable-qsp/paper/projection.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/8a0d6bd5cee55b0913fed3720b7efacd905ff69f/problems/multivariable-qsp/paper/arxiv/projection.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/8a0d6bd5cee55b0913fed3720b7efacd905ff69f/problems/multivariable-qsp/checks">Exact solver</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/8a0d6bd5cee55b0913fed3720b7efacd905ff69f/problems/multivariable-qsp/lean">Lean 4 proof</a></li>
+        </ul>
+      </header>
+      <section id="experiment" aria-labelledby="last-title">
+        <h2 id="last-title">Which signal can come last?</h2>
+        <p>Take two signals, <i>a</i> and <i>b</i>, each used once. The upper-left entry <i>P</i> stays fixed. There are two possible partners <i>Q</i> up to an overall phase. Each one forces a different order.</p>
+        <p class="identity">10<i>P</i> = 3(<i>ab</i> + 1/(<i>ab</i>)) + 4<i>i</i>(<i>a</i>/<i>b</i> + <i>b</i>/<i>a</i>)</p>
+        <p>Each table gives four coefficients. Multiply the row and column labels to find the term. A final <i>a</i> tests the top row. A final <i>b</i> tests the left column. The two tested ratios must agree. The coefficient of <i>ab</i> fixes that ratio at 1.</p>
+        <div class="test" id="interactive" hidden>
+          <div class="choices">
+            <fieldset>
+              <legend>Complement</legend>
+              <label><input type="radio" name="partner" value="1" checked>Q₁</label>
+              <label><input type="radio" name="partner" value="2">Q₂</label>
+            </fieldset>
+            <fieldset>
+              <legend>Last signal</legend>
+              <label><input type="radio" name="last" value="a">a</label>
+              <label><input type="radio" name="last" value="b" checked>b</label>
+            </fieldset>
+          </div>
+          <div class="tables">
+            <table>
+              <caption>10<i>P</i></caption>
+              <thead><tr><th scope="col">×</th><th scope="col">b</th><th scope="col">1/b</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">a</th><td>3</td><td>4i</td></tr>
+                <tr><th scope="row">1/a</th><td>4i</td><td>3</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>10<i id="q-label">Q₁</i></caption>
+              <thead><tr><th scope="col">×</th><th scope="col">b</th><th scope="col">1/b</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">a</th><td>3</td><td>−4i</td></tr>
+                <tr><th scope="row">1/a</th><td>4i</td><td>−3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div role="status" aria-atomic="true" class="outcome">
+            <strong id="verdict"></strong>
+            <span id="comparison"></span>
+            <span id="word"></span>
+          </div>
+        </div>
+        <noscript><p>For 10Q₁ the rows are (3, −4i) and (4i, −3). Only the left column agrees with 10P. For 10Q₂ the rows are (3, 4i) and (−4i, −3). Only the top row agrees.</p></noscript>
+        <p>In the recovered word, A applies a signal and D applies the diagonal phase <i>u</i> = (3 + 4<i>i</i>)/5 and its conjugate. The phases at both ends are 1. Transposing the product reverses the order and leaves <i>P</i> unchanged.</p>
+      </section>
+
+      <section>
+        <h2>How the finite test works</h2>
+        <p>Every circuit must satisfy |<i>P</i>|² + |<i>Q</i>|² = 1 on the unit torus. Factor the remainder 1 − <i>P</i><i>P</i><sup>★</sup>, where the star conjugates coefficients and reverses exponents. A factor and its partner have only finitely many ways to share their multiplicities. Inverting all signals at once fixes the shift of the exponents. A constant phase can be absorbed by the two end rotations.</p>
+        <p>For each remaining choice, the <a href="https://arxiv.org/abs/2410.02332">specified-pair algorithm of Ito, Mori, Sakamoto and Fujii</a> removes one signal at a time. The solver then multiplies the entire recovered matrix. With algebraic inputs these operations are exact.</p>
+        <p>If <i>D</i> is the sum of the largest absolute exponents in each variable, at most 2<sup>⌊D/2⌋</sup> partners need testing. A seventh power of a cosine already has eight different partners up to phase. When a solution exists, every possible length is <i>D</i> plus a nonnegative even number. Extra steps come in cancelling pairs.</p>
+      </section>
+
+      <section>
+        <h2>A norm identity can pass when every order fails</h2>
+        <p>The <a href="https://arxiv.org/abs/2312.09072">two-variable example of Németh and coauthors</a> has two candidate partners up to phase. Neither leaves a possible last signal. There is also a short check on the first entry alone. The ratio of any two vertex coefficients of a realizable response must be real or purely imaginary. Two corners here have ratio (684 + 336<i>i</i>)/222.</p>
+        <p><a href="https://github.com/nazeeh111/open-physics/blob/8a0d6bd5cee55b0913fed3720b7efacd905ff69f/problems/multivariable-qsp/checks/examples/nemeth.json">Input polynomial</a> · <a href="https://github.com/nazeeh111/open-physics/blob/8a0d6bd5cee55b0913fed3720b7efacd905ff69f/problems/multivariable-qsp/checks/proofs/nemeth.json">Rejection certificate</a> · <a href="https://github.com/nazeeh111/open-physics/blob/8a0d6bd5cee55b0913fed3720b7efacd905ff69f/problems/multivariable-qsp/checks/corners.py">Integer check</a></p>
+      </section>
+
+      <section>
+        <h2>Scope and verification</h2>
+        <p>This unrefereed preprint addresses <a href="https://github.com/OpenRSI-Foundation/physics-commons/issues/4138">Qingyun Qian’s single-entry problem</a> in the single-qubit model. <a href="https://open-quantum-problems.vercel.app/p/A48">A48</a> also asks for a concise nonrecursive criterion for arbitrary pairs. That question remains separate.</p>
+        <p>The Lean proof constructs a finite set of circuits and proves that it is nonempty exactly when the response is possible. It uses a branching search with mathematical operations over the complex numbers. The executable solver, the sharper bound on the number of partners and the cost analysis are outside that proof.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/8a0d6bd5cee55b0913fed3720b7efacd905ff69f/problems/multivariable-qsp">Proofs and contributions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/8a0d6bd5cee55b0913fed3720b7efacd905ff69f/problems/multivariable-qsp/paper/projection.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/8a0d6bd5cee55b0913fed3720b7efacd905ff69f/problems/multivariable-qsp/PRIOR.md">Prior work</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
