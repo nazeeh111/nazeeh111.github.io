@@ -29,6 +29,10 @@ node tools/check-avoidance.cjs ../open-mathematics/problems/05-state-avoidance
 
 Run `node tools/check-cqc.cjs` to compare all 36 settings with a direct calculation from the probability tables and the spectrum, including its two zero eigenvalues.
 
+## Rotate a qutrit plane
+
+[Rotate the support of a mixed state](https://nazeeh111.github.io/research/cqc-2x3/#plane). The qubit and qutrit spectra stay fixed as the measurement probabilities change. At the paper’s setting two simpler estimates are negative while the true gap exceeds 0.0002557 bits. The [plane theorem](https://github.com/nazeeh111/open-physics/blob/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/paper/twin.pdf) covers every orientation. It leaves the general case of a rank-three qutrit marginal open.
+
 ## Compare two qutrit readouts
 
 [Change the signal probabilities and the measurement weights](https://nazeeh111.github.io/research/cqc-2x3/#tradeoff). With equal weights, the sum of the measured informations approaches 1 + 1/√3 times the entropy of a label encoded by orthogonal signals. Both readouts learn about the same label. The [paper](https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/exclusion.pdf) covers arbitrary qutrit ensembles.

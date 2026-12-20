@@ -10,6 +10,7 @@
   <script src="gap.js" defer></script>
   <script src="exclusion.js" defer></script>
   <script src="biases.js" defer></script>
+  <script src="plane.js" defer></script>
   <script src="square.js" defer></script>
   <script src="separation.js" defer></script>
   <script src="weighted.js" defer></script>
@@ -27,7 +28,8 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="#plane">Rotate the qutrit plane</a></li>
           <li><a href="#square">Compare two weightings</a></li>
           <li><a href="#spectrum">Test the eigenvalues</a></li>
           <li><a href="#weighted">Compare additional measurements</a></li>
@@ -85,6 +87,40 @@
         <p>With a four-dimensional partner, two orthogonal records can be distinguished perfectly in both bases. The two tables can then count the same information twice. For a fixed qubit state the paper determines the largest possible excess over all finite extensions and measurements of the partner. Optimizing the qubit as well gives about 0.02336234 bit.</p>
         <p>Three dimensions rule out that construction. If a positive excess exists on a qubit and a qutrit, every state attaining its maximum has rank six and both tables have all six entries positive. At least one table must have three distinct conditional probabilities for Alice’s positive outcome. The proof leaves open whether any state violates the inequality.</p>
       </section>
+      <section id="plane">
+        <h2>Complementary correlations on every qutrit plane</h2>
+        <p>Suppose Bob’s qutrit uses only a two-dimensional subspace. The two measured mutual informations then add up to <strong>at most the quantum mutual information</strong>. The plane can point in any direction, and its two eigenvalues can have any relative size.</p>
+        <p>The rank is that of Bob’s marginal. When the joint state has rank two, Bob’s marginal can still have rank three. Writing Bob’s eigenvalues as λ₁ ≥ λ₂ ≥ λ₃, the proof also covers <strong>λ₃ ≤ 2<sup>−1000</sup> λ₂</strong>. The general rank-three case remains open.</p>
+        <h3>Rotate the plane</h3>
+        <p>The state from Section 9 has joint rank four. Moving the plane leaves Bob’s eigenvalues at 0.55, 0.45 and 0. The quantum mutual information stays fixed, while the two tables change. At <var>l</var> = 0.010 the gap lies between 0.000255715694 and 0.000255715695 bits. Both simpler estimates from equation (3) are negative there.</p>
+        <div class="reader" id="plane-reader" hidden>
+          <div class="control">
+            <label for="plane-turn">Orientation parameter <var>l</var></label>
+            <output id="plane-l" for="plane-turn">0.010</output>
+          </div>
+          <input type="range" id="plane-turn" min="0" max="80" value="2" step="1" aria-describedby="plane-help">
+          <div class="ticks" aria-hidden="true"><span>0</span><span>0.400</span></div>
+          <p id="plane-help">Change the angle by setting <var>l</var>, the tangent of half the angle. All values below are numerical estimates in bits. The gap is the quantum information minus the measured sum.</p>
+          <dl>
+            <div><dt>Quantum information</dt><dd id="plane-total"></dd></div>
+            <div><dt>Measured sum</dt><dd id="plane-measured"></dd></div>
+            <div><dt>Better simple lower bound</dt><dd id="plane-lower"></dd></div>
+            <div><dt>Actual gap</dt><dd id="plane-gap"></dd></div>
+          </dl>
+          <p id="plane-verdict" role="status"></p>
+          <div class="ticks">
+            <button type="button" id="plane-aligned">Set angle to zero</button>
+            <button type="button" id="plane-example">Paper example</button>
+            <button type="button" id="plane-turning">Try 0.200</button>
+          </div>
+        </div>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/paper/twin.pdf">Qutrit planes (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/paper/arxiv/twin.tar.gz">LaTeX and verifier</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/checks/twin">Exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/lean/Twin.md">Lean 4 coverage</a></li>
+        </ul>
+      </section>
       <section id="square">
         <h2>Complex squares and information loss in two qutrit bases</h2>
         <p>Suppose Bob has fixed one measurement. Can we prove a positive gap for <strong>every complementary choice</strong> of his other basis? A bound on the information lost in the second measurement sometimes does this. It uses the conditional quantum states as well as the measured probabilities.</p>
@@ -121,7 +157,7 @@
       </section>
       <section id="spectrum">
         <h2>Complementary correlations for separated qutrit eigenvalues</h2>
-        <p>Write Bob’s three eigenvalues in descending order as <var>s</var>, <var>t</var> and <var>u</var>. The inequality holds in every orientation if <strong>3s ≥ 7t and t ≥ 1,000,000u</strong>. For rank two this means that the larger eigenvalue is at least 70%. A separate test works if an outcome of either qutrit measurement has probability at most <var>t</var> divided by a million.</p>
+        <p>Write Bob’s three eigenvalues in descending order as <var>s</var>, <var>t</var> and <var>u</var>. The inequality holds in every orientation if <strong>3s ≥ 7t and t ≥ 1,000,000u</strong>. The <a href="#plane">plane theorem</a> now covers every rank-two marginal, including those below the 70% cutoff of this test. A separate test works if an outcome of either qutrit measurement has probability at most <var>t</var> divided by a million.</p>
         <h3>Test the eigenvalues</h3>
         <p>Share ten million parts between the two leading eigenvalues. Then add up to five parts for the third and divide by the new total. The slider examples use the eigenvectors from Section 8. Neither measurement sees a single outcome with probability as high as 70%.</p>
         <div class="reader" id="spectrum-reader" hidden>
@@ -437,11 +473,11 @@
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
+        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/aa2c810b66bf19419ed177b67d0accf7276b80ba/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>

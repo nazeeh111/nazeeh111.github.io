@@ -24,6 +24,8 @@
         result += u === 0 ? " The rank-four example has a gap of about 0.008552 bits." :
           " The rank-six example has a gap of about 0.008548 bits.";
       }
+    } else if (u === 0) {
+      result = "The larger share is below 70%, but Bob’s marginal has rank two. The inequality follows from the plane theorem.";
     } else if (!first && !second) {
       result = "Both conditions fail. The spectral test leaves the sign undecided.";
     } else {

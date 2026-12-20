@@ -447,7 +447,7 @@ console.log("Checked 101 physical mixtures with both probability laws, exact cut
     assert.equal(element("spectrum-u").value,String(u));
     assert.equal(element("spectrum-q").textContent,(100*Math.max(...a.q)).toFixed(4)+"%");
     assert.equal(element("spectrum-r").textContent,(100*Math.max(...a.r)).toFixed(4)+"%");
-    assert.equal(element("spectrum-result").textContent.includes("follows"), a.first && a.second);
+    assert.equal(element("spectrum-result").textContent.includes("follows"), (a.first && a.second) || u === 0);
   }
   for (const [key, u, test] of [["four",0,/0.008552/],["six",3,/0.008548/],["more",4,/undecided/]]) {
     element("spectrum-"+key).listeners.click();
@@ -535,4 +535,85 @@ console.log("Checked 101 physical mixtures with both probability laws, exact cut
     assert.throws(()=>squareExample(...bad),RangeError);
   }
   console.log("Checked all 122 settings of the complex-square example in both ranks.");
+}
+
+// Reconstruct both product measurements directly from the four-dimensional
+// support and compare their information, the two crossed bounds and the UI.
+{
+  const {planeExample} = require("../research/cqc-2x3/plane.js");
+  assert.equal(element("plane-reader").hidden,true);
+  vm.runInNewContext(fs.readFileSync(path.join(directory,"plane.js"),"utf8"),
+                     {document:{getElementById:element}});
+  const turn = element("plane-turn");
+  assert.equal(element("plane-reader").hidden,false);
+  assert.equal(turn.value,"2");
+  const entropy = t => S([(1+t)/2,(1-t)/2]);
+  const H = t => entropy(Math.sqrt(t));
+  const mean = entropy(.25);
+  // Independently bounded with 280 trace powers in the paper.
+  const total = H(1/8)+entropy(.1)-1.8848046760623447;
+  const holevo = ([a,b,c]) => entropy(.1)-sum([-1,1].map(j=>{
+    const p = (1+j*.25)/2, d = j/(20*p);
+    return p*H((-.06+a*d)**2+(b*d)**2+(.08+c*d)**2);
+  }));
+  const display = x => x.toFixed(9).replace("-","−");
+  for (let i=0; i<=80; ++i) {
+    const angle = 2*Math.atan(i/200);
+    const u = [Math.cos(angle),Math.sin(angle)/Math.SQRT2,-Math.sin(angle)/Math.SQRT2];
+    const v = [0,Math.SQRT1_2,Math.SQRT1_2];
+    function table(fourier) {
+      const laws = [[],[]];
+      let mutual = H(1/8);
+      for (let j=0; j<3; j++) {
+        const phase = k => 2*Math.PI*j*k/3;
+        const coeff = a => fourier ?
+          [sum(a.map((x,k)=>x*Math.cos(phase(k))))/Math.sqrt(3),
+           sum(a.map((x,k)=>x*Math.sin(phase(k))))/Math.sqrt(3)] : [a[j],0];
+        const [p,q] = coeff(u), [r,s] = coeff(v);
+        const form = (a,b,c,d) => a*(p*p+q*q)+d*(r*r+s*s)+2*(b*(p*r+q*s)+c*(q*r-p*s));
+        const m = form(.54,-.03,0,.46);
+        const x = .25*m+form(-.35/20,.94/20,-.01/20,.35/20);
+        const z = .25*m+form(.05,-.001,0,-.05);
+        assert(m>0 && x*x+z*z < m*m);
+        mutual -= m*H((x*x+z*z)/(m*m));
+        const a = fourier ? x : z, b = fourier ? z : x;
+        for (let k=0;k<2;k++) {
+          const signal = k === 0 ? a : b;
+          laws[k].push((m+signal)/2,(m-signal)/2);
+        }
+      }
+      const info = laws.map(t=>{
+        const q = [0,2,4].map(a=>t[a]+t[a+1]);
+        close(sum(q),1);
+        return mean+S(q)-S(t);
+      });
+      return [info[0],mutual-info[0]-info[1]];
+    }
+    const [Q,JQ] = table(false), [R,JR] = table(true);
+    const crossed = Math.max(holevo([-.02,0,1])-Q+JR,holevo([.94,.01,-.35])-R+JQ);
+    const value = planeExample(i);
+    close(value.l,i/200);
+    close(value.total,total);
+    close(value.measured,Q+R);
+    close(value.gap,total-Q-R);
+    close(value.lower,crossed);
+    assert(value.gap>0 && value.gap>value.lower);
+    turn.value=String(i);
+    turn.listeners.input();
+    assert.equal(element("plane-l").value,(i/200).toFixed(3));
+    assert.equal(turn["aria-valuetext"],(i/200).toFixed(3));
+    for (const key of ["total","measured","lower","gap"]) {
+      assert.equal(element("plane-"+key).textContent,display(value[key]));
+    }
+    assert.match(element("plane-verdict").textContent,crossed<0?/both simpler/i:/already proves/);
+  }
+  for (const [s,value] of [["aligned","0"],["turning","40"],["example","2"]]) {
+    element("plane-"+s).listeners.click();
+    assert.equal(turn.value,value);
+    assert(turn.focused);
+  }
+  const claim = planeExample(2);
+  assert(claim.gap>.000255715694 && claim.gap<.000255715695 && claim.lower<0);
+  for (const bad of [-1,81,0.5,NaN,Infinity,"2",null]) assert.throws(()=>planeExample(bad),RangeError);
+  console.log("Checked all 81 orientations of the qutrit plane with both measurement tables.");
 }
