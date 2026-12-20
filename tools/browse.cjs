@@ -194,6 +194,10 @@ async function run(browser) {
     await noOverflow();
     await page.goto("/research/");
     await query.fill("every qutrit plane");
+    // The plane theorem and the binary mixing result both match.
+    assert(await page.locator("#binary-mixing").isVisible());
+    assert(await page.locator("#qutrit-planes").isVisible());
+    await query.fill("rotate every qutrit plane");
     assert.equal(await papers.getAttribute("id"), "qutrit-planes");
     await papers.getByRole("link", {name: "Rotate the plane", exact:true}).click();
     await page.waitForURL("**/research/cqc-2x3/#plane");
