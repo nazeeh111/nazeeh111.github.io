@@ -719,6 +719,13 @@
     <section class="topic" aria-labelledby="topic-graph-theory">
       <h2 id="topic-graph-theory">Graph theory</h2>
       <ul class="papers">
+        <li class="paper" id="off-diagonal-books">
+          <h3 id="off-diagonal-books-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/0ee4fc2b487c6213b3b4d2e81ba87a73dd0b8e57/problems/off-diagonal-books/README.md">Verification note on off-diagonal books sharing a triangle</a></h3>
+          <p>Lulu Dai, Chunchao Fan and Qizhong Lin proved that the Ramsey number is 3n + o(n) at c = (∛3 − 1)³. Each page forms a K₄ with the common triangle. The two books have ⌊cn⌋ and n pages. The note checks the crossover and both lower bounds. Lean verifies the tripartite construction and the limit assuming the authors’ upper bound.</p>
+          <a href="https://arxiv.org/abs/2612.18277" aria-describedby="off-diagonal-books-title">Dai, Fan and Lin’s preprint</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/0ee4fc2b487c6213b3b4d2e81ba87a73dd0b8e57/problems/off-diagonal-books/Check.lean" aria-describedby="off-diagonal-books-title">Lean check</a>
+          <a class="permalink" href="#off-diagonal-books" aria-describedby="off-diagonal-books-title">Permalink</a>
+        </li>
         <li class="paper" id="even-cycle-decompositions">
           <h3 id="even-cycle-decompositions-title"><a href="https://github.com/nazeeh111/open-mathematics/tree/4d0fd7ac368a05bdb1de25c71ebb4278bce44e94/problems/37-even-cycle-decompositions/separators">Separating triples and even-cycle decompositions of quartic graphs</a></h3>
           <p>Every simple triangle-free 4-regular graph with edge connectivity at least four on at most 30 vertices decomposes into simple even cycles. A counterexample to Markström’s question needs at least 31 vertices. The general question remains open. Lean 4 checks two sufficient conditions and parts of the proof. The order bound uses separate computational certificates.</p>
