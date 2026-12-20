@@ -202,3 +202,29 @@ figure:has(#cut-frame:not(:checked)) .frames { display: none; }
   #pairs-board .wide { fill: #3d7cab; }
   #pairs-board path { stroke: #fff4d9; }
 }
+
+#probe-example { margin-block: 1.3rem; }
+#probe-line { display: block; width: 100%; color: var(--ink); }
+#probe-line text { fill: currentColor; font-size: 16px; font-weight: 650; text-anchor: middle; }
+#probe-line .bed { fill: var(--panel); stroke: var(--edge); }
+#probe-line .marked { fill: #87bdd0; }
+#probe-tile rect { fill: #246492; }
+#probe-tile text { fill: #fff; }
+#probe-line .bracket { fill: none; stroke: currentColor; }
+#probe-line .probe path { stroke: currentColor; stroke-width: 1.6; stroke-dasharray: 4 3; }
+#probe-line .probe circle { stroke: #14283f; stroke-width: 1.35; fill: #fff4d9; }
+#probe-line .probe .hit { fill: #ffbe47; }
+#probe-controls { margin: 1.15rem 0; padding: 0; border: 0; min-inline-size: 0; }
+#probe-controls legend { padding: 0; font-weight: 650; }
+#probe-controls label { display: flex; align-items: center; gap: .45rem; padding-block: .4rem; cursor: pointer; }
+#probe-controls input { accent-color: var(--accent); margin: 0; }
+#probe-controls div { display: flex; column-gap: 1.5rem; flex-wrap: wrap; }
+#probe-controls input[type="checkbox"] { flex: 0 0 1rem; width: 1rem; height: 1rem; }
+#probe-start { display: block; width: 100%; min-height: 2rem; cursor: pointer; }
+#probe-output { display: block; margin-top: .5rem; font-variant-numeric: tabular-nums; }
+#probe-proof { padding-block: .5rem; }
+#probe-proof summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+@media print {
+  #probe-controls { display: none; }
+  #probe-line { print-color-adjust: exact; }
+}
