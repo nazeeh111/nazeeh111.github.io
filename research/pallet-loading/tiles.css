@@ -166,3 +166,39 @@ figure:has(#cut-frame:not(:checked)) .frames { display: none; }
 @media print {
   #height-check { display: none; }
 }
+#orientations { margin-block: 1.25rem; }
+#pairs-board {
+  display: block;
+  width: 100%;
+  background: #ffbe47;
+  outline: 1px solid var(--edge);
+  print-color-adjust: exact;
+}
+#pairs-board rect { stroke: var(--paper); stroke-width: .22; }
+#pairs-board .wide { fill: #246492; }
+#pairs-board .tall { fill: #87bdd0; }
+#pairs-board path { stroke: #153347; stroke-width: .21; stroke-dasharray: .82 .6; }
+#pairs-board circle { stroke: #14283f; fill: #fff4d9; stroke-width: .24; }
+#orientations:not(:has(#mark-wide:checked)) .step12,
+#orientations:not(:has(#mark-tall:checked)) .step7 { display: none; }
+#orientations fieldset { margin: .8rem 0 0; padding: 0; border: 0; }
+#orientations legend { padding: 0; font-weight: 650; }
+#orientations label {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  padding: .45rem 1.1rem .45rem 0;
+  cursor: pointer;
+}
+#orientations input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); }
+#peak-proof { padding-block: .5rem; }
+#peak-proof summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+#peak-proof table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+#peak-proof :is(th,td) { text-align: right; padding: .3rem; }
+#peak-proof th:first-child { text-align: left; }
+#peak-proof tr { border-bottom: 1px solid var(--edge); }
+#peak-proof tbody tr:nth-child(2) { background: var(--panel); font-weight: 650; }
+@media (prefers-color-scheme: dark) {
+  #pairs-board .wide { fill: #3d7cab; }
+  #pairs-board path { stroke: #fff4d9; }
+}
