@@ -29,6 +29,29 @@ async function run(browser) {
     const query = page.getByRole("searchbox");
     await page.keyboard.press("Tab");
     assert(await query.evaluate(el => el === document.activeElement));
+    await query.fill("Golay 164");
+    assert.equal(await papers.count(), 1);
+    assert.equal(await papers.getAttribute("id"), "golay-lengths");
+    await papers.locator("h3 a").click();
+    await page.waitForURL("**/research/golay-lengths/");
+    await noOverflow();
+    const title = await page.locator('meta[name="citation_title"]').getAttribute("content");
+    assert.equal(await page.locator("h1").innerText(), title);
+    const pdf = page.getByRole("link", { name: "Read the paper (PDF)", exact: true });
+    const href = new URL(await pdf.getAttribute("href"), page.url());
+    assert.equal(new URL(await page.locator('meta[name="citation_pdf_url"]').getAttribute("content")).pathname,
+                 href.pathname);
+    const response = await page.request.get(href.href);
+    assert.equal(response.status(), 200);
+    assert.equal((await response.body()).subarray(0, 5).toString(), "%PDF-");
+    if (process.env.PAPER_SCREENS) {
+      await page.screenshot({path: process.env.PAPER_SCREENS + "/golay-" + width + ".png"});
+    }
+    await page.locator('a[href="#exclusion-164"]').first().click();
+    await page.waitForURL("**/golay-lengths/#exclusion-164");
+    assert.match(await page.locator("#exclusion-164").innerText(), /164/);
+    console.log(width, "px, Golay search, article, manuscript and length-164 link passed");
+    await page.goto(width === 390 ? "/research/" : "/");
     await query.fill("latin imbalance");
     assert.equal(await papers.count(), 1);
     await query.fill("zzzxq");
