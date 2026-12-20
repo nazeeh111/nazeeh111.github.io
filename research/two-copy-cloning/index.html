@@ -95,6 +95,20 @@
         </ul>
       </section>
       <section>
+        <h2>What if two directions have fixed labels?</h2>
+        <p>In one mixed test, require that two directions of the address occur only at their respective labels on both players. Any of the four labels can still occur. The other mixed test is unrestricted. The best score under these assumptions is exactly the three-cycle value.</p>
+        <p>Equality leaves no weight at either extra label in the first test. The proof also bounds how much weight they can carry near equality and gives an interval of exact results for different weights in the four-projection formulation.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4bb2f5d38ae99d4f20d493ef9fc091fa23656fb2/problems/two-copy-cloning/paper/directions.pdf">Two assigned directions (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4bb2f5d38ae99d4f20d493ef9fc091fa23656fb2/problems/two-copy-cloning/paper/directions.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4bb2f5d38ae99d4f20d493ef9fc091fa23656fb2/problems/two-copy-cloning/paper/arxiv/directions.tar.gz">Source archive</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4bb2f5d38ae99d4f20d493ef9fc091fa23656fb2/problems/two-copy-cloning/lean/Cloning/Directions.lean">Lean proofs of the projection and averaging identities</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4bb2f5d38ae99d4f20d493ef9fc091fa23656fb2/problems/two-copy-cloning/checks/directions.py">Exact matrix checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4bb2f5d38ae99d4f20d493ef9fc091fa23656fb2/problems/two-copy-cloning/checks/directions_cross.py">Independent polynomial reconstruction</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4bb2f5d38ae99d4f20d493ef9fc091fa23656fb2/problems/two-copy-cloning/checks/directions_polar.py">Evaluation on sums of basis vectors</a></li>
+        </ul>
+      </section>
+      <section>
         <h2>How much does a polynomial approximation lose?</h2>
         <p>One approach replaces the inverse in Liuning Peng’s spectral comparison by a polynomial upper bound. In the case of two labels per mixed test the exact score is known, so we can measure the cost of this substitution. At degree <var>m</var>, the best guaranteed threshold exceeds the sharp one by a quantity of order <var>R</var><sup>−<var>m</var></sup>, where <var>R</var> is the larger solution of <var>R</var> + 1/<var>R</var> = 16<var>w</var> − 4 for the sharp two-label score <var>w</var>.</p>
         <p>The lower bound on this loss still holds when the polynomial can depend on the instance and the comparison is required only at its eigenvalues. The proof builds examples at equality carrying positive weight at any chosen nonzero point between −1 and 1.</p>
@@ -340,9 +354,9 @@
       <section>
         <h2>Prior work and verification</h2>
         <p><a href="https://arxiv.org/abs/2608.00930v1">Naig and Fenner</a> gave the original bounds. <a href="https://doi.org/10.5281/zenodo.25004547">Chucheng Xiang</a> and <a href="https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21">Ronak Patel</a> obtained the cubic lower value. Xiang identified commuting tests in his construction. Patel supplied a permutation strategy and an upper certificate. <a href="https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf">Magicalliuning</a> credits skippyssk with the three-cycle strategy. The linked proofs also credit npnelson for the fixed-player dual and signed Pauli methods.</p>
-        <p>Our <a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/accepted.pdf">earlier Gram bound</a> applied directly to every tuple of accepted vectors. The variational argument and its refinements improve on the <a href="https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73">0.57524568562765334 reported by Magicalliuning</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/b60e19f135495aa9fd301ed5a33d4643acb14b35/problems/two-copy-cloning/PRIOR.md">verification record</a> distinguishes the earlier results and their checks.</p>
+        <p>Our <a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/accepted.pdf">earlier Gram bound</a> applied directly to every tuple of accepted vectors. The variational argument and its refinements improve on the <a href="https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73">0.57524568562765334 reported by Magicalliuning</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/4bb2f5d38ae99d4f20d493ef9fc091fa23656fb2/problems/two-copy-cloning/PRIOR.md">verification record</a> distinguishes the earlier results and their checks.</p>
         <p>Lean proves that the cubic strategy attains its score and that the unrestricted value is below 0.577956458392242. For the tighter bound, Lean checks parts of the error estimate, general matrix inequalities and the numerical implications under explicit hypotheses. The large integer calculations run outside Lean. For endpoint agreement, Lean covers the support comparison under stated hypotheses, parts of the classification and the scalar obstruction. The physical reduction and the full equality proof are in the paper. The variational argument is written out in the papers. The two certificate programs are separate implementations by the author. They provide no third-party verification.</p>
-        <p><a href="https://github.com/nazeeh111/open-physics/tree/b60e19f135495aa9fd301ed5a33d4643acb14b35/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
+        <p><a href="https://github.com/nazeeh111/open-physics/tree/4bb2f5d38ae99d4f20d493ef9fc091fa23656fb2/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
       </section>
     </article>
   </main>
