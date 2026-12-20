@@ -17,6 +17,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#maximum-degree">Maximum degree</a></li>
           <li><a href="#degree-splits">Degree splits</a></li>
           <li><a href="#weak-prediction">Weak prediction</a></li>
           <li><a href="#near-maximum">Maximum influence</a></li>
@@ -39,6 +40,24 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="maximum-degree">
+        <h2>How expensive is choosing a top term?</h2>
+        <p>Suppose an ordinary tree needs at most <i>D</i> questions. Write the target as a polynomial. Ask for a bit in any term of maximum degree, then recompute after every answer. The choice of term and even the field used for arithmetic can change at every step.</p>
+        <p>Theorem 1.1 determines the worst-case cost. On <i>n</i> ≥ <i>D</i> bits the logarithm of the number of leaves has order min{<i>n</i>, <i>D</i>²}. Exact prediction always fits this bound. Even a balanced target can force it for prediction just 2<sup>−ξ<i>D</i></sup> better than chance. The bound allows up to λ<i>D</i> exceptions per path for any fixed 0 ≤ λ &lt; 1, with some ξ &gt; 0 depending on λ.</p>
+        <p>If a term can fall <i>g</i> degrees below the maximum, the quadratic part becomes <i>D</i>²/(<i>g</i>+1). This closes the strict case left in the <a href="#degree-splits">earlier split rule</a>. The proof adapts a boundary construction from <a href="https://arxiv.org/abs/2609.20610">Levin’s work on online set cover</a>.</p>
+        <p>The limitation concerns the returned tree on the actual target. An unrestricted learner could first change a small fraction of the labels. Lean verifies the simulation and finite parts of the lower bound. The manuscript is unrefereed.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/peak.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/peak.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/peak.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/code/phases.py">Tree simulation</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/code/markers.py">Boundary checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/code/wagers.py">Forecast checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/barrier/lean/PeakAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/50569534318/job/156037982074">Linux replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9b881f6b6129ec64671858d1e21363219374793f/problems/23-decision-tree-learning/near-top/verification.md">Verification and contributions</a></li>
         </ul>
       </section>
       <section id="degree-splits">
