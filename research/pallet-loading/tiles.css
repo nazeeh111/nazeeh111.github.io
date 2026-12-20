@@ -228,3 +228,30 @@ figure:has(#cut-frame:not(:checked)) .frames { display: none; }
   #probe-controls { display: none; }
   #probe-line { print-color-adjust: exact; }
 }
+
+#word-example { margin-block: 1.4rem; }
+#word-board { display: block; width: 100%; max-height: 26rem; }
+#word-tiles rect { stroke: var(--paper); stroke-width: .105; }
+#word-tiles .wide { fill: #246492; }
+#word-tiles .tall { fill: #93c9d8; }
+#word-gaps { fill: #ffbe47; }
+#word-frames { fill: none; stroke: #112a40; stroke-width: .21; }
+#word-board .reference { fill: none; stroke: #102030; stroke-width: .25; stroke-dasharray: .55 .35; }
+#word-rows { fill: #fff6d9; fill-opacity: .65; stroke: #112a40; stroke-width: .09; }
+#word-hits { fill: #ffbd42; stroke: #151f30; stroke-width: .24; }
+#word-controls { border: 0; padding: 0; margin: 1rem 0; min-inline-size: 0; }
+#word-controls legend { font-weight: 650; padding: 0; }
+.word-choices { display: flex; flex-wrap: wrap; gap: .12rem .45rem; margin: .35rem 0 .55rem; }
+.word-choices label { display: flex; align-items: center; gap: .32rem; cursor: pointer; padding: .35rem .57rem; border: 1px solid var(--edge); border-radius: .25rem; font-variant-numeric: tabular-nums; }
+.word-choices input { margin: 0; accent-color: var(--accent); }
+.word-choices label:has(:checked) { border-color: var(--accent); background: var(--panel); }
+#word-output { display: block; font-variant-numeric: tabular-nums; }
+#word-proof summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+@media (prefers-color-scheme: dark) {
+  #word-tiles .wide { fill: #407eab; }
+  #word-tiles rect { stroke: #e5f1f6; }
+}
+@media print {
+  #word-controls { display: none; }
+  #word-board { print-color-adjust: exact; }
+}
