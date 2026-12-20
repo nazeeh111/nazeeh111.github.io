@@ -2,6 +2,12 @@
 
 [Find a paper](https://nazeeh111.github.io/research/) in mathematics or physics. Search for a result such as `Golay 164` or browse by subject. Each entry has a permalink. The summaries distinguish proved results, numerical evidence and questions that remain open.
 
+## Test the last signal in a quantum circuit
+
+[Switch between two complements](https://nazeeh111.github.io/research/multivariable-qsp/#experiment) for the same Laurent polynomial. The top row and the left column show which signal can come last. The [single-entry QSP preprint](https://github.com/nazeeh111/open-physics/blob/8a0d6bd5cee55b0913fed3720b7efacd905ff69f/problems/multivariable-qsp/paper/projection.pdf) gives the general finite test and a polynomial that fails for every possible complement.
+
+Run `node tools/check-qsp.cjs` to check the four choices by direct multiplication. With a neighboring open-physics checkout, `node tools/check-qsp.cjs ../open-physics/problems/multivariable-qsp/checks` also compares every coefficient, signal order and phase with the [exact certificates](https://github.com/nazeeh111/open-physics/tree/8a0d6bd5cee55b0913fed3720b7efacd905ff69f/problems/multivariable-qsp/checks).
+
 ## Reproduce a result
 
 [The two-copy discrimination study](https://nazeeh111.github.io/research/phaseglass-quantum/) links an exact verifier and its input. From a checkout, run the following with Python 3.11 or later. No packages, solver or network access are required.
