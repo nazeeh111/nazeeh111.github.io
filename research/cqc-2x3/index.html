@@ -10,6 +10,7 @@
   <script src="gap.js" defer></script>
   <script src="exclusion.js" defer></script>
   <script src="biases.js" defer></script>
+  <script src="tail.js" defer></script>
   <script src="mixing.js" defer></script>
   <script src="rotation.js" defer></script>
   <script src="plane.js" defer></script>
@@ -30,7 +31,8 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/af378faf9f107a4a2d3df724b98a16ad89d70266/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="#joint">Vary the joint spectrum</a></li>
           <li><a href="#mixing">Mix a plane and a line</a></li>
           <li><a href="#trace">Explore the trace bound</a></li>
           <li><a href="#plane">Rotate the qutrit plane</a></li>
@@ -90,6 +92,50 @@
         <h2>Why dimension matters</h2>
         <p>With a four-dimensional partner, two orthogonal records can be distinguished perfectly in both bases. The two tables can then count the same information twice. For a fixed qubit state the paper determines the largest possible excess over all finite extensions and measurements of the partner. Optimizing the qubit as well gives about 0.02336234 bit.</p>
         <p>Three dimensions rule out that construction. If a positive excess exists on a qubit and a qutrit, every state attaining its maximum has rank six and both tables have all six entries positive. At least one table must have three distinct conditional probabilities for Alice’s positive outcome. The proof leaves open whether any state violates the inequality.</p>
+      </section>
+      <section id="joint">
+        <h2>A joint spectral bound for complementary correlations on a qubit and a qutrit</h2>
+        <p>Order the six eigenvalues of the joint state from largest to smallest. If only the first two are positive, <strong>1.370 bits of qutrit entropy suffice</strong> for a strictly positive gap. If the other four carry up to 4% of the total, 1.50 bits suffice. At 7%, 1.55 bits suffice. These tests apply regardless of the eigenvectors.</p>
+        <h3>Follow a state from rank two to rank six</h3>
+        <p>The gap equals the qutrit entropy minus a quantity <var>D</var>. To obtain <var>D</var>, add the two measured mutual informations to the joint entropy and subtract the qubit entropy. At joint rank two, the largest possible <var>D</var> lies between 1.3692666670 and 1.370 bits. The first example below gives the lower endpoint to ten decimal places. Its gap is about 0.20784 bit.</p>
+        <div class="reader" id="tail-reader" hidden>
+          <div class="control">
+            <label for="tail-mass">Weight outside the largest two</label>
+            <output id="tail-percent" for="tail-mass">0.0%</output>
+          </div>
+          <input type="range" id="tail-mass" min="0" max="200" step="1" value="0" aria-describedby="tail-help">
+          <div class="control">
+            <label for="tail-setting">Move toward the second example</label>
+            <output id="tail-amount" for="tail-setting">0%</output>
+          </div>
+          <input type="range" id="tail-setting" min="0" max="100" step="1" value="0" aria-describedby="tail-help">
+          <div class="ticks">
+            <button type="button" id="tail-reset">First example</button>
+            <button type="button" id="tail-four">Try 4%</button>
+            <button type="button" id="tail-seven">Try 7%</button>
+            <button type="button" id="tail-twelve">Try 12%</button>
+          </div>
+          <p id="tail-help">The first control divides the selected weight equally among four eigenvalues. The second changes the parameters <var>p</var>, <var>w</var> and <var>c</var> linearly between the two choices in Section 5. The bars show numerical estimates in bits on a common scale from 0 to 2.1.</p>
+          <p>Joint eigenvalues rounded to five places<br><span id="tail-spectrum"></span></p>
+          <div class="bar-label"><span>Qutrit entropy</span><span id="tail-bob"></span></div>
+          <div class="track" aria-hidden="true"><span id="tail-bob-bar"></span></div>
+          <div class="bar-label"><span>Upper bound on <var>D</var></span><span id="tail-threshold"></span></div>
+          <div class="track" aria-hidden="true"><span id="tail-threshold-bar"></span></div>
+          <div class="bar-label"><span>Calculated <var>D</var></span><span id="tail-score"></span></div>
+          <div class="track" aria-hidden="true"><span id="tail-score-bar"></span></div>
+          <dl>
+            <div><dt>Joint rank</dt><dd id="tail-rank"></dd></div>
+            <div><dt>Gap lower bound</dt><dd id="tail-lower"></dd></div>
+            <div><dt>Calculated gap</dt><dd id="tail-gap"></dd></div>
+          </dl>
+          <p id="tail-result" role="status"></p>
+        </div>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/af378faf9f107a4a2d3df724b98a16ad89d70266/problems/cqc-2x3/paper/tail.pdf">Joint spectral theorem (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/af378faf9f107a4a2d3df724b98a16ad89d70266/problems/cqc-2x3/paper/arxiv/tail.tar.gz">LaTeX and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/af378faf9f107a4a2d3df724b98a16ad89d70266/problems/cqc-2x3/checks/tail">Verify the bound</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/af378faf9f107a4a2d3df724b98a16ad89d70266/problems/cqc-2x3/lean/Tail.md">Lean coverage</a></li>
+        </ul>
       </section>
       <section id="mixing">
         <h2>Mutual information under binary mixing and complementary measurements on a qutrit</h2>

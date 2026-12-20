@@ -17,6 +17,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#random-shifts">Random shifts</a></li>
           <li><a href="#description-length">Formula length</a></li>
           <li><a href="#first-matches">First matches</a></li>
           <li><a href="#maximum-degree">Maximum degree</a></li>
@@ -42,6 +43,26 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="random-shifts">
+        <h2>How can fair answers bias a decision tree?</h2>
+        <p>Start with a random string. Read the positions where it has zeros and replace those bits by fair coin tosses. The new string favors ones because you left the original ones alone. A learner allowed to see the shift before choosing its questions can create exactly this bias.</p>
+        <p>For an AND of 26 bits, read five positions chosen from the shift. The probability of needing more than 20 additional pins to certify the answer is at least 65,780 / 2<sup>31</sup>. The upper bound in <a href="https://doi.org/10.4230/LIPIcs.STACS.2022.17">Bshouty and Haddad-Zaknoon, Lemma 13</a> would allow only 55,296 / 2<sup>31</sup>.</p>
+        <p>For trees with at most <i>s</i> leaves, the paper determines the worst chance of needing at least <i>d</i> pins, up to constant factors. When <i>s</i> ≥ 2<i>d</i>, the answer scales as <i>s</i>(2/3)<sup><i>d</i></sup> / √<i>d</i>, capped at one. The same rate governs the error from deleting high-degree terms of a randomly shifted polynomial over any field.</p>
+        <p>One batch of queries now suffices to train a program that follows a tree of depth O(log²(2<i>s</i>/ε)) without calling the target again. The related tester checks predictions on fresh inputs. Writing out every branch can be expensive. Even for an ordinary depth-<i>D</i> target, choosing the bit in the most monomials can force order <i>D</i>² questions for constant accuracy.</p>
+        <p>Lean checks the 27-leaf example, finite probability bounds and traversal from an exact coefficient table. The asymptotic estimates, training, testing and limits of the splitting rule are in the unrefereed paper. For unrestricted explicit tree output, see <a href="#uniform-barrier">Wang’s conditional result</a>.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9e538a8e57da02b848a6f6886ff5e36350936f88/problems/23-decision-tree-learning/random-shifts/shifts.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9e538a8e57da02b848a6f6886ff5e36350936f88/problems/23-decision-tree-learning/random-shifts/shifts.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9e538a8e57da02b848a6f6886ff5e36350936f88/problems/23-decision-tree-learning/random-shifts/shifts.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9e538a8e57da02b848a6f6886ff5e36350936f88/problems/23-decision-tree-learning/random-shifts/code/paths.py">Counterexample</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9e538a8e57da02b848a6f6886ff5e36350936f88/problems/23-decision-tree-learning/random-shifts/code/walk.py">Tree traversal</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9e538a8e57da02b848a6f6886ff5e36350936f88/problems/23-decision-tree-learning/random-shifts/code/batch.py">One-batch training</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9e538a8e57da02b848a6f6886ff5e36350936f88/problems/23-decision-tree-learning/random-shifts/code/counts.py">Monomial counts</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9e538a8e57da02b848a6f6886ff5e36350936f88/problems/23-decision-tree-learning/barrier/lean/AnchorAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/50666833616/job/156341765529">Linux replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9e538a8e57da02b848a6f6886ff5e36350936f88/problems/23-decision-tree-learning/random-shifts/verification.md">Verification and contributions</a></li>
         </ul>
       </section>
       <section id="description-length">
