@@ -30,7 +30,7 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/321c1c28fd47f2655cf9a9166fc891e97d263dbf/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3">Proofs and checks</a></li>
           <li><a href="#mixing">Mix a plane and a line</a></li>
           <li><a href="#trace">Explore the trace bound</a></li>
           <li><a href="#plane">Rotate the qutrit plane</a></li>
@@ -129,8 +129,8 @@
       </section>
       <section id="trace">
         <h2>A fourth-power trace bound for qubit–qutrit complementary correlations</h2>
-        <p>Label Alice’s outcomes +1 and −1. Take the absolute means of her two measurements. If both belong to <strong>0.408 to 0.411</strong> or both belong to <strong>0.449 to 0.451</strong>, and the remaining Bloch coordinate has magnitude at most 0.002, the inequality holds for every qutrit marginal. Only product states give a zero gap in these regions.</p>
-        <p>Use each of Bob’s outcomes to predict the mean of Alice’s paired measurement. Add the variances of those two predictions and divide by 100,000 times the natural logarithm of two. In these regions the result is a lower bound on the gap in bits.</p>
+        <p>Label Alice’s outcomes +1 and −1. Take the absolute values of the two means. Suppose their average lies in <strong>0.400 to 0.455</strong> inclusive and they differ by at most 0.005. If the remaining Bloch coordinate has magnitude at most 0.002, the inequality holds for every qutrit marginal. Only product states give a zero gap in this band.</p>
+        <p>Use each of Bob’s outcomes to predict the mean of Alice’s paired measurement. Add the variances of those two predictions and divide by 500,000 times the natural logarithm of two. This gives a lower bound on the gap in bits. The bound improves fivefold if both absolute means lie in 0.408 to 0.411 or both lie in 0.449 to 0.451.</p>
         <h3>Vary the common qubit mean</h3>
         <p>In the family from Section 8 both means are equal and the third coordinate is zero. When Bob’s third eigenvalue rises from zero to 0.1, the joint rank increases from four to six. At mean 0.45 and rank six, the gap lies strictly between 0.012194390413 and 0.012194390414 bits.</p>
         <div class="reader" id="trace-reader" hidden>
@@ -157,10 +157,10 @@
           </div>
         </div>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/paper/rotation.pdf">Fourth-power estimate (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/paper/arxiv/rotation.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/checks/rotation">Reproduce the calculation</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/lean/Rotation.md">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3/paper/rotation.pdf">Fourth-power estimate (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3/paper/arxiv/rotation.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3/checks/rotation">Reproduce the calculation</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3/lean/Rotation.md">Lean 4 coverage</a></li>
         </ul>
       </section>
       <section id="plane">
@@ -549,11 +549,11 @@
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
+        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>
