@@ -95,6 +95,19 @@
         </ul>
       </section>
       <section>
+        <h2>Can the matrix bound respect both block structures?</h2>
+        <p>In a sufficient test for the cloning bound, a matrix called a price must meet a positivity constraint and a trace budget. Can it be a sum of two matrices, each block diagonal for one measurement?</p>
+        <p>Even two commuting binary measurements in dimension three can rule this out. The block structures force one entry to vanish, while its smallest feasible value at the three-cycle score is just over 0.0070682410. The paper also computes the sharp cost of allowing a positive correction for one rank-one record in each list. This restriction concerns the proof method. The unrestricted game value remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4dabd22677442c43fba04a4af55f85d33ab76790/problems/two-copy-cloning/paper/pinching.pdf">Block-diagonal prices (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4dabd22677442c43fba04a4af55f85d33ab76790/problems/two-copy-cloning/paper/pinching.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4dabd22677442c43fba04a4af55f85d33ab76790/problems/two-copy-cloning/paper/arxiv/pinching.tar.gz">Source archive</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4dabd22677442c43fba04a4af55f85d33ab76790/problems/two-copy-cloning/lean/Cloning/Pinching.lean">Lean proofs of the angular and scalar bounds</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4dabd22677442c43fba04a4af55f85d33ab76790/problems/two-copy-cloning/checks/pinching.py">Rational interval checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/4dabd22677442c43fba04a4af55f85d33ab76790/problems/two-copy-cloning/checks/pinching_cross.py">Independent calculations and optimal matrices</a></li>
+        </ul>
+      </section>
+      <section>
         <h2>What if two directions have fixed labels?</h2>
         <p>In one mixed test, require that two directions of the address occur only at their respective labels on both players. Any of the four labels can still occur. The other mixed test is unrestricted. The best score under these assumptions is exactly the three-cycle value.</p>
         <p>Equality leaves no weight at either extra label in the first test. The proof also bounds how much weight they can carry near equality and gives an interval of exact results for different weights in the four-projection formulation.</p>
@@ -354,9 +367,9 @@
       <section>
         <h2>Prior work and verification</h2>
         <p><a href="https://arxiv.org/abs/2608.00930v1">Naig and Fenner</a> gave the original bounds. <a href="https://doi.org/10.5281/zenodo.25004547">Chucheng Xiang</a> and <a href="https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21">Ronak Patel</a> obtained the cubic lower value. Xiang identified commuting tests in his construction. Patel supplied a permutation strategy and an upper certificate. <a href="https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf">Magicalliuning</a> credits skippyssk with the three-cycle strategy. The linked proofs also credit npnelson for the fixed-player dual and signed Pauli methods.</p>
-        <p>Our <a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/accepted.pdf">earlier Gram bound</a> applied directly to every tuple of accepted vectors. The variational argument and its refinements improve on the <a href="https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73">0.57524568562765334 reported by Magicalliuning</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/4bb2f5d38ae99d4f20d493ef9fc091fa23656fb2/problems/two-copy-cloning/PRIOR.md">verification record</a> distinguishes the earlier results and their checks.</p>
+        <p>Our <a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/accepted.pdf">earlier Gram bound</a> applied directly to every tuple of accepted vectors. The variational argument and its refinements improve on the <a href="https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73">0.57524568562765334 reported by Magicalliuning</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/4dabd22677442c43fba04a4af55f85d33ab76790/problems/two-copy-cloning/PRIOR.md">verification record</a> distinguishes the earlier results and their checks.</p>
         <p>Lean proves that the cubic strategy attains its score and that the unrestricted value is below 0.577956458392242. For the tighter bound, Lean checks parts of the error estimate, general matrix inequalities and the numerical implications under explicit hypotheses. The large integer calculations run outside Lean. For endpoint agreement, Lean covers the support comparison under stated hypotheses, parts of the classification and the scalar obstruction. The physical reduction and the full equality proof are in the paper. The variational argument is written out in the papers. The two certificate programs are separate implementations by the author. They provide no third-party verification.</p>
-        <p><a href="https://github.com/nazeeh111/open-physics/tree/4bb2f5d38ae99d4f20d493ef9fc091fa23656fb2/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
+        <p><a href="https://github.com/nazeeh111/open-physics/tree/4dabd22677442c43fba04a4af55f85d33ab76790/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
       </section>
     </article>
   </main>
