@@ -353,3 +353,110 @@ console.log("Checked 101 physical mixtures with both probability laws, exact cut
   for (const k of [-1,0,1.2,81,null,"1",Infinity,NaN]) assert.throws(()=>conditionalTest(k),RangeError);
   console.log("Checked all 80 variance ratios by multiplying the projected qutrit matrices.");
 }
+
+{
+  const { weightedExample } = require("../research/cqc-2x3/weighted.js");
+  assert.equal(element("weighted-reader").hidden, true);
+  vm.runInNewContext(fs.readFileSync(path.join(directory, "weighted.js"), "utf8"),
+                     {document: {getElementById: element}});
+  assert.equal(element("weighted-reader").hidden, false);
+  const slider = element("third-coordinate");
+  // Compute all six joint probability tables from the four product terms.
+  for (let k = 0; k <= 100; k++) {
+    const state = [
+      [.23, [.31, 0, .72], 0, 0], [.23, [.72, 0, .31], 1, 0],
+      [.27, [.49, k/1000, .49], 0, 1], [.27, [.49, k/1000, .49], 1, 1]
+    ];
+    for (const [,v] of state) assert(sum(v.map(x => x*x)) < 1);
+    function information(axis, basis) {
+      const cells = [1,-1].map(s => [0,1,2].map(i => sum(state.map(([p, v, b, j]) =>
+        p * (1+s*v[axis])/2 * (basis === b ? Number(i === j) : 1/3)
+      ))));
+      const rows = cells.map(sum), cols = cells[0].map((c,i) => c+cells[1][i]);
+      close(sum(rows), 1);
+      assert(cells.flat().every(x => x > 0));
+      return S(rows) + S(cols) - S(cells.flat());
+    }
+    const m = information(0,1) + information(2,0);
+    const c = information(0,0) + information(2,1);
+    const yRaw = information(1,0) + information(1,1);
+    if (k === 0) close(yRaw, 0);  // Each qubit in the mixture has zero Y mean.
+    const y = k === 0 ? 0 : yRaw;
+    const bound = Math.max(10861*m/11242 + 23*y/54,
+      452*m/525 + 4269*c/22258 + 323*y/718) - m;
+    const a = weightedExample(k);
+    close(a.matched, m);
+    close(a.crossed, c);
+    close(a.third, y);
+    close(a.lower, bound);
+    assert(c/m > .7248223026 && c/m < .7248223027);
+    assert.equal(y/m >= .08, k >= 88);
+    assert.equal(bound > 0, k >= 3);
+    if (k === 88) assert(y/m > .0804437607 && y/m < .0804437608);
+    slider.value = String(k);
+    slider.listeners.input();
+    assert.equal(element("third-value").value, (k/1000).toFixed(3));
+    assert.equal(element("third-ratio").textContent, (100*y/m).toFixed(4) + "%");
+    assert.equal(element("weighted-gap").textContent, bound.toFixed(9).replace("-", "−"));
+    assert.match(element("weighted-result").textContent, k < 3 ? /undecided/ :
+      k < 88 ? /combined bound/ : /8% threshold/);
+  }
+  for (const k of [0,40,88]) {
+    element("third-" + k).listeners.click();
+    assert.equal(slider.value, String(k));
+    assert.equal(slider.focused, true);
+  }
+  for (const k of [-1,101,null,"88",NaN,87.5,Infinity]) assert.throws(()=>weightedExample(k),RangeError);
+  console.log("Checked the weighted bounds on six joint tables at each of 101 settings.");
+}
+
+// Recover the measured laws of Section 8 from the three listed rays.
+// Test each of 4,501 shares and six small eigenvalues by integer comparisons.
+{
+  const { spectralTest } = require("../research/cqc-2x3/separation.js");
+  const rays = [[2,1,-2],[1,0,1],[1,-4,-1]];
+  const norms = rays.map(v => sum(v.map(t => t*t)));
+  const q = rays.map((v,i) => v.map(t => t*t/norms[i]));
+  const r = rays.map((v,i) => indices.map(j => {
+    const w = indices.map(k => scaled(v[k], omega(j*k))).reduce(add, [0,0]);
+    return (w[0]**2 - w[0]*w[1] + w[1]**2)/(3*norms[i]);
+  }));
+  assert.equal(element("spectrum-reader").hidden,true);
+  vm.runInNewContext(fs.readFileSync(path.join(directory,"separation.js"),"utf8"),
+    {document:{getElementById:element}});
+  assert.equal(element("spectrum-reader").hidden,false);
+  const left = element("spectrum-share"), right = element("spectrum-tail");
+  assert.equal(left.value,"7000");
+  assert.equal(right.value,"3");
+  for (let k=5000;k<=9500;k++) for (let u=0;u<=5;u++) {
+    const a = spectralTest(k,u);
+    const eigen = [k*1000, (10000-k)*1000, u];
+    assert.deepEqual([a.s,a.t,a.u],eigen);
+    const p = eigen.map(x => x/sum(eigen));
+    assert.equal(a.first,k>=7000);
+    assert.equal(a.second,k<=10000-1000*u);
+    for (const [m,law] of [[q,a.q],[r,a.r]]) {
+      close(sum(law),1);
+      for (const j of indices) close(law[j],sum(indices.map(i => p[i]*m[i][j])));
+      assert(Math.min(...law)>p[1]/1e6 && Math.max(...law)<.7);
+    }
+    left.value = String(k);
+    right.value = String(u);
+    (k%2 ? left : right).listeners.input();
+    assert.equal(element("spectrum-k").value,(k/100).toFixed(2)+"%");
+    assert.equal(element("spectrum-u").value,String(u));
+    assert.equal(element("spectrum-q").textContent,(100*Math.max(...a.q)).toFixed(4)+"%");
+    assert.equal(element("spectrum-r").textContent,(100*Math.max(...a.r)).toFixed(4)+"%");
+    assert.equal(element("spectrum-result").textContent.includes("follows"), a.first && a.second);
+  }
+  for (const [key, u, test] of [["four",0,/0.008552/],["six",3,/0.008548/],["more",4,/undecided/]]) {
+    element("spectrum-"+key).listeners.click();
+    assert.equal(left.value,"7000");
+    assert.equal(right.value,String(u));
+    assert.equal(right.focused,true);
+    assert.match(element("spectrum-result").textContent,test);
+  }
+  for (const x of [1,4999,9501,1.1,"7000",null,Infinity,NaN]) assert.throws(()=>spectralTest(x,1),RangeError);
+  for (const x of [-1,6,1.1,"3",null,Infinity,NaN]) assert.throws(()=>spectralTest(7000,x),RangeError);
+  console.log("Checked spectral decisions and both measurement laws on 27,006 inputs.");
+}

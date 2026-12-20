@@ -37,11 +37,13 @@ The same command `node tools/check-cqc.cjs` reconstructs the two probability tab
 
 ## Locate a single tile
 
-[One tile short of the area limit](https://nazeeh111.github.io/research/pallet-loading/#nine-grids) marks the columns that count 39 vertical tiles. The strip check reads all 59 positions and nine outlines, verifies each mark, checks the obstruction at 60 and compares the layout with the [construction](https://github.com/nazeeh111/open-mathematics/blob/869758de7dda0ad4ab777067025ae8e913f2ccb4/problems/14-pallet-loading/signed_bands.py).
+[Compare heights 124 and 125](https://nazeeh111.github.io/research/pallet-loading/#long-strips) uses 5 × 11 tiles. The pictured 122 × 124 board holds 274 tiles in twelve grids. Each complete strip adds 55 to its width and exactly 124 tiles. The adjacent-height check compares the exact optima and the last excluded count with the [packing certificates](https://github.com/nazeeh111/open-mathematics/blob/22030854bae714df2a158cfdafd19fa2a908d1b3/problems/14-pallet-loading/verification.md#sharp-height-threshold), including at a 160-digit strip count.
 
-[Why 97 fit and 98 cannot](https://nazeeh111.github.io/research/pallet-loading/#short-three) lets readers mark a sample of five columns and five rows. The strip check verifies all 97 positions, the displayed sample, the 100 possible pairs and the upper bound against the [construction](https://github.com/nazeeh111/open-mathematics/blob/869758de7dda0ad4ab777067025ae8e913f2ccb4/problems/14-pallet-loading/side_three.py).
+[One tile short of the area limit](https://nazeeh111.github.io/research/pallet-loading/#nine-grids) marks the columns that count 39 vertical tiles. The strip check reads all 59 positions and nine outlines, verifies each mark, checks the obstruction at 60 and compares the layout with the [construction](https://github.com/nazeeh111/open-mathematics/blob/22030854bae714df2a158cfdafd19fa2a908d1b3/problems/14-pallet-loading/signed_bands.py).
 
-[One tile side stays fixed](https://nazeeh111.github.io/research/pallet-loading/#fixed-side) compares the 45-tile and 57-tile packings. The strip check reads the rectangles from each diagram, reconstructs both 5 × 6 gaps and compares the second packing with the [grid extension](https://github.com/nazeeh111/open-mathematics/blob/869758de7dda0ad4ab777067025ae8e913f2ccb4/problems/14-pallet-loading/stretch.py).
+[Why 97 fit and 98 cannot](https://nazeeh111.github.io/research/pallet-loading/#short-three) lets readers mark a sample of five columns and five rows. The strip check verifies all 97 positions, the displayed sample, the 100 possible pairs and the upper bound against the [construction](https://github.com/nazeeh111/open-mathematics/blob/22030854bae714df2a158cfdafd19fa2a908d1b3/problems/14-pallet-loading/side_three.py).
+
+[One tile side stays fixed](https://nazeeh111.github.io/research/pallet-loading/#fixed-side) compares the 45-tile and 57-tile packings. The strip check reads the rectangles from each diagram, reconstructs both 5 × 6 gaps and compares the second packing with the [grid extension](https://github.com/nazeeh111/open-mathematics/blob/22030854bae714df2a158cfdafd19fa2a908d1b3/problems/14-pallet-loading/stretch.py).
 
 [Read the cyclic pallet certificate](https://nazeeh111.github.io/research/pallet-loading/#experiment). Choose the largest example and jump to the last tile. Each lookup uses exact integers and displays up to 25 tiles. The small example fits 25 rectangles into 38 × 37 with six unit gaps. This is a reader for a proved family. General NP membership remains open.
 
@@ -51,12 +53,13 @@ The same command `node tools/check-cqc.cjs` reconstructs the two probability tab
 
 [How 62 tiles fit](https://nazeeh111.github.io/research/pallet-loading/#sixty-two) shows a packing of an 81 × 27 board with 5 × 7 tiles. The same strip check reads its 62 rectangles, verifies the 17 empty squares and compares every position with the program.
 
-The first check covers geometry, invalid indices and bounded displays. The optional second check compares the original five inputs and sampled positions to the [paper’s Python implementation](https://github.com/nazeeh111/open-mathematics/blob/869758de7dda0ad4ab777067025ae8e913f2ccb4/problems/14-pallet-loading/cyclic.py) in a neighboring checkout.
+The first check covers geometry, invalid indices and bounded displays. The optional second check compares the original five inputs and sampled positions to the [paper’s Python implementation](https://github.com/nazeeh111/open-mathematics/blob/22030854bae714df2a158cfdafd19fa2a908d1b3/problems/14-pallet-loading/cyclic.py) in a neighboring checkout.
 
 ```sh
 node tools/check-pallet.cjs
 node tools/check-pallet.cjs ../open-mathematics/problems/14-pallet-loading
 node tools/check-grid-bound.cjs ../open-mathematics/problems/14-pallet-loading
+node tools/check-heights.cjs ../open-mathematics/problems/14-pallet-loading
 python3 tools/check_strip.py ../open-mathematics/problems/14-pallet-loading
 ```
 

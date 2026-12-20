@@ -247,7 +247,49 @@ def check_nine(source=None):
     return "59 tiles, nine grids, 39 vertical marks, 60 excluded" + (", solver matched" if source else "")
 
 
+def check_threshold(source=None):
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "research/pallet-loading/index.html").read_text(encoding="utf8")
+    svg = ET.fromstring(re.search(r'<svg id="cut-board".*?</svg>', html, flags=re.S)[0])
+    assert svg.get("viewBox") == "0 0 122 124"
+    group = svg.find("g")
+    assert group.get("transform") == "translate(0 124) scale(1 -1)"
+    patterns = {}
+    for p in svg.findall("defs/pattern"):
+        dims = tuple(int(p.get(k)) for k in ("width", "height"))
+        assert sorted(dims) == [5, 11] and p.get("patternUnits") == "userSpaceOnUse"
+        assert tuple(int(p.find("rect").get(k)) for k in ("width", "height")) == dims
+        patterns["url(#"+p.get("id")+")"] = dims
+    free = set(product(range(122), range(124)))
+    layout,frames = [],[]
+    for q in group.findall("rect"):
+        x,y = map(int,re.fullmatch(r"translate\((\d+) (\d+)\)",q.get("transform")).groups())
+        w,h = patterns[q.get("fill")]
+        u,v = (int(q.get(k)) for k in ("width", "height"))
+        assert u%w == v%h == 0 and min(u,v) > 0
+        box = set(product(range(x,x+u), range(y,y+v)))
+        assert box <= free
+        free -= box
+        layout.append((x,y,w,h,u//w,v//h))
+        frames.append(f"M{x} {y}h{u}v{v}h-{u}Z")
+    assert [p.get("d") for p in group.find("g[@class='frames']")] == frames
+    assert len(layout) == 12 and len(free) == 58
+    assert sum(z[4]*z[5] for z in layout) == 274
+    assert 122*124-275*55 == 3
+    if source:
+        sys.path.insert(0,str(Path(source).resolve(strict=True)))
+        from three_cells import sharp_grids, sharp_maximum
+        from cyclic import verify_grids
+        args = (122,124,5,11)
+        g = sharp_grids(*args)
+        assert layout == [(z.x,z.y,z.w,z.h,z.columns,z.rows) for z in g]
+        assert sharp_maximum(*args) == 274 and verify_grids(*args,274,g)
+        assert not verify_grids(*args,275,g)
+    return "274 tiles, 12 grids and 58 vacancies" + (", solver matched" if source else "")
+
+
 if __name__ == "__main__":
+    print(check_threshold(*sys.argv[1:]))
     print(check_nine(*sys.argv[1:]))
     print(check_square(*sys.argv[1:]))
     print(check(*sys.argv[1:]))

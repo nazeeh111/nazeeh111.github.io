@@ -10,6 +10,8 @@
   <script src="gap.js" defer></script>
   <script src="exclusion.js" defer></script>
   <script src="biases.js" defer></script>
+  <script src="separation.js" defer></script>
+  <script src="weighted.js" defer></script>
   <script src="balance.js" defer></script>
   <script src="marginal.js" defer></script>
 </head>
@@ -24,7 +26,9 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="#spectrum">Test the eigenvalues</a></li>
+          <li><a href="#weighted">Compare additional measurements</a></li>
           <li><a href="#tradeoff">Qutrit information bound</a></li>
           <li><a href="#hellinger">Qutrit distances</a></li>
           <li><a href="#signals">Tests using the two tables</a></li>
@@ -78,6 +82,82 @@
         <h2>Why dimension matters</h2>
         <p>With a four-dimensional partner, two orthogonal records can be distinguished perfectly in both bases. The two tables can then count the same information twice. For a fixed qubit state the paper determines the largest possible excess over all finite extensions and measurements of the partner. Optimizing the qubit as well gives about 0.02336234 bit.</p>
         <p>Three dimensions rule out that construction. If a positive excess exists on a qubit and a qutrit, every state attaining its maximum has rank six and both tables have all six entries positive. At least one table must have three distinct conditional probabilities for Alice’s positive outcome. The proof leaves open whether any state violates the inequality.</p>
+      </section>
+      <section id="spectrum">
+        <h2>Complementary correlations for separated qutrit eigenvalues</h2>
+        <p>Write Bob’s three eigenvalues in descending order as <var>s</var>, <var>t</var> and <var>u</var>. The inequality holds in every orientation if <strong>3s ≥ 7t and t ≥ 1,000,000u</strong>. For rank two this means that the larger eigenvalue is at least 70%. A separate test works if an outcome of either qutrit measurement has probability at most <var>t</var> divided by a million.</p>
+        <h3>Test the eigenvalues</h3>
+        <p>Share ten million parts between the two leading eigenvalues. Then add up to five parts for the third and divide by the new total. The slider examples use the eigenvectors from Section 8. Neither measurement sees a single outcome with probability as high as 70%.</p>
+        <div class="reader" id="spectrum-reader" hidden>
+          <div class="control">
+            <label for="spectrum-share">Leading share</label>
+            <output for="spectrum-share" id="spectrum-k">70.00%</output>
+          </div>
+          <input type="range" id="spectrum-share" min="5000" max="9500" value="7000" step="1" aria-describedby="spectrum-help">
+          <div class="ticks" aria-hidden="true"><span>50%</span><span>95%</span></div>
+          <div class="control">
+            <label for="spectrum-tail">Third eigenvalue in parts</label>
+            <output for="spectrum-tail" id="spectrum-u">3</output>
+          </div>
+          <input type="range" id="spectrum-tail" min="0" max="5" value="3" step="1" aria-describedby="spectrum-help">
+          <div class="ticks" aria-hidden="true"><span>0</span><span>5</span></div>
+          <p id="spectrum-help">The leading share is s divided by s + t. The decision uses exact integers. The largest outcome probabilities below are rounded.</p>
+          <dl>
+            <div><dt>Largest in Q</dt><dd id="spectrum-q"></dd></div>
+            <div><dt>Largest in R</dt><dd id="spectrum-r"></dd></div>
+          </dl>
+          <p id="spectrum-result" role="status"></p>
+          <div class="ticks">
+            <button type="button" id="spectrum-four">Rank 4</button>
+            <button type="button" id="spectrum-six">Rank 6</button>
+            <button type="button" id="spectrum-more">Try 4 parts</button>
+          </div>
+        </div>
+        <p>At a 70% share, three extra parts give equality in both spectral conditions. The paper’s rank-six example has an information gap between 0.008547740967 and 0.008547740968 bits. With zero extra parts, its rank-four example has a gap between 0.008551739128 and 0.008551739129 bits. These ranks refer to the joint states.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3/paper/separation.pdf">Separated eigenvalues (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3/paper/arxiv/separation.tar.gz">LaTeX and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3/checks/separation">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3/lean/Separation.md">Lean 4 coverage</a></li>
+        </ul>
+      </section>
+      <section id="weighted">
+        <h2>Weighted information inequalities for qubit ensembles and complementary correlations</h2>
+        <p>Let <var>M</var> be the sum for the original pairs, X with R and Z with Q. At every rank the quantum mutual information is at least <strong>10861/11242 of this sum</strong>. Two extra measurements can give a stronger conclusion.</p>
+        <ul>
+          <li>Swap Bob’s settings. Call the new sum <var>C</var>. The desired bound holds if <var>C</var> is at least 72.5% of <var>M</var>.</li>
+          <li>Use the Pauli axis Y perpendicular to X and Z. Pair it with Q and R and call the sum <var>Y</var>₀. The bound holds if this sum reaches 8% of <var>M</var>.</li>
+        </ul>
+        <p>Both tests give a strictly positive gap when <var>M</var> is positive. In the rank-four example in Section 4 the third axis reveals nothing, while the crossed settings give 79.26% of the original sum.</p>
+        <h3>Keep the original two tables fixed</h3>
+        <p>In the last rank-six example the crossed settings give only 72.4822% of the original sum. Changing the Y coordinate <var>e</var> in the last two product terms leaves the original and crossed tables unchanged. At <var>e</var> = 0.088 the third axis gives 8.0444%. The actual gap lies between 0.0085558771 and 0.0085558772 bits.</p>
+        <div class="reader" id="weighted-reader" hidden>
+          <div class="control">
+            <label for="third-coordinate">Y coordinate</label>
+            <output for="third-coordinate" id="third-value">0.088</output>
+          </div>
+          <input type="range" id="third-coordinate" min="0" max="100" value="88" step="1" aria-describedby="weighted-help">
+          <div class="ticks" aria-hidden="true"><span>0</span><span>0.100</span></div>
+          <p id="weighted-help">The display estimates the stronger lower bound on the gap from the two formulas in Theorem 1.1. A negative lower bound leaves the question open for this test.</p>
+          <dl>
+            <div><dt>Third axis share</dt><dd id="third-ratio"></dd></div>
+            <div><dt>Lower bound in bits</dt><dd id="weighted-gap"></dd></div>
+          </dl>
+          <p id="weighted-result" role="status"></p>
+          <div class="ticks">
+            <button type="button" id="third-0">Set to zero</button>
+            <button type="button" id="third-40">Try 0.040</button>
+            <button type="button" id="third-88">Try 0.088</button>
+          </div>
+        </div>
+        <p>The combined bound uses all three sums. In bits it gives</p>
+        <p class="formula">Gap ≥ (4269/22258)<var>C</var> + (323/718)<var>Y</var>₀ − (73/525)<var>M</var></p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/442d4360d7d2017f9566aa172a09b38108765693/problems/cqc-2x3/paper/hidden.pdf">Weighted information bounds (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/442d4360d7d2017f9566aa172a09b38108765693/problems/cqc-2x3/paper/arxiv/hidden.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/442d4360d7d2017f9566aa172a09b38108765693/problems/cqc-2x3/checks/hidden">Exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/442d4360d7d2017f9566aa172a09b38108765693/problems/cqc-2x3/lean/Hidden.md">Lean 4 coverage</a></li>
+        </ul>
       </section>
       <section id="tradeoff">
         <h2>Sharp information exclusion for two qutrit bases</h2>
@@ -321,11 +401,11 @@
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
+        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/529c57ca03e4a00b09c57f7a3a5ced3fddf059d5/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/2dc583c132ee7439c3e72f1c4725c1797d638f9f/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>
