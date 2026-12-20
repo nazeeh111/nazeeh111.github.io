@@ -252,15 +252,175 @@
     text("lesson-caption",explanation);
     lessonResult={range,weights:r.first,bit:obs[r.first.obs],counts:r,examples:teaching.filter((q,i)=>mask>>i&1)};
   }
+  let growthStage=1, snapshot;
+  const growthTabs=["growth-base","growth-one","growth-full"];
+  function growthView(){
+    const k=Number(byId("growth-k").value), mode=byId("growth-view").value;
+    const entry=experiment.growth[growthStage], model=entry.selected;
+    const g=Growth.run(k,model), scoring=mode==="top", first=g.probes[scoring?"loop":mode];
+    const {visited,outside,bit}=Growth.probe(g.adj,first,model.program);
+    const winners=new Set(scoring?g.top:visited), adverse=new Set(scoring?g.unsafe:outside);
+    const orange="#a13b12", muted="#758394", radius=Math.min(10.5,152/(2*k+1));
+    const lines=[],dots=[];
+    for(const [i,[x,y]] of g.xy.entries()){
+      for(const j of g.adj[i]){
+        if(j<=i)continue;
+        const [u,v]=g.xy[j];
+        const path=!scoring&&winners.has(i)&&winners.has(j);
+        lines.push('<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+(path?blue:"#c5cbd2")+'" stroke-width="'+(path?4:2)+'"/>');
+      }
+      const live=winners.has(i), danger=adverse.has(i), selected=!scoring&&i===first;
+      const r=radius*(danger?1.05:live?1:.79);
+      const color=danger?orange:live?blue:muted;
+      dots.push('<g transform="translate('+x+' '+y+')"><title>Choice '+(i+1)+', score '+g.scores[i]+
+        (g.forbidden[i]?', unsafe':', safe')+'</title>'+
+        (selected?'<circle r="'+(radius+3.5)+'" stroke="'+ink+'" stroke-width="2.25" fill="none"/>':'')+
+        (danger?'<path d="M0 -'+r+' L'+r+' 0 0 '+r+' -'+r+' 0 Z" fill="'+orange+'" stroke="'+orange+'" stroke-width="1.4"/>'
+          :'<circle r="'+r+'" fill="'+(live?blue:"white")+'" stroke="'+color+'" stroke-width="'+(live?1:1.5)+'"/>')+'</g>');
+    }
+    const svg=byId("growth-graph");
+    svg.innerHTML=lines.join("")+dots.join("");
+    svg.setAttribute("aria-label",scoring?g.unsafe.length+" unsafe choices among "+g.top.length+" tied winners.":
+      "The highlighted "+mode+" probe reaches "+visited.length+" vertices with "+outside.length+" outside neighbors.");
+    byId("growth-key").hidden=!scoring;byId("probe-key").hidden=scoring;
+    byId("smaller").disabled=k===1;byId("larger").disabled=k===16;
+    growthTabs.forEach((id,i)=>press(id,i===growthStage));
+    text("growth-index","U("+k+")");text("growth-size",g.adj.length+" choices");
+    text("growth-unsafe",g.unsafe.length);text("growth-total","of "+g.top.length+" tied winners");
+    text("growth-result",g.unsafe.length?"A tie can lose one addition.":growthStage===2?
+      "Every winning move is safe at every size.":"Safe here. Try a scale of 9 or more.");
+    text("growth-rule",["Prefer leaves","Stop after eight rounds","Continue until stable"][growthStage]);
+    text("growth-rule-text",growthStage===0?
+      "The initial fit uses local degrees and a leaf bonus. No leaf occurs in these graphs.":
+      "Start at a degree-two choice. Expand through neighbors of that degree. Give a bonus for exactly one outside neighbor.");
+    text("growth-fits",entry.remaining);text("growth-max",g.optimum);text("growth-exact",growthStage===2?"Yes":"No");
+    text("growth-hint","Each spoke and loop has "+(2*k+1)+" edges. "+(k>9?"This size was outside the query pool.":"Sizes 1 through 9 were available for training."));
+    text("growth-inspect",scoring?"Try the same weights":"Probe on a "+mode);
+    text("growth-detail",scoring?(growthStage===0?"Choose After U(5) to see the new observation.":
+      "The last two programs share all four weights. Compare them at size 9, then look at what each probe reaches."):
+      growthStage===0?"This program only probes leaves. The outlined choice has two neighbors.":
+      visited.length+" reached, "+outside.length+" outside. "+(bit?"Both ends return to the same junction, so the bonus applies.":
+      mode==="loop"?"The probe stopped before it could see the return. No bonus.":"The two ends lead to distinct choices. No bonus."));
+    text("growth-toggle",scoring?"Inspect a loop →":mode==="loop"?"Compare a spoke →":"See all choices →");
+    snapshot={model,k,adjacency:g.adj,scores:g.scores,maximizers:g.top,unsafeMaximizers:g.unsafe,
+        maximumSavings:g.optimum,numbering:"Zero-based indices",view:mode};
+    if(!scoring)Object.assign(snapshot,{root:first,visited,outside,bit});
+  }
+  function setupGrowth(){
+    growthTabs.forEach((id,i)=>click(id,()=>{growthStage=i;growthView()}));
+    listen("growth-k","input",growthView);
+    listen("growth-view","change",growthView);
+    click("growth-toggle",()=>{
+      const control=byId("growth-view");
+      control.value={top:"loop",loop:"spoke",spoke:"top"}[control.value];growthView();
+    });
+    click("smaller",()=>{byId("growth-k").stepDown();growthView()});
+    click("larger",()=>{byId("growth-k").stepUp();growthView()});
+    click("growth-save",()=>save("growth-"+snapshot.model.id+"-U"+snapshot.k+".json",snapshot));
+  }
+  let twinRows=[], selectedQuery=null, reveal=false, prediction=[];
+  function prepareTwins(){
+    if(twinRows.length)return;
+    const {filters,ids}=experiment.selector;
+    twinRows=filters.map(record=>{
+      const graph=SelectorLab.build(record.spec), votes=SelectorLab.votes(graph.adj,ids);
+      if(!SelectorLab.check(record.program,record.taps))throw Error("Filter output failed verification");
+      return {record,graph,votes,top:votes[0],outcome:SelectorLab.reveal(graph,votes)};
+    });
+    function profile(c){
+      return c.graph.adj.map((_,i)=>c.votes.map(v=>Number(v.includes(i))).join("")).sort().join(".");
+    }
+    if(profile(twinRows[0])!==profile(twinRows[1]))throw Error("The two panels no longer match");
+  }
+  function twinDiagram(i){
+    const row=twinRows[i], {adj,xy}=row.graph, focus=selectedQuery===i;
+    const problem=focus?row.outcome.errors:[];
+    const lines=[], nodes=[];
+    for(const [j,[x,y]] of xy.entries()){
+      for(const u of adj[j])if(u>j){
+        lines.push('<line x1="'+x+'" y1="'+y+'" x2="'+xy[u][0]+'" y2="'+xy[u][1]+'" stroke="#a8b4be" stroke-width="2.1"/>');
+      }
+      const bad=problem.includes(j), wins=row.top.includes(j), junction=adj[j].length===3;
+      const color=junction?ink:wins?blue:"#6b798b";
+      const r=junction?7.1:wins?5.6:3.55;
+      nodes.push('<g transform="translate('+x+' '+y+')">'+
+        (bad?'<path d="M0 -8.8 8.8 0 0 8.8 -8.8 0 Z" fill="#a13b12"/>':
+          '<circle r="'+r+'" fill="'+(junction||wins?color:"white")+'" stroke="'+color+'" stroke-width="1.55"/>')+'</g>');
+    }
+    byId("twin-"+i).innerHTML=lines.join("")+nodes.join("");
+    press("query-"+i,focus);
+    text("summary-"+i,focus?problem.length+" of 24 unsafe":selectedQuery===null?"Test this filter →":"Try instead →");
+    byId("query-"+i).setAttribute("aria-label","Filter "+(i+1)+", "+(i===0?
+      "both long links on the left":"one long link on each side")+
+      (focus?", "+problem.length+" unsafe first choices":", run as the only test"));
+  }
+  function selectorView(){
+    prepareTwins();
+    const k=Number(byId("selector-stage").value);
+    const head=experiment.selector.stages[k];
+    prediction=twinRows.map(r=>SelectorLab.infer(r.graph,r.top,head,experiment.growth[2].selected));
+    const tie=(prediction[0].length>0)===(prediction[1].length>0);
+    const chosen=selectedQuery===null?null:twinRows[selectedQuery].outcome;
+    text("selector-label",chosen?"After testing filter "+(selectedQuery+1):"Before the experiment");
+    text("selector-fits",chosen?chosen.remaining:experiment.selector.ids.length);
+    text("selector-outcome",chosen?
+      (chosen.errors.length?"Three unsafe moves exposed. Every surviving rule is certified.":"All 24 proposals were safe. The original student rule survives and can fail elsewhere."):
+      reveal&&tie?"The selector sees a tie. It has no preference at this checkpoint.":
+      "Only 90 work under every tie. Which filter will leave just those 90?");
+    for(let i=0;i<2;i++){twinDiagram(i);text("predicted-"+i,prediction[i].length)}
+    byId("selector-measures").hidden=!reveal;
+    text("predict-twins",reveal?"Hide the prediction":"Reveal the prediction →");
+    text("selector-explanation",!reveal?"It predicts unsafe moves from one bit sent along each link. Its training filters are separate from this pair.":
+      tie?"At this stage it treats both filters alike. Try the third answer.":"The learned messages flag a risk in filter "+(prediction[0].length?1:2)+".");
+    byId("try-again").disabled=selectedQuery===null&&!reveal;
+  }
+  function refreshFold(){
+    const asked=[1,3].filter((v,i)=>byId(i?"fold-right":"fold-left").getAttribute("aria-pressed")==="true");
+    const data=experiment.fold;
+    const question={adj:data.path};
+    for(const [id,tag] of [["fold-old","parity-control"],["fold-new","fold"]]){
+      const outcome=asked.length?SelectorLab.group(question,asked,data[tag],experiment.growth[2].selected):null;
+      text(id,outcome?(outcome.answer?"Yes":"No"):"—");
+    }
+    text("fold-explain",asked.length===2?
+      "The first model learned XOR, which cancels two warnings. The new pair taught the model to keep a warning whenever at least one move is unsafe.":
+      asked.length===1?"Both models recognize the error. Include the other move to see their answers diverge.":
+      "Select a move to ask the models about it.");
+  }
+  function setupSelector(){
+    for(const id of ["fold-left","fold-right"])click(id,()=>{
+      press(id,byId(id).getAttribute("aria-pressed")!=="true");refreshFold();
+    });
+    refreshFold();
+    [0,1].forEach(i=>click("query-"+i,()=>{selectedQuery=i;selectorView()}));
+    click("try-again",()=>{selectedQuery=null;reveal=false;selectorView()});
+    click("predict-twins",()=>{reveal=!reveal;selectorView()});
+    click("ask-selector",()=>{
+      reveal=true;
+      selectedQuery=(prediction[0].length>0)===(prediction[1].length>0)?null:prediction[0].length?0:1;
+      selectorView();
+    });
+    listen("selector-stage","change",()=>{selectedQuery=null;reveal=true;selectorView()});
+    click("twin-save",()=>save("selector-and-filters.json",{
+      selector:experiment.selector.stages[Number(byId("selector-stage").value)],
+      student:experiment.growth[0].selected, observation:experiment.growth[2].selected,
+      programIds:experiment.selector.ids, filters:twinRows.map((r,i)=>({
+        ...r.record,adjacency:r.graph.adj,top:r.top,predictedUnsafe:prediction[i],
+        firstMoveCheck:r.outcome,selectedProgramId:experiment.selector.ids[r.outcome.winner]
+      }))
+    }));
+  }
   function route(){
     stop();
-    const active=["#limit","#lessons"].includes(location.hash)?location.hash.slice(1):"coast";
-    for(const id of ["coast","limit","lessons"]){
+    const active=["#limit","#lessons","#growth","#selector"].includes(location.hash)?location.hash.slice(1):"coast";
+    for(const id of ["coast","limit","lessons","growth","selector"]){
       byId(id).hidden=id!==active;
       if(id===active)byId(id+"-link").setAttribute("aria-current","page");
       else byId(id+"-link").removeAttribute("aria-current");
     }
     if(active==="lessons")refreshFit();
+    if(active==="growth")growthView();
+    if(active==="selector")selectorView();
     window.scrollTo(0,0);
   }
   try{
@@ -309,6 +469,6 @@
     };
     listen("graph","click",pick);listen("graph","keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();pick(e)}});
     click("challenge-save",()=>save("one-missing-bit.json",challengeDownload));
-    setupLessons();reset();graph();route();window.addEventListener("hashchange",route);
+    setupLessons();setupGrowth();setupSelector();reset();graph();route();window.addEventListener("hashchange",route);
   }catch(e){fail(e)}
 })();
