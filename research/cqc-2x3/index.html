@@ -10,6 +10,7 @@
   <script src="gap.js" defer></script>
   <script src="exclusion.js" defer></script>
   <script src="biases.js" defer></script>
+  <script src="rotation.js" defer></script>
   <script src="plane.js" defer></script>
   <script src="square.js" defer></script>
   <script src="separation.js" defer></script>
@@ -28,7 +29,8 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="#trace">Explore the trace bound</a></li>
           <li><a href="#plane">Rotate the qutrit plane</a></li>
           <li><a href="#square">Compare two weightings</a></li>
           <li><a href="#spectrum">Test the eigenvalues</a></li>
@@ -86,6 +88,42 @@
         <h2>Why dimension matters</h2>
         <p>With a four-dimensional partner, two orthogonal records can be distinguished perfectly in both bases. The two tables can then count the same information twice. For a fixed qubit state the paper determines the largest possible excess over all finite extensions and measurements of the partner. Optimizing the qubit as well gives about 0.02336234 bit.</p>
         <p>Three dimensions rule out that construction. If a positive excess exists on a qubit and a qutrit, every state attaining its maximum has rank six and both tables have all six entries positive. At least one table must have three distinct conditional probabilities for Alice’s positive outcome. The proof leaves open whether any state violates the inequality.</p>
+      </section>
+      <section id="trace">
+        <h2>A fourth-power trace bound for qubit–qutrit complementary correlations</h2>
+        <p>Label Alice’s outcomes +1 and −1. Take the absolute means of her two measurements. If both belong to <strong>0.408 to 0.411</strong> or both belong to <strong>0.449 to 0.451</strong>, and the remaining Bloch coordinate has magnitude at most 0.002, the inequality holds for every qutrit marginal. Only product states give a zero gap in these regions.</p>
+        <p>Use each of Bob’s outcomes to predict the mean of Alice’s paired measurement. Add the variances of those two predictions and divide by 100,000 times the natural logarithm of two. In these regions the result is a lower bound on the gap in bits.</p>
+        <h3>Vary the common qubit mean</h3>
+        <p>In the family from Section 8 both means are equal and the third coordinate is zero. When Bob’s third eigenvalue rises from zero to 0.1, the joint rank increases from four to six. At mean 0.45 and rank six, the gap lies strictly between 0.012194390413 and 0.012194390414 bits.</p>
+        <div class="reader" id="trace-reader" hidden>
+          <div class="control">
+            <label for="trace-mean">Mean in both settings</label>
+            <output for="trace-mean" id="trace-value">0.4096090</output>
+          </div>
+          <input type="range" id="trace-mean" min="580000" max="667000" step="1" value="593933" aria-describedby="trace-help">
+          <div class="ticks" aria-hidden="true"><span>0.40</span><span>0.46</span></div>
+          <p id="trace-help">The first example uses the exact mean 593933/1450000. Information values are rounded to nine decimal places in bits. Eigenvalues equal to zero contribute zero entropy.</p>
+          <dl>
+            <div><dt>Joint rank</dt><dd id="trace-rank"></dd></div>
+            <div><dt>Quantum information</dt><dd id="trace-total"></dd></div>
+            <div><dt>Measured sum</dt><dd id="trace-measured"></dd></div>
+            <div><dt>Actual gap</dt><dd id="trace-gap"></dd></div>
+            <div><dt>Proved lower bound</dt><dd id="trace-lower"></dd></div>
+          </dl>
+          <p id="trace-result" role="status"></p>
+          <div class="ticks">
+            <button type="button" id="trace-lower-pair">First example</button>
+            <button type="button" id="trace-upper-pair">Try 0.45</button>
+            <button type="button" id="trace-between">Try 0.43</button>
+            <button type="button" id="trace-swap">Switch rank</button>
+          </div>
+        </div>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/paper/rotation.pdf">Fourth-power estimate (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/paper/arxiv/rotation.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/checks/rotation">Reproduce the calculation</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/lean/Rotation.md">Lean 4 coverage</a></li>
+        </ul>
       </section>
       <section id="plane">
         <h2>Complementary correlations on every qutrit plane</h2>
@@ -473,11 +511,11 @@
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
+        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/5345839d0dbd0b6a522ef1a6071680e898ccee9d/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>

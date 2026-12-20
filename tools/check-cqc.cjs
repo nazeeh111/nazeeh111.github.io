@@ -617,3 +617,53 @@ console.log("Checked 101 physical mixtures with both probability laws, exact cut
   for (const bad of [-1,81,0.5,NaN,Infinity,"2",null]) assert.throws(()=>planeExample(bad),RangeError);
   console.log("Checked all 81 orientations of the qutrit plane with both measurement tables.");
 }
+
+// Rebuild both tables from the two joint signs and the three outcome
+// weights, and compare entropies using the scaled eigenvalues.
+{
+  const { traceExample } = require("../research/cqc-2x3/rotation.js");
+  for (const [n, rank] of [[579999,4], [667001,6], [593933.5,4], [593933,5], [NaN,6]]) {
+    assert.throws(() => traceExample(n, rank), RangeError);
+  }
+  let count = 0, inside = 0;
+  for (const rank of [4,6]) {
+    const s = rank === 4 ? 0 : 1/10, t = (1-s)/2;
+    const col = [t,(1-t)/2,(1-t)/2];
+    for (let n = 580000; n <= 667000; n++) {
+      const example = traceExample(n, rank);
+      const m = n/1450000;
+      const active = (m >= 0.408 && m <= 0.411) || (m >= 0.449 && m <= 0.451);
+      const rows = [1,-1].map(sign => col.map((p,j) =>
+        (p * (1+sign*m) + sign * (j === 0 ? 5/54 : -5/108)) / 2));
+      assert(rows.flat().every(p=>p>0));
+      const variance = sum(col.map((p,j) =>
+        p * ((rows[0][j]-rows[1][j])/p-m)**2));
+      const row = rows.map(sum);
+      close(row[0]-row[1], example.m);
+      close(sum(row), 1);
+      close(2*(S(row)+S(col)-S(rows.flat())), example.measured);
+      const alpha = [0.5 + m/Math.sqrt(2), 0.5 - m/Math.sqrt(2)];
+      const eigen = alpha.map(x => x*s);
+      for (const i of [-1,1]) for (const j of [-1,1]) {
+        eigen.push(t/2 + i / Math.sqrt(1944) + j * Math.sqrt((m*t)**2 / 2 + 1/243));
+      }
+      assert(eigen.every(x=>x>=0));
+      assert.equal(eigen.filter(x=>x>0).length, rank);
+      close(sum(eigen),1);
+      close(S(alpha)+S([s,t,t])-S(eigen), example.total);
+      close(example.gap, example.total-example.measured);
+      if (active) {
+        close(2*variance/(100000*Math.log(2)), example.lower);
+        assert(example.gap > example.lower && example.lower > 0);
+        inside++;
+      } else assert.equal(example.lower, null);
+      count++;
+    }
+  }
+  for (const [n,k,gap] of [[593933,4,4896434756],[593933,6,11255448396],
+      [652500,4,5519625960],[652500,6,12194390413]]) {
+    assert.equal(Math.floor(traceExample(n,k).gap * 1e12), gap);
+  }
+  assert.equal(inside, 14504);
+  console.log(count, "fourth-power examples,", inside, "inside the theorem's intervals");
+}
