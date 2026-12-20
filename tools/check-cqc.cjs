@@ -876,3 +876,55 @@ console.log("Checked 101 physical mixtures with both probability laws, exact cut
   assert.match(read("status").textContent,/inconclusive/);
   console.log("Checked 12,221 purification examples, direct amplitudes, ranks and entropy gaps.");
 }
+
+// Independent integer tests in units of 0.025 percentage points of the
+// more likely binary outcome. Cover all steps of both absolute means.
+{
+  const { oddTest } = require("../research/cqc-2x3/odd.js");
+  const counts = new Map();
+  for (let p = 2000; p <= 4000; ++p) {
+    for (let q = 2000; q <= 4000; ++q) {
+      const x = p-2000, z = q-2000;
+      const slack = (4000-p)*p-z*z;
+      const expected = slack < 0 ? "impossible" : !slack ? "pure" :
+        p === 2000 || q === 2000 ? "uniform" :
+        p <= 2500 && q <= 2500 ? "square" :
+        p+q >= 5912 && p+q <= 5924 && Math.abs(p-q) <= 100 ? "band" :
+        p === 3999 || q === 3999 ? "large" : p+q >= 6400 ? "sum" : "open";
+      const actual = oddTest(x,z);
+      assert.equal(actual,expected);
+      counts.set(actual,(counts.get(actual) || 0) + 1);
+    }
+  }
+  assert.equal(counts.size,8);
+  assert.equal(counts.get("square"),250000);
+  assert.equal(counts.get("band"),1307);
+  assert.equal(counts.get("large"),126);
+  for (const n of [-1, 2001, 1.5, NaN, Infinity, "500", null]) {
+    assert.throws(() => oddTest(n,0), RangeError);
+    assert.throws(() => oddTest(0,n), RangeError);
+  }
+  assert(element("odd-reader").hidden);
+  vm.runInNewContext(fs.readFileSync(path.join(directory,"odd.js"),"utf8"),
+                     {document:{getElementById:element}});
+  assert(!element("odd-reader").hidden);
+  const first = element("odd-x"), second = element("odd-z");
+  for (const [name, status, prob] of [
+    ["band", /band test/, "75.150%"], ["large", /99.975%/, "99.975%"],
+    ["open", /inconclusive/, "67.500%"], ["square", /small square/, "62.500%"]
+  ]) {
+    element("odd-"+name).listeners.click();
+    assert(first.focused);
+    assert.match(element("odd-result").textContent,status);
+    assert.equal(element("odd-z-prob").textContent,prob);
+  }
+  first.value = "2000";
+  first.listeners.input();
+  assert.match(element("odd-result").textContent,/Impossible/);
+  assert.equal(element("odd-z-prob").textContent,"—");
+  second.value = "0";
+  second.listeners.input();
+  assert.match(element("odd-result").textContent,/pure/);
+  assert.equal(element("odd-average").textContent,"0.50000");
+  console.log("Checked 4,004,001 pairs of qubit means including all closed edges and both orders.");
+}

@@ -13,6 +13,7 @@
   <script src="lift.js" defer></script>
   <script src="tail.js" defer></script>
   <script src="mixing.js" defer></script>
+  <script src="odd.js" defer></script>
   <script src="rotation.js" defer></script>
   <script src="plane.js" defer></script>
   <script src="square.js" defer></script>
@@ -32,10 +33,11 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/f24e361c415db45b7fe3e071df09b1f5de05123b/problems/cqc-2x3">Proofs and checks</a></li>
           <li><a href="#purification">Near a pure marginal</a></li>
           <li><a href="#joint">Vary the joint spectrum</a></li>
           <li><a href="#mixing">Mix a plane and a line</a></li>
+          <li><a href="#odd">Test two qubit means</a></li>
           <li><a href="#trace">Explore the trace bound</a></li>
           <li><a href="#plane">Rotate the qutrit plane</a></li>
           <li><a href="#square">Compare two weightings</a></li>
@@ -221,6 +223,46 @@
           <li><a href="https://github.com/nazeeh111/open-physics/blob/321c1c28fd47f2655cf9a9166fc891e97d263dbf/problems/cqc-2x3/lean/Flag.md">Lean coverage</a></li>
         </ul>
       </section>
+      <section id="odd">
+        <h2>Odd trial functions for complementary correlations on a qubit and a qutrit</h2>
+        <p>How far can both of Alice’s measurements stray from a fair coin? If each outcome has probability between <strong>37.5% and 62.5%</strong>, the two measured correlations add up to at most the quantum mutual information. This holds for every qutrit marginal and every joint rank. It also holds when a single outcome is at least <strong>99.975%</strong> likely.</p>
+        <p>For a third test, label the qubit outcomes +1 and −1. Take the absolute value of each mean. If their average is between 0.478 and 0.481 and their difference is at most 0.05, the gap is nonnegative. Endpoints count in all three tests. When both means are nonzero, only products give equality in these regions.</p>
+        <div class="reader" id="odd-reader" hidden>
+          <h3>Test two absolute means</h3>
+          <p id="odd-help">Each step changes a mean by 0.0005. The two squared means must add to at most one because the qubit axes are perpendicular.</p>
+          <div class="control">
+            <label for="odd-x">First absolute mean</label>
+            <output for="odd-x" id="odd-x-value">0.2500</output>
+          </div>
+          <input type="range" id="odd-x" min="0" max="2000" value="500" step="1" aria-describedby="odd-help">
+          <div class="control">
+            <label for="odd-z">Second absolute mean</label>
+            <output for="odd-z" id="odd-z-value">0.2500</output>
+          </div>
+          <input type="range" id="odd-z" min="0" max="2000" value="500" step="1" aria-describedby="odd-help">
+          <div class="ticks">
+            <button type="button" id="odd-square">Small square</button>
+            <button type="button" id="odd-band">Edge of the band</button>
+            <button type="button" id="odd-large">Nearly certain</button>
+            <button type="button" id="odd-open">Try two means of 0.35</button>
+          </div>
+          <dl>
+            <div><dt>First larger probability</dt><dd id="odd-x-prob"></dd></div>
+            <div><dt>Second larger probability</dt><dd id="odd-z-prob"></dd></div>
+            <div><dt>Average of means</dt><dd id="odd-average"></dd></div>
+            <div><dt>Difference</dt><dd id="odd-difference"></dd></div>
+          </dl>
+          <p id="odd-result" role="status"></p>
+        </div>
+        <p>The test also recognizes pure qubits, a uniform qubit readout and the <a href="#biases">earlier sum condition</a>. A pair left undecided gives no evidence of a violation. The paper also gives a quantitative guarantee from the variances of the predictions based on Bob’s outcomes. In a rank-three example where both means are 0.25, the gap lies strictly between 0.467638753645 and 0.467638753646 bits.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/f24e361c415db45b7fe3e071df09b1f5de05123b/problems/cqc-2x3/paper/odd.pdf">Read the three proofs (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/f24e361c415db45b7fe3e071df09b1f5de05123b/problems/cqc-2x3/paper/arxiv/odd.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/f24e361c415db45b7fe3e071df09b1f5de05123b/problems/cqc-2x3/checks/odd">Exact checks and six states</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/f24e361c415db45b7fe3e071df09b1f5de05123b/problems/cqc-2x3/lean/Odd.md">Lean 4 coverage</a></li>
+        </ul>
+      </section>
+
       <section id="trace">
         <h2>A fourth-power trace bound for qubit–qutrit complementary correlations</h2>
         <p>Label Alice’s outcomes +1 and −1. Take the absolute values of the two means. Suppose their average lies in <strong>0.400 to 0.455</strong> inclusive and they differ by at most 0.005. If the remaining Bloch coordinate has magnitude at most 0.002, the inequality holds for every qutrit marginal. Only product states give a zero gap in this band.</p>
@@ -479,6 +521,7 @@
       </section>
       <section id="biases">
         <h2>A bias threshold for qubit–qutrit complementary correlations</h2>
+        <p>This diagram shows the earlier sum and square bounds. The <a href="#odd">three additional tests</a> include a larger square and allow finer adjustments.</p>
         <p>For every state the two measured mutual informations add up to less than the quantum mutual information plus <strong>1/300 bit</strong>. This improves the first paper’s bound of 1/200 bit. The proof combines 34 pairs of affine bounds. Two independent integer calculations verify that they cover the required regions.</p>
         <p>Let <var>x</var> and <var>z</var> be Alice’s means in the two settings, using +1 and −1 as outcome values. If their absolute values add to at least <strong>1.20</strong>, the gap is at least 1/40,000 of the quantum mutual information. The statement includes mixed states and zero eigenvalues.</p>
         <p class="formula">|<var>x</var>| + |<var>z</var>| ≥ 1.20 &nbsp;⇒&nbsp; I(Z:Q) + I(X:R) ≤ (39,999/40,000) I(A:B)</p>

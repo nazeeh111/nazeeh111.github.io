@@ -39,6 +39,8 @@ Run `node tools/check-cqc.cjs` to compare all 36 settings with a direct calculat
 
 ## Mix a plane and a line
 
+[Test two absolute qubit means](https://nazeeh111.github.io/research/cqc-2x3/#odd). The [odd trial paper](https://github.com/nazeeh111/open-physics/blob/f24e361c415db45b7fe3e071df09b1f5de05123b/problems/cqc-2x3/paper/odd.pdf) gives three sufficient conditions for every joint rank. The check in `node tools/check-cqc.cjs` compares all 4,004,001 slider pairs with integer probability tests, including the edges of the disk, the band, and the nearly certain outcome. An inconclusive result does not imply a violation.
+
 [Change the probability and the phase of a qutrit mixture](https://nazeeh111.github.io/research/cqc-2x3/#mixing). The display compares the lower bound with the actual entropy gap on a rank-six family. The [orientation theorem](https://github.com/nazeeh111/open-physics/blob/321c1c28fd47f2655cf9a9166fc891e97d263dbf/problems/cqc-2x3/paper/flag.pdf) concerns every mixture on each covered splitting. The unrestricted inequality remains open.
 
 ## Rotate a qutrit plane
