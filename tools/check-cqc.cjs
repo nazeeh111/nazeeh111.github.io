@@ -625,14 +625,15 @@ console.log("Checked 101 physical mixtures with both probability laws, exact cut
   for (const [n, rank] of [[579999,4], [667001,6], [593933.5,4], [593933,5], [NaN,6]]) {
     assert.throws(() => traceExample(n, rank), RangeError);
   }
-  let count = 0, inside = 0;
+  let count = 0, inside = 0, stronger = 0;
   for (const rank of [4,6]) {
     const s = rank === 4 ? 0 : 1/10, t = (1-s)/2;
     const col = [t,(1-t)/2,(1-t)/2];
     for (let n = 580000; n <= 667000; n++) {
       const example = traceExample(n, rank);
       const m = n/1450000;
-      const active = (m >= 0.408 && m <= 0.411) || (m >= 0.449 && m <= 0.451);
+      const active = m <= 0.455;
+      const strong = (m >= 0.408 && m <= 0.411) || (m >= 0.449 && m <= 0.451);
       const rows = [1,-1].map(sign => col.map((p,j) =>
         (p * (1+sign*m) + sign * (j === 0 ? 5/54 : -5/108)) / 2));
       assert(rows.flat().every(p=>p>0));
@@ -652,8 +653,10 @@ console.log("Checked 101 physical mixtures with both probability laws, exact cut
       close(sum(eigen),1);
       close(S(alpha)+S([s,t,t])-S(eigen), example.total);
       close(example.gap, example.total-example.measured);
+      assert.strictEqual(example.strong, strong);
       if (active) {
-        close(2*variance/(100000*Math.log(2)), example.lower);
+        close(2*variance/((strong ? 100000 : 500000)*Math.log(2)), example.lower);
+        if (strong) stronger++;
         assert(example.gap > example.lower && example.lower > 0);
         inside++;
       } else assert.equal(example.lower, null);
@@ -664,8 +667,10 @@ console.log("Checked 101 physical mixtures with both probability laws, exact cut
       [652500,4,5519625960],[652500,6,12194390413]]) {
     assert.equal(Math.floor(traceExample(n,k).gap * 1e12), gap);
   }
-  assert.equal(inside, 14504);
-  console.log(count, "fourth-power examples,", inside, "inside the theorem's intervals");
+  assert.equal(count, 174002);
+  assert.equal(inside, 159502);
+  assert.equal(stronger, 14504);
+  console.log(count, "fourth-power examples,", inside, "inside the band,", stronger, "in the two squares");
 }
 
 // Section 6. Recover the conditional laws directly in the two bases.

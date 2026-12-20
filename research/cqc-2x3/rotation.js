@@ -25,10 +25,11 @@
                           (1-t) * binary(m - d/(1-t)));
     const variance = 2 * d * d / (t * (1-t));
     // Make the decision in integer units even at an exact endpoint.
-    const covered = (408 * 1450 <= n && n <= 411 * 1450) ||
-                    (449 * 1450 <= n && n <= 451 * 1450);
-    return { m, rank, total, measured, gap: total - measured,
-      lower: covered ? variance / (100000 * Math.LN2) : null };
+    const covered = n <= 455 * 1450;
+    const strong = (408 * 1450 <= n && n <= 411 * 1450) ||
+                   (449 * 1450 <= n && n <= 451 * 1450);
+    return { m, rank, strong, total, measured, gap: total - measured,
+      lower: covered ? variance / ((strong ? 100000 : 500000) * Math.LN2) : null };
   }
 
   if (typeof module === "object" && module.exports) module.exports = {traceExample};
@@ -47,8 +48,10 @@
     el("lower").textContent = r.lower === null ? "Outside range" : r.lower.toFixed(9);
     el("rank").textContent = String(rank);
     el("result").textContent = r.lower === null ?
-      "This mean is outside both intervals. The displayed gap describes only the selected example." :
-      "The theorem gives a lower bound for every qutrit marginal at these qubit coordinates.";
+      "This mean is outside the band. The displayed gap describes only the selected example." :
+      r.strong ?
+      "The stronger bound applies for every qutrit marginal at these qubit coordinates." :
+      "The bound for the full band applies for every qutrit marginal at these qubit coordinates.";
   }
   slider.addEventListener("input", update);
   for (const [id, n, kind] of [["lower-pair",593933,4],["upper-pair",652500,6],["between",623500,6]]) {
