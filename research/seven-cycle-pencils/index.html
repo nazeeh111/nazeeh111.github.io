@@ -16,9 +16,9 @@
         <h1>Hermitian Matrix Pencils and Inertia on Strong Graph Powers</h1>
         <p class="result">Nazeeh Abdul-Hadi shows that even changing the matrix at every step of a recursive inertia bound leaves a rate of 4 on the seven-cycle under a diagonal ratio condition. With fixed block sizes and uniformly controlled norms, the infimum is 3.5 per letter. Unrefereed preprint.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/c77fcd9045fcee6c5ab379d55e25e6e9910e1b6e/problems/40-shannon-capacity-c7/pencils/main.pdf">Paper PDF</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/c77fcd9045fcee6c5ab379d55e25e6e9910e1b6e/problems/40-shannon-capacity-c7/pencils/arxiv.tar.gz">LaTeX and tests</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/c77fcd9045fcee6c5ab379d55e25e6e9910e1b6e/problems/40-shannon-capacity-c7/pencils">Proof and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/80a9bf59750a694337c95bc579e6775626cd42fc/problems/40-shannon-capacity-c7/pencils/main.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/80a9bf59750a694337c95bc579e6775626cd42fc/problems/40-shannon-capacity-c7/pencils/arxiv.tar.gz">LaTeX and tests</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/80a9bf59750a694337c95bc579e6775626cd42fc/problems/40-shannon-capacity-c7/pencils">Proof and checks</a></li>
         </ul>
       </header>
       <h2>What the rates measure</h2>
@@ -28,14 +28,14 @@
       <p>For an odd cycle of length <i>m</i> ≥ 5, Theorem 1.2 gives (<i>m</i> + 1)/2 for single letters. If a letter can represent any fixed number of original letters, the infimum of the rates per original letter is <i>m</i>/2. On the seven-cycle even the latter value exceeds the <a href="https://doi.org/10.1109/TIT.1979.1055985">Lovász upper bound</a> of about 3.31766721.</p>
       <p>Theorem 1.3 allows both matrices to change with the position and length. On single letters the rate stays at 4 even with arbitrarily large edge weights when all diagonal entries of <i>B</i> equal one. For blocks, the proof requires a uniform bound on the normalized operator norms within each array. Other adjacency matrices on strong powers may give smaller bounds. The <a href="/research/seven-cycle-matching/">lower-bound construction</a> leaves the exact capacity open.</p>
       <h2>How the proof is checked</h2>
-      <p>The proof counts descendants from each positive eigenvalue and uses a determinant inequality for block matrices. The <a href="https://github.com/nazeeh111/open-mathematics/blob/c77fcd9045fcee6c5ab379d55e25e6e9910e1b6e/problems/40-shannon-capacity-c7/pencils/check.py">exact tests</a> compare full matrices with their recursive counts, follow 486 expanding paths and check 36 determinant inequalities. They also check 2,520 interleaved paths and an example with 17,294,403 paths ending at a single negative eigenvalue. A forbidden chord supplies a negative control.</p>
+      <p>The proof counts descendants from each positive eigenvalue and uses a determinant inequality for block matrices. The <a href="https://github.com/nazeeh111/open-mathematics/blob/80a9bf59750a694337c95bc579e6775626cd42fc/problems/40-shannon-capacity-c7/pencils/check.py">exact tests</a> compare full matrices with their recursive counts, follow 486 expanding paths and check 36 determinant inequalities. They also check 2,520 interleaved paths and an example with 17,294,403 paths ending at a single negative eigenvalue. A forbidden chord supplies a negative control.</p>
       <p>OpenAI Codex assisted with the mathematics, verification and writing. Independent Codex reviews suggested the induction in equation (5) and the cancellation test. The linked revision is on the research branch.</p>
       <pre>@misc{abdulhadi2026pencils,
   author = {Nazeeh Abdul-Hadi},
   title = {Hermitian Matrix Pencils and Inertia on Strong Graph Powers},
   year = {2026},
   note = {Unrefereed preprint},
-  url = {https://github.com/nazeeh111/open-mathematics/blob/c77fcd9045fcee6c5ab379d55e25e6e9910e1b6e/problems/40-shannon-capacity-c7/pencils/main.pdf}}</pre>
+  url = {https://github.com/nazeeh111/open-mathematics/blob/80a9bf59750a694337c95bc579e6775626cd42fc/problems/40-shannon-capacity-c7/pencils/main.pdf}}</pre>
     </article>
   </main>
 </body>
