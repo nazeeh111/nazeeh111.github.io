@@ -17,6 +17,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#description-length">Formula length</a></li>
           <li><a href="#first-matches">First matches</a></li>
           <li><a href="#maximum-degree">Maximum degree</a></li>
           <li><a href="#degree-splits">Degree splits</a></li>
@@ -41,6 +42,25 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="description-length">
+        <h2>When is one explanation harder to find than a whole tree?</h2>
+        <p>Imagine knowing an exact formula for the target and every coefficient of its polynomial over the field with two elements. You can already predict any label. An accurate tree must express those predictions using individual bit tests.</p>
+        <p>The paper studies a parity of rules on <i>t</i> bits each, subject to sign and overlap conditions, with a separate known parity. The target has a tree of at most <i>s</i> = 4<sup><i>t</i></sup> leaves. The error allowance is 1/<i>s</i>. For <i>n</i> input bits and <i>B</i> bits of description, write <i>A</i> = ⌈<i>n</i>/<i>t</i>⌉ ⌈log₂(2 + <i>B</i>)⌉ / <i>t</i>.</p>
+        <p>Every fixed upper bound on <i>A</i> permits tree output in polynomial time. Now ask for one region where a single label works. The region must be the nonzero set of a polynomial of degree below <i>t</i>, and it must contain at least one input. Its wrongly labeled part may occupy at most 1/<i>s</i> of the entire cube.</p>
+        <p>For this second task the exact threshold is 1/ln 2, about 1.443. At or below it, a deterministic algorithm works. At any larger fixed cap, the randomized grid-clique hypothesis rules out a polynomial-time guarantee, even with the accurate tree supplied by the first algorithm. The learner may choose the field, the label and the region.</p>
+        <p>The lower bounds extend <a href="#uniform-barrier">Wang’s reduction</a>. The paper also gives a way to find a maximal monomial using only Boolean evaluations. Lean checks the finite search, counting and recovery steps. The asymptotic reduction and leading constants are in the unrefereed paper.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4f89349181c9b5b504f937ae6d2a90889ad4746c/problems/23-decision-tree-learning/descriptions/tradeoff.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4f89349181c9b5b504f937ae6d2a90889ad4746c/problems/23-decision-tree-learning/descriptions/tradeoff.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4f89349181c9b5b504f937ae6d2a90889ad4746c/problems/23-decision-tree-learning/descriptions/tradeoff.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4f89349181c9b5b504f937ae6d2a90889ad4746c/problems/23-decision-tree-learning/descriptions/code/upper.py">Tree construction</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4f89349181c9b5b504f937ae6d2a90889ad4746c/problems/23-decision-tree-learning/descriptions/code/walk.py">Monomial search</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4f89349181c9b5b504f937ae6d2a90889ad4746c/problems/23-decision-tree-learning/descriptions/code/plane.py">Projective plane checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4f89349181c9b5b504f937ae6d2a90889ad4746c/problems/23-decision-tree-learning/barrier/lean/ExplainAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/50643133661/job/156267635985">Linux replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/4f89349181c9b5b504f937ae6d2a90889ad4746c/problems/23-decision-tree-learning/descriptions/verification.md">Verification and contributions</a></li>
         </ul>
       </section>
       <section id="first-matches">
