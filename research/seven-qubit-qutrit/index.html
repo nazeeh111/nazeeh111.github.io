@@ -18,9 +18,9 @@
         <h1>Can seven qubits protect one qutrit?</h1>
         <p class="result">Seven qubits can protect a two-dimensional quantum state from an error on any one qubit. Four dimensions are impossible. Whether they can protect three dimensions, enough for a qutrit, remains open.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/ce581a1cfba66d7898a7e66b47ee952ad49b3c5f/problems/seven-qubit-qutrit/paper/qutrit.pdf">Read the paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/ce581a1cfba66d7898a7e66b47ee952ad49b3c5f/problems/seven-qubit-qutrit/checks">Exact checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/ce581a1cfba66d7898a7e66b47ee952ad49b3c5f/problems/seven-qubit-qutrit/lean">Lean proofs</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/b0650a4b44e868e8b214a85df1b7e472f3fd7044/problems/seven-qubit-qutrit/paper/qutrit.pdf">Read the paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/b0650a4b44e868e8b214a85df1b7e472f3fd7044/problems/seven-qubit-qutrit/checks">Exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/b0650a4b44e868e8b214a85df1b7e472f3fd7044/problems/seven-qubit-qutrit/lean">Lean proofs</a></li>
         </ul>
       </header>
       <section>
@@ -57,7 +57,7 @@
           <p class="data"><a id="save" download></a> (JSON). <span id="norm"></span></p>
         </div>
         <p>The letters X, Y and Z act on individual qubits. I leaves a qubit alone. The list has 21 strings acting on one site and 189 acting on two. In the downloaded rows the first letter acts on the least significant bit. Each pair of integers gives the real and imaginary parts of an amplitude before normalization.</p>
-        <p>To check the three-column examples independently, run the <a href="https://github.com/nazeeh111/open-physics/blob/ce581a1cfba66d7898a7e66b47ee952ad49b3c5f/problems/seven-qubit-qutrit/checks/candidate.py">matrix checker</a> on the downloaded file. It reports the one failed test. The <a href="https://github.com/nazeeh111/open-physics/blob/ce581a1cfba66d7898a7e66b47ee952ad49b3c5f/problems/seven-qubit-qutrit/lean/Q733/Deletion.lean">formal proof</a> establishes the exact maximum after each deletion.</p>
+        <p>To check the three-column examples independently, run the <a href="https://github.com/nazeeh111/open-physics/blob/b0650a4b44e868e8b214a85df1b7e472f3fd7044/problems/seven-qubit-qutrit/checks/candidate.py">matrix checker</a> on the downloaded file. It reports the one failed test. The <a href="https://github.com/nazeeh111/open-physics/blob/b0650a4b44e868e8b214a85df1b7e472f3fd7044/problems/seven-qubit-qutrit/lean/Q733/Deletion.lean">formal proof</a> establishes the exact maximum after each deletion.</p>
       </section>
       <section>
         <h2>What a full solution would require</h2>
@@ -77,15 +77,21 @@
       <section>
         <h2>How much survives an erasure?</h2>
         <p>Suppose a code exists and its encoding is known. With five qubits left, measuring triples and groups of four on repeated preparations would determine the input state. Any other two choices among weights three, four and five work too.</p>
+        <p>Now measure only correlations that use exactly four of the five surviving qubits. These still determine all eight real parameters of the logical state on at least 14 of the 21 possible sets of survivors. Even on the other sets they reveal at least five parameters.</p>
         <p>Any four qubits still reveal at least three independent real parameters of the input. For a pure code they reveal at least six. No set of four can recover the quantum state perfectly.</p>
         <p>To test recovery, encode half of a maximally entangled pair, decode the surviving qubits and project onto the original pair. With three qubits left, every decoder would pass with probability below 49.8% for the qutrit and below 92.8% for any chosen qubit within it.</p>
-        <p>One more restriction applies to all seven sites. There is no choice of a Pauli axis at every site for which the product of the seven outcomes is constant on the entire code.</p>
+      </section>
+      <section>
+        <h2>What if the outcomes have fixed parity?</h2>
+        <p>Pick a measurement axis on each of several qubits. Suppose the product of their signs is always the same for every encoded state. This can happen only on exactly five qubits. All 16 sign patterns with that parity would have positive probability, independent of the input.</p>
+        <p>Knowing the five outcomes would leave the full logical state encoded in the remaining two qubits. Whether any code with this property exists is open.</p>
       </section>
       <section>
         <h2>What happens at each qubit</h2>
         <p>Choose any two orthonormal codewords. Apply spin reversal to one of them by conjugating its amplitudes and applying the Pauli Y matrix on every qubit. At every site, at least one of the 54 two-qubit Pauli operators involving that site must have a nonzero matrix element between the two resulting vectors. The sum of the 54 squared magnitudes must exceed 0.015528.</p>
         <p>Across the whole code, at least 11 of the 21 qubit pairs must contribute. For a pure code, where the 210 scalar responses all vanish, at least 17 pairs must contribute and the sum at each site must exceed 0.057726.</p>
         <p>In that pure case the 21 pairs also give 21 vectors by combining the encoding columns with their spin-reversed pairings. The vectors can be written as pairwise sums of seven vectors, one per site. Their complex span must have dimension at least three.</p>
+        <p>Spin reversal also gives a rank test. For each of the 21 single-qubit Pauli errors, the pairings with errors on other sites determine a vector in the span of the error images. These 21 vectors must span at least 15 complex dimensions, or at least 16 in a pure code.</p>
       </section>
       <section>
         <h2>What three qubits can reveal</h2>
@@ -106,10 +112,10 @@
         <h2>Sources and verification</h2>
         <ul class="links">
           <li><a href="https://qiqc-op.com/problem/op_4765bc6f2ac91d46/">Open problem</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/ce581a1cfba66d7898a7e66b47ee952ad49b3c5f/problems/seven-qubit-qutrit/PRIOR.md">Earlier results</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/ce581a1cfba66d7898a7e66b47ee952ad49b3c5f/problems/seven-qubit-qutrit/paper/qutrit.tex">LaTeX</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/ce581a1cfba66d7898a7e66b47ee952ad49b3c5f/problems/seven-qubit-qutrit/paper/arxiv/qutrit.tar.gz">Source archive</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/ce581a1cfba66d7898a7e66b47ee952ad49b3c5f/problems/seven-qubit-qutrit/search">Numerical search</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/b0650a4b44e868e8b214a85df1b7e472f3fd7044/problems/seven-qubit-qutrit/PRIOR.md">Earlier results</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/b0650a4b44e868e8b214a85df1b7e472f3fd7044/problems/seven-qubit-qutrit/paper/qutrit.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/b0650a4b44e868e8b214a85df1b7e472f3fd7044/problems/seven-qubit-qutrit/paper/arxiv/qutrit.tar.gz">Source archive</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/b0650a4b44e868e8b214a85df1b7e472f3fd7044/problems/seven-qubit-qutrit/search">Numerical search</a></li>
         </ul>
       </section>
     </article>
