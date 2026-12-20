@@ -29,6 +29,10 @@ node tools/check-avoidance.cjs ../open-mathematics/problems/05-state-avoidance
 
 Run `node tools/check-cqc.cjs` to compare all 36 settings with a direct calculation from the probability tables and the spectrum, including its two zero eigenvalues.
 
+## Joint spectrum and qutrit entropy
+
+[Compare the entropy threshold with the gap](https://nazeeh111.github.io/research/cqc-2x3/#joint). The [joint spectral theorem](https://github.com/nazeeh111/open-physics/blob/af378faf9f107a4a2d3df724b98a16ad89d70266/problems/cqc-2x3/paper/tail.pdf) applies to any joint rank and gives a sufficient condition for strict positivity. The display includes rank-two and full-rank states and shows where the test becomes inconclusive.
+
 ## Mix a plane and a line
 
 [Change the probability and the phase of a qutrit mixture](https://nazeeh111.github.io/research/cqc-2x3/#mixing). The display compares the lower bound with the actual entropy gap on a rank-six family. The [orientation theorem](https://github.com/nazeeh111/open-physics/blob/321c1c28fd47f2655cf9a9166fc891e97d263dbf/problems/cqc-2x3/paper/flag.pdf) concerns every mixture on each covered splitting. The unrestricted inequality remains open.
