@@ -796,3 +796,83 @@ console.log("Checked 101 physical mixtures with both probability laws, exact cut
   }
   console.log("Checked all 20,301 joint spectral settings and all four printed examples.");
 }
+
+// Purification family. Use the full real and imaginary measurement
+// amplitudes, and compute information from the joint-to-product ratios.
+{
+  const {purificationExample} = require("../research/cqc-2x3/lift.js");
+  const near = (x,y) => assert(Math.abs(x-y)<1e-13,x+" versus "+y);
+  const dot = (v,w) => sum(v.map((x,i)=>x*w[i]));
+  const f0=[3/Math.sqrt(10),1/Math.sqrt(10)], f1=[-f0[1],f0[0]];
+  const h=1/Math.SQRT2;
+  const measure = (fourier,a,b,v,n) => {
+    const angles=[0,2*Math.PI/3,4*Math.PI/3];
+    const axes=fourier ? [[h,h],[h,-h]] : [[1,0],[0,1]];
+    return axes.map(f=>angles.map((angle,k)=>{
+      const p0=fourier ? 1/Math.sqrt(3) : +(k===0);
+      const p1=fourier ? Math.cos(angle)/Math.sqrt(3) : +(k===1);
+      const p2=fourier ? Math.sin(angle)/Math.sqrt(3) : 0;
+      const r=Math.sqrt(a)*dot(f,f0)*p0 + Math.sqrt(v)*dot(f,f1)*p1;
+      const im=Math.sqrt(v)*dot(f,f1)*p2;
+      return r*r+im*im+b*(dot(f,f1)*p0)**2+n;
+    }));
+  };
+  const info = t => sum(t.map(r=>sum(r.map((x,i)=>
+    x===0 ? 0 : x*Math.log2(x/(sum(r)*(t[0][i]+t[1][i])))))));
+  const counts=Array(6).fill(0);
+  for(let i=0;i<=120;i++) for(let j=0;j<=100;j++) {
+    const w=purificationExample(i,j), d=i/1200, e=i*j/120000;
+    const n=e/4, a=.75-3*n, v=(100-j)*i/120000, b=.25-v-3*n;
+    assert(a>0 && b>0 && n>=0 && v>=0);
+    near(w.d,d);near(w.e,e);near(sum(w.joint),1);near(sum(w.bob),1);
+    near(sum(w.joint.slice(2)),e);near(1-Math.max(...w.bob),d);
+    near(w.joint[0],a+v+n);near(w.joint[1],b+n);
+    const tables=[measure(false,a,b,v,n),measure(true,a,b,v,n)];
+    for(const [k,t] of [w.zq,w.xr].entries()) {
+      near(sum(t.flat()),1);
+      assert(t.flat().every(x=>x>=0));
+      t.flat().forEach((x,u)=>near(x,tables[k].flat()[u]));
+    }
+    near(w.total,S([.25,.75])+S([a+b+2*n,v+2*n,2*n])-S([a+v+n,b+n,n,n,n,n]));
+    near(w.measured,sum(tables.map(info)));
+    near(w.gap,w.total-w.measured);
+    near(w.bound,i ? (d-e)*Math.log2(.25/d)-d*Math.log2(6) : 0);
+    assert(0<=w.measured && w.measured<=w.total && w.total<=1);
+    if (i===0) assert(w.gap===0 && w.row===0);
+    else {
+      assert(w.gap>0 && w.gap>w.bound);
+      counts[w.row]++;
+    }
+  }
+  assert.deepEqual(counts,[10240,90,300,500,750,240]);
+  for(const [i,j] of [[-1,0],[0,101],[121,1],[0,-1],[0,NaN],[7.5,10],["0",0]]) {
+    assert.throws(()=>purificationExample(i,j),RangeError);
+  }
+  const read = id=>element("lift-"+id);
+  assert(read("reader").hidden);
+  vm.runInNewContext(fs.readFileSync(path.join(directory,"lift.js"),"utf8"),
+                     {document:{getElementById:element}});
+  assert(!read("reader").hidden);
+  const cases=[[90,0,371250915],[60,5,257285184],[50,15,198642051],
+               [30,40,94926421],[6,80,9035393]];
+  cases.forEach(([i,j,lo],k)=>{
+    read("case"+(k+1)).listeners.click();
+    const {gap}=purificationExample(i,j);
+    assert(lo<gap*1e9 && gap*1e9<lo+1);
+    assert.equal(read("gap").textContent,gap.toFixed(9));
+    assert.equal(read("size").value,String(i));
+    assert.equal(read("share").value,String(j));
+    assert.equal(read("rank").textContent,j ? "6" : "2");
+    assert.match(read("status").textContent,new RegExp("Row "+(k+1)));
+    assert(read("size").focused);
+  });
+  read("size").value="0";
+  read("size").listeners.input();
+  assert.equal(read("gap").textContent,"0.000000000");
+  assert.match(read("status").textContent,/product state/);
+  read("size").value="120";
+  read("share").value="100";
+  read("share").listeners.input();
+  assert.match(read("status").textContent,/inconclusive/);
+  console.log("Checked 12,221 purification examples, direct amplitudes, ranks and entropy gaps.");
+}

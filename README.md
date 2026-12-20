@@ -29,6 +29,10 @@ node tools/check-avoidance.cjs ../open-mathematics/problems/05-state-avoidance
 
 Run `node tools/check-cqc.cjs` to compare all 36 settings with a direct calculation from the probability tables and the spectrum, including its two zero eigenvalues.
 
+## Complementary correlations near a pure marginal
+
+[Compare five states](https://nazeeh111.github.io/research/cqc-2x3/#purification) at the endpoints of the strict gap criteria. The [purification paper](https://github.com/nazeeh111/open-physics/blob/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3/paper/lift.pdf) gives a dimension-independent error estimate and a sharp leading term. The study is paused. The general inequality remains open. [Scope and contributions](https://github.com/nazeeh111/open-physics/blob/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3/README.md#contributions-and-review).
+
 ## Joint spectrum and qutrit entropy
 
 [Compare the entropy threshold with the gap](https://nazeeh111.github.io/research/cqc-2x3/#joint). The [joint spectral theorem](https://github.com/nazeeh111/open-physics/blob/af378faf9f107a4a2d3df724b98a16ad89d70266/problems/cqc-2x3/paper/tail.pdf) applies to any joint rank and gives a sufficient condition for strict positivity. The display includes rank-two and full-rank states and shows where the test becomes inconclusive.

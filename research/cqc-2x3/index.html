@@ -10,6 +10,7 @@
   <script src="gap.js" defer></script>
   <script src="exclusion.js" defer></script>
   <script src="biases.js" defer></script>
+  <script src="lift.js" defer></script>
   <script src="tail.js" defer></script>
   <script src="mixing.js" defer></script>
   <script src="rotation.js" defer></script>
@@ -31,7 +32,8 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/af378faf9f107a4a2d3df724b98a16ad89d70266/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3">Proofs and checks</a></li>
+          <li><a href="#purification">Near a pure marginal</a></li>
           <li><a href="#joint">Vary the joint spectrum</a></li>
           <li><a href="#mixing">Mix a plane and a line</a></li>
           <li><a href="#trace">Explore the trace bound</a></li>
@@ -92,6 +94,52 @@
         <h2>Why dimension matters</h2>
         <p>With a four-dimensional partner, two orthogonal records can be distinguished perfectly in both bases. The two tables can then count the same information twice. For a fixed qubit state the paper determines the largest possible excess over all finite extensions and measurements of the partner. Optimizing the qubit as well gives about 0.02336234 bit.</p>
         <p>Three dimensions rule out that construction. If a positive excess exists on a qubit and a qutrit, every state attaining its maximum has rank six and both tables have all six entries positive. At least one table must have three distinct conditional probabilities for Alice’s positive outcome. The proof leaves open whether any state violates the inequality.</p>
+      </section>
+      <section id="purification">
+        <h2>Complementary correlations near a pure marginal</h2>
+        <p>Let <var>q</var> be Alice’s smaller eigenvalue. Write <var>d</var> for the weight outside Bob’s leading eigenvector and <var>e</var> for the weight outside the two leading joint eigenvectors. At joint rank two, <strong>0 &lt; d ≤ 0.3q gives a positive gap</strong>. Four further conditions allow full rank. The proof applies to any two finite measurements on Bob’s side.</p>
+        <p>As Bob’s marginal approaches purity with <var>q</var> fixed and positive, the leading term is the difference between the binary entropies of <var>d</var> and <var>e</var>. The error is bounded by a constant times <var>d</var>, independently of Bob’s dimension. The general qubit–qutrit sign remains open.</p>
+        <h3>Compare five states</h3>
+        <p>The first state in Section 8.1 has rank two and a gap between 0.371250915 and 0.371250916 bits. The other four states have rank six. All five satisfy one of the strict criteria even when the simpler logarithmic bound is negative.</p>
+        <div class="reader" id="lift-reader" hidden>
+          <div class="control">
+            <label for="lift-size">Bob’s weight as a share of <var>q</var></label>
+            <output for="lift-size" id="lift-ratio">30%</output>
+          </div>
+          <input id="lift-size" type="range" min="0" max="120" step="1" value="90" aria-describedby="lift-help">
+          <div class="control">
+            <label for="lift-share">Joint weight as a share of <var>d</var></label>
+            <output for="lift-share" id="lift-fraction">0%</output>
+          </div>
+          <input id="lift-share" type="range" min="0" max="100" step="1" value="0" aria-describedby="lift-help">
+          <div class="ticks" role="group" aria-label="Examples from Table 2">
+            <button type="button" id="lift-case1">State 1</button>
+            <button type="button" id="lift-case2">State 2</button>
+            <button type="button" id="lift-case3">State 3</button>
+            <button type="button" id="lift-case4">State 4</button>
+            <button type="button" id="lift-case5">State 5</button>
+          </div>
+          <p id="lift-help">The qubit eigenvalues are ¼ and ¾. The sliders vary the state in equation (30). When <var>d</var> is zero, the second slider has no effect. All displayed information values are numerical estimates in bits. The bars share a scale from zero to one bit.</p>
+          <p id="lift-masses"></p>
+          <div class="bar-label"><span>Quantum mutual information</span><span id="lift-total"></span></div>
+          <div class="track" aria-hidden="true"><span id="lift-total-bar"></span></div>
+          <div class="bar-label"><span>Sum of measured informations</span><span id="lift-measured"></span></div>
+          <div class="track" aria-hidden="true"><span id="lift-measured-bar"></span></div>
+          <dl>
+            <div><dt>Joint rank</dt><dd id="lift-rank"></dd></div>
+            <div><dt>Logarithmic lower bound</dt><dd id="lift-bound"></dd></div>
+            <div><dt>Calculated gap</dt><dd id="lift-gap"></dd></div>
+          </dl>
+          <p id="lift-status" role="status"></p>
+        </div>
+        <p>This purification study is paused. Nazeeh Abdul-Hadi directed the research. OpenAI Codex developed the calculations, drafted the manuscript and performed the internal checks. The Lean proof covers selected steps.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3/paper/lift.pdf">Purification bound (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3/paper/arxiv/lift.tar.gz">LaTeX and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3/checks/lift">Check the five gaps</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3/lean/Lift.md">Lean coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3/README.md#contributions-and-review">Contributions and review</a></li>
+        </ul>
       </section>
       <section id="joint">
         <h2>A joint spectral bound for complementary correlations on a qubit and a qutrit</h2>

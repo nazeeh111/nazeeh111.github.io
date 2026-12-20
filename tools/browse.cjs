@@ -168,6 +168,28 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, both squares, threshold, invalid pair and reset passed");
     await page.goto("/research/");
+    await query.fill("complementary pure marginal");
+    assert.equal(await papers.getAttribute("id"),"pure-marginal");
+    await papers.getByRole("link",{name:"Compare five states",exact:true}).click();
+    await page.waitForURL("**/research/cqc-2x3/#purification");
+    const liftPanel = page.locator("#purification");
+    const liftSize = liftPanel.locator("#lift-size"), liftShare = liftPanel.locator("#lift-share");
+    const liftStatus = liftPanel.locator("#lift-status");
+    for (const [k,expected] of ["0.371250915","0.257285185","0.198642052","0.094926422","0.009035394"].entries()) {
+      await liftPanel.getByRole("button",{name:"State "+(k+1),exact:true}).click();
+      assert.equal(await liftPanel.locator("#lift-gap").textContent(),expected);
+      assert.equal(await liftPanel.locator("#lift-rank").textContent(),k ? "6":"2");
+      assert((await liftStatus.textContent()).startsWith("Row "+(k+1)+" "));
+      assert(await liftSize.evaluate(el=>el===document.activeElement));
+    }
+    await liftSize.press("Home");
+    assert.match(await liftStatus.textContent(),/product state/);
+    assert.equal(await liftPanel.locator("#lift-gap").textContent(),"0.000000000");
+    await liftShare.press("End");
+    await liftSize.press("End");
+    assert.match(await liftStatus.textContent(),/inconclusive/);
+    await noOverflow();
+    await page.goto("/research/");
     await query.fill("joint spectral qubit");
     assert.equal(await papers.getAttribute("id"),"joint-spectral");
     await papers.getByRole("link",{name:"Vary the joint spectrum",exact:true}).click();
@@ -614,6 +636,8 @@ async function run(browser) {
   assert(!await plain.locator("#trade-reader").isVisible());
   assert(!await plain.locator("#bias-reader").isVisible());
   await plain.getByText(/absolute values add to at least/).waitFor();
+  assert(!await plain.locator("#lift-reader").isVisible());
+  await plain.locator("#purification").getByText("0 < d ≤ 0.3q gives a positive gap",{exact:true}).waitFor();
   assert(!await plain.locator("#tail-reader").isVisible());
   await plain.locator("#joint").getByText("1.370 bits of qutrit entropy suffice",{exact:true}).waitFor();
   assert(!await plain.locator("#mix-reader").isVisible());
