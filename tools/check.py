@@ -79,7 +79,7 @@ def check(root=ROOT, *, sources=None, sync=False):
     errors = []
     if stale and not sync:
         errors.append('indexes differ. Reconcile both versions before running --sync')
-    files = [index, root / '404.html', mirror, *sorted(root.glob('research/*/index.html'))]
+    files = [index, root / '404.html', mirror, *sorted(root.glob('research/*/**/index.html'))]
     pages = {}
     for path in files:
         page = Page((index if path == mirror else path).read_text(encoding='utf-8'))

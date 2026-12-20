@@ -12,7 +12,7 @@
 <header><div class="wrap top">
   <a href="#coast" class="identity"><img src="mark.svg" width="30" height="30" alt="">AlgoFoundry</a>
   <nav aria-label="Experiments"><a href="#coast" id="coast-link" aria-current="page">Coastline lab</a><a href="#limit" id="limit-link">One missing bit</a><a href="#lessons" id="lessons-link">Three lessons</a><a id="growth-link" href="#growth">Scale test</a><a href="#selector" id="selector-link">Pick a test</a><a id="edits-link" href="#edits">Block a sum</a></nav>
-  <div class="resources"><a href="https://github.com/nazeeh111/AlgoFoundry/blob/559b89a2330ca16c1c2f9040bc48d68915538589/paper/transition/transition.pdf">Paper</a><a href="https://github.com/nazeeh111/AlgoFoundry">GitHub ↗</a></div>
+  <div class="resources"><a href="https://github.com/nazeeh111/AlgoFoundry/blob/c5922b4fe4306ead442882834070b9ed6aa75f6f/paper/transition/transition.pdf">Paper</a><a href="https://github.com/nazeeh111/AlgoFoundry">GitHub ↗</a></div>
 </div></header>
 <main class="wrap">
 <noscript>Enable JavaScript to run the frozen network and verify the calculations. The paper and source code are available above.</noscript>
@@ -279,13 +279,13 @@
       <h2>Does any proposed move lose a saving?</h2>
       <div class="measures"><div><span>Trained on the 128-choice pair</span><b id="fold-old"></b></div>
       <div><span>Trained on the 184-choice pair</span><b id="fold-new"></b></div></div>
-      <p id="fold-explain"></p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/559b89a2330ca16c1c2f9040bc48d68915538589/docs/fold.md">How the new pair was found →</a>
+      <p id="fold-explain"></p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/c5922b4fe4306ead442882834070b9ed6aa75f6f/docs/fold.md">How the new pair was found →</a>
     </div>
   </section>
   <div class="explain">
     <article><h2>What counts as learning?</h2><p>The student ranks moves. Each test rules out every rule that gives a losing move the highest score, including ties. Exposing a mistake can be more useful than confirming a good first move.</p></article>
     <article><h2>Why the votes tie</h2><p>All 822 student settings vote the same way on the two filters after relabeling the choices. Their votes omit the connections between branches. The selector gets to see those links.</p></article>
-    <article><h2>How the selector learned</h2><p>It learned a rule for passing messages from three yes-or-no answers about smaller graphs. This pair was designed later in review. A classical matching algorithm also picks the right test.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/559b89a2330ca16c1c2f9040bc48d68915538589/docs/twins.md">See the proof and controls →</a></article>
+    <article><h2>How the selector learned</h2><p>It learned a rule for passing messages from three yes-or-no answers about smaller graphs. This pair was designed later in review. A classical matching algorithm also picks the right test.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/c5922b4fe4306ead442882834070b9ed6aa75f6f/docs/twins.md">See the proof and controls →</a></article>
   </div>
 </section>
 <section id="edits" aria-labelledby="edits-title" hidden>
@@ -361,12 +361,12 @@
   </details>
   <div class="explain">
     <article><h2>What the cells compute</h2><p>Each triangle adds its own value to the values of its neighbors. The polygons come from real lake outlines. These sums illustrate a graph operation on synthetic fields.</p></article>
-    <article><h2>What changed with experience</h2><p>The first model distinguished graphs by a shortcut. The second trained on graph pairs with identical internal counts under the first. It learned a rule that transfers to these sums.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/559b89a2330ca16c1c2f9040bc48d68915538589/docs/edits.md">Read the transfer experiment →</a></article>
-    <article><h2>Where the result stops</h2><p>The proof covers exact binary addition on trees. A classical matching algorithm also finds the minimum. Fewer additions do not guarantee faster execution.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/559b89a2330ca16c1c2f9040bc48d68915538589/docs/mesh.md">Inspect the timing controls →</a></article>
+    <article><h2>What changed with experience</h2><p>The first model distinguished graphs by a shortcut. The second trained on graph pairs with identical internal counts under the first. It learned a rule that transfers to these sums.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/c5922b4fe4306ead442882834070b9ed6aa75f6f/docs/edits.md">Read the transfer experiment →</a></article>
+    <article><h2>Where the result stops</h2><p>The proof covers exact binary addition on trees. A classical matching algorithm also finds the minimum. Fewer additions do not guarantee faster execution.</p><a class="textlink" href="https://github.com/nazeeh111/AlgoFoundry/blob/c5922b4fe4306ead442882834070b9ed6aa75f6f/docs/mesh.md">Inspect the timing controls →</a></article>
   </div>
 </section>
 </main>
-<footer class="wrap"><span>AlgoFoundry · Addition circuits</span><span>Map data from <a href="https://www.naturalearthdata.com/">Natural Earth</a> · All calculations run locally</span></footer>
+<footer class="wrap"><span>AlgoFoundry · <a href="probes/index.html">Test two networks</a> · <a href="probes/index.html#learn">Train a formula</a></span><span>Map data from <a href="https://www.naturalearthdata.com/">Natural Earth</a> · All calculations run locally</span></footer>
 <script src="data.js"></script><script src="engine.js"></script><script src="challenge.js"></script><script src="teaching.js"></script><script src="growth.js"></script><script src="selector.js"></script><script src="edits.js"></script><script src="comparison.js"></script><script src="lakes.js"></script><script src="app.js"></script>
 </body>
 </html>

@@ -29,6 +29,13 @@ class PublicationChecks(unittest.TestCase):
         check(self.root, sync=True)
         self.assertEqual(self.home.read_bytes(), self.mirror.read_bytes())
 
+    def test_nested_lab_anchor(self):
+        check(self.root)
+        lab = self.root / 'research/algofoundry/probes/index.html'
+        lab.write_text(lab.read_text().replace('id="learn"', 'id="misspelled"'))
+        with self.assertRaisesRegex(ValueError, 'unresolved fragment'):
+            check(self.root)
+
     def test_invalid_source_never_replaces_mirror(self):
         marker = '<!-- test -->'
         for invalid, message in [
