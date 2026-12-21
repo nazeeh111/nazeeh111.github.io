@@ -17,6 +17,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#variable-comparisons">Comparing variables</a></li>
           <li><a href="#monotone-formulas">Monotone learner</a></li>
           <li><a href="#random-shifts">Random shifts</a></li>
           <li><a href="#description-length">Formula length</a></li>
@@ -44,6 +45,25 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="variable-comparisons">
+        <h2>What can a single changed answer tell us?</h2>
+        <p>When flipping a bit changes the output, any tree for the function has to test that bit. The two inputs may also tell us about earlier tests. On an increasing function we can estimate how often this happens using ordinary labeled examples.</p>
+        <p>Suppose the variables form a fixed number of lists. Within each list, moving a one to an earlier position never turns a positive input negative. One learner uses uniform examples and stays within the original leaf budget. Another asks for labels at chosen inputs and recovers the function exactly, although it may use more leaves. Neither needs the lists as input.</p>
+        <p>On a hidden 37-bit threshold the exact learner asked 31,521 queries. The resulting 38 leaves attain the minimum size. Checking the endpoints of each leaf verifies all 137,438,953,472 inputs.</p>
+        <p>The paper also treats repeated tests and interchangeable variables. <a href="https://github.com/Lixiaoyiao/learning-theory-lean/blob/cb1a551860214020d9894b7d89ecf31aeef668ca/papers/09_cost_of_returning_decision_tree.pdf">Wang’s Appendix H</a> already treats bounded occurrences. The <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a/open-problem-blanc22a.pdf#page=4">general monotone problem</a> remains open here.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ab79d32185db40d1cf4f404cfc908c8dae4b7a94/problems/23-decision-tree-learning/comparisons/orders.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ab79d32185db40d1cf4f404cfc908c8dae4b7a94/problems/23-decision-tree-learning/comparisons/orders.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ab79d32185db40d1cf4f404cfc908c8dae4b7a94/problems/23-decision-tree-learning/comparisons/orders.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ab79d32185db40d1cf4f404cfc908c8dae4b7a94/problems/23-decision-tree-learning/comparisons/code/compare.py">Exact learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ab79d32185db40d1cf4f404cfc908c8dae4b7a94/problems/23-decision-tree-learning/comparisons/code/pivotal.py">Learning from samples</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ab79d32185db40d1cf4f404cfc908c8dae4b7a94/problems/23-decision-tree-learning/comparisons/code/ending.py">Optimize the order</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ab79d32185db40d1cf4f404cfc908c8dae4b7a94/problems/23-decision-tree-learning/comparisons/code/grouped.py">Interchangeable groups</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ab79d32185db40d1cf4f404cfc908c8dae4b7a94/problems/23-decision-tree-learning/barrier/lean/CompareAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/50706767393/job/156467934683">Linux replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ab79d32185db40d1cf4f404cfc908c8dae4b7a94/problems/23-decision-tree-learning/comparisons/verification.md">Verification and contributions</a></li>
         </ul>
       </section>
       <section id="monotone-formulas">
