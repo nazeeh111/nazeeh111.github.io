@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="See how eight grids fit 141 tiles, test individual columns and look up a grid in an exponentially large packing for TOPP 55.">
+  <meta name="description" content="Inspect all six grids that fit 423 tiles, check why 424 cannot fit, and look up a grid in an exponentially large packing for TOPP 55.">
   <title>Uniform waste bounds and short certificates for pallet loading</title>
   <link rel="canonical" href="https://nazeeh111.github.io/research/pallet-loading/">
   <link rel="stylesheet" href="../style.css">
@@ -13,6 +13,7 @@
   <script src="heights.js" defer></script>
   <script src="probes.js" defer></script>
   <script src="words.js" defer></script>
+  <script src="order.js" defer></script>
   <script src="bands.js" defer></script>
   <script src="exchanges.js" defer></script>
 </head>
@@ -25,6 +26,7 @@
         <h1>Uniform waste bounds and short certificates for pallet loading</h1>
         <p class="result">How can we check a packing when even listing its tiles would take exponential space? Read a few rows, move a tile between two probes and look up individual tiles on much larger boards.</p>
         <ul class="links">
+          <li><a href="#order">Why 423 fit</a></li>
           <li><a href="#bands">Why 141 fit</a></li>
           <li><a href="#intervals">Look up a grid</a></li>
           <li><a href="#words">Read every seventh row</a></li>
@@ -34,11 +36,83 @@
           <li><a href="#nine-grids">Why only 59 fit</a></li>
           <li><a href="#short-three">The 97-tile square</a></li>
           <li><a href="#fixed-side">One fixed tile side</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/pallet.pdf">Uniform bounds PDF</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/pallet-arxiv.tar.gz">LaTeX bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/verification.md">Reproduce the checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/pallet.pdf">Uniform bounds PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/pallet-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/verification.md">Reproduce the checks</a></li>
         </ul>
       </header>
+      <section aria-labelledby="order">
+        <h2 id="order">Why the pallet stops at 423 tiles</h2>
+        <p>These six grids pack 423 tiles of size 9 × 31 into a 435 × 272 pallet. The right side is full. The three gaps on the left leave 303 empty squares. A tile takes 279 squares, so area alone would allow one more.</p>
+        <figure id="order-figure">
+          <svg id="order-board" viewBox="0 0 435 272" role="img" aria-labelledby="order-title order-desc">
+            <title id="order-title">423 tiles on a 435 by 272 pallet</title>
+            <desc id="order-desc">Four grids leave three gold gaps with areas 99, 186 and 18 while two more grids fill all 279 columns on the right.</desc>
+            <rect width="435" height="272" fill="#ffc34d"/>
+            <g id="order-grids" transform="translate(0 272) scale(1 -1)">
+              <g class="wide" transform="translate(0 0)">
+                <rect width="93" height="252"/>
+                <path d="M31 0v252 M62 0v252 M0 9h93 M0 18h93 M0 27h93 M0 36h93 M0 45h93 M0 54h93 M0 63h93 M0 72h93 M0 81h93 M0 90h93 M0 99h93 M0 108h93 M0 117h93 M0 126h93 M0 135h93 M0 144h93 M0 153h93 M0 162h93 M0 171h93 M0 180h93 M0 189h93 M0 198h93 M0 207h93 M0 216h93 M0 225h93 M0 234h93 M0 243h93"/>
+              </g>
+              <g class="wide" transform="translate(93 0)">
+                <rect width="62" height="99"/>
+                <path d="M31 0v99 M0 9h62 M0 18h62 M0 27h62 M0 36h62 M0 45h62 M0 54h62 M0 63h62 M0 72h62 M0 81h62 M0 90h62"/>
+              </g>
+              <g class="tall" transform="translate(93 99)">
+                <rect width="63" height="155"/>
+                <path d="M9 0v155 M18 0v155 M27 0v155 M36 0v155 M45 0v155 M54 0v155 M0 31h63 M0 62h63 M0 93h63 M0 124h63"/>
+              </g>
+              <g class="wide" transform="translate(0 254)">
+                <rect width="155" height="18"/>
+                <path d="M31 0v18 M62 0v18 M93 0v18 M124 0v18 M0 9h155"/>
+              </g>
+              <g class="wide" transform="translate(156 0)">
+                <rect width="279" height="117"/>
+                <path d="M31 0v117 M62 0v117 M93 0v117 M124 0v117 M155 0v117 M186 0v117 M217 0v117 M248 0v117 M0 9h279 M0 18h279 M0 27h279 M0 36h279 M0 45h279 M0 54h279 M0 63h279 M0 72h279 M0 81h279 M0 90h279 M0 99h279 M0 108h279"/>
+              </g>
+              <g class="tall" transform="translate(156 117)">
+                <rect width="279" height="155"/>
+                <path d="M9 0v155 M18 0v155 M27 0v155 M36 0v155 M45 0v155 M54 0v155 M63 0v155 M72 0v155 M81 0v155 M90 0v155 M99 0v155 M108 0v155 M117 0v155 M126 0v155 M135 0v155 M144 0v155 M153 0v155 M162 0v155 M171 0v155 M180 0v155 M189 0v155 M198 0v155 M207 0v155 M216 0v155 M225 0v155 M234 0v155 M243 0v155 M252 0v155 M261 0v155 M270 0v155 M0 31h279 M0 62h279 M0 93h279 M0 124h279"/>
+              </g>
+            </g>
+            <rect id="order-outline" x=".7" y="20.7" width="91.6" height="250.6" display="none"/>
+          </svg>
+          <figcaption>Dark blue tiles lie horizontally. Light blue tiles stand vertically. The four grids at left hold 151 tiles. The two at right add 272.</figcaption>
+        </figure>
+        <div id="order-reader" hidden>
+          <div class="jump" role="group" aria-label="Select a grid">
+            <button type="button" data-grid="0" aria-pressed="true">Grid 1</button>
+            <button type="button" data-grid="1" aria-pressed="false">Grid 2</button>
+            <button type="button" data-grid="2" aria-pressed="false">Grid 3</button>
+            <button type="button" data-grid="3" aria-pressed="false">Grid 4</button>
+            <button type="button" data-grid="4" aria-pressed="false">Grid 5</button>
+            <button type="button" data-grid="5" aria-pressed="false">Grid 6</button>
+          </div>
+          <output id="order-answer" class="answer" aria-live="polite"></output>
+        </div>
+        <details id="order-proof">
+          <summary>Why 424 tiles would need a higher score</summary>
+          <p>At 424 tiles, only 24 squares could be empty. A residue count forces all of them into the columns numbered 0, 31, 62 and so on. Every other column must meet five vertical tiles and thirteen horizontal tiles.</p>
+          <p>Read the columns from the left. Keep three counters for columns whose numbers leave remainder 0, 1 or 2 on division by 9. In such a column add five minus the number of vertical tiles to its counter. For the score, count at most three and at least zero from each counter. The counters themselves keep their full values.</p>
+          <p>The 14 columns numbered 1, 32, 63 and so on meet every horizontal tile exactly once, forcing 14 × 13 = 182 horizontal tiles. That leaves 242 vertical tiles. Each crosses each remainder once. With 49 columns per counter, each must finish at 49 × 5 − 242 = 3. The target score is nine. The paper proves that the counters must stay in decreasing order, allowing ties. So a three-point rise can start only at a multiple of three.</p>
+          <p>Let the level be the running total of vertical tiles per column above or below five. It stays between zero and three. In each successive group of nine possible vacancy totals the levels occur in order 0, 2, 1, 3. The score can rise only when the level drops, by at most the size of that drop.</p>
+          <div id="order-walk" hidden>
+            <label for="order-stop">Score limits by running count of empty squares</label>
+            <div id="order-bars" aria-hidden="true"></div>
+            <input type="range" id="order-stop" min="0" max="11" value="11" aria-describedby="order-value">
+            <output class="answer" id="order-value" for="order-stop" aria-live="polite"></output>
+          </div>
+          <p>Within one group, the only possible drop is from two to one. A new group can raise the previous multiple of three by at most three. At 24 empty squares, two full groups and that last possible one-point rise give a bound of seven. This rules out 424 even if the tiles are rearranged completely.</p>
+        </details>
+        <p>Lean checks the exact count for this family. The paper also gives polynomial-time tests on two classes of long pallets with both tile sides variable. General NP membership remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/sample-order.pdf">Sample order PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/sample-order-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/lean/OrderedColumns.lean">Lean proof</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/pass_bounds.py">Verifier</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/verification.md#sample-order">Replay the checks</a></li>
+        </ul>
+      </section>
       <section aria-labelledby="bands">
         <h2 id="bands">Why 141 tiles fit and 142 cannot</h2>
         <p>These eight grids hold 141 tiles of size 7 × 10. At two places the horizontal rows and vertical bands trade places. Inspect a column to see the change, then extend the pallet by 70 units to fit exactly 79 more tiles.</p>
@@ -120,11 +194,11 @@
         </details>
         <p>Lean checks this result for all tile sizes 7 × (7<i>d</i> + 3) in the family. The paper also gives a test for two sizes of moving groups when the short side varies. For some long pallets it decides the last count in polynomial bit time. TOPP 55 remains open in general.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/band-moves.pdf">Band movements PDF</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/band-moves-arxiv.tar.gz">LaTeX bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/lean/ZeroColumns.lean">Lean proof</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/phase_bounds.py">Verifier</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/verification.md#band-movements">Replay the checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/band-moves.pdf">Band movements PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/band-moves-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/lean/ZeroColumns.lean">Lean proof</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/phase_bounds.py">Verifier</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/verification.md#band-movements">Replay the checks</a></li>
         </ul>
       </section>
       <section aria-labelledby="intervals">
@@ -212,11 +286,11 @@
         </details>
         <p>In the paper, interval selection gives a bound at any width under specified conditions on the height and remainders. On long boards in that class the remaining uncertainty is at most one tile. The exact formula used here applies to a smaller class. The unrestricted question remains open.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/intervals.pdf">Interval selection PDF</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/intervals-arxiv.tar.gz">LaTeX bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/lean/ThreeProbes.lean">Lean proof for 157 tiles</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/gap_ladder.py">Grid lookup</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/verification.md#interval-selection">Replay the checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/intervals.pdf">Interval selection PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/intervals-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/lean/ThreeProbes.lean">Lean proof for 157 tiles</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/gap_ladder.py">Grid lookup</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/verification.md#interval-selection">Replay the checks</a></li>
         </ul>
       </section>
       <section aria-labelledby="words">
@@ -331,11 +405,11 @@
         <p>After dividing by the tile gcd, write the tile sides as <i>a</i> ≤ <i>b</i>. Shorten each pallet wall to the greatest sum of tile sides that fits. If the resulting walls leave remainders <i>r</i> and <i>t</i> on division by <i>b</i>, the bar lower bound on waste is the smaller of <i>rt</i> and (<i>b</i> − <i>r</i>)(<i>b</i> − <i>t</i>). In the picture that bound is three. The ten empty squares are exactly one long side above it.</p>
         <p>There is an effective algorithm for requests up to this first excess, with a running time polynomial in the input length times a function of <i>a</i>. It also handles every count when <i>a</i> ≤ 6. The exhaustive search can be very large. The unrestricted NP question remains open.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/wall-words.pdf">Sampled phase words PDF</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/wall-words-arxiv.tar.gz">LaTeX bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/lean/TwoTurns.lean">Lean proof of the packing</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/effective.py">Decision procedure</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/verification.md#sampled-phase-words">Replay the checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/wall-words.pdf">Sampled phase words PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/wall-words-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/lean/TwoTurns.lean">Lean proof of the packing</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/effective.py">Decision procedure</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/verification.md#sampled-phase-words">Replay the checks</a></li>
         </ul>
       </section>
       <section aria-labelledby="circle">
@@ -395,12 +469,12 @@
         <h3>When both walls are large</h3>
         <p>Reduce the tile sides to coprime lengths <i>a</i> &lt; <i>b</i>. Shorten each wall to the largest length it admits as a sum of these sides. For a shorter wall of length at least ⌊3(<i>a</i> − 1)/2⌋<i>b</i>, the circle argument gives an algorithm with an explicit time bound depending on <i>a</i> times a polynomial in the input length. On the long boards covered by the circle tests, arithmetic can certify a packing within one tile of the optimum. Settling the last count can require a separate search.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/turns.pdf">Circle covers PDF</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/turns-arxiv.tar.gz">LaTeX bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/lean/ArcExample.lean">Lean proof of the family</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/turns.py">Arithmetic verifier</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/arc_schedule.py">Look up one grid</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/verification.md#circle-covers">Replay the certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/turns.pdf">Circle covers PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/turns-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/lean/ArcExample.lean">Lean proof of the family</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/turns.py">Arithmetic verifier</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/arc_schedule.py">Look up one grid</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/verification.md#circle-covers">Replay the certificates</a></li>
         </ul>
       </section>
       <section aria-labelledby="two-bands">
@@ -574,15 +648,15 @@
           </table>
           <p>Only 29 survives. Now take every seventh column. Each group has 15 columns and meets all 29 vertical tiles. It can have at most ⌊(15 × 12 − 3 × 29)/2⌋ = 46 horizontal hits. That gives at most 7 × 46 = 322. The 27 horizontal tiles need 27 × 12 = 324.</p>
         </details>
-        <p>Adding a strip of width 84 raises the optimum by exactly 45 each time. The <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/lean/TwoBandExample.lean">Lean proof</a> covers every such extension and both orientations.</p>
+        <p>Adding a strip of width 84 raises the optimum by exactly 45 each time. The <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/lean/TwoBandExample.lean">Lean proof</a> covers every such extension and both orientations.</p>
         <h3>How long strips are decided</h3>
         <p>For reduced tile sides <i>a</i> &lt; <i>b</i>, the optimum is computable in polynomial time at heights below 4<i>b</i> once the width reaches 80(<i>a</i> + 1)<i>ab</i>. The difficult case has two bands of height <i>b</i> and horizontal rows occupying between <i>b</i> and 2<i>b</i>. An arithmetic test decides the last tile. A verifier can check a whole sequence of exchanges without visiting each move.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/four-heights.pdf">Below four long sides PDF</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/four-heights-arxiv.tar.gz">LaTeX bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/two_band.py">Indexed construction</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/sample_peaks.py">Check both counts</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/verification.md#below-four-long-sides">Reproduce the proof checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/four-heights.pdf">Below four long sides PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/four-heights-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/two_band.py">Indexed construction</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/sample_peaks.py">Check both counts</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/verification.md#below-four-long-sides">Reproduce the proof checks</a></li>
         </ul>
       </section>
       <section aria-labelledby="long-strips">
@@ -632,7 +706,7 @@
           <div class="inspector">
             <p><strong>Why three empty squares are impossible</strong></p>
             <p>Imagine numbering columns from zero. The three vacancies would lie in different columns, each a multiple of 11. Their remainders on division by five would be 2, 3 and 4 in some order.</p>
-            <p>At the middle vacancy the number of tiles five units wide would have to fall from four to three. Yet every such tile in the preceding column must continue across that boundary. <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/long-strips.tex">Lemma 3.3</a> proves both statements by counting where tiles can start.</p>
+            <p>At the middle vacancy the number of tiles five units wide would have to fall from four to three. Yet every such tile in the preceding column must continue across that boundary. <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/long-strips.tex">Lemma 3.3</a> proves both statements by counting where tiles can start.</p>
           </div>
         </div>
         <h3>Extend the board</h3>
@@ -656,10 +730,10 @@
         </div>
         <p>In general, divide by the greatest common divisor of the tile sides and round the pallet dimensions down. For reduced sides 4 ≤ <i>a</i> &lt; <i>b</i>, a width of at least 30<i>a</i>²<i>b</i> and a height of at least (3<i>a</i> − 4)<i>b</i> + 4 suffice. The height is sharp whenever <i>a</i> ≥ 5 and <i>b</i> leaves remainder one on division by <i>a</i>.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/long-strips.pdf">Sharp threshold PDF</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/long-strips-arxiv.tar.gz">LaTeX bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/coordinated.py">Read a step</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/verification.md#sharp-height-threshold">Replay both counts</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/long-strips.pdf">Sharp threshold PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/long-strips-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/coordinated.py">Read a step</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/verification.md#sharp-height-threshold">Replay both counts</a></li>
         </ul>
       </section>
       <section aria-labelledby="nine-grids">
@@ -821,10 +895,10 @@
         <p>Divide both tile sides by their greatest common divisor and call the shorter and longer results <i>a</i> and <i>b</i>. One algorithm tests whether the remainder bound for <i>b</i> is attainable exactly, before rounding. A second finds the optimum whenever the shorter usable wall is at least <i>a</i><sup>3</sup> from every multiple of <i>b</i>. A usable wall ends at the largest sum of tile lengths that fits after scaling.</p>
         <p>For these inputs the time is polynomial in the binary input length times an explicit bound of the form 2<sup>poly(<i>a</i>)</sup>. The short side itself can be exponentially large. Membership in NP for unrestricted inputs remains open.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/bar-equality.pdf">Variable long side PDF</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/bar-equality-arxiv.tar.gz">LaTeX bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/lean/BandAcceptance.lean">Two exact families in Lean</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/verification.md#variable-long-side">Replay the examples</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/bar-equality.pdf">Variable long side PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/bar-equality-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/lean/BandAcceptance.lean">Two exact families in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/verification.md#variable-long-side">Replay the examples</a></li>
         </ul>
       </section>
       <section aria-labelledby="short-three">
@@ -990,11 +1064,11 @@
         </details>
         <p><strong>The sharp threshold.</strong> For 3 × <i>b</i> tiles with <i>b</i> greater than three and coprime to three, the classical bar bound is exact whenever both pallet lengths are at least 5<i>b</i>. Squares of side 5<i>b</i> − 3, including this one, fall short by one tile for every such <i>b</i> ≥ 10. The algorithm also gives an optimal packing on every smaller pallet.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/short-three.pdf">Short side three PDF</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/short-three-arxiv.tar.gz">LaTeX bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/side_three.py">Packing algorithm</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/lean/FrameLarge.lean">Threshold proof in Lean</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/lean/ThreeSquares.lean">Square families in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/short-three.pdf">Short side three PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/short-three-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/side_three.py">Packing algorithm</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/lean/FrameLarge.lean">Threshold proof in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/lean/ThreeSquares.lean">Square families in Lean</a></li>
         </ul>
       </section>
       <section aria-labelledby="fixed-side">
@@ -1123,11 +1197,11 @@
         <p>The long tile side grows from 8 to 11. The light grid gains two columns and the dark grid on the right gains three rows. The gap along the top stays 5 × 6. A 58th tile would need 33 units of area, and only 30 remain.</p>
         <p>The proof shows that a finite list of starting layouts suffices for each fixed <i>a</i>. It gives polynomial time in the number of input bits for each such class. Finding a computable bound on the size of those lists as <i>a</i> varies remains open. For a prescribed grid limit, an explicit reduction to smaller templates is available.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/fixed-side.pdf">Finite basis PDF</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/fixed-side-arxiv.tar.gz">LaTeX bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/lean/FixedSide.lean">Grid theorem in Lean 4</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/verification.md#changing-the-long-tile-side">Replay the change</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/grid_kernel.py">Template verifier</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/fixed-side.pdf">Finite basis PDF</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/fixed-side-arxiv.tar.gz">LaTeX bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/lean/FixedSide.lean">Grid theorem in Lean 4</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/verification.md#changing-the-long-tile-side">Replay the change</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/grid_kernel.py">Template verifier</a></li>
         </ul>
       </section>
       <section aria-labelledby="experiment">
@@ -1203,7 +1277,7 @@
             <p id="grid-math"></p>
           </div>
         </form>
-        <p>In a full row, count how many tiles can put their long edge across the pallet. Do the same for the long edge in a full column. The sum of these two allowances over all rows and columns must reach the number of positions. Proposition 12.1 proves that this condition also suffices, by giving a placement formula. <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/lean/FullGrid.lean">Lean 4 checks both directions</a> for unequal sides and real coordinates.</p>
+        <p>In a full row, count how many tiles can put their long edge across the pallet. Do the same for the long edge in a full column. The sum of these two allowances over all rows and columns must reach the number of positions. Proposition 12.1 proves that this condition also suffices, by giving a placement formula. <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/lean/FullGrid.lean">Lean 4 checks both directions</a> for unequal sides and real coordinates.</p>
       </section>
       <section aria-labelledby="strip">
         <h2 id="strip">Why 24 fit and 25 do not</h2>
@@ -1250,7 +1324,7 @@
         <p class="formula">11<i>X</i> + 9<i>Y</i> ≤ 256 &nbsp; and &nbsp; 11<i>X</i> + 12<i>Y</i> ≤ 288.</p>
         <p>Since <i>X</i> + <i>Y</i> = 25, this gives 12 ≤ <i>X</i> ≤ 15. Now number the columns from 0 to 31 and group them by remainder modulo 11. Every horizontal tile meets each group exactly once. Ten groups have three columns each. In each such group the sum of <i>v</i> is at most ⌊(27 − <i>X</i>)/4⌋ ≤ 3. Group 10 has two columns, so its sum is at most ⌊(16 − <i>X</i>)/3⌋ ≤ 1.</p>
         <p>Consequently 3<i>Y</i> ≤ 31, forcing <i>Y</i> = 10 and <i>X</i> = 15. Group 10 now allows no vertical tile. Each vertical tile therefore meets three consecutive remainders between 0 and 9, including one of 2, 5 or 8. Those three groups can take only nine vertical tiles. That rules out 25.</p>
-        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/three.py">The strip solver</a> applies the general argument of Section 22 to every pallet whose shorter side is less than three long tile sides.</p>
+        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/three.py">The strip solver</a> applies the general argument of Section 22 to every pallet whose shorter side is less than three long tile sides.</p>
       </section>
       <section aria-labelledby="sixty-two">
         <h2 id="sixty-two">How 62 tiles fit</h2>
@@ -1327,27 +1401,27 @@
           <figcaption>Forty-two horizontal tiles in dark blue and twenty vertical tiles in light blue leave just 17 squares empty.</figcaption>
         </figure>
         <p>Start with the fifteen tiles at the lower left and their partners at the upper right. Near the center, two stacks of upright tiles each use 14 units of height. Placing the stacks side by side with a one-unit horizontal gap lets the other rows extend into the space above one stack and below the other. Section 25 gives a general construction for strips whose short wall can be filled with one long tile side and copies of the short side. Here 27 = 7 + 4 × 5.</p>
-        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/one_three.py">Read the construction</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/test_four.py">Check the packing</a></p>
+        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/one_three.py">Read the construction</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/test_four.py">Check the packing</a></p>
       </section>
       <section aria-labelledby="coverage">
         <h2 id="coverage">What the proofs cover</h2>
         <p>The five inputs are the two pallet lengths, the two tile lengths and the number of copies, all in binary. Each tile may turn by 90°. Boundaries may touch. Divide all lengths by the greatest common divisor of the tile sides and round the pallet dimensions down to obtain <i>W</i> and <i>H</i>. Call the resulting tile sides <i>a</i> ≤ <i>b</i>.</p>
         <ul class="claims">
-          <li><strong>Large pallets.</strong> Set <i>p</i> = <i>ab</i>. For 4 ≤ <i>a</i> &lt; <i>b</i>, Barnes’s bound gives the exact count when both walls reach (3<i>a</i> − 4)<i>b</i> + 4 and the area reaches 400<i>ap</i>². The <a href="#long-strips">long-strip result</a> also applies to some boards of smaller area. The <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/pallet.tex">earlier proof</a> gives examples showing why both a height and an area condition matter.</li>
-          <li><strong>Saving space on both axes.</strong> The earlier cyclic formula uses a 103 × 102 board for a particular family of 7 × 5 tiles. Ten grids pack 130 tiles on just 68 × 67 by shortening both dimensions by 35. This leaves six empty cells. <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/test_staircase.py">Replay the example</a>.</li>
-          <li><strong>The last tile.</strong> The area floor is ⌊<i>WH</i>/<i>p</i>⌋. Take <i>D</i> = 10²⁰ and let <i>L</i> be the number of binary digits of <i>a</i>. For 2 ≤ <i>a</i> &lt; <i>b</i>, if both lengths reach <i>Dp</i> and the area reaches (<i>Dp</i>)²(<i>L</i> + 1), Barnes’s bound decides every count strictly below that floor. If the bound allows the last tile, the optimum is either the floor or one less. Both outcomes occur. <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/one_tile.py">Check the threshold</a>.</li>
-          <li><strong>One more period saved.</strong> With tiles of size 35 × 22, a split array fits 1,104 copies on a 1,152 × 738 pallet. Its 35 grids leave ten small gaps with total area 96. Theorem 19.1 gives an exact test for a family that includes this example. <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/test_layers.py">Replay the grids</a>.</li>
-          <li><strong>Strips and short sides.</strong> The optimum is computable in polynomial time when the shorter wall is below 3<i>b</i> or <i>a</i> is <a href="#words">at most six</a>. The <a href="#short-three">short-side-three result</a> includes a sharp height threshold. Below 4<i>b</i> the <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/four.py">packing and upper bound</a> differ by at most one tile. Shorten each wall to the largest length that can be filled with copies of the tile sides. In this range, a gap can remain only when every such filling of the shorter wall uses exactly two long sides. The <a href="#two-bands">two-band decision</a> closes that gap on sufficiently long strips.</li>
-          <li><strong>Many layers.</strong> On any board allowing both orientations the gap is at most 2⌊min(<i>W</i>, <i>H</i>)/<i>b</i>⌋. The <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/farey.py">layer certificate</a> describes repeated layers in at most twelve runs. The verifier checks a whole run at once. <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/lean/AxisChange.lean">Lean 4 verifies the change of dimensions</a> used to transfer packings between equivalent boards.</li>
+          <li><strong>Large pallets.</strong> Set <i>p</i> = <i>ab</i>. For 4 ≤ <i>a</i> &lt; <i>b</i>, Barnes’s bound gives the exact count when both walls reach (3<i>a</i> − 4)<i>b</i> + 4 and the area reaches 400<i>ap</i>². The <a href="#long-strips">long-strip result</a> also applies to some boards of smaller area. The <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/pallet.tex">earlier proof</a> gives examples showing why both a height and an area condition matter.</li>
+          <li><strong>Saving space on both axes.</strong> The earlier cyclic formula uses a 103 × 102 board for a particular family of 7 × 5 tiles. Ten grids pack 130 tiles on just 68 × 67 by shortening both dimensions by 35. This leaves six empty cells. <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/test_staircase.py">Replay the example</a>.</li>
+          <li><strong>The last tile.</strong> The area floor is ⌊<i>WH</i>/<i>p</i>⌋. Take <i>D</i> = 10²⁰ and let <i>L</i> be the number of binary digits of <i>a</i>. For 2 ≤ <i>a</i> &lt; <i>b</i>, if both lengths reach <i>Dp</i> and the area reaches (<i>Dp</i>)²(<i>L</i> + 1), Barnes’s bound decides every count strictly below that floor. If the bound allows the last tile, the optimum is either the floor or one less. Both outcomes occur. <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/one_tile.py">Check the threshold</a>.</li>
+          <li><strong>One more period saved.</strong> With tiles of size 35 × 22, a split array fits 1,104 copies on a 1,152 × 738 pallet. Its 35 grids leave ten small gaps with total area 96. Theorem 19.1 gives an exact test for a family that includes this example. <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/test_layers.py">Replay the grids</a>.</li>
+          <li><strong>Strips and short sides.</strong> The optimum is computable in polynomial time when the shorter wall is below 3<i>b</i> or <i>a</i> is <a href="#words">at most six</a>. The <a href="#short-three">short-side-three result</a> includes a sharp height threshold. Below 4<i>b</i> the <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/four.py">packing and upper bound</a> differ by at most one tile. Shorten each wall to the largest length that can be filled with copies of the tile sides. In this range, a gap can remain only when every such filling of the shorter wall uses exactly two long sides. The <a href="#two-bands">two-band decision</a> closes that gap on sufficiently long strips.</li>
+          <li><strong>Many layers.</strong> On any board allowing both orientations the gap is at most 2⌊min(<i>W</i>, <i>H</i>)/<i>b</i>⌋. The <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/farey.py">layer certificate</a> describes repeated layers in at most twelve runs. The verifier checks a whole run at once. <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/lean/AxisChange.lean">Lean 4 verifies the change of dimensions</a> used to transfer packings between equivalent boards.</li>
           <li><strong>Short lists.</strong> The number of grids can be bounded by a polynomial in the number of rectangular waste pieces, or separately in 1 + ⌊<i>W</i>/<i>b</i>⌋ + ⌊<i>H</i>/<i>b</i>⌋.</li>
-          <li><strong>Cyclic arrays.</strong> For <i>a</i> &lt; <i>b</i>, assume each pallet length has at most one expression <i>ia</i> + <i>jb</i> with nonnegative integer coefficients. Assume also that the waste is positive and either below <i>a</i> or equal to both bar bounds. Then an array certificate exists exactly when the tiles fit. <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/lean/TightArray.lean">Lean 4 checks both cases</a> for real placements on the original pallet. The paper gives further tests with only one unique length.</li>
+          <li><strong>Cyclic arrays.</strong> For <i>a</i> &lt; <i>b</i>, assume each pallet length has at most one expression <i>ia</i> + <i>jb</i> with nonnegative integer coefficients. Assume also that the waste is positive and either below <i>a</i> or equal to both bar bounds. Then an array certificate exists exactly when the tiles fit. <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/lean/TightArray.lean">Lean 4 checks both cases</a> for real placements on the original pallet. The paper gives further tests with only one unique length.</li>
         </ul>
       </section>
       <section aria-labelledby="open">
         <h2 id="open">What remains open</h2>
         <p><a href="https://topp.openproblem.net/p55">TOPP 55</a> asks about every five-integer input. The normalized shorter tile side may grow with the input. Some families already need exponentially many separate grids. The constructions above give no general bound on the number of distinct pieces in a recursive certificate. Membership in NP remains open.</p>
-        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/prior-work.md">Prior work and open status</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/classify.py">Test five integers</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/pallet.tex">Read the source</a></p>
-        <p class="credit"><a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/verification.md">Verification scope and research record</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/e60a442490581f38aec3d9ddd54d105da588a731/problems/14-pallet-loading/verification.md#contributions-and-review">Contributions and review</a></p>
+        <p><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/prior-work.md">Prior work and open status</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/classify.py">Test five integers</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/pallet.tex">Read the source</a></p>
+        <p class="credit"><a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/verification.md">Verification scope and research record</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/037dffdc26ef48186da4a8540be92e14473427a0/problems/14-pallet-loading/verification.md#contributions-and-review">Contributions and review</a></p>
       </section>
     </article>
   </main>

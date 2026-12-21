@@ -307,3 +307,29 @@ figure:has(#cut-frame:not(:checked)) .frames { display: none; }
   #band-board { print-color-adjust: exact; }
   #band-reader fieldset, #band-reader label, #band-reader input, #band-reader .jump { display: none; }
 }
+
+#order-figure { margin: 1.35rem 0 .6rem; }
+#order-board { display: block; width: 100%; max-height: 24rem; }
+#order-grids .wide { fill: #246492; }
+#order-grids .tall { fill: #99d2df; }
+#order-grids rect { stroke: #142b40; stroke-width: .46; }
+#order-grids path { fill: none; stroke: white; stroke-width: .46; }
+#order-outline { fill: none; stroke: #ff9733; stroke-width: 2; pointer-events: none; }
+#order-reader { margin-bottom: 1.1rem; }
+#order-reader .jump { gap: .15rem 1rem; margin-left: 0; }
+#order-reader [aria-pressed="true"] { text-decoration: underline; text-underline-offset: .25em; font-weight: 650; }
+#order-reader output, #order-walk output { display: block; margin-top: .35rem; }
+#order-proof summary { color: var(--accent); cursor: pointer; font-weight: 650; }
+#order-walk { margin: 1.3rem 0; font-variant-numeric: tabular-nums; }
+#order-walk label { display: block; font-weight: 650; }
+#order-stop { display: block; width: 100%; margin: .25rem 0; min-height: 2rem; accent-color: var(--accent); }
+#order-bars { display: grid; grid-template-columns: repeat(12,1fr); gap: 1px; font-size: .85rem; }
+#order-bars > span { display: flex; flex-direction: column; justify-content: flex-end; text-align: center; height: 9.7rem; cursor: pointer; }
+#order-bars > span > span { position: relative; display: block; margin: 0 auto .25rem; background: #80b9ca; width: 72%; border-bottom: 2px solid #31769a; }
+#order-bars b { display: block; position: absolute; left: 0; right: 0; bottom: 100%; font-weight: 650; }
+#order-bars .marked { color: var(--accent); font-weight: 700; }
+#order-bars .marked > span { background: #f3a43f; border-color: #ac5714; }
+@media print {
+  #order-board { print-color-adjust: exact; }
+  #order-reader, #order-outline, #order-walk { display: none; }
+}
