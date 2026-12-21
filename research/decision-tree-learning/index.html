@@ -17,6 +17,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#monotone-formulas">Monotone learner</a></li>
           <li><a href="#random-shifts">Random shifts</a></li>
           <li><a href="#description-length">Formula length</a></li>
           <li><a href="#first-matches">First matches</a></li>
@@ -43,6 +44,24 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="monotone-formulas">
+        <h2>Can a hidden formula reveal which bits to ask about?</h2>
+        <p>Suppose an increasing function has a decision tree with at most <i>s</i> leaves. It also has a formula in which each input occurs at most once. The gates may count how many inputs are true, or apply any increasing rule to a fixed number of inputs. The learner receives neither representation.</p>
+        <p>The learner identifies the formula by asking for individual labels. It then predicts the answer to each bit test before reading that bit. Under uniform inputs, a long path with very few wrong predictions is unlikely. Cutting off those paths produces an explicit tree in polynomial time in <i>n</i>, <i>s</i> and 1/ε for each fixed arity bound on the other gates. It may have more than <i>s</i> leaves.</p>
+        <p>For example, two selector bits can choose between majorities of seven and three variables. The learner asked 2,060 membership queries and returned a 78-leaf tree. It agreed on all 4,096 inputs.</p>
+        <p>This is a partial result for <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a/open-problem-blanc22a.pdf#page=4">the monotone problem in Section 4</a>. Lean checks the conversion for normalized threshold formulas. The identification and general rank proofs are in the paper.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/533558c6ee57a2fc2d5d5f8d908899510acb5a6c/problems/23-decision-tree-learning/monotone/threshold.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/533558c6ee57a2fc2d5d5f8d908899510acb5a6c/problems/23-decision-tree-learning/monotone/threshold.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/533558c6ee57a2fc2d5d5f8d908899510acb5a6c/problems/23-decision-tree-learning/monotone/threshold.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/533558c6ee57a2fc2d5d5f8d908899510acb5a6c/problems/23-decision-tree-learning/monotone/code/insertion.py">Learn the formula</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/533558c6ee57a2fc2d5d5f8d908899510acb5a6c/problems/23-decision-tree-learning/monotone/code/oriented.py">Build the tree</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/533558c6ee57a2fc2d5d5f8d908899510acb5a6c/problems/23-decision-tree-learning/monotone/code/mixed.py">Check the examples</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/533558c6ee57a2fc2d5d5f8d908899510acb5a6c/problems/23-decision-tree-learning/barrier/lean/FanAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/50697059814/job/156437180505">Linux replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/533558c6ee57a2fc2d5d5f8d908899510acb5a6c/problems/23-decision-tree-learning/monotone/verification.md">Verification and contributions</a></li>
         </ul>
       </section>
       <section id="random-shifts">
