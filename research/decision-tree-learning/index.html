@@ -17,6 +17,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#disjoint-substitution">Shared inputs</a></li>
           <li><a href="#variable-comparisons">Comparing variables</a></li>
           <li><a href="#monotone-formulas">Monotone learner</a></li>
           <li><a href="#random-shifts">Random shifts</a></li>
@@ -45,6 +46,25 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="disjoint-substitution">
+        <h2>Can a learner reuse the same inputs in different ways?</h2>
+        <p>Suppose an unknown rule tests a bit whose vote counts at least as much as any other single vote. After either answer the rule can regroup the remaining bits. It can also replace a vote by a function of a separate block of inputs. This allows nested weighted thresholds, small gates and branches that reuse the same inputs.</p>
+        <p>With membership queries the learner recovers an exact expression. It then decides when to switch between blocks. On one eight-bit example, finishing any one block first costs three prediction mistakes in the worst case. Switching between blocks needs only two. The proof compares the learner with a hidden tree that can switch freely.</p>
+        <p>A second learner tracks pairs of minimal certificates for opposite labels. It can test a whole group of variables when each surviving pair tells us which answers led to it. A single certificate may survive in several branches.</p>
+        <p>Both results give polynomial time under structural conditions, with an ordinary tree as output. A family of graphs with a quadratic number of leaves shows why these conditions still leave the <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a/open-problem-blanc22a.pdf#page=4">general monotone question</a> open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/84c844b4d4a9349fe576383e7245f2746b80c17b/problems/23-decision-tree-learning/hierarchies/substitution.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/84c844b4d4a9349fe576383e7245f2746b80c17b/problems/23-decision-tree-learning/hierarchies/substitution.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/84c844b4d4a9349fe576383e7245f2746b80c17b/problems/23-decision-tree-learning/hierarchies/substitution.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/84c844b4d4a9349fe576383e7245f2746b80c17b/problems/23-decision-tree-learning/hierarchies/README.md">Run the learners</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/84c844b4d4a9349fe576383e7245f2746b80c17b/problems/23-decision-tree-learning/hierarchies/code/blocks.py">Recover the expression</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/84c844b4d4a9349fe576383e7245f2746b80c17b/problems/23-decision-tree-learning/hierarchies/code/scheduler.py">Construct the tree</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/84c844b4d4a9349fe576383e7245f2746b80c17b/problems/23-decision-tree-learning/hierarchies/code/controls.py">Test groups of variables</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/84c844b4d4a9349fe576383e7245f2746b80c17b/problems/23-decision-tree-learning/barrier/lean/CrownAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/51604386773/job/159500761868">Linux replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/84c844b4d4a9349fe576383e7245f2746b80c17b/problems/23-decision-tree-learning/hierarchies/verification.md">Verification and contributions</a></li>
         </ul>
       </section>
       <section id="variable-comparisons">
