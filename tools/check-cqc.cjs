@@ -1,5 +1,7 @@
 "use strict";
 
+require("./check-cover.cjs");
+
 // Independent Shannon entropy and spectral checks for every slider setting.
 const assert = require("node:assert/strict");
 const { compareGaps } = require("../research/cqc-2x3/gap.js");

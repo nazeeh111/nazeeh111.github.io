@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The excess in the qubit–qutrit complementary correlations inequality is strictly below 1/300 bit. Compare a rank-four state and explore a sharp information bound for two qutrit readouts.">
-  <title>Complementary correlations at a fixed qubit marginal</title>
+  <meta name="description" content="A computer-assisted proof of the complementary correlations inequality for every qubit–qutrit state. Explore the disk of qubit means, equality cases, and certificates.">
+  <title>Complementary quantum correlations on a qubit and a qutrit</title>
   <link rel="stylesheet" href="/research/style.css">
   <link rel="stylesheet" href="gap.css">
+  <script src="cover-data.js" defer></script>
+  <script src="cover.js" defer></script>
   <script src="gap.js" defer></script>
   <script src="exclusion.js" defer></script>
   <script src="biases.js" defer></script>
@@ -28,40 +30,142 @@
     <article class="proof-article">
       <header class="page-heading">
         <p class="subject">Quantum information</p>
-        <h1>Complementary correlations at a fixed qubit marginal</h1>
-        <p class="result">Two pairs of measurements give two tables of correlations. Can their sum exceed the quantum mutual information of a qubit and a qutrit? The question remains open. Any excess must be strictly less than <strong>1/300 bit</strong>.</p>
+        <h1>Complementary quantum correlations on a qubit and a qutrit</h1>
+        <p class="result">Two complementary pairs of measurements on a qubit and a qutrit can reveal at most the quantum mutual information of the state. The preprint gives a computer-assisted proof for <strong>all states and all allowed bases</strong>, including mixed states with zero eigenvalues.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/complementary.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/f24e361c415db45b7fe3e071df09b1f5de05123b/problems/cqc-2x3">Proofs and checks</a></li>
-          <li><a href="#purification">Near a pure marginal</a></li>
-          <li><a href="#joint">Vary the joint spectrum</a></li>
-          <li><a href="#mixing">Mix a plane and a line</a></li>
-          <li><a href="#odd">Test two qubit means</a></li>
-          <li><a href="#trace">Explore the trace bound</a></li>
-          <li><a href="#plane">Rotate the qutrit plane</a></li>
-          <li><a href="#square">Compare two weightings</a></li>
-          <li><a href="#spectrum">Test the eigenvalues</a></li>
-          <li><a href="#weighted">Compare additional measurements</a></li>
-          <li><a href="#tradeoff">Qutrit information bound</a></li>
-          <li><a href="#hellinger">Qutrit distances</a></li>
-          <li><a href="#signals">Tests using the two tables</a></li>
-          <li><a href="#biases">Test two qubit means</a></li>
-          <li><a href="#one-readout">One nearly uniform readout</a></li>
-          <li><a href="#marginal">Two tests on Bob’s qutrit</a></li>
-          <li><a href="#moments">The 40% to 60% range</a></li>
-          <li><a href="#central">Two nearly fair readouts</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/paper/cover.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="#cover">Explore the proof map</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/paper/arxiv/cover.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/checks/cover">Reproduce the checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/lean/Cover.md">Lean 4 coverage</a></li>
         </ul>
+        <details class="earlier-links">
+          <summary>Earlier papers and interactive examples</summary>
+          <ul class="links">
+            <li><a href="#experiment">Compare two gap estimates</a></li>
+            <li><a href="#purification">Near a pure marginal</a></li>
+            <li><a href="#joint">Vary the joint spectrum</a></li>
+            <li><a href="#mixing">Mix a plane and a line</a></li>
+            <li><a href="#odd">Test the odd trial bounds</a></li>
+            <li><a href="#trace">Explore the trace bound</a></li>
+            <li><a href="#plane">Rotate the qutrit plane</a></li>
+            <li><a href="#square">Compare two weightings</a></li>
+            <li><a href="#spectrum">Test the eigenvalues</a></li>
+            <li><a href="#weighted">Compare additional measurements</a></li>
+            <li><a href="#tradeoff">Qutrit information bound</a></li>
+            <li><a href="#hellinger">Qutrit distances</a></li>
+            <li><a href="#signals">Tests using the two tables</a></li>
+            <li><a href="#biases">Explore the bias threshold</a></li>
+            <li><a href="#one-readout">One nearly uniform readout</a></li>
+            <li><a href="#marginal">Two tests on Bob’s qutrit</a></li>
+            <li><a href="#moments">The 40% to 60% range</a></li>
+            <li><a href="#central">Two nearly fair readouts</a></li>
+          </ul>
+        </details>
       </header>
       <section>
         <h2>What the two tables measure</h2>
         <p>Alice has a qubit and Bob has a qutrit. They measure one copy of the state in bases <var>Z</var> and <var>Q</var>, then use <var>X</var> and <var>R</var> on a fresh copy. Each party’s two bases are mutually unbiased. Switching bases on an eigenstate of the first measurement gives equal probabilities for all outcomes of the second.</p>
-        <p>Compute the classical mutual information in each table and subtract their sum from the quantum mutual information of the original state. In bits the question is whether this gap is always nonnegative.</p>
+        <p>Each local basis consists of rank-one projectors. The squared overlaps are 1/2 for Alice and 1/3 for Bob. Subtract the two classical mutual informations from the quantum mutual information. The result is a nonnegative gap in bits.</p>
         <p class="formula"><strong>Gap</strong> = S(A) + S(B) − S(AB) − I(Z:Q) − I(X:R)</p>
-        <p>The zero bound holds if either qutrit measurement gives three equally likely outcomes, or if a single outcome of either qutrit measurement has probability at least 0.7. It also holds for every mixture of two product states. The arguments allow zero eigenvalues.</p>
+        <p><strong>Equality.</strong> Products have zero gap. For every other equality state, one setting reads a classical record carrying all the information, and the other reveals none. The qutrit can still have coherence between outcomes that give the same conditional qubit distribution.</p>
+      </section>
+      <section id="cover">
+        <h2>Find the proof for two qubit means</h2>
+        <p>Give each qubit outcome the value +1 or −1. Call the smaller absolute mean <var>x</var> and the larger one <var>z</var>. The possible pairs lie in the shaded part of the disk, with <var>x</var>² + <var>z</var>² ≤ 1. The proof uses these two numbers to select an estimate that works for <strong>every</strong> compatible state.</p>
+        <figure class="region-figure">
+          <div class="region-scroll">
+            <svg viewBox="0 0 248 262" role="img" aria-labelledby="cover-map-title cover-map-desc">
+              <title id="cover-map-title">Proof regions for a qubit and a qutrit</title>
+              <desc id="cover-map-desc">The allowed means are covered by the small square, three families of rectangles, a supporting plane near the arc and an estimate for almost certain outcomes.</desc>
+              <defs>
+                <clipPath id="region-arc">
+                  <path d="M0 0V100000000A100000000 100000000 0 0 0 70710678.118655 70710678.118655Z"/>
+                </clipPath>
+              </defs>
+              <g transform="translate(32 218) scale(0.00000192 -0.00000192)" clip-path="url(#region-arc)">
+                <rect class="region-plane" width="100000000" height="100000000"/>
+                <rect class="region-small" width="100000000" height="20000000"/>
+          <!-- proof regions -->
+          <path class="region-B" d="M0 20000000V21250000V22641509V23820754V25000000V25333333V26333333V26999999V27666666V29000000V30833333V31749999V32666666V33124999V33583333V34500000V36333333V37249999V37708332V38166666V38624999V39083333V39541666V40000000V41000000V42000000V44000000V48000000V49500000V51000000V52800000V54600000V56400000V60000000V62000000V64000000V66000000V68000000V70000000V72666666V75333333V78000000V79800000V81600000V83400000V85200000V87000000V88666666V90333333V90666666V91166666V91333333V92000000V92416000V92810368V93184229V93538649V93874639V94193158V94495114V94781368V95198859V95582950V95936314V96000000V96320000V96798400V97214608V97576709V97891737V98292307V98616769V98879583V99092462V99328422V99503032V99632244V99727861V99798617V99850977V99889723V99918395V99939612V99950000H729700V99939612H936100V99918395H1197500V99889723H1527500V99850977H1942600V99798617H2462500V99727861H3110900V99632244H3916100V99503032H4911600V99328422H6136900V99092462H7155600V98879583H8327400V98616769H9672500V98292307H11213000V97891737H12350400V97576709H13591500V97214608H14944600V96798400H16418300V96320000H17362200V96000000H17546400V95936314H18548300V95582950H19601400V95198859H20707700V94781368H21445300V94495114H22206200V94193158H22991200V93874639H23800800V93538649H24635600V93184229H25496400V92810368H26383600V92416000H27298000V92000000H29000000V91333333H29100000V91166666H30300000V90666666H30800000V90333333H33973658V88666666H36967112V87000000H39999563V85200000H42854462V83400000H45555537V81600000H48121152V79800000H50565879V78000000H53990099V75333333H57204831V72666666H60233514V70000000H62394213V68000000H64467174V66000000H66000000V64000000H64000000V62000000H62000000V60000000H60000000V56400000H57750000V54600000H55500000V52800000H53250000V51000000H51000000V49500000H49500000V48000000H48000000V44000000H45888888V42000000H42062500V41000000H41468750V40000000H40000000V39541666H39541666V39083333H39083333V38624999H38624999V38166666H38166666V37708332H37708332V37249999H37249999V36333333H36333333V34500000H34500000V33583333H33583333V33124999H33124999V32666666H32666666V31749999H31749999V30833333H30833333V29000000H29000000V27666666H27807782V26999999H27012971V26333333H26615565V25333333H25423348V25000000H25000000V23820754H23820754V22641509H22641509V21250000H21500000V20000000Z"/>
+          <path class="region-U" d="M0 20000000V21250000V40000000V60000000V68000000V78000000V83000000V83666666V84333333V88000000H9000000V84333333H9600000V83666666H9000000V83000000H12000000V78000000H15000000V68000000H16000000V60000000H19500000V40000000H22641509V21250000H21500000V20000000Z"/>
+          <path class="region-T" d="M0 88000000V92000000V92416000V92810368V93184229V93538649V93874639V94193158V94495114V94781368V95198859V95582950V95936314V96000000V96320000V96798400V97214608V97576709V97891737V98292307V98616769V98879583V99092462V99328422V99503032V99632244V99727861V99798617V99850977V99889723V99918395V99939612V99950000H729700V99939612H936100V99918395H1197500V99889723H1527500V99850977H1942600V99798617H2462500V99727861H3110900V99632244H3916100V99503032H4911600V99328422H6136900V99092462H7155600V98879583H8327400V98616769H9672500V98292307H11213000V97891737H12350400V97576709H13591500V97214608H14944600V96798400H16418300V96320000H17362200V96000000H17546400V95936314H18548300V95582950H19601400V95198859H20707700V94781368H21445300V94495114H22206200V94193158H22991200V93874639H23800800V93538649H24635600V93184229H25496400V92810368H26383600V92416000H27298000V92000000H7500000V88000000ZM9000000 89333333V89499999V89999999H10000000V89499999H9750000V89333333Z"/>
+          <!-- end proof regions -->
+                <rect class="region-cap" y="99950000" width="100000000" height="50000"/>
+              </g>
+              <g fill="none" stroke="currentColor" stroke-width=".85">
+                <path d="M32 26V218H224M32 218L167.7645 82.2355A192 192 0 0 0 32 26"/>
+                <path d="M28 26h4M28 64.4h4M28 102.8h4M28 141.2h4M28 179.6h4M28 218h4M70.4 218v4M108.8 218v4M147.2 218v4M185.6 218v4M224 218v4"/>
+              </g>
+              <g font-size="11" fill="currentColor">
+                <text x="32" y="14">Larger mean z</text>
+                <g text-anchor="end">
+                  <text x="24" y="30">1</text><text x="24" y="68.4">0.8</text>
+                  <text x="24" y="106.8">0.6</text><text x="24" y="145.2">0.4</text>
+                  <text x="24" y="183.6">0.2</text><text x="24" y="222">0</text>
+                </g>
+                <g text-anchor="middle">
+                  <text x="32" y="235">0</text><text x="70.4" y="235">0.2</text>
+                  <text x="108.8" y="235">0.4</text><text x="147.2" y="235">0.6</text>
+                  <text x="185.6" y="235">0.8</text><text x="224" y="235">1</text>
+                  <text x="128" y="253">Smaller mean x</text>
+                </g>
+              </g>
+              <g id="cover-selection" visibility="hidden">
+                <path id="cover-guides" fill="none" stroke="currentColor" stroke-width=".75" stroke-dasharray="3 3"/>
+                <rect id="cover-box" fill="none" stroke="currentColor" stroke-width="1.25"/>
+                <circle id="cover-dot" r="4.5" stroke-width="1.75"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption>
+            <strong>How the disk is covered</strong>
+            <ul class="region-key">
+              <li><span class="region-small"></span>Small means</li>
+              <li><span class="region-U"></span>One scaled score (U)</li>
+              <li><span class="region-B"></span>Two bounded scores (B)</li>
+              <li><span class="region-T"></span>One disk estimate (T)</li>
+              <li><span class="region-plane"></span>Supporting plane</li>
+            </ul>
+            <p>The thin cap at <var>z</var> ≥ 0.9995 has a separate estimate. On the circular boundary the qubit is pure, forcing a product.</p>
+          </figcaption>
+        </figure>
+        <div class="reader" id="cover-reader" hidden>
+          <div class="control">
+            <label for="cover-a">First absolute mean</label>
+            <output id="cover-av" for="cover-a"></output>
+          </div>
+          <input type="range" id="cover-a" min="0" max="2000" value="940" step="1" aria-describedby="cover-help">
+          <div class="control">
+            <label for="cover-b">Second absolute mean</label>
+            <output id="cover-bv" for="cover-b"></output>
+          </div>
+          <input type="range" id="cover-b" min="0" max="2000" value="1420" step="1" aria-describedby="cover-help">
+          <p id="cover-help">The map orders the means automatically. Each step is 0.0005. Try a preset or use the arrow keys.</p>
+          <div class="region-presets">
+            <button type="button" id="cover-fair">Fair readout</button>
+            <button type="button" id="cover-middle">Middle</button>
+            <button type="button" id="cover-tail">High bias</button>
+            <button type="button" id="cover-tangent">Near the arc</button>
+            <button type="button" id="cover-pure">Pure qubit</button>
+          </div>
+          <div role="status" aria-atomic="true" class="region-report">
+            <strong id="cover-title"></strong>
+            <p id="cover-certificate"></p>
+            <p id="cover-rate"></p>
+          </div>
+        </div>
+        <p>The 1,753 rectangles are closed. A point can belong to several, and any one of their certificates suffices. Each certificate covers a continuum of states. The map reads the rectangle coordinates directly from the proof data.</p>
+        <details>
+          <summary>What the quantitative bound means</summary>
+          <p>Let <var>I</var> be the quantum mutual information. Corollary 8.3 gives a lower bound for the gap as a fraction of <var>I</var>.</p>
+          <p class="formula">Gap ≥ <var>λ</var> / (1 + <var>λ</var>) × <var>I</var>, with <var>λ</var> = 10<sup>−14</sup> <var>x</var>² (1 − <var>z</var>²).</p>
+          <p>For nonproducts this is strictly positive when both means are nonzero. The displayed fraction rounds down to three significant digits. The actual gap depends on the joint state and can be much larger.</p>
+        </details>
       </section>
       <section id="experiment">
         <h2>When a negative estimate is inconclusive</h2>
+        <p>The earlier <a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/complementary.pdf">fixed-marginal paper</a> gives stronger estimates for some states. The examples below show what each earlier test can establish on its own. A failed test leaves the general theorem intact.</p>
         <p>In a mixed state of rank four, two natural ways of applying data processing give the same lower bound. At <var>a</var> = 0.20 that bound is negative. Computing the entropies directly gives a positive gap of about 0.00171047 bit. A different choice of auxiliary measurements gives a positive lower bound.</p>
         <div class="reader" id="reader" hidden>
           <div class="control">
@@ -94,13 +198,13 @@
       </section>
       <section>
         <h2>Why dimension matters</h2>
-        <p>With a four-dimensional partner, two orthogonal records can be distinguished perfectly in both bases. The two tables can then count the same information twice. For a fixed qubit state the paper determines the largest possible excess over all finite extensions and measurements of the partner. Optimizing the qubit as well gives about 0.02336234 bit.</p>
-        <p>Three dimensions rule out that construction. If a positive excess exists on a qubit and a qutrit, every state attaining its maximum has rank six and both tables have all six entries positive. At least one table must have three distinct conditional probabilities for Alice’s positive outcome. The proof leaves open whether any state violates the inequality.</p>
+        <p>With a four-dimensional partner, two orthogonal records can be distinguished perfectly in both bases. The two tables can then count the same information twice. For a fixed qubit state the fixed-marginal paper determines the largest possible excess over all finite extensions and measurements of the partner. Optimizing the qubit as well gives about 0.02336234 bit.</p>
+        <p>In three dimensions, retaining the information lost in both orders of measurement gives a different outcome. The new proof combines those losses before bounding the remaining matrix terms. It covers all states without assuming that a probability or eigenvalue is positive.</p>
       </section>
       <section id="purification">
         <h2>Complementary correlations near a pure marginal</h2>
         <p>Let <var>q</var> be Alice’s smaller eigenvalue. Write <var>d</var> for the weight outside Bob’s leading eigenvector and <var>e</var> for the weight outside the two leading joint eigenvectors. At joint rank two, <strong>0 &lt; d ≤ 0.3q gives a positive gap</strong>. Four further conditions allow full rank. The proof applies to any two finite measurements on Bob’s side.</p>
-        <p>As Bob’s marginal approaches purity with <var>q</var> fixed and positive, the leading term is the difference between the binary entropies of <var>d</var> and <var>e</var>. The error is bounded by a constant times <var>d</var>, independently of Bob’s dimension. The general qubit–qutrit sign remains open.</p>
+        <p>As Bob’s marginal approaches purity with <var>q</var> fixed and positive, the leading term is the difference between the binary entropies of <var>d</var> and <var>e</var>. The error is bounded by a constant times <var>d</var>, independently of Bob’s dimension.</p>
         <h3>Compare five states</h3>
         <p>The first state in Section 8.1 has rank two and a gap between 0.371250915 and 0.371250916 bits. The other four states have rank six. All five satisfy one of the strict criteria even when the simpler logarithmic bound is negative.</p>
         <div class="reader" id="lift-reader" hidden>
@@ -134,7 +238,7 @@
           </dl>
           <p id="lift-status" role="status"></p>
         </div>
-        <p>This purification study is paused. Nazeeh Abdul-Hadi directed the research. OpenAI Codex developed the calculations, drafted the manuscript and performed the internal checks. The Lean proof covers selected steps.</p>
+        <p>Nazeeh Abdul-Hadi directed the research. OpenAI Codex developed the calculations, drafted the manuscript and performed the internal checks. The Lean proof covers selected steps.</p>
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3/paper/lift.pdf">Purification bound (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3/paper/arxiv/lift.tar.gz">LaTeX and checks</a></li>
@@ -302,7 +406,7 @@
       <section id="plane">
         <h2>Complementary correlations on every qutrit plane</h2>
         <p>Suppose Bob’s qutrit uses only a two-dimensional subspace. The two measured mutual informations then add up to <strong>at most the quantum mutual information</strong>. The plane can point in any direction, and its two eigenvalues can have any relative size.</p>
-        <p>The rank is that of Bob’s marginal. When the joint state has rank two, Bob’s marginal can still have rank three. Writing Bob’s eigenvalues as λ₁ ≥ λ₂ ≥ λ₃, the proof also covers <strong>λ₃ ≤ 2<sup>−1000</sup> λ₂</strong>. The general rank-three case remains open.</p>
+        <p>The rank is that of Bob’s marginal. When the joint state has rank two, Bob’s marginal can still have rank three. Writing Bob’s eigenvalues as λ₁ ≥ λ₂ ≥ λ₃, the proof also covers <strong>λ₃ ≤ 2<sup>−1000</sup> λ₂</strong>.</p>
         <h3>Rotate the plane</h3>
         <p>The state from Section 9 has joint rank four. Moving the plane leaves Bob’s eigenvalues at 0.55, 0.45 and 0. The quantum mutual information stays fixed, while the two tables change. At <var>l</var> = 0.010 the gap lies between 0.000255715694 and 0.000255715695 bits. Both simpler estimates from equation (3) are negative there.</p>
         <div class="reader" id="plane-reader" hidden>
@@ -422,7 +526,7 @@
           </div>
           <input type="range" id="third-coordinate" min="0" max="100" value="88" step="1" aria-describedby="weighted-help">
           <div class="ticks" aria-hidden="true"><span>0</span><span>0.100</span></div>
-          <p id="weighted-help">The display estimates the stronger lower bound on the gap from the two formulas in Theorem 1.1. A negative lower bound leaves the question open for this test.</p>
+          <p id="weighted-help">The display estimates the stronger lower bound on the gap from the two formulas in Theorem 1.1. A negative lower bound is inconclusive for this test.</p>
           <dl>
             <div><dt>Third axis share</dt><dd id="third-ratio"></dd></div>
             <div><dt>Lower bound in bits</dt><dd id="weighted-gap"></dd></div>
@@ -447,7 +551,7 @@
         <h2>Sharp information exclusion for two qutrit bases</h2>
         <p>Suppose a sender chooses a label <var>J</var> and sends Bob one qutrit. How much can he learn by choosing <var>Q</var> on some trials and <var>R</var> on others? Let χ be the entropy of the average state less the average of the individual entropies. The second paper gives the best possible bound for any choice of weights.</p>
         <p class="formula">I(J:Q) + I(J:R) ≤ (1 + 1/√3) χ</p>
-        <p>Here both readouts concern the same label. In the original question Alice measures two different qubit observables. Applying the weighted bound separately to each observable limits any excess to about 8.11% of the smaller measured information. Its sign remains open.</p>
+        <p>Here both readouts concern the same label. In the original question Alice measures two different qubit observables. Applying the weighted bound separately to each observable limits any excess to about 8.11% of the smaller measured information. The unrestricted proof also uses the relation between the two different measurement settings.</p>
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/exclusion.pdf">Second preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/a600a7699d3f5772b12cd410ec13dc9e6a33f65d/problems/cqc-2x3/paper/arxiv/exclusion.tar.gz">LaTeX and certificates</a></li>
@@ -493,7 +597,7 @@
         <p>Repeat the comparison in the other basis. The sum of the two squared distances is at most 1 + 1/√3 times the squared distance between the original state square roots, measured with the Hilbert–Schmidt norm. This factor is best possible. The theorem also gives the best factor when one basis counts more than the other.</p>
         <h3>When the correction changes the conclusion</h3>
         <p>For relative entropy, the bound improves when the two input density matrices fail to commute. The correction depends on the squared norm of the difference between their products in opposite orders, called the commutator.</p>
-        <p>In the full-rank qubit–qutrit example in Section 6, every column of each matched table gives a different conditional mean for Alice. The earlier estimate for the information gap is about −0.000092 bit. The correction raises the certified lower bound above <strong>0.000010 bit</strong>. This proves the conjectured sign for that state. The general case remains open.</p>
+        <p>In the full-rank qubit–qutrit example in Section 6, every column of each matched table gives a different conditional mean for Alice. The earlier estimate for the information gap is about −0.000092 bit. The correction raises the certified lower bound above <strong>0.000010 bit</strong>. This proves the sign for that state.</p>
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3/paper/roots.pdf">Third preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/5853bd4e1db9eec909e5d5db44c6f3daa5c919b7/problems/cqc-2x3/paper/arxiv/roots.tar.gz">LaTeX and certificates</a></li>
@@ -522,7 +626,7 @@
       <section id="biases">
         <h2>A bias threshold for qubit–qutrit complementary correlations</h2>
         <p>This diagram shows the earlier sum and square bounds. The <a href="#odd">three additional tests</a> include a larger square and allow finer adjustments.</p>
-        <p>For every state the two measured mutual informations add up to less than the quantum mutual information plus <strong>1/300 bit</strong>. This improves the first paper’s bound of 1/200 bit. The proof combines 34 pairs of affine bounds. Two independent integer calculations verify that they cover the required regions.</p>
+        <p>The bias paper improved the earlier excess bound from 1/200 bit to <strong>1/300 bit</strong> using 34 pairs of affine bounds. The <a href="#cover">full proof</a> now gives the sharp upper bound of zero.</p>
         <p>Let <var>x</var> and <var>z</var> be Alice’s means in the two settings, using +1 and −1 as outcome values. If their absolute values add to at least <strong>1.20</strong>, the gap is at least 1/40,000 of the quantum mutual information. The statement includes mixed states and zero eigenvalues.</p>
         <p class="formula">|<var>x</var>| + |<var>z</var>| ≥ 1.20 &nbsp;⇒&nbsp; I(Z:Q) + I(X:R) ≤ (39,999/40,000) I(A:B)</p>
         <p>For example, an 80% probability of +1 in each setting gives two means of 0.60. That puts the pair exactly on the threshold. The horizontal and vertical coordinates below are the absolute means. The circular arc bounds the possible pairs because <var>x</var>² + <var>z</var>² ≤ 1. The shaded part between the line and the arc shows where the sum reaches 1.20 or more. The <a href="#moments">larger square at the origin</a> covers absolute means up to 0.20. The <a href="#central">darker square</a> gives a stronger bound up to 0.10.</p>
@@ -570,7 +674,7 @@
           </div>
         </div>
         <p>The inputs represent exact probabilities. A finite sample needs its own uncertainty analysis. At the same two means of 0.60 a four-dimensional partner can violate the original bound. Section 5 gives both calculations.</p>
-        <p>Why does the general sign remain open? The estimate uses two lists of conditional qubit means. Section 7 gives lists with the same averages for which the estimate stays negative, even with optimized weights. If they came from one state, two conditional qutrit probabilities would differ by more than 7/8. The overlap of the bases limits that difference to √(2/3), about 0.816. The lists therefore give no physical counterexample.</p>
+        <p>Why were these estimates alone insufficient? The estimate uses two lists of conditional qubit means. Section 7 gives lists with the same averages for which the estimate stays negative, even with optimized weights. If they came from one state, two conditional qutrit probabilities would differ by more than 7/8. The overlap of the bases limits that difference to √(2/3), about 0.816. The lists therefore give no physical counterexample.</p>
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3/paper/biases.pdf">Revised fifth preprint (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/92e25b67862e2631e3b30eebcef10d79352894be/problems/cqc-2x3/paper/arxiv/biases.tar.gz">LaTeX and certificates</a></li>
@@ -685,12 +789,13 @@
       </section>
       <section>
         <h2>Earlier results and verification</h2>
-        <p><a href="https://arxiv.org/html/2608.14806v4">Zhang and Qian</a> settled the case of a uniform qubit readout and a particular family with two records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers every state classical on one side. The analysis near products uses a covariance estimate from <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>The Lean 4 proofs cover selected entropy inequalities and reductions. The papers and integer checks carry the other steps. The <a href="https://github.com/nazeeh111/open-physics/tree/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3#contributions-and-review">project record</a> describes the independent checks.</p>
+        <p><a href="https://arxiv.org/pdf/2608.14806v4">Zhang and Qian</a> prove the inequality when either qubit readout is fair, even with arbitrary finite measurements for Bob. Their strict bound in Corollary VII.6 concerns one equal mixture with orthogonal records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers states classical in some basis on either subsystem. The qutrit argument builds on the covariance method of <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
+        <p>Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed the arguments, proofs and checks and prepared the manuscript. Separate Codex reviews and exact calculations are documented in the <a href="https://github.com/nazeeh111/open-physics/blob/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/README.md#contributions-and-review">project record</a>. The preprint awaits external review.</p>
+        <p>The Lean 4 proofs verify the deduction for complex density matrices from four regional estimates. They also verify the geometric cover, the limit to every rank, and the sufficiency of the equality cases. The regional arguments and the full finite computations remain outside Lean.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/6c271664835a1103478e0e45bab634c7c0b86737/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>

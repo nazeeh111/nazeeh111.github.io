@@ -167,6 +167,38 @@ async function run(browser) {
     console.log(width, "px, 20,481 starts, one-clock edit, failure recovery and focus passed");
     await page.goto("/research/");
     await query.fill("cqc qutrit");
+    assert.equal(await papers.getAttribute("id"), "cqc-proof");
+    await papers.getByRole("link", {name: "Explore the proof map"}).click();
+    await page.waitForURL("**/research/cqc-2x3/#cover");
+    const map = page.locator("#cover");
+    await map.locator("#cover-reader").waitFor();
+    const mapA = map.locator("#cover-a");
+    const proofName = map.locator("#cover-title");
+    const point = map.locator("#cover-dot");
+    assert.match(await map.locator("#cover-certificate").textContent(), /B05, rectangle 100/);
+    assert.match(await map.locator("#cover-rate").textContent(), /1\.09 × 10⁻¹⁵/);
+    assert.equal(await point.getAttribute("cx"), String(32 + 192 * 940 / 2000));
+    await noOverflow();
+    if (process.env.PAPER_SCREENS) {
+      await map.screenshot({path: process.env.PAPER_SCREENS + "/cover-" + width + ".png"});
+    }
+    await map.locator("#cover-pure").click();
+    assert.match(await proofName.textContent(), /Pure qubit/);
+    assert(await mapA.evaluate(el => el === document.activeElement));
+    await mapA.press("ArrowRight");
+    assert.match(await proofName.textContent(), /No compatible/);
+    await mapA.press("Home");
+    assert.match(await proofName.textContent(), /fair readout/);
+    await map.locator("#cover-tail").click();
+    assert.match(await map.locator("#cover-certificate").textContent(), /T02, rectangle 61/);
+    await map.locator("#cover-tangent").click();
+    assert.match(await proofName.textContent(), /Supporting plane/);
+    assert.equal(await map.locator("#cover-box").getAttribute("visibility"), "hidden");
+    await map.locator("#cover-middle").click();
+    await noOverflow();
+    console.log(width, "px, CQC proof map and sharp boundary tests passed");
+    await page.goto("/research/");
+    await query.fill("fixed qubit marginal");
     assert.equal(await papers.getAttribute("id"), "cqc-2x3");
     await papers.getByRole("link", {name: "Compare the gaps"}).click();
     await page.waitForURL("**/research/cqc-2x3/#experiment");
@@ -814,6 +846,9 @@ async function run(browser) {
   await plain.getByText(/38 starts now reach 0/).waitFor();
   await plain.getByRole("link", {name: "Paper PDF"}).waitFor();
   await plain.goto("/research/cqc-2x3/");
+  assert(!await plain.locator("#cover-reader").isVisible());
+  await plain.locator("#cover").getByText(/1,753 rectangles are closed/).waitFor();
+  assert(await plain.locator("#cover svg").isVisible());
   assert(!await plain.locator("#reader").isVisible());
   assert(!await plain.locator("#trade-reader").isVisible());
   assert(!await plain.locator("#bias-reader").isVisible());

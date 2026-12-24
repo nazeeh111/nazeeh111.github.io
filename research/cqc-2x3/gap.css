@@ -65,3 +65,55 @@
 @media print {
   #bias-help { display: none; }
 }
+
+/* Proof regions share the palette of Figure 1 in the preprint. */
+.region-figure {
+  --small: #d2c1dd;
+  --both: #afd0e3;
+  --scaled: #f2cc93;
+  --tail: #8ec3ae;
+  --plane: #e5e7e9;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
+  align-items: center;
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem;
+}
+@media (prefers-color-scheme: dark) {
+  .region-figure {
+    --small: #6c517e;
+    --both: #355e84;
+    --scaled: #905c28;
+    --tail: #2c7865;
+    --plane: #595f70;
+  }
+}
+.region-B { fill: var(--both); background: var(--both); }
+.region-U { fill: var(--scaled); background: var(--scaled); }
+.region-T { fill: var(--tail); background: var(--tail); }
+.region-plane { fill: var(--plane); background: var(--plane); }
+.region-small { fill: var(--small); background: var(--small); }
+.region-cap { fill: currentColor; }
+.region-scroll { overflow-x: auto; }
+.region-figure svg { display: block; width: 100%; min-width: 248px; max-width: 24rem; margin: auto; }
+#cover-dot { fill: var(--ink); stroke: var(--paper); }
+.region-key { list-style: none; padding: 0; margin-block: .75rem; }
+.region-key li { display: flex; align-items: center; gap: .6rem; margin-bottom: .36rem; }
+.region-key span { width: .92rem; height: .92rem; flex: none; border: 1px solid var(--edge); }
+.region-figure figcaption, #cover-help { font-size: .95rem; }
+.region-figure p, #cover-help { color: var(--muted); margin-block: .45rem; }
+.region-presets { display: flex; gap: 0 1.15rem; flex-wrap: wrap; }
+.region-presets button { min-height: 2.75rem; }
+.region-report { border-top: 1px solid var(--edge); padding-top: 1rem; }
+.region-report strong { color: var(--ink); font-size: 1.05rem; }
+.region-report p { margin: .4rem 0 0; }
+#cover summary, .earlier-links summary { color: var(--accent); cursor: pointer; }
+.earlier-links { margin-top: 1rem; }
+.earlier-links ul { margin-top: .5rem; }
+@media (max-width: 42rem) {
+  .region-figure { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .region-presets, #cover-help, #cover-reader .control { display: none; }
+  .region-figure { break-inside: avoid; print-color-adjust: exact; }
+}

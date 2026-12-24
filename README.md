@@ -35,15 +35,21 @@ node tools/check-avoidance.cjs
 node tools/check-avoidance.cjs ../open-mathematics/problems/05-state-avoidance
 ```
 
+## Complementary quantum correlations
+
+[Locate a pair of means in the proof](https://nazeeh111.github.io/research/cqc-2x3/#cover). The [preprint](https://github.com/nazeeh111/open-physics/blob/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/paper/cover.pdf) gives a computer-assisted proof of the unrestricted qubit–qutrit inequality, including equality cases and two lower bounds on the gap. Its [proof data](https://github.com/nazeeh111/open-physics/tree/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/checks/cover) and [partial Lean formalization](https://github.com/nazeeh111/open-physics/blob/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/lean/Cover.md) are pinned in the article. Earlier interactive examples remain available.
+
+Run `node tools/check-cqc.cjs` to check the map and the earlier examples. To verify the 1,753 rectangles and the figure against the article’s pinned data, run `python3 tools/cqc-map.py /path/to/open-physics/problems/cqc-2x3/checks/cover`. The optional `--write` flag regenerates the data file and inline diagram paths from the same inputs. The portfolio illustrates the estimates. Use the source archive to reproduce the proof.
+
 ## Compare two entropy gaps
 
-[Adjust a qubit–qutrit state](https://nazeeh111.github.io/research/cqc-2x3/#experiment). At zero the state is a product. At 0.20 a lower bound is negative while the gap between the quantum mutual information and the sum of the two measured mutual informations is positive. The general inequality remains open.
+[Adjust a qubit–qutrit state](https://nazeeh111.github.io/research/cqc-2x3/#experiment). At zero the state is a product. At 0.20 a lower bound is negative while the gap between the quantum mutual information and the sum of the two measured mutual informations is positive.
 
 Run `node tools/check-cqc.cjs` to compare all 36 settings with a direct calculation from the probability tables and the spectrum, including its two zero eigenvalues.
 
 ## Complementary correlations near a pure marginal
 
-[Compare five states](https://nazeeh111.github.io/research/cqc-2x3/#purification) at the endpoints of the strict gap criteria. The [purification paper](https://github.com/nazeeh111/open-physics/blob/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3/paper/lift.pdf) gives a dimension-independent error estimate and a sharp leading term. The study is paused. The general inequality remains open. [Scope and contributions](https://github.com/nazeeh111/open-physics/blob/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3/README.md#contributions-and-review).
+[Compare five states](https://nazeeh111.github.io/research/cqc-2x3/#purification) at the endpoints of the strict gap criteria. The [purification paper](https://github.com/nazeeh111/open-physics/blob/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3/paper/lift.pdf) gives a dimension-independent error estimate and a sharp leading term. [Scope and contributions](https://github.com/nazeeh111/open-physics/blob/eba2a954ba85609a847c4fef32b3a58d478f2624/problems/cqc-2x3/README.md#contributions-and-review).
 
 ## Joint spectrum and qutrit entropy
 
@@ -53,11 +59,11 @@ Run `node tools/check-cqc.cjs` to compare all 36 settings with a direct calculat
 
 [Test two absolute qubit means](https://nazeeh111.github.io/research/cqc-2x3/#odd). The [odd trial paper](https://github.com/nazeeh111/open-physics/blob/f24e361c415db45b7fe3e071df09b1f5de05123b/problems/cqc-2x3/paper/odd.pdf) gives three sufficient conditions for every joint rank. The check in `node tools/check-cqc.cjs` compares all 4,004,001 slider pairs with integer probability tests, including the edges of the disk, the band, and the nearly certain outcome. An inconclusive result does not imply a violation.
 
-[Change the probability and the phase of a qutrit mixture](https://nazeeh111.github.io/research/cqc-2x3/#mixing). The display compares the lower bound with the actual entropy gap on a rank-six family. The [orientation theorem](https://github.com/nazeeh111/open-physics/blob/321c1c28fd47f2655cf9a9166fc891e97d263dbf/problems/cqc-2x3/paper/flag.pdf) concerns every mixture on each covered splitting. The unrestricted inequality remains open.
+[Change the probability and the phase of a qutrit mixture](https://nazeeh111.github.io/research/cqc-2x3/#mixing). The display compares the lower bound with the actual entropy gap on a rank-six family. The [orientation theorem](https://github.com/nazeeh111/open-physics/blob/321c1c28fd47f2655cf9a9166fc891e97d263dbf/problems/cqc-2x3/paper/flag.pdf) concerns every mixture on each covered splitting.
 
 ## Rotate a qutrit plane
 
-[Rotate the support of a mixed state](https://nazeeh111.github.io/research/cqc-2x3/#plane). The qubit and qutrit spectra stay fixed as the measurement probabilities change. At the paper’s setting two simpler estimates are negative while the true gap exceeds 0.0002557 bits. The [plane theorem](https://github.com/nazeeh111/open-physics/blob/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/paper/twin.pdf) covers every orientation. It leaves the general case of a rank-three qutrit marginal open.
+[Rotate the support of a mixed state](https://nazeeh111.github.io/research/cqc-2x3/#plane). The qubit and qutrit spectra stay fixed as the measurement probabilities change. At the paper’s setting two simpler estimates are negative while the true gap exceeds 0.0002557 bits. The [plane theorem](https://github.com/nazeeh111/open-physics/blob/f28611dc27a1f15648d570dbb0a25aae4e8e6156/problems/cqc-2x3/paper/twin.pdf) covers every orientation.
 
 ## Compare two qutrit readouts
 
