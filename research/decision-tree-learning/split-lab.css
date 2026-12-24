@@ -1,0 +1,133 @@
+#split-lab {
+  --best: #146449;
+  margin: 1.3rem 0;
+  padding: clamp(.75rem, 2.5vw, 1.35rem);
+  border: 1px solid var(--edge);
+  border-radius: .25rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  #split-lab { --best: #94e1bd; }
+}
+#split-lab > label, #split-lab legend { font-weight: 650; }
+#split-choice {
+  display: block;
+  margin: .45rem 0 .55rem;
+  width: 100%;
+  color: var(--ink);
+  font: inherit;
+  padding: .55rem .35rem;
+  border: 1px solid var(--edge);
+  border-radius: .2rem;
+  background: var(--paper);
+}
+#split-lab summary { color: var(--accent); font-size: .93rem; }
+#split-terms { font: 1.12rem/1.55 Georgia, serif; color: var(--accent); }
+.split-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: center;
+}
+#split-lab table {
+  text-align: center;
+  border-collapse: collapse;
+  width: 100%;
+}
+#split-lab caption {
+  color: var(--muted);
+  text-align: left;
+  font-size: .89rem;
+  margin-bottom: .35rem;
+}
+#split-lab thead { color: var(--muted); font-size: .9rem; }
+#split-lab thead th { padding: .33rem 0; }
+#split-rows tr { border-top: 1px solid var(--edge); }
+#split-rows tr.current { background: var(--panel); box-shadow: inset .2rem 0 var(--accent); }
+#split-rows tr.best td:last-child { color: var(--best); font-weight: 650; }
+#split-lab input {
+  margin: 0;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  accent-color: var(--accent);
+}
+#split-rows label, #split-word label {
+  display: flex;
+  gap: .42rem;
+  min-height: 2.6rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#split-lab figure { text-align: center; margin: 0; }
+#split-name {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--paper);
+  font: 600 1.5rem/2.8rem Georgia, serif;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+}
+.split-children {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 2rem;
+}
+.split-children::before {
+  content: "";
+  position: absolute;
+  width: 56%;
+  left: 22%;
+  top: 1rem;
+  height: 1rem;
+  border: solid var(--edge);
+  border-width: 1px 1px 0;
+  box-sizing: border-box;
+}
+.split-children::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 1rem;
+  border-left: 1px solid var(--edge);
+}
+.split-children div {
+  padding: .65rem .2rem;
+  width: 44%;
+  background: var(--panel);
+  font-size: .92rem;
+  color: var(--muted);
+}
+.split-children strong {
+  display: block;
+  color: var(--ink);
+  font: 600 1.8rem/1.25 Georgia, serif;
+}
+#split-lab figcaption { margin-top: .75rem; }
+#split-verdict { display: block; color: var(--accent); font-weight: 650; }
+#split-verdict.optimal { color: var(--best); }
+#split-lesson { margin: 1.25rem 0; }
+#split-lab fieldset { margin: 0; min-width: 0; padding: 0; border: 0; }
+#split-lab legend { padding: 0; }
+#split-word { display: flex; flex-wrap: wrap; margin: .45rem 0; gap: .3rem; }
+#split-word label { padding: 0 .5rem; font-size: .95rem; }
+#split-word label.read { background: var(--panel); }
+#split-path { font-weight: 600; color: var(--ink); }
+#split-spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 40rem) {
+  .split-columns { grid-template-columns: 1fr; gap: 1.1rem; }
+  #split-lab figure { width: min(100%, 16rem); margin: auto; }
+}
+@media (max-width: 24rem) {
+  #split-choice { font-size: .88rem; }
+  #split-lab thead { font-size: .83rem; }
+}
+@media print {
+  #split-lab { --best: black; break-inside: avoid; }
+  #split-name { border: 1px solid black; background: white; color: black; }
+}

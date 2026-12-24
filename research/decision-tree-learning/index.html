@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Wang’s conditional obstruction, a width threshold for returning decision trees, and sharp counts of minimal explanations for Boolean predictions.">
+  <meta name="description" content="Learning increasing Boolean functions near a sharp leaf bound, interactive examples of first tests, and Wang’s conditional result for general decision trees.">
   <title>Proper learning of decision trees under uniform error</title>
   <link rel="stylesheet" href="/research/style.css">
+  <link rel="stylesheet" href="split-lab.css">
+  <script defer src="split-lab.js"></script>
 </head>
 <body>
   <main class="page">
@@ -14,9 +16,11 @@
       <header class="page-heading">
         <p class="subject">Computational learning theory</p>
         <h1>Proper learning of decision trees under uniform error</h1>
-        <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier. We study how that cost changes when the learner receives short rules or explanations.</p>
+        <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier for general targets. We study increasing functions, short rules and the cost of choosing the first test.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#monotone-learning">Boundary points</a></li>
+          <li><a href="#split-experiment">Try a first test</a></li>
           <li><a href="#disjoint-substitution">Shared inputs</a></li>
           <li><a href="#variable-comparisons">Comparing variables</a></li>
           <li><a href="#monotone-formulas">Monotone learner</a></li>
@@ -46,6 +50,78 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="monotone-learning">
+        <h2>When do the boundary points tell us enough to build a tree?</h2>
+        <p>In <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a/open-problem-blanc22a.pdf#page=4">Section 4 of the COLT problem</a>, turning a bit on can never turn a positive answer negative. The earlier reductions allow the answer to fall. The question of polynomial time for every increasing target remains open here.</p>
+        <p>Consider the positive inputs that become negative whenever one of their ones is flipped to zero. Count them together with the negative inputs that become positive when any zero is changed to a one. Each of these <i>H</i> inputs needs a separate leaf in any exact tree. How many extra leaves does a smallest tree use?</p>
+        <p>Write <i>L</i> for its number of leaves. Our learner runs in polynomial time in <i>n</i>, <i>s</i> and 1/ε times 2<sup>O(log²(2 + <i>L</i> − <i>H</i>))</sup>. When <i>L</i> = <i>H</i>, the algorithm searches for paths using short explanations for each answer. Near equality, a second search handles the extra leaves. Neither count is supplied.</p>
+        <p>On every promised target the combined algorithm returns an ordinary tree of polynomial size with uniform error at most ε. It counts both branches every time a subtree is used. The unresolved cost is the time spent searching for the right tests.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/profiles.pdf">Boundary points paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/profiles.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/profiles.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/code/adaptive.py">Combined learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/README.md">Run an example</a></li>
+        </ul>
+        <p>A second algorithm works in polynomial time for hidden formulas where each input appears once and each gate has a bounded number of classes of interchangeable inputs. The number of inputs in each class can grow freely. A separate paper shows that alternating between highly influential bits and bits from short explanations can require superpolynomially many leaves.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/monotone.pdf">Hidden gates paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/monotone.tex">Gates source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/monotone.tar.gz">Gates bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/greedy.pdf">Limits of greedy choices</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/greedy.tex">Greedy rules source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/greedy.tar.gz">Greedy rules bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/literature.md">Earlier results and reductions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/lean/README.md">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/verification.md">Verification and contributions</a></li>
+        </ul>
+      </section>
+      <section id="split-experiment">
+        <h2>Which bit should the tree test first?</h2>
+        <p>On a six-bit function, testing bit 3, 4 or 5 leaves the boundary count at 12 across the two branches. Starting with bit 3 still costs at least 13 leaves. Starting with bit 4 or 5 needs only 12.</p>
+        <div id="split-lab" hidden>
+          <label for="split-choice">Choose an example</label>
+          <select id="split-choice">
+            <option value="0">A three-way tie · 6 bits</option>
+            <option value="1">A false lead · 6 bits</option>
+            <option value="2">A stronger bit · 7 bits</option>
+          </select>
+          <details>
+            <summary>See the increasing function</summary>
+            <p>Each group requires all its bits to be one. Any one group suffices.</p>
+            <p id="split-terms"></p>
+          </details>
+          <p>There are <strong id="split-bound"></strong> boundary points. The smallest exact tree has <strong id="split-minimum"></strong> leaves. Choose a first test to see the best tree under that constraint.</p>
+          <div class="split-columns">
+            <table>
+              <caption>Δ<i>H</i> measures the increase in boundary points after the first test.</caption>
+              <thead><tr><th scope="col">First</th><th scope="col">Δ<i>H</i></th><th scope="col">Leaves</th><th scope="col">Extra</th></tr></thead>
+              <tbody id="split-rows"></tbody>
+            </table>
+            <figure aria-label="Leaf counts in the two optimal subtrees">
+              <span id="split-name"></span>
+              <div class="split-children">
+                <div>On 0<strong id="split-left"></strong>leaves</div>
+                <div>On 1<strong id="split-right"></strong>leaves</div>
+              </div>
+              <figcaption><strong id="split-total"></strong> leaves in total<span id="split-verdict"></span></figcaption>
+            </figure>
+          </div>
+          <div id="split-spoken" role="status"></div>
+          <p id="split-lesson"></p>
+          <fieldset>
+            <legend>Follow an input through this tree</legend>
+            <div id="split-word"></div>
+            <div role="status" aria-atomic="true"><span id="split-path"></span> · <span id="split-length"></span></div>
+          </fieldset>
+        </div>
+        <p>These small examples use exhaustive search. After the first test, each branch gets its own smallest tree, with ties broken by bit number. The examples rule out some ways to find the exact minimum. The learning problem allows a larger tree and some error.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/profiles.pdf#page=17">Proof and examples</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/code/census.cpp">Six-bit enumeration</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/code/verify_dominance.py">Seven-bit check</a></li>
         </ul>
       </section>
       <section id="disjoint-substitution">
