@@ -4,9 +4,9 @@
 
 ## Check a real phase retrieval design
 
-[Choose measurement rows and check every square block](https://nazeeh111.github.io/research/balan-wang/#experiment). For dimensions four through ten the browser uses exact integers to verify the lower bound on every restriction and the upper bound on the witness. [The study](https://github.com/nazeeh111/open-mathematics/tree/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang) includes the other certificates, Lean proofs, and reproducible amplitude-noise comparisons. The universal exponential question remains open.
+[Choose measurement rows and check every square block](https://nazeeh111.github.io/research/balan-wang/#experiment). For dimensions four through ten, check both the frame score and worst amplification of clipped amplitude least squares. Compare two designs in dimension four. The calculation uses integer tests and a separate witness for each objective. [The study](https://github.com/nazeeh111/open-mathematics/tree/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang) includes the other certificates, Lean proofs, and reproducible amplitude-noise comparisons. The universal exponential question remains open.
 
-With Node 20 or later, run `node tools/check-balan-wang.cjs` to check all 125,462 blocks and invalid inputs. Pass the path to the `problems/balan-wang` directory as an argument to compare each of the seven frames and the interval data with the pinned source files.
+With Node 20 or later, run `node tools/check-balan-wang.cjs` to check all 125,497 blocks for both objectives and test invalid inputs. Pass the path to the `problems/balan-wang` directory as an argument to compare each of the eight frames and the interval data with the pinned source files. For a headless test of the controls, worker messages and failure cases, run `node tools/check-balan-wang-reader.cjs`.
 
 ## Split a polynomial between parallel threads
 

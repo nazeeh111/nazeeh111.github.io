@@ -8,7 +8,7 @@
 h2, h3 { line-height: 1.28; }
 #reader { padding: 1.05rem; background: var(--panel); }
 #reader button, #reader select { min-height: 2.8rem; font-size: 1rem; }
-#reader select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--edge); padding: .35rem .6rem; margin-left: .5rem; }
+#reader select { max-width: calc(100% - .5rem); font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--edge); padding: .35rem .6rem; margin-left: .5rem; }
 #reader fieldset { min-width: 0; margin: 0; padding: 0; border: none; }
 #reader legend, #reader label[for], #picked { font-weight: 600; }
 .arrange { margin-block: 1.15rem; display: grid; align-items: start; gap: 1rem; }
@@ -36,7 +36,7 @@ h2, h3 { line-height: 1.28; }
 .readout p, .readout dl, .readout dd { margin: 0; }
 .readout dl { background: var(--paper); padding: .65rem .8rem; }
 .readout dt { font-size: .9rem; color: var(--muted); }
-.readout dd, #interval { font-variant-numeric: tabular-nums; font-weight: 650; }
+.readout dd, #interval { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; font-weight: 650; }
 .readout dd+dt { margin-top: .7rem; }
 .actions { display:flex; flex-wrap:wrap; gap:.5rem; }
 .actions button { background: var(--paper); color: var(--accent); border-color: var(--edge); }

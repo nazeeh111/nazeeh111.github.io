@@ -1,0 +1,111 @@
+// Headless event test of the actual article scripts. No graphical browser involved.
+const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
+const {Worker}=require('node:worker_threads');
+const assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../research/balan-wang');
+const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const html=read("index.html"),records=require(path.join(root,'records.js'));
+class Element extends EventTarget{
+  constructor(tag){ super(); this.tag=tag;this.children=[];this.style={setProperty:(k,v)=>this[k]=v};this.dataset={};}
+  append(...children){this.children.push(...children);}
+  replaceChildren(...children){this.children=children;}
+  setAttribute(k,v){this[k]=v;}
+  querySelectorAll(name){return this.children.flatMap(z=>z.tag===name?[z]:z.querySelectorAll(name));}
+  emit(kind){this.dispatchEvent(new Event(kind));}
+}
+const byId={};
+for (const [old,tag,id] of html.matchAll(/<([a-z0-9]+)\s[^>]*?\bid="([^"]+)"[^>]*>/g)){
+  assert(!byId[id]);
+  const e=byId[id]=new Element(tag);
+  const pre=old.match(/data-prefix="([^"]+)"/);
+  if (pre)e.dataset.prefix=pre[1];
+  e.hidden=old.includes("hidden");
+}
+let active;
+class WorkerBridge {
+  constructor(file){
+    assert.equal(file,"proof.js");
+    const intro = 'const {parentPort}=require("node:worker_threads");const self={postMessage:data=>parentPort.postMessage(data)};\n';
+    const trailer = '\nparentPort.on("message",data=>self.onmessage({data}));';
+    this.worker=new Worker(intro+read(file)+trailer,{eval:true});
+    active=this;
+    this.worker.on("message",data=>this.onmessage({data}));
+    this.worker.on("error",err=>this.onerror(err));
+    this.done=new Promise(resolve=>this.finish=resolve);
+  }
+  terminate(){this.worker.terminate();this.finish();}
+  postMessage(data){this.worker.postMessage(data);}
+}
+const document={getElementById:id=>{assert(byId[id],id);return byId[id]},createElement:t=>new Element(t)};
+const window=new Element('window');
+window.BigInt=BigInt;
+const ctx=vm.createContext({window,document,Worker:WorkerBridge});
+const get=id=>byId[id];
+const change=m=>{get("dimension").value=""+m;get("dimension").emit("change");};
+get("dimension").value=html.match(/<option value="(\d+)">/)[1];
+const scripts=Array.from(html.matchAll(/<script src="([^"]+)" defer/g),m=>m[1]);
+assert.deepEqual(scripts,['proof.js','records.js','reader.js']);
+for(const name of scripts)vm.runInContext(read(name),ctx,{filename:name});
+assert(!get('reader').hidden);
+const keys = [...html.matchAll(/<option value="([^"]+)"/g)].map(x=>x[1]);
+assert.deepEqual(keys.sort(),Object.keys(records).sort());
+const rows=()=>get('sensors').querySelectorAll('input');
+(async()=>{
+  get("check").emit("click");
+  const oldMalformed=active;
+  vm.runInContext("frameRecords['4k'].frame.witness=[0,0,0,1]",ctx);
+  change("4k");
+  assert(get("check").disabled);
+  await oldMalformed.done;
+  oldMalformed.onmessage({data:{count:35,other:35}});
+  assert(get("reader-content").hidden && !get("load-error").hidden && get("check").disabled);
+  vm.runInContext("frameRecords['4k'].frame.witness="+JSON.stringify(records['4k'].frame.witness),ctx);
+  change("4");
+  assert(!get("reader-content").hidden && get("load-error").hidden && !get("check").disabled);
+  vm.runInContext("for(const rec of [frameRecords[4].frame,frameRecords[4].gain])for(const key of ['lo','hi','den'])rec[key]*=2;",ctx);
+  change("4");
+  assert(get("frame-range").textContent.includes("369049630/2000000000"));
+  assert(get("ls-range").textContent.includes("2153824900/200000000"));
+  vm.runInContext("for(const rec of [frameRecords[4].frame,frameRecords[4].gain])for(const key of ['lo','hi','den'])rec[key]/=2;",ctx);
+  for(const key of Object.keys(records)){
+    const m=key==='4k'?4:Number(key);
+    change(key); assert(!get("reader-content").hidden);
+    const inputs=rows(), entry=records[key];
+    assert.equal(inputs.length,2*m-1);
+    const ids=inputs.flatMap((z,i)=>z.checked?[i]:[]);
+    assert.deepEqual(ids,entry.frame.witness);
+    const original=get('interval').textContent;
+    assert(original.includes(' < σ ≤ '));
+    const toggle=id=>{const x=inputs[id];assert(!x.disabled);x.checked=!x.checked;x.emit('change');};
+    toggle(ids[1]);
+    assert.equal(get('interval').textContent,'Select 1 more row.');
+    toggle(inputs.findIndex((_,i)=>!ids.includes(i)));
+    assert.notEqual(get('interval').textContent,original);
+    get("first").emit("click");
+    assert.notEqual(get("interval").textContent,original);
+    get("witness").emit("click");
+    assert.equal(get('interval').textContent,original);
+    assert(get("frame-data").href.endsWith((key==='4k'?'/criteria/':'/frames/')+entry.file));
+    assert(get("ls-data").href.endsWith(key==='4k'?'/criteria/row-k-gain.json':'/amplification/'+entry.file));
+    assert(get("cycle-data").href.endsWith('/cyclic/cyclic-'+m+'.json'));
+    assert.match(get("frame-data").href,/open-mathematics\/blob\/[0-9a-f]{40}\/problems\/balan-wang\//);
+    if(m===10){
+      get("check").emit("click");
+      assert(!get("progress").hidden);
+      const old=active;
+      change(4);await old.done;old.onmessage({data:{error:'old message'}});
+      assert(get("proof-status").textContent.startsWith('The full check'));
+      change(10);
+      get("check").emit("click");get("check").emit("click");await active.done;
+      assert(get("proof-status").textContent.startsWith('Check stopped'));
+      get("check").emit("click");window.emit('pagehide');await active.done;
+      assert(get("proof-status").textContent.includes('interrupted'));
+    }
+    get("check").emit("click");await active.done;
+    const message=get('proof-status').textContent;
+    assert(message.startsWith("Verified all ")); assert(message.includes("both witnesses"));
+    assert(get('progress').hidden);
+    console.log(m,original,message);
+  }
+  console.log('Verified script load order, labels, selection, updates, actual worker events, cancellation and stale messages.');
+})().catch(e=>{console.error(e);if(active)active.terminate();process.exitCode=1});

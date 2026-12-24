@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>An inverse-square bound for real phase retrieval at the injectivity threshold</title>
-  <meta name="description" content="Choose rows from seven real sensing designs. Verify the least singular value of each block with integers and see what it guarantees about reconstructing signals from amplitudes.">
+  <meta name="description" content="Choose rows from eight real sensing designs. Check both stability bounds with integers and see what it guarantees about reconstructing signals from amplitudes.">
   <link rel="canonical" href="https://nazeeh111.github.io/research/balan-wang/">
   <meta name="citation_title" content="An inverse-square bound for real phase retrieval at the injectivity threshold">
   <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
@@ -30,8 +30,8 @@
         <p class="result">Seven measurements can determine a four-dimensional signal up to sign. How sensitive is that answer to noise? The deciding number is the smallest singular value among all 35 ways to keep four of the seven rows.</p>
         <ul class="links">
           <li><a href="/research/balan-wang/paper.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/paper-arxiv.tar.gz">LaTeX package</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/lean">Lean proofs</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/paper-arxiv.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/lean">Lean proofs</a></li>
           <li><a href="#articles">Companion papers</a></li>
         </ul>
       </header>
@@ -39,48 +39,55 @@
         <h2 id="choose">Which rows are least stable?</h2>
         <p>Each row is a measurement direction of length one. In dimension <i>m</i>, select <i>m</i> rows to make a square block. Its least singular value σ measures how much that block can shrink a unit signal. The smallest σ over all blocks is the frame score ω. A larger score gives a stronger guarantee.</p>
         <div id="reader" hidden>
-          <label for="dimension">Signal dimension</label>
+          <label for="dimension">Dimension and design</label>
           <select id="dimension">
-            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+            <option value="4">4 · Maximize ω</option>
+            <option value="4k">4 · Minimize K</option>
+            <option value="5">5</option><option value="6">6</option>
             <option value="7">7</option><option value="8">8</option><option value="9">9</option>
             <option value="10">10</option>
           </select>
-          <p id="choose-help">Uncheck a row, then select a replacement. Try the first rows and compare them with the block that certifies the upper bound.</p>
-          <div class="arrange">
-            <fieldset aria-describedby="choose-help">
-              <legend id="picked">Selected rows</legend>
-              <div id="sensors"></div>
-              <p class="key"><span class="swatch"></span> Positive &nbsp; <span class="swatch minus"></span> Negative<br>Stronger color means a larger magnitude.</p>
-            </fieldset>
-            <div class="readout">
-              <div class="actions">
-                <button type="button" id="first">First rows</button>
-                <button type="button" id="witness">Upper witness</button>
+          <p id="load-error" role="alert" hidden>This design could not be loaded. Select another design or use the Python checkers.</p>
+          <div id="reader-content" hidden>
+            <p id="criterion"></p>
+            <p id="choose-help">Uncheck a row, then select a replacement. Try the first rows and compare them with the block that certifies the upper bound.</p>
+            <div class="arrange">
+              <fieldset aria-describedby="choose-help">
+                <legend id="picked">Selected rows</legend>
+                <div id="sensors"></div>
+                <p class="key"><span class="swatch"></span> Positive &nbsp; <span class="swatch minus"></span> Negative<br>Stronger color means a larger magnitude.</p>
+              </fieldset>
+              <div class="readout">
+                <div class="actions">
+                  <button type="button" id="first">First rows</button>
+                  <button type="button" id="witness">Upper witness</button>
+                </div>
+                <dl aria-live="polite" aria-atomic="true">
+                  <dt>Selected block</dt><dd id="interval"></dd>
+                  <dt>Frame score from the certificate</dt><dd id="frame-range"></dd>
+                  <dt>Worst least-squares amplification</dt><dd id="ls-range"></dd>
+                </dl>
+                <button type="button" id="check">Check all blocks</button>
+                <progress id="progress" hidden aria-label="Blocks checked"></progress>
+                <p role="status" id="proof-status"></p>
               </div>
-              <dl aria-live="polite" aria-atomic="true">
-                <dt>Selected block</dt><dd id="interval"></dd>
-                <dt>Frame score from the certificate</dt><dd id="frame-range"></dd>
-                <dt>Worst least-squares amplification</dt><dd id="ls-range"></dd>
-              </dl>
-              <button type="button" id="check">Check all blocks</button>
-              <progress id="progress" hidden aria-label="Blocks checked"></progress>
-              <p role="status" id="proof-status"></p>
             </div>
+            <p id="cyclic"></p>
+            <details class="details">
+              <summary>What does the browser verify?</summary>
+              <p>It uses integer determinants to test whether the squared block singular values exceed each trial threshold squared. Bisection gives the selected interval. The full check verifies the lower endpoint for every block and the upper endpoint on the indicated witness. Row numbers here start at one. The data use zero-based indices.</p>
+              <p>For <i>K</i>, a separate integer calculation forms the inverse Gram matrix, checks the upper bound on every block and tests the lower endpoint on its own witness. The computation rounds only in a direction that certifies the inequality. If needed it repeats the upper test exactly. The cyclic and global optimality proofs are separate.</p>
+              <ul>
+                <li><a id="frame-data" data-prefix="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/certificates" href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/certificates/frames/m4.json">Integer directions</a></li>
+                <li><a id="cycle-data" href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/certificates/cyclic/cyclic-4.json">Cyclic optimization certificate</a></li>
+                <li><a id="ls-data" href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/certificates/amplification/m4.json">Least-squares certificate</a></li>
+                <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/design/independent.py">Independent Python checker for ω</a></li>
+                <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/decoder/check_amplify.py">Independent Python checker for K</a></li>
+              </ul>
+            </details>
           </div>
-          <p id="cyclic"></p>
-          <details class="details">
-            <summary>What does the browser verify?</summary>
-            <p>It uses integer determinants to test whether the squared block singular values exceed each trial threshold squared. Bisection gives the selected interval. The full check verifies the lower endpoint for every block and the upper endpoint on the indicated witness. Row numbers here start at one. The data use zero-based indices.</p>
-            <p>The cyclic and least-squares bounds use separate certificates. The full check concerns the score of one specified frame. It does not establish optimality among all possible frames.</p>
-            <ul>
-              <li><a id="frame-data" data-prefix="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/certificates" href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/certificates/frames/m4.json">Integer directions</a></li>
-              <li><a id="cycle-data" href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/certificates/cyclic/cyclic-4.json">Cyclic optimization certificate</a></li>
-              <li><a id="ls-data" href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/certificates/amplification/m4.json">Least-squares certificate</a></li>
-              <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/design/independent.py">Independent Python checker for ω</a></li>
-            </ul>
-          </details>
         </div>
-        <p>In dimension four, the first four rows of this example have σ near 0.5031. Rows 2, 4, 6 and 7 give about 0.1845. The exact optimizer is specified by an isolated polynomial root. The example here uses separately certified integer directions.</p>
+        <p>In the four-dimensional design for ω, the first four rows have σ near 0.5031. Rows 2, 4, 6 and 7 give about 0.1845. Optimizing clipped least squares instead reduces the worst multiplier from 10.7691 to 10.7599, with a small drop in ω from 0.184525 to 0.184407.</p>
       </section>
       <section id="question" aria-labelledby="open">
         <h2 id="open">The open question</h2>
@@ -92,82 +99,100 @@
         <p>Suppose the sensor reports the absolute values of its measurements, with additive error. Measure reconstruction error by the distance to the nearer of the true signal and its negative. For sufficiently small relative noise, an optimal decoder limits this error to the noise norm divided by ω. The least-squares fit after clipping negative data to zero has a different worst-case multiplier <i>K</i>.</p>
         <p>In 32,768 paired synthetic trials in dimension seven, a tight design reduced root mean squared error from 0.05308 to 0.03901 compared with the harmonic frame. The number of errors above 0.2 fell from 83 to 2. The medians were almost identical. These trials used uniform unit signals, Gaussian amplitude noise with standard deviation 0.05/√7, clipping and global least squares. They do not measure hardware performance.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/data/paired.csv">Paired trials</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/design">Optimizer and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/decoder">Rational recovery algorithm</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/data/paired.csv">Paired trials</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/design">Optimizer and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/decoder">Rational recovery algorithm</a></li>
         </ul>
       </section>
       <section id="articles" aria-labelledby="companion">
         <h2 id="companion">Companion preprints</h2>
         <div id="study-elliptic">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/elliptic.pdf">Real phase retrieval on the two circles of an elliptic curve</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/elliptic.pdf">Real phase retrieval on the two circles of an elliptic curve</a></h3>
           <p>Two grids of unequal sizes give an exactly tight family in every dimension. Its exponential base exceeds 0.4784266948571. This constrains any universal upper bound while still giving exponential decay.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/elliptic.pdf" aria-label="Real phase retrieval on the two circles of an elliptic curve (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/elliptic-arxiv.tar.gz" aria-label="Source for Real phase retrieval on the two circles of an elliptic curve">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/elliptic">Interval certificates</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/elliptic.pdf" aria-label="Real phase retrieval on the two circles of an elliptic curve (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/elliptic-arxiv.tar.gz" aria-label="Source for Real phase retrieval on the two circles of an elliptic curve">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/elliptic">Interval certificates</a></li>
           </ul>
         </div>
         <div id="study-positive">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/positive.pdf">Worst Fourier row sets and optimal stability on the positive Grassmannian</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/positive.pdf">Worst Fourier row sets and optimal stability on the positive Grassmannian</a></h3>
           <p>Consecutive rows are eventually the worst at fixed density for consecutive Fourier columns. A weighted design gives sharp asymptotics on one class of determinant signs. With two extra rows the unrestricted optimum is determined exactly.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/positive.pdf" aria-label="Worst Fourier row sets and optimal stability on the positive Grassmannian (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/positive-arxiv.tar.gz" aria-label="Source for Worst Fourier row sets and optimal stability on the positive Grassmannian">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/design/two_extra.py">Formula checker</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/positive.pdf" aria-label="Worst Fourier row sets and optimal stability on the positive Grassmannian (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/positive-arxiv.tar.gz" aria-label="Source for Worst Fourier row sets and optimal stability on the positive Grassmannian">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/design/two_extra.py">Formula checker</a></li>
           </ul>
         </div>
         <div id="study-spectrum">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/spectrum.pdf">Small singular values on the nonnegative Grassmannian and stability under changes of rank</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/spectrum.pdf">Small singular values on the nonnegative Grassmannian and stability under changes of rank</a></h3>
           <p>One interval has a positive fraction of its singular values exponentially small. Changing the measurement matrix by a perturbation of sublinear rank preserves the sharp exponential obstruction for this class.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/spectrum.pdf" aria-label="Small singular values on the nonnegative Grassmannian and stability under changes of rank (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/spectrum-arxiv.tar.gz" aria-label="Source for Small singular values on the nonnegative Grassmannian and stability under changes of rank">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/spectrum.pdf" aria-label="Small singular values on the nonnegative Grassmannian and stability under changes of rank (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/spectrum-arxiv.tar.gz" aria-label="Source for Small singular values on the nonnegative Grassmannian and stability under changes of rank">LaTeX package</a></li>
             <li><a href="/research/balan-wang/#question">Scope</a></li>
           </ul>
         </div>
         <div id="study-concentration">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/concentration.pdf">Exponential concentration in nonnegative subspaces</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/concentration.pdf">Exponential concentration in nonnegative subspaces</a></h3>
           <p>A subspace with nonnegative ordered maximal minors concentrates many independent directions on any prescribed small fraction of the sites. Even partial containment of such a space can force exponential instability.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/concentration.pdf" aria-label="Exponential concentration in nonnegative subspaces (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/concentration-arxiv.tar.gz" aria-label="Source for Exponential concentration in nonnegative subspaces">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/concentration.pdf" aria-label="Exponential concentration in nonnegative subspaces (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/concentration-arxiv.tar.gz" aria-label="Source for Exponential concentration in nonnegative subspaces">LaTeX package</a></li>
             <li><a href="/research/balan-wang/#question">Scope</a></li>
           </ul>
         </div>
         <div id="study-seven">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/seven.pdf">The optimal seven real measurements for phase retrieval in dimension four</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/seven.pdf">The optimal seven real measurements for phase retrieval in dimension four</a></h3>
           <p>The optimum is between 0.18452481556396 and 0.18452481556397. The computer-assisted proof covers all eleven determinant sign classes and identifies one optimizer up to orthogonal coordinates, row signs and row permutations.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/seven.pdf" aria-label="The optimal seven real measurements for phase retrieval in dimension four (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/seven-arxiv.tar.gz" aria-label="Source for The optimal seven real measurements for phase retrieval in dimension four">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/four">Exact checker</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/seven.pdf" aria-label="The optimal seven real measurements for phase retrieval in dimension four (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/seven-arxiv.tar.gz" aria-label="Source for The optimal seven real measurements for phase retrieval in dimension four">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/four">Exact checker</a></li>
+          </ul>
+        </div>
+        <div id="study-near">
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/near.pdf">Erasing rows near the square threshold</a></h3>
+          <p>Adding one or two measurements still gives a polynomial upper bound on stability for arbitrary real arrays. For six measurements in dimension three, the six axes of the icosahedron give the exact optimum.</p>
+          <ul class="links">
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/near.pdf" aria-label="Erasing rows near the square threshold (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/near-arxiv.tar.gz" aria-label="Source for Erasing rows near the square threshold">LaTeX package</a></li>
+            <li><a href="/research/balan-wang/#question">Scope</a></li>
+          </ul>
+        </div>
+        <div id="study-criteria">
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/criteria.pdf">Optimal distortion and least-squares stability for seven real measurements</a></h3>
+          <p>The smallest distortion is 7.262709215724… in dimension four. The rows that limit worst-case least-squares error differ from those that maximize the amplitude lower bound. Exact certificates cover all eleven sign classes.</p>
+          <ul class="links">
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/criteria.pdf" aria-label="Optimal distortion and least-squares stability for seven real measurements (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/criteria-arxiv.tar.gz" aria-label="Source for Optimal distortion and least-squares stability for seven real measurements">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/criteria">Exact checks</a></li>
           </ul>
         </div>
         <div id="study-designs">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/designs.pdf">Certified frame design and small-noise risk in real phase retrieval</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/designs.pdf">Certified frame design and small-noise risk in real phase retrieval</a></h3>
           <p>Tight designs beat every cyclic column space in dimensions 4, 5, 6, 8 and 10. In a simulated amplitude-noise experiment the dimension-seven design reduced large errors while barely changing the median.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/designs.pdf" aria-label="Certified frame design and small-noise risk in real phase retrieval (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/designs-arxiv.tar.gz" aria-label="Source for Certified frame design and small-noise risk in real phase retrieval">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/designs.pdf" aria-label="Certified frame design and small-noise risk in real phase retrieval (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/designs-arxiv.tar.gz" aria-label="Source for Certified frame design and small-noise risk in real phase retrieval">LaTeX package</a></li>
             <li><a href="/research/balan-wang/#experiment">Test measurements</a></li>
           </ul>
         </div>
         <div id="study-recovery">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/recovery.pdf">Sharp error bounds for recovery up to sign with unknown noise</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/recovery.pdf">Sharp error bounds for recovery up to sign with unknown noise</a></h3>
           <p>The optimal worst-case error at small relative noise is the noise radius divided by the lower stability constant. Clipped amplitude least squares has a different exact constant. In dimension three its best design differs from the minimax design.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/recovery.pdf" aria-label="Sharp error bounds for recovery up to sign with unknown noise (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/recovery-arxiv.tar.gz" aria-label="Source for Sharp error bounds for recovery up to sign with unknown noise">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/decoder">Rational decoder</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/recovery.pdf" aria-label="Sharp error bounds for recovery up to sign with unknown noise (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/recovery-arxiv.tar.gz" aria-label="Source for Sharp error bounds for recovery up to sign with unknown noise">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/decoder">Rational decoder</a></li>
           </ul>
         </div>
       </section>
     </article>
     <footer>
       <a href="/research/">All papers</a>
-      <a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/verification.md">Verification and scope</a>
-      <a href="https://github.com/nazeeh111/open-mathematics/blob/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang/status.md">Sources and open problem</a>
+      <a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/verification.md">Verification and scope</a>
+      <a href="https://github.com/nazeeh111/open-mathematics/blob/57f66dfb8e1bb52af833dafcdff5f00101fdf2b9/problems/balan-wang/status.md">Sources and open problem</a>
     </footer>
   </main>
 </body>
