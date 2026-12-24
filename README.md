@@ -4,9 +4,9 @@
 
 ## Test the last signal in a quantum circuit
 
-[Switch between two complements](https://nazeeh111.github.io/research/multivariable-qsp/#experiment) for the same Laurent polynomial. The top row and the left column show which signal can come last. The [single-entry QSP preprint](https://github.com/nazeeh111/open-physics/blob/c9439dbc78aa7db1feb97839d130ca9b27261757/problems/multivariable-qsp/paper/projection.pdf) gives the general finite test and a polynomial that fails for every possible complement.
+[Switch between two complements](https://nazeeh111.github.io/research/multivariable-qsp/#experiment) for the same Laurent polynomial. The top row and the left column show which signal can come last. The [single-entry QSP preprint](https://github.com/nazeeh111/open-physics/blob/c652efbc4fee9c7edf795d4a8758b10d3d0a5041/problems/multivariable-qsp/paper/projection.pdf) gives the general finite test and a polynomial that fails for every possible complement.
 
-Run `node tools/check-qsp.cjs` to check the four choices by direct multiplication. With a neighboring open-physics checkout, `node tools/check-qsp.cjs ../open-physics/problems/multivariable-qsp/checks` also compares every coefficient, signal order and phase with the [exact certificates](https://github.com/nazeeh111/open-physics/tree/c9439dbc78aa7db1feb97839d130ca9b27261757/problems/multivariable-qsp/checks).
+Run `node tools/check-qsp.cjs` to check the four choices by direct multiplication. With a neighboring open-physics checkout, `node tools/check-qsp.cjs ../open-physics/problems/multivariable-qsp/checks` also compares every coefficient, signal order and phase with the [exact certificates](https://github.com/nazeeh111/open-physics/tree/c652efbc4fee9c7edf795d4a8758b10d3d0a5041/problems/multivariable-qsp/checks).
 
 ## Reproduce a result
 
