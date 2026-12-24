@@ -110,6 +110,36 @@
         </ul>
       </section>
       <section>
+        <h2>When do the measured bits force the cubic value?</h2>
+        <p>Look at the four computational bits tested on each player, expressed in the input coordinates. Suppose those four measurements commute on each side. In each question that tests one qubit from each player, choose one of the players. Flip that player’s tested bit and then read the other endpoint bit. If the resulting measurement commutes with that player’s two endpoint bits, the exact value is τ/16. The choice can change between questions.</p>
+        <p>A second condition allows all four flipped readouts to be incompatible with their original endpoint bits. It suffices that the squared cosines of the principal angles for each pair lie in [0, 1/8] or equal one. The four original bits on each player must still commute.</p>
+        <p>In both cases the optimal pure states split into blocks of dimension eight per player. At equality the referee’s two individual qubits are maximally mixed. Only the correlation in the tested basis can vary, from about −0.146885 to 0.146885. For near-optimal strategies the error in the marginal is bounded by a constant times the square root of the score deficit, independently of dimension.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/paper/angles.pdf">Bit flips and near-optimal states (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/paper/angles.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/paper/arxiv/angles.tar.gz">Source archive</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/checks/angles.py">Angle calculation</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/checks/angles_designated.py">Both choices of player</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/checks/angles_cross.py">Independent arithmetic</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/checks/angles_game.py">Examples with complex gates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/lean/Cloning/Angles.lean">Lean sign and model checks</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>What if each player has only two qubits?</h2>
+        <p>Keep just the original commutations and require unitary responses on two qubits per player. The optimum is about 0.5715387515. Real gates attain it. Each mixed readout must be parity up to a constant bit, with the same constants for both players.</p>
+        <p>If one player can use an arbitrary finite private register, the upper bound becomes 0.57229930625. These statements concern commuting computational readouts in the specified realization. Without that condition, even two qubits per player can exceed both numbers.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/paper/qubit.pdf">Commuting bit readouts without private qubits (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/paper/qubit.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/paper/arxiv/qubit.tar.gz">Source archive</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/checks/qubit.py">Two-angle cover</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/checks/qubit_cross.py">Independent interval verification</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/checks/qubit_witness.py">Rational gates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/lean/Cloning/Qubit.lean">Lean scalar proof</a></li>
+        </ul>
+      </section>
+      <section>
         <h2>What happens when the input has rank one?</h2>
         <p>A four-setting matrix test reformulates the unrestricted question. For rank-one inputs its exact threshold in game units is about 0.570380753. The same bound holds at any rank if nine specified observables on one side commute on the occupied space. A strategy reaching the cubic score has to escape both restrictions.</p>
         <ul class="links">
@@ -402,16 +432,16 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/compatibility.pdf">Compatibility theorem (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/compatibility.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/c4bb5b77dd567bc2bda78d2af87653246042b3cb/problems/two-copy-cloning/lean">Lean coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/lean">Lean coverage</a></li>
         </ul>
       </section>
       <section>
         <h2>Prior work and verification</h2>
         <p><a href="https://arxiv.org/abs/2608.00930v1">Naig and Fenner</a> gave the original bounds. <a href="https://doi.org/10.5281/zenodo.25004547">Chucheng Xiang</a> and <a href="https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21">Ronak Patel</a> obtained the cubic lower value. Xiang identified commuting tests in his construction. Patel supplied a permutation strategy and an upper certificate. <a href="https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf">Magicalliuning</a> credits skippyssk with the three-cycle strategy. The linked proofs also credit npnelson for the fixed-player dual and signed Pauli methods.</p>
         <p><a href="https://github.com/DelicateNorman/pc-90170/blob/a8270b36443f5cba2f67632bb81d498561dabe1e/proof.md">Xinglang Zhang and Zhiqing Cui</a> prove the cubic value when the four tested bits on each side commute and each of two readouts obtained by conjugating an endpoint bit by a mixed flip commutes with those bits. This includes the block permutations.</p>
-        <p>Our <a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/accepted.pdf">earlier Gram bound</a> applied directly to every tuple of accepted vectors. The variational argument and its refinements improve on the <a href="https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73">0.57524568562765334 reported by Magicalliuning</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/c4bb5b77dd567bc2bda78d2af87653246042b3cb/problems/two-copy-cloning/PRIOR.md">verification record</a> distinguishes the earlier results and their checks.</p>
-        <p>Lean proves that the cubic strategy attains its score and that the unrestricted value is below 0.577956458392242. For the tighter bound, Lean checks parts of the error estimate, general matrix inequalities and the numerical implications under explicit hypotheses. The large integer calculations run outside Lean. For endpoint agreement, Lean covers the support comparison under stated hypotheses, parts of the classification and the scalar obstruction. The physical reduction and the full equality proof are in the paper. The variational argument is written out in the papers. The two certificate programs are separate implementations by the author. They provide no third-party verification.</p>
-        <p><a href="https://github.com/nazeeh111/open-physics/tree/c4bb5b77dd567bc2bda78d2af87653246042b3cb/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
+        <p>Our <a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/accepted.pdf">earlier Gram bound</a> applied directly to every tuple of accepted vectors. The variational argument and its refinements improve on the <a href="https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73">0.57524568562765334 reported by Magicalliuning</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/PRIOR.md">verification record</a> distinguishes the earlier results and their checks.</p>
+        <p>Lean proves that the cubic strategy attains its score and that the unrestricted value is below 0.577956458392242. For the tighter bound, Lean checks parts of the error estimate, general matrix inequalities and the numerical implications under explicit hypotheses. The large integer calculations run outside Lean. For bit flips, Lean proves the signs of 1,934 distinct cubic expressions and selected steps of the model calculation. For two-qubit readouts it proves the scalar elimination and root bracket. The physical arguments remain in the papers. For endpoint agreement, Lean covers the support comparison under stated hypotheses, parts of the classification and the scalar obstruction. The physical reduction and the full equality proof are in the paper. The variational argument is written out in the papers. The two certificate programs are separate implementations by the author. They provide no third-party verification.</p>
+        <p><a href="https://github.com/nazeeh111/open-physics/tree/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
       </section>
     </article>
   </main>
