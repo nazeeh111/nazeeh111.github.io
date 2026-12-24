@@ -333,3 +333,35 @@ figure:has(#cut-frame:not(:checked)) .frames { display: none; }
   #order-board { print-color-adjust: exact; }
   #order-reader, #order-outline, #order-walk { display: none; }
 }
+
+.arm-layout { display: grid; align-items: start; gap: .85rem 1.5rem; margin: 1.4rem 0 1.1rem; }
+#arm-board { display: block; width: 100%; cursor: pointer; }
+#arm-grids .wide, .arm-left { fill: #246492; }
+#arm-grids .tall, .arm-right { fill: #99d2df; }
+#arm-grids rect { stroke: #142b40; stroke-width: .32; }
+#arm-grids path { fill: none; stroke: white; stroke-width: .36; }
+#arm-outline { fill: none; stroke: #c5450e; stroke-width: .95; pointer-events: none; }
+#arm-reader { font-variant-numeric: tabular-nums; }
+#arm-reader [role="group"] { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .35rem; }
+#arm-reader button { display: flex; gap: .3rem; justify-content: space-between; color: var(--accent); background: none; border-color: var(--edge); padding: .5rem .55rem; font-size: .94rem; }
+#arm-reader button[aria-pressed="true"] { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+#arm-reader output, #arm-test output { display: block; margin-top: .8rem; line-height: 1.48; }
+#arm-proof summary { cursor: pointer; color: var(--accent); }
+.arm-origin { margin-block: 1rem; }
+#arm-test { max-width: 28rem; margin: 1.3rem auto; font-variant-numeric: tabular-nums; }
+#arm-chart { display: block; width: 100%; margin: auto; }
+#arm-chart text { text-anchor: middle; fill: var(--ink); font-size: 12px; }
+#arm-chart .arm-col { fill: var(--panel); }
+#arm-chart .arm-shift { fill: #ffb339; stroke: #98420f; stroke-width: 1.2; }
+#arm-start { display: block; width: 100%; min-height: 1.8rem; margin: .3rem 0 0; padding: 0; accent-color: var(--accent); }
+#arm-label { display: block; font-weight: 650; }
+.arm-ruler { display: flex; justify-content: space-between; padding-inline: .22rem; font-size: .9rem; }
+@media (min-width: 40rem) {
+  .arm-layout { grid-template-columns: minmax(0,1.65fr) minmax(12rem,1fr); }
+  #arm-reader [role="group"] { grid-template-columns: 1fr; }
+}
+@media print {
+  #arm-reader, #arm-outline, #arm-test { display: none; }
+  .arm-layout { grid-template-columns: 1fr; max-width: 22rem; margin: 1rem auto; }
+  #arm-board { print-color-adjust: exact; }
+}
