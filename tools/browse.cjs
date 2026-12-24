@@ -52,6 +52,55 @@ async function run(browser) {
     assert.match(await page.locator("#exclusion-164").innerText(), /164/);
     console.log(width, "px, Golay search, article, manuscript and length-164 link passed");
     await page.goto(width === 390 ? "/research/" : "/");
+    // Check both of the parallel QSP experiments against the paper's fixed examples.
+    await query.fill("parallel qsp factorization");
+    assert.equal(await papers.count(), 1);
+    assert.equal(await papers.getAttribute("id"), "parallel-qsp");
+    await papers.getByRole("link", {name: "Pair the roots"}).click();
+    await page.waitForURL("**/research/parallel-qsp/#experiment");
+    assert.equal(await page.locator("h1").innerText(),
+                 await page.locator('meta[name="citation_title"]').getAttribute("content"));
+    const articlePDF = page.getByRole("link", {name: "Read the preprint (PDF)", exact: true});
+    const qspPath = await articlePDF.getAttribute("href");
+    assert.equal(qspPath, "/research/parallel-qsp/direct.pdf");
+    assert.equal(await page.locator('meta[name="citation_pdf_url"]').getAttribute("content"),
+                 "https://nazeeh111.github.io" + qspPath);
+    if (width === 320) {
+      const paperResponse = await page.request.get(new URL(qspPath, page.url()).href);
+      assert.equal(paperResponse.status(), 200);
+      assert.deepEqual(await paperResponse.body(), fs.readFileSync(__dirname + "/.." + qspPath));
+    }
+    assert.equal(await page.locator("#factor").innerText(), "5.8284");
+    for (const [name, value, depth, slots] of [
+      ["By sign", "56.6098", "4", "A, A, B, B"],
+      ["Alternate", "11.2840", "4", "A, B, A, B"],
+      ["Opposites", "5.8284", "2", "A, B, B, A"],
+    ]) {
+      await page.getByRole("radio", {name, exact: true}).check();
+      assert.equal(await page.locator("#factor").innerText(), value);
+      assert.equal(await page.locator("#split-depth").innerText(), depth);
+      assert((await page.locator("#plot-desc").textContent()).includes(slots));
+      assert.equal(await page.locator("#locations circle").count(), 2);
+      assert.equal(await page.locator("#locations rect").count(), 2);
+      await noOverflow();
+    }
+    for (const [name, depth, direct, signed, copies] of [
+      ["2", "6", "9,986", "11,254", "19,972"],
+      ["4", "3", "10,810", "12,979", "43,240"],
+      ["6", "2", "104,871", "27,143", "629,226"],
+      ["8", "2", "10,854,536,640", "196,536", "86,836,293,120"],
+    ]) {
+      await page.getByRole("radio", {name, exact: true}).check();
+      assert.equal(await page.locator("#direct-depth").innerText(), depth);
+      assert.equal(await page.locator("#direct-runs").innerText(), direct);
+      assert.equal(await page.locator("#basis-runs").innerText(), signed);
+      assert((await page.locator("#comparison").innerText()).includes(copies));
+      await noOverflow();
+    }
+    console.log(width, "px, parallel QSP search, article, three allocations and four widths passed");
+    await page.goBack();
+    await query.waitFor();
+    assert.equal(await query.inputValue(), "parallel qsp factorization");
     await query.fill("latin imbalance");
     assert.equal(await papers.count(), 1);
     await query.fill("zzzxq");
@@ -708,6 +757,11 @@ async function run(browser) {
   await plain.getByText("Browse by subject").click();
   await plain.getByRole("navigation", { name: "Subjects" }).getByText("Graph theory").click();
   await plain.waitForURL("**/#topic-graph-theory");
+  await plain.goto("/research/parallel-qsp/");
+  assert(!await plain.locator("#root-panel").isVisible());
+  assert(!await plain.locator("#moment-panel").isVisible());
+  await plain.getByText(/Four direct threads need depth three and 10,810 runs/).waitFor();
+  assert(await plain.getByRole("link", {name: "Read the preprint (PDF)", exact: true}).isVisible());
   await plain.goto("/research/state-avoidance/");
   assert(!await plain.locator("#lab").isVisible());
   await plain.getByText(/38 starts now reach 0/).waitFor();
