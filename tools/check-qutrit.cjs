@@ -4,7 +4,7 @@
 // separate Python comparison, not a third-party check, reads the publication's candidate.py.
 const assert = require("node:assert/strict");
 const {execFileSync} = require("node:child_process");
-const {tests,evaluate,encoder,compression} = require("../research/seven-qubit-qutrit/test.js");
+const {tests,evaluate,encoder,compression,spectrum} = require("../research/seven-qubit-qutrit/test.js");
 const reference = process.argv[2];
 assert.equal(tests.length, 210);
 assert.equal(new Set(tests).size, 210);
@@ -21,6 +21,13 @@ for (const word of tests) {
     assert.equal(nonzero.length, single ? 1 : 0);
     for (const w of nonzero) assert.deepEqual(matrices.get(w),gram);
     const target = matrices.get(word);
+    assert.deepEqual(spectrum(gram), {eigenvalues:Array(k).fill(1), distance:0});
+    for (const [label, m] of matrices) {
+      const expected = label === word
+        ? (k === 4 ? [-1,-1,1,1] : single ? [-1,-1,1] : [-1,0,1])
+        : Array(k).fill(nonzero.includes(label) ? 1 : 0);
+      assert.deepEqual(spectrum(m), {eigenvalues:expected, distance:Number(label === word)});
+    }
     for (let i=0; i<k; i++) {
       for (let j=0; j<k; j++) {
         assert.equal(gram[i][j], Number(i === j));
@@ -39,7 +46,10 @@ assert.throws(() => encoder("IIIIIII",3));
 assert.throws(() => encoder("IIIZYYX",4));
 assert.throws(() => encoder("IIIZIII",2));
 assert.throws(() => compression(encoder("IIIZIII",3),"YQ"));
-console.log("Verified " + count + " isometries and " + count*tests.length + " compressions.");
+assert.throws(() => spectrum([[0,1,0],[0,0,0],[0,0,0]]));
+assert.throws(() => spectrum([[1,1,0],[1,0,0],[0,0,0]]));
+assert.deepEqual(spectrum([[0,0,0],[0,0,0],[0,0,1]]), {eigenvalues:[0,0,1], distance:0.5});
+console.log("Verified " + count + " isometries and " + count*tests.length + " compressions and spectra.");
 if (reference) {
   const script = [
     "import sys,json,runpy",

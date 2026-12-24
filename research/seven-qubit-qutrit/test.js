@@ -122,6 +122,31 @@ function scalar(m) {
   return m.every((row,i) => row.every((x,j) => x === (i === j ? m[0][0] : 0)));
 }
 
+// Only for these two families. For a real symmetric M with M³ = M,
+// tr(M²) counts the nonzero eigenvalues and tr(M) gives their signed sum.
+function spectrum(m) {
+  const k = m.length;
+  if (![3,4].includes(k) || !m.every(row => row.length === k &&
+      row.every(x => [-1,0,1].includes(x)))) throw new Error("Unexpected matrix");
+  const multiply = a => a.map(row => m.map((_,j) =>
+    row.reduce((total,x,i) => total + x*m[i][j],0)));
+  const square = multiply(m);
+  const cube = multiply(square);
+  if (!m.every((row,i) => row.every((x,j) => x === m[j][i] && x === cube[i][j]))) {
+    throw new Error("Spectrum outside the two example families");
+  }
+  const trace = a => a.reduce((t,row,i) => t + row[i],0);
+  const nonzero = trace(square);
+  const negative = (nonzero - trace(m))/2;
+  const eigenvalues = [
+    ...Array(negative).fill(-1),
+    ...Array(k-nonzero).fill(0),
+    ...Array(nonzero-negative).fill(1)
+  ];
+  const distance = (eigenvalues[k-1] - eigenvalues[0])/2;
+  return {eigenvalues, distance};
+}
+
 function evaluate(missing, k) {
   const frame = encoder(missing, k);
   const gram = compression(frame, "IIIIIII");
@@ -133,7 +158,7 @@ function evaluate(missing, k) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = {encoder, tests, compression, scalar, evaluate};
+  module.exports = {encoder, tests, compression, scalar, evaluate, spectrum};
 }
 
 if (typeof document !== "undefined") {
@@ -177,6 +202,9 @@ if (typeof document !== "undefined") {
          : "All off-diagonal entries vanish and all diagonal entries agree.")
       : (values[0][0] === 1 ? "The diagonal entries disagree."
          : "The matrix has nonzero off-diagonal entries.");
+    const {eigenvalues, distance} = spectrum(values);
+    const list = eigenvalues.map(x => x < 0 ? "−1" : String(x)).join(", ");
+    get("spectrum").textContent = "Eigenvalues " + list + ". Distance from scalars " + distance + ".";
     get("jump").disabled = w === omitted.value;
   }
 

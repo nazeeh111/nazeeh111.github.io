@@ -7,7 +7,7 @@
   <title>Can seven qubits protect one qutrit?</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="qutrit.css">
-  <script src="test.js" defer></script>
+  <script src="test.js?v=a5486c727d86" defer></script>
 </head>
 <body>
   <main class="page">
@@ -18,10 +18,11 @@
         <h1>Can seven qubits protect one qutrit?</h1>
         <p class="result">Seven qubits can protect a two-dimensional quantum state from an error on any one qubit. Four dimensions are impossible. Whether they can protect three dimensions, enough for a qutrit, remains open.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/ad76270ec6eee47267934e8fc1614463178baec6/problems/seven-qubit-qutrit/paper/qutrit.pdf">Read the paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/ad76270ec6eee47267934e8fc1614463178baec6/problems/seven-qubit-qutrit/leakage/proximity.pdf">Pauli checks (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/ad76270ec6eee47267934e8fc1614463178baec6/problems/seven-qubit-qutrit/checks">Exact checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/ad76270ec6eee47267934e8fc1614463178baec6/problems/seven-qubit-qutrit/lean">Lean proofs</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/paper/qutrit.pdf">Read the paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/leakage/proximity.pdf">Pauli checks (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/extension/extension.pdf">Error spans (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/checks">Exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/lean">Lean proofs</a></li>
         </ul>
       </header>
       <section>
@@ -53,16 +54,23 @@
           </div>
           <div class="output" aria-live="polite" aria-atomic="true">
             <div class="equation"><span id="equation"></span> = <table id="result-matrix"></table></div>
-            <div><strong id="verdict"></strong><p id="explanation"></p></div>
+            <div><strong id="verdict"></strong><p id="explanation"></p><p id="spectrum"></p></div>
           </div>
           <p class="data"><a id="save" download></a> (JSON). <span id="norm"></span></p>
         </div>
         <p>The letters X, Y and Z act on individual qubits. I leaves a qubit alone. The list has 21 strings acting on one site and 189 acting on two. In the downloaded rows the first letter acts on the least significant bit. Each pair of integers gives the real and imaginary parts of an amplitude before normalization.</p>
-        <p>To check the three-column examples independently, run the <a href="https://github.com/nazeeh111/open-physics/blob/ad76270ec6eee47267934e8fc1614463178baec6/problems/seven-qubit-qutrit/checks/candidate.py">matrix checker</a> on the downloaded file. It reports the one failed test. The <a href="https://github.com/nazeeh111/open-physics/blob/ad76270ec6eee47267934e8fc1614463178baec6/problems/seven-qubit-qutrit/lean/Q733/Deletion.lean">formal proof</a> establishes the exact maximum after each deletion.</p>
+        <p>To check the three-column examples independently, run the <a href="https://github.com/nazeeh111/open-physics/blob/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/checks/candidate.py">matrix checker</a> on the downloaded file. It reports the one failed test. The <a href="https://github.com/nazeeh111/open-physics/blob/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/lean/Q733/Deletion.lean">formal proof</a> establishes the exact maximum after each deletion.</p>
+      </section>
+      <section>
+        <h2>How far does the omitted test miss?</h2>
+        <p>For a Hermitian matrix, half the difference between its largest and smallest eigenvalues is its operator-norm distance from the nearest scalar matrix. A distance of zero means the test passes. In the examples above the omitted test always has distance one.</p>
+        <p>Could a better choice of three columns fix the problem? Take <strong>any</strong> four-dimensional encoding that passes the other 209 tests. Choose any three-dimensional subspace of it. The distance for the omitted test exceeds 0.651 if it acts on one qubit and equals one if it acts on two. A solution to all 210 tests would have to lie outside this construction.</p>
       </section>
       <section>
         <h2>What a full solution would require</h2>
         <p>Apply the identity and each single-qubit Pauli to each of the three encoding columns. All 66 resulting vectors would have to be linearly independent. The proof allows arbitrary complex entries and nonzero scalar responses. This rules out degeneracy caused by dependent error images.</p>
+        <p>Now include all operators acting on two qubits. The enlarged span must occupy <strong>at least 123 of the 128 dimensions</strong>. An extra state that could still be distinguished from the code after a single error on either input would have to be perpendicular to this entire span. That leaves at most five dimensions for such states.</p>
+        <p>Square the 210 scalar responses and add them. If the sum is at most 17/2500, the span fills all 128 dimensions and there is no room for even one such state. This includes every pure code, where the responses vanish.</p>
         <p>No nonzero codeword could lie in any two-dimensional stabilizer subspace, even after changing the basis on every qubit. The <a href="https://arxiv.org/abs/0803.3232">earlier exclusion of codeword-stabilized codes</a> assumed a description of the entire code. Here one common vector suffices for a contradiction.</p>
       </section>
       <section>
@@ -119,12 +127,14 @@
         <h2>Sources and verification</h2>
         <ul class="links">
           <li><a href="https://qiqc-op.com/problem/op_4765bc6f2ac91d46/">Open problem</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/ad76270ec6eee47267934e8fc1614463178baec6/problems/seven-qubit-qutrit/PRIOR.md">Earlier results</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/ad76270ec6eee47267934e8fc1614463178baec6/problems/seven-qubit-qutrit/paper/qutrit.tex">LaTeX</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/ad76270ec6eee47267934e8fc1614463178baec6/problems/seven-qubit-qutrit/paper/arxiv/qutrit.tar.gz">Source archive</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/ad76270ec6eee47267934e8fc1614463178baec6/problems/seven-qubit-qutrit/leakage/arxiv/proximity.tar.gz">Pauli checks source and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/ad76270ec6eee47267934e8fc1614463178baec6/problems/seven-qubit-qutrit/leakage/README.md">Independent coefficient comparison</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/ad76270ec6eee47267934e8fc1614463178baec6/problems/seven-qubit-qutrit/search">Numerical search</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/PRIOR.md">Earlier results</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/paper/qutrit.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/paper/arxiv/qutrit.tar.gz">Source archive</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/leakage/arxiv/proximity.tar.gz">Pauli checks source and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/leakage/README.md">Independent coefficient comparison</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/extension/arxiv/extension.tar.gz">Error spans source and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/extension/README.md">Error span checks and independent verification</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/338a9b03ef3a510937ec8650826a2b9a37d37d66/problems/seven-qubit-qutrit/search">Numerical search</a></li>
         </ul>
       </section>
     </article>
