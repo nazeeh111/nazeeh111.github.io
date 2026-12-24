@@ -2,6 +2,12 @@
 
 [Find a paper](https://nazeeh111.github.io/research/) in mathematics or physics. Search for a result such as `Golay 164` or browse by subject. Each entry has a permalink. The summaries distinguish proved results, numerical evidence and questions that remain open.
 
+## Split a polynomial between parallel threads
+
+[Try all three root pairings](https://nazeeh111.github.io/research/parallel-qsp/#experiment) and [change the number of threads](https://nazeeh111.github.io/research/parallel-qsp/#depth) on a fixed damped moment. The display gives sufficient run counts under the paper’s ideal measurement assumptions. The [checked study](https://github.com/nazeeh111/open-physics/tree/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp) includes the direct optimizer, alternative decompositions and proof scope.
+
+Run `node tools/check-parallel.cjs` for the polynomial identities and maxima. With the adjacent source repository, use `node tools/check-parallel.cjs ../open-physics/problems/parallel-qsp` to compare every displayed width with the certified table.
+
 ## Test the last signal in a quantum circuit
 
 [Switch between two complements](https://nazeeh111.github.io/research/multivariable-qsp/#experiment) for the same Laurent polynomial. The top row and the left column show which signal can come last. The [single-entry QSP preprint](https://github.com/nazeeh111/open-physics/blob/c652efbc4fee9c7edf795d4a8758b10d3d0a5041/problems/multivariable-qsp/paper/projection.pdf) gives the general finite test and a polynomial that fails for every possible complement.

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direct factorization costs in parallel quantum signal processing</title>
+  <meta name="description" content="Try all three ways to split a Chebyshev polynomial between two threads. Compare certified circuit depth, run counts and copy costs on a fixed trace observable.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/parallel-qsp/">
+  <meta name="citation_title" content="Direct factorization costs in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/24">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/parallel-qsp/direct.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/parallel-qsp/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="costs.css">
+  <script src="costs.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 24 December 2026</p>
+        <h1>Direct factorization costs in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Splitting a polynomial across shorter quantum circuits can raise the number of measurements exponentially. For any fixed number of threads, a careful split keeps that increase polynomial. The choice of which roots stay together makes the difference.</p>
+        <ul class="links">
+          <li><a href="/research/parallel-qsp/direct.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/paper/arxiv/direct.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/software">Optimizer and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/lean">Lean 4 proof</a></li>
+        </ul>
+      </header>
+      <section id="experiment" aria-labelledby="roots-title">
+        <h2 id="roots-title">Four roots, three splits</h2>
+        <p>Take the square of <i>T</i>₄(<i>x</i>) = 8<i>x</i>⁴ − 8<i>x</i>² + 1. Give two of its four distinct roots to each thread. The cost <i>K</i> is the product of the largest magnitudes of the two factors on [−1, 1]. Those peaks can occur at different points.</p>
+        <div class="experiment" id="root-panel" hidden>
+          <fieldset class="switches">
+            <legend>Pair the roots</legend>
+            <label><input type="radio" name="split" value="0">By sign</label>
+            <label><input type="radio" name="split" value="1">Alternate</label>
+            <label><input type="radio" name="split" value="2" checked>Opposites</label>
+          </fieldset>
+          <figure>
+            <svg id="curves" viewBox="0 0 620 272" role="img" aria-labelledby="plot-title plot-desc">
+              <title id="plot-title">Absolute values of the two factors after normalization</title>
+              <desc id="plot-desc">The two curves each have a maximum of one.</desc>
+              <path class="axis" d="M36 26H594 M36 224H594 M36 26V224 M315 26V224"/>
+              <path class="trace first" id="curve-a"/>
+              <path class="trace second" id="curve-b"/>
+              <g id="locations"></g>
+              <g class="ticks">
+                <text x="18" y="33">1</text><text x="18" y="231">0</text>
+                <text x="36" y="259">−1</text><text x="315" y="259">0</text>
+                <text x="594" y="259">1</text>
+              </g>
+            </svg>
+            <figcaption>Each curve is divided by its own maximum. Circles and squares mark the roots assigned to <span class="first">thread A</span> and <span class="second">thread B</span>.</figcaption>
+          </figure>
+          <div role="status" aria-live="polite" aria-atomic="true">
+            <dl class="scores">
+              <div><dt>Cost <i>K</i></dt><dd id="factor"></dd></div>
+              <div><dt>Run multiplier <i>K</i>⁴</dt><dd id="multiplier"></dd></div>
+              <div><dt>Query depth</dt><dd id="split-depth"></dd></div>
+            </dl>
+            <p id="explanation"></p>
+          </div>
+        </div>
+        <p>The opposite pairs give the exact minimum <i>K</i> = 3 + 2√2, about 5.83. Grouping by sign gives 56.61. The measurement guarantee depends on the fourth power of <i>K</i>, so this change alone costs a factor of about 8,900 in the bound.</p>
+        <p>Even the optimal split can lose to a signed expansion. Here the expansion 4<i>T</i>₂⁴ − 4<i>T</i>₂² + 1 has total absolute coefficient weight 9. Its run multiplier is 9² = 81 at the same peak degree.</p>
+      </section>
+      <section id="depth" aria-labelledby="depth-title">
+        <h2 id="depth-title">When does a shorter circuit cost more?</h2>
+        <p>Keep one observable fixed, the eighth moment of a density matrix with Gaussian damping. All four tests use the same degree-24 polynomial approximation to <i>x</i>⁸ exp(−<i>x</i>²). The trace bias from truncation is at most 1/9!.</p>
+        <div id="moment-panel" class="experiment" hidden>
+          <fieldset class="switches">
+            <legend>Parallel threads</legend>
+            <label><input type="radio" name="width" value="2" checked>2</label>
+            <label><input type="radio" name="width" value="4">4</label>
+            <label><input type="radio" name="width" value="6">6</label>
+            <label><input type="radio" name="width" value="8">8</label>
+          </fieldset>
+          <div aria-live="polite" aria-atomic="true" role="status">
+            <table>
+              <caption>Ideal query comparison</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">Depth</th><th scope="col">Sufficient runs</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Direct</th><td id="direct-depth"></td><td id="direct-runs"></td></tr>
+                <tr><th scope="row">Signed</th><td id="basis-depth"></td><td id="basis-runs"></td></tr>
+                <tr><th scope="row">Serial</th><td>23</td><td>9,986</td></tr>
+              </tbody>
+            </table>
+            <p id="comparison"></p>
+          </div>
+        </div>
+        <p>Four direct threads need depth three and 10,810 runs by this bound. Six need depth two and 104,871 runs. Eight keep depth two, yet the bound rises above ten billion runs. A thread consumes a supplied state copy on each run.</p>
+        <p class="detail">The signed method minimizes amplitude over products of squared Chebyshev polynomials at up to twice the direct degree cap. The table shows the depth of the selected mixture. Run counts guarantee statistical error at most 0.01 with at least 95% confidence under independent ideal trials. They include failed filters. These are sufficient counts, with no device measurements or native gate timings.</p>
+      </section>
+      <section aria-labelledby="theorem-title">
+        <h2 id="theorem-title">What holds for every input</h2>
+        <p>Start with a real polynomial of degree 2<i>D</i>, nonnegative on the whole real line, with maximum one on [−1, 1]. Write it as a product of <i>k</i> squared magnitudes of complex polynomials, each of degree at most <i>M</i> = ⌈<i>D</i>/<i>k</i>⌉. For <i>D</i>, <i>k</i> at least two, the logarithm of the worst optimal cost has order <i>k</i> log(1 + <i>D</i>/<i>k</i>).</p>
+        <p>The construction trades roots between two threads whenever doing so more than doubles a product of distances within the groups. For two threads it guarantees <i>K</i> ≤ 400<i>M</i>². If the number of distinct root types has any fixed limit of at least two, the sharp worst-case order for two threads is √<i>D</i>. The unrestricted exponent is open.</p>
+        <p>Even with two threads, deciding whether the minimum is exactly one is NP-hard. At any fixed thread count, an algorithm that sweeps over the roots in both directions gives a certified approximation in quasipolynomial time. When only a few root types repeat, an exact algorithm can work with their counts. The software checks a degree-240 example with three types using 858 possible groups.</p>
+      </section>
+      <section aria-labelledby="wins-title">
+        <h2 id="wins-title">When the direct split wins</h2>
+        <p>A direct split wins in the run bound for the cubic filter <i>B</i>(<i>x</i>) = (3<i>x</i> − <i>x</i>³)/2. The two factors of <i>B</i>⁴ are both <i>B</i>. Its run multiplier is one. Any signed expansion in products of squared Chebyshev polynomials has multiplier at least (11941/8192)², even without a degree limit.</p>
+        <p>The ranking can change when a run costs one unit plus its peak query depth. Randomizing over serial Chebyshev orders brings the cubic’s weighted cost down to about 3.585, below the direct cost of 4.</p>
+        <p>For a different filter, <i>F</i>(<i>x</i>) = (9<i>x</i>² − 4)/5, the direct split of <i>F</i>⁴ has cost <strong>3</strong> under that same charge. The best signed expansion in squared Chebyshev products costs about <strong>3.2924</strong> at unrestricted degree. Every finite exact mixture of bounded single-copy polynomial responses costs more than <strong>3.01</strong>, even allowing degree twice the number of queries. These last two comparisons treat the alternatives separately. Combining them can beat the direct split in that relaxed model.</p>
+        <p>Other filters retain an advantage even against mixtures of the two alternatives. A degree-128 filter on each of 64 threads gives a weighted cost of 129. Every such mixture costs more than 133, even allowing 0.01 trace bias on states of rank at most two. The direct sampling bound at that width requires more than 4.7 million supplied copies. This result concerns the query model in Section 9.6 of the paper.</p>
+      </section>
+      <section aria-labelledby="sources-title">
+        <h2 id="sources-title">Evidence and scope</h2>
+        <p><a href="https://quantum-journal.org/papers/q-2025-08-27-1834/">Martyn and coauthors</a> introduced the cost and already obtained polynomial measurement bounds using sums of terms. The new theorem controls one direct product. <a href="https://ken.ieice.org/ken/paper/20261105y2a6/eng/">Muramatsu, Senda and Kawachi</a> reported numerical gains from sampling entropy factorizations. The four independent tests on entropy polynomials also favor the direct split in the shot bound. Including depth in the cost reverses the comparison. The separate <a href="/research/multivariable-qsp/">multivariable synthesis problem</a> concerns circuits with several signals.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/results/costs.csv">22 certified optima</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/results/circuits">Rational rotations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/entropy/costs.csv">High-degree entropy filters</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp/AUDIT.md">Verification record</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp">Proof scope and credits</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
