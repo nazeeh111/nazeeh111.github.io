@@ -2,6 +2,12 @@
 
 [Find a paper](https://nazeeh111.github.io/research/) in mathematics or physics. Search for a result such as `Golay 164` or browse by subject. Each entry has a permalink. The summaries distinguish proved results, numerical evidence and questions that remain open.
 
+## Check a real phase retrieval design
+
+[Choose measurement rows and check every square block](https://nazeeh111.github.io/research/balan-wang/#experiment). For dimensions four through ten the browser uses exact integers to verify the lower bound on every restriction and the upper bound on the witness. [The study](https://github.com/nazeeh111/open-mathematics/tree/f579aea0bbdbf5cca96e8dfc136157cfb0e9106f/problems/balan-wang) includes the other certificates, Lean proofs, and reproducible amplitude-noise comparisons. The universal exponential question remains open.
+
+With Node 20 or later, run `node tools/check-balan-wang.cjs` to check all 125,462 blocks and invalid inputs. Pass the path to the `problems/balan-wang` directory as an argument to compare each of the seven frames and the interval data with the pinned source files.
+
 ## Split a polynomial between parallel threads
 
 [Try all three root pairings](https://nazeeh111.github.io/research/parallel-qsp/#experiment) and [change the number of threads](https://nazeeh111.github.io/research/parallel-qsp/#depth) on a fixed damped moment. The display gives sufficient run counts under the paper’s ideal measurement assumptions. The [checked study](https://github.com/nazeeh111/open-physics/tree/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp) includes the direct optimizer, alternative decompositions and proof scope.
