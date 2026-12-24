@@ -827,6 +827,7 @@ async function run(browser) {
     assert.equal(await page.locator("#tight-depth").innerText(),"121");
     await noOverflow();
     console.log(width, "px, verified widths, 19-bit jump, custom tolerance and both proof files passed");
+    await require("./check-split.cjs")(page, width, noOverflow);
     await page.close();
   }
   const plain = await browser.newPage({baseURL, javaScriptEnabled: false});
@@ -872,6 +873,9 @@ async function run(browser) {
   await plain.locator("#central").getByText("45% and 55%", {exact:true}).waitFor();
   await plain.getByText(/limiting factor is about 1.577/).waitFor();
   await plain.getByText(/0.00171047 bit/).waitFor();
+  await plain.goto("/research/decision-tree-learning/#split-experiment");
+  assert.match(await plain.locator("#split-experiment").innerText(), /13 leaves/);
+  assert(await plain.locator("#split-lab").isHidden());
   await plain.close();
   assert.deepEqual(faults, []);
 }

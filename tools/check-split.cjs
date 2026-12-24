@@ -57,3 +57,38 @@ for (const [j, example] of cases.entries()) {
 }
 assert.equal(paths, 1664);
 console.log("Passed all", paths, "root and input pairs, both branch counts and all boundary counts.");
+
+// Run inside the site's regular multi-width browser check.
+module.exports = async function checkFirstTest(page, width, noOverflow) {
+  await page.goto(width === 390 ? "/research/" : "/");
+  await page.locator("#decision-tree-learning").getByRole("link", {name: "Try a first test"}).click();
+  await page.waitForURL("**/research/decision-tree-learning/#split-experiment");
+  const lab = page.locator("#split-lab");
+  await lab.waitFor({state: "visible"});
+  await noOverflow();
+  for (const [j, example] of cases.entries()) {
+    const root = example.root;
+    await page.selectOption("#split-choice", String(j));
+    const trial = lab.getByRole("radio", {name: "Bit " + root + " first"});
+    const total = page.locator("#split-total");
+    assert(await trial.isChecked());
+    assert.equal(await lab.getByRole("radio").count(), example.n);
+    assert.equal(await total.innerText(), String(prices[j][root]));
+    await trial.focus();
+    await page.keyboard.press("ArrowDown");
+    assert(await lab.getByRole("radio", {name: "Bit " + (root + 1) + " first"}).isChecked());
+    assert.equal(await total.innerText(), String(Math.min(...prices[j])));
+    assert.equal(await page.locator("#split-verdict").innerText(), "Optimal first test");
+    const trail = page.locator("#split-path");
+    const before = await trail.innerText();
+    await lab.getByRole("checkbox", {name: "Input bit " + (root + 1)}).click();
+    assert.notEqual(await trail.innerText(), before);
+    if (j === 2) await lab.locator("summary").click();
+    await noOverflow();
+    if (process.env.PAPER_SCREENS && j === ({320:1, 390:2, 768:0, 1440:2})[width]) {
+      if (j > 0) await trial.click();
+      await lab.screenshot({path: path.join(process.env.PAPER_SCREENS, "split-" + width + ".png")});
+    }
+  }
+  console.log(width, "px, all first tests, keyboard navigation and input paths passed");
+};
