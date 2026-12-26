@@ -22,6 +22,7 @@
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
+          <li><a href="#gate-inputs">Gate inputs</a></li>
           <li><a href="#hidden-groups">Hidden groups</a></li>
           <li><a href="#partial-certificates">Partial lists</a></li>
           <li><a href="#transversals">Transversals</a></li>
@@ -85,6 +86,22 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/literature.md">Earlier results and reductions</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/lean/README.md">Lean 4 coverage</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/verification.md">Verification and contributions</a></li>
+        </ul>
+      </section>
+      <section id="gate-inputs">
+        <h2>Which inputs must a gate inspect together?</h2>
+        <p>Imagine a switch choosing one of many data blocks. The learner sees only answers to queries. It has to discover the controls and decide when to look inside a block. Looking too early can copy a large subtree into branches where it never affects the answer.</p>
+        <p>One search counts how many ways a short explanation can be completed. A second uses pairs of inputs that can affect the same decision. It can postpone all actual data tests until at most one block still matters. The resulting learner runs in polynomial time, for example, when at each gate logarithmically many decision lists suffice to select the data input. The formula can have arbitrary depth and the promised small tree can interleave its tests.</p>
+        <p>On an eight-bit example, adding the second search reduced the first successful search budget from 128 to 16. Both answers were exact trees with 16 leaves. On a larger family the first ordering alone needs superpolynomial time under every labeling of the inputs. The combined bound still leaves the general monotone question open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd3b3b21bae087eb5fbec45c854301b423ce98ed/problems/23-decision-tree-learning/gate-rank/subsets.pdf">Read the paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd3b3b21bae087eb5fbec45c854301b423ce98ed/problems/23-decision-tree-learning/gate-rank/subsets.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd3b3b21bae087eb5fbec45c854301b423ce98ed/problems/23-decision-tree-learning/gate-rank/subsets.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd3b3b21bae087eb5fbec45c854301b423ce98ed/problems/23-decision-tree-learning/gate-rank/code/slot_search.py">Run the learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd3b3b21bae087eb5fbec45c854301b423ce98ed/problems/23-decision-tree-learning/gate-rank/code/README.md#searching-gate-inputs">Try the eight-bit example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd3b3b21bae087eb5fbec45c854301b423ce98ed/problems/23-decision-tree-learning/gate-rank/code/evidence/controls_examples.jsonl">Execution checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd3b3b21bae087eb5fbec45c854301b423ce98ed/problems/23-decision-tree-learning/gate-rank/lean/Monotone/Shortlist.lean">Logical paths in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd3b3b21bae087eb5fbec45c854301b423ce98ed/problems/23-decision-tree-learning/gate-rank/lean/Monotone/Defer.lean">Postponement in Lean</a></li>
         </ul>
       </section>
       <section id="hidden-groups">
