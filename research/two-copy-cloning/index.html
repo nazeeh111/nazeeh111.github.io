@@ -15,19 +15,25 @@
         <p class="subject">Quantum information</p>
         <h1>Bounds for the two-copy quantum cloning game</h1>
         <p class="result">Two players learn which of them must pass each of two Bell tests. They can coordinate in advance and share an arbitrary quantum state, but they cannot communicate after learning the challenge. How often can they pass both tests?</p>
-        <p class="formula">τ/16 ≤ ω₂ &lt; 0.574889738306</p>
+        <p class="formula">τ/16 ≤ ω₂ &lt; 0.57488973830424</p>
         <p>The exact unrestricted value remains open. The known cubic strategy has value τ/16 ≈ 0.574815156, where τ is the largest real root of <span aria-label="t cubed minus fourteen t squared plus forty-seven t minus twenty-six">t³ − 14t² + 47t − 26</span>.</p>
       </header>
       <section>
         <h2>Unrestricted strategies</h2>
         <p>The upper bound holds in every finite dimension. Each player can use the whole question to decide how to return both qubits. There is no condition on the referee’s initial state. The gap between the rational upper bound and the strategy is less than 0.0000745821.</p>
         <p>In a sum of squares, shifting the vectors inside a square creates cross terms. Choosing shorter products of local operators for these shifts cancels some of the largest remaining terms. The eigenvector equation yields another cancellation. Its error depends on the distance from the trial score, with a coefficient below one. Together the estimates rule out the trial score even as a supremum.</p>
-        <p>Two expansions agree on all 640,017 signed coefficients. Keeping the sign of the error term improves the upper bound by less than 10⁻¹⁰. With derivatives of rotations the resulting bound is at most 0.57488973830548211471. Rotations through a fixed angle give a second bound below 0.57488973831. The comparison rules out 0.574889738306 and leaves 0.5748897383 open.</p>
+        <p>Two expansions agree on all 640,017 signed coefficients. The earlier calculation kept the sign of the error term. A stronger lower bound on how much of the accepted state comes from the two questions 00 and 11 now gives an upper bound of 0.57488973830423836615. It rules out 0.57488973830424 and leaves 0.574889738304 open.</p>
         <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/943c6a545beeb192d3a6b9591de79d6667c94034/problems/two-copy-cloning/paper/rounding.pdf">Rounding finite word data and the upper bound (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/943c6a545beeb192d3a6b9591de79d6667c94034/problems/two-copy-cloning/paper/rounding.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/943c6a545beeb192d3a6b9591de79d6667c94034/problems/two-copy-cloning/paper/arxiv/rounding.tar.gz">Source archive</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/943c6a545beeb192d3a6b9591de79d6667c94034/problems/two-copy-cloning/checks/interval-commuting.json">Rational bound and ten comparisons</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/943c6a545beeb192d3a6b9591de79d6667c94034/problems/two-copy-cloning/checks/commutators.py">Check the endpoint, costs and lengths</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/943c6a545beeb192d3a6b9591de79d6667c94034/problems/two-copy-cloning/lean/Cloning/Growth.lean">Scalar inequalities and iteration in Lean</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/paper/bellwords.pdf">Pauli words and the signed upper bound (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/paper/bellwords.tex">LaTeX source</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/paper/arxiv/bellwords.tar.gz">Source archive</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/checks/interval-signed.json">Exact endpoints and eight comparisons</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/checks/interval-signed.json">Earlier endpoints and eight comparisons</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/checks/signed_trial.py">Check the signed estimate</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/checks/trial_moments.py">Test both insertion orders on the cubic strategy</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/lean/Cloning/ReturnSlope.lean">Conditional upper estimate in Lean</a></li>
@@ -149,9 +155,11 @@
       <section>
         <h2>How long must the products be?</h2>
         <p>Fix Alice’s choices. The two questions where each player supplies one qubit leave two matrices to find. Restrict their entries to linear combinations of products of Alice’s output Pauli matrices. A finite semidefinite program tests the best possible bound at each allowed product length, in all dimensions.</p>
-        <p>At length three the best bound is between 0.57631533 and 0.57631548. In particular this method cannot reach 0.575 with three factors. Some finite length does reach it, but the shortest such length is unknown.</p>
-        <p>The bounds decrease to the value for players whose operations commute on a common space. This value also satisfies the signed upper bound. Whether it equals the value with separate finite systems remains open.</p>
+        <p>At length three the best bound is between 0.57631533 and 0.57631548. In particular this method cannot reach 0.575 with three factors. A length of 2<sup>16480</sup> suffices for 0.575. The shortest such length is unknown.</p>
+        <p>The bounds decrease to the value for players whose operations commute on a common space. This value satisfies the improved upper bound too. Whether it equals the value with separate finite systems remains open.</p>
+        <p>The proof converts a table of inner products of short words into measurements on a finite space. It reproduces the specified expectations of products and bounds how much changing the order of the players’ measurements affects the operators. This error decreases as the word length grows. A small error still allows the players’ measurements to interfere with each other, so this construction does not supply separate local channels.</p>
         <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/943c6a545beeb192d3a6b9591de79d6667c94034/problems/two-copy-cloning/checks/rounding.py">Finite examples of the rounding construction</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/checks/bell3.json">Integer data for length three</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/checks/bell3.py">Rational verification</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/checks/bell3_cross.mjs">Independent verification by permutations</a></li>
@@ -469,16 +477,16 @@
         <ul class="links">
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/compatibility.pdf">Compatibility theorem (PDF)</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/compatibility.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/lean">Lean coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/943c6a545beeb192d3a6b9591de79d6667c94034/problems/two-copy-cloning/lean">Lean coverage</a></li>
         </ul>
       </section>
       <section>
         <h2>Prior work and verification</h2>
         <p><a href="https://arxiv.org/abs/2608.00930v1">Naig and Fenner</a> gave the original bounds. <a href="https://doi.org/10.5281/zenodo.25004547">Chucheng Xiang</a> and <a href="https://github.com/ronak14p/two-copy-quantum-cloning-bound/tree/36b65a8decb1df7f700eb9398b5e58298096cb21">Ronak Patel</a> obtained the cubic lower value. Xiang identified commuting tests in his construction. Patel supplied a permutation strategy and an upper certificate. <a href="https://gist.github.com/Magicalliuning/8ddec46735b6663f0c617a4e298cca38/b6681c494f52cb47ac0bd0fc6f897e7fecd3debf">Magicalliuning</a> credits skippyssk with the three-cycle strategy. The linked proofs also credit npnelson for the fixed-player dual and signed Pauli methods.</p>
         <p><a href="https://github.com/DelicateNorman/pc-90170/blob/a8270b36443f5cba2f67632bb81d498561dabe1e/proof.md">Xinglang Zhang and Zhiqing Cui</a> prove the cubic value when the four tested bits on each side commute and each of two readouts obtained by conjugating an endpoint bit by a mixed flip commutes with those bits. This includes the block permutations.</p>
-        <p>Our <a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/accepted.pdf">earlier Gram bound</a> applied directly to every tuple of accepted vectors. The variational argument and its refinements improve on the <a href="https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73">0.57524568562765334 reported by Magicalliuning</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/PRIOR.md">verification record</a> distinguishes the earlier results and their checks.</p>
+        <p>Our <a href="https://github.com/nazeeh111/open-physics/blob/191c0598ea8836c45c71f42bd230947f3f574e00/problems/two-copy-cloning/paper/accepted.pdf">earlier Gram bound</a> applied directly to every tuple of accepted vectors. The variational argument and its refinements improve on the <a href="https://gist.github.com/Magicalliuning/2e888413f2180e41f4529c9c96f147dc/481af588ebe3726710d0e48082cae8b3b1624d73">0.57524568562765334 reported by Magicalliuning</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/943c6a545beeb192d3a6b9591de79d6667c94034/problems/two-copy-cloning/PRIOR.md">verification record</a> distinguishes the earlier results and their checks.</p>
         <p>Lean proves that the cubic strategy attains its score and that the unrestricted value is below 0.577956458392242. For the tighter bound, Lean checks parts of the error estimate, general matrix inequalities and the numerical implications under explicit hypotheses. The large integer calculations run outside Lean. For bit flips, Lean proves the signs of 1,934 distinct cubic expressions and selected steps of the model calculation. For two-qubit readouts it proves the scalar elimination and root bracket. The physical arguments remain in the papers. For endpoint agreement, Lean covers the support comparison under stated hypotheses, parts of the classification and the scalar obstruction. The physical reduction and the full equality proof are in the paper. The variational argument is written out in the papers. The two certificate programs are separate implementations by the author. They provide no third-party verification.</p>
-        <p><a href="https://github.com/nazeeh111/open-physics/tree/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
+        <p><a href="https://github.com/nazeeh111/open-physics/tree/943c6a545beeb192d3a6b9591de79d6667c94034/problems/two-copy-cloning">Proofs, source archives and reproducible checks</a></p>
       </section>
     </article>
   </main>
