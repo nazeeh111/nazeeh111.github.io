@@ -10,9 +10,11 @@ With Node 20 or later, run `node tools/check-balan-wang.cjs` to check all 125,49
 
 ## Split a polynomial between parallel threads
 
+[Follow nine tests](https://nazeeh111.github.io/research/parallel-bounds/#certificate) that certify one split among 352,716 choices for a degree-44 filter. The [second paper and checks](https://github.com/nazeeh111/open-physics/tree/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp) improve the two-thread upper bound, compare 18 filters with mixed estimators and certify minimizing assignments for all 34 inputs. The unrestricted exponent remains open.
+
 [Try all three root pairings](https://nazeeh111.github.io/research/parallel-qsp/#experiment) and [change the number of threads](https://nazeeh111.github.io/research/parallel-qsp/#depth) on a fixed damped moment. The display gives sufficient run counts under the paper’s ideal measurement assumptions. The [checked study](https://github.com/nazeeh111/open-physics/tree/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp) includes the direct optimizer, alternative decompositions and proof scope.
 
-Run `node tools/check-parallel.cjs` for the polynomial identities and maxima. With the adjacent source repository, use `node tools/check-parallel.cjs ../open-physics/problems/parallel-qsp` to compare every displayed width with the certified table.
+Run `node tools/check-parallel.cjs` for the polynomial identities and maxima. With the adjacent source repository, use `node tools/check-parallel.cjs ../open-physics/problems/parallel-qsp` to check the displayed thread counts, elimination steps, four-location examples and circuit costs against the source files.
 
 ## Test the last signal in a quantum circuit
 

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A near-linear bound for two-thread polynomial factorization in parallel quantum signal processing</title>
+  <meta name="description" content="Follow the nine pairs of test points that certify a two-thread split among 352,716 choices. Read the near-linear bound and see the four-location lower example.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/parallel-bounds/">
+  <meta name="citation_title" content="A near-linear bound for two-thread polynomial factorization in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/26">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/parallel-bounds/endpoints.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/parallel-bounds/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="cuts.css">
+  <script src="cuts.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 26 December 2026</p>
+        <h1>A near-linear bound for two-thread polynomial factorization in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">A two-thread circuit needs two shorter filters. Their peaks can occur at different inputs, so a poor choice of which roots go together can be expensive. This paper bounds the best split and gives a way to certify it on individual filters.</p>
+        <ul class="links">
+          <li><a href="/research/parallel-bounds/endpoints.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/paper/arxiv/endpoints.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/software">Optimizer and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/lean">Lean 4 proofs</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/AUDIT.md">Verification record</a></li>
+        </ul>
+      </header>
+
+      <section aria-labelledby="statement">
+        <h2 id="statement">How fast can the best cost grow?</h2>
+        <p>Take a degree-2<i>D</i> polynomial <i>R</i> that is nonnegative on the real line and has maximum one on [−1, 1]. Among all global identities <i>R</i> = |<i>F</i>|² |<i>G</i>|² with both degrees at most ⌈<i>D</i>/2⌉, minimize the product of the two maximum magnitudes on [−1, 1]. Call the worst minimum <i>W</i>(<i>D</i>).</p>
+        <p class="formula">For every ε &gt; 0, <i>W</i>(<i>D</i>) ≤ <i>C</i><sub>ε</sub> <i>D</i><sup>1+ε</sup>. A four-location family costs approximately 3.68343 √<i>D</i> in the limit.</p>
+        <p>The upper bound holds for arbitrary complex roots, including repeated roots. The proof first divides the roots by a determinant rule. It keeps some groups available for correcting a large difference between the two filters near the endpoints. The unrestricted sharp exponent remains open.</p>
+        <p>When all roots are real, including roots outside the interval, the exponent drops strictly below one. The same holds with additional nonreal roots in two ranges. Write each root as cos(φ + <i>iu</i>), with angle φ between 0 and π and height |<i>u</i>|. The additional roots can have heights at most <i>D</i><sup>−1+α</sup> or at least <i>D</i><sup>−α</sup> for some α &gt; 0.</p>
+        <p>When <em>every</em> height is at most <i>D</i><sup>−1+α</sup> and the angular gaps including the ends are at most <i>D</i><sup>−1/2+α</sup>, the exponent drops strictly below 1/2. For even <i>D</i> only the gaps within consecutive pairs matter. The proof gives no practical numerical values for α or the savings.</p>
+        <p>If every root has distance at least 1/√<i>D</i> from the interval, a separate estimate gives an upper bound proportional to √<i>D</i>. No minimum distance between roots is required.</p>
+      </section>
+
+      <section id="certificate" class="certificate" aria-labelledby="cut-title">
+        <h2 id="cut-title">One winner from 352,716 splits</h2>
+        <p>Consider a degree-44 approximation to 1/(1 + 3<i>x</i>²). The two bins each take eleven of the 22 root pairs. A candidate can be ruled out if the magnitude of the first factor at one point times the magnitude of the second at another already exceeds the certified upper bound for the winning split.</p>
+        <div class="interactive" hidden>
+          <div class="figures">
+            <div><strong id="remaining">24,395</strong>splits remaining</div>
+            <div><strong id="removed">139,805</strong>ruled out in this step</div>
+          </div>
+          <svg viewBox="0 0 320 142" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">Remaining splits on a logarithmic scale</title>
+            <desc id="chart-desc">Nine tests reduce 352,716 alternatives to one. Exact counts are in the table below.</desc>
+            <text x="42" y="9">Remaining splits (log scale)</text>
+            <line x1="42" y1="118.0" x2="310" y2="118.0"/>
+            <text x="35" text-anchor="end" y="121.0">1</text>
+            <line x1="42" y1="100.6" x2="310" y2="100.6"/>
+            <text x="35" text-anchor="end" y="103.6">10</text>
+            <line x1="42" y1="83.2" x2="310" y2="83.2"/>
+            <text x="35" text-anchor="end" y="86.2">100</text>
+            <line x1="42" y1="65.8" x2="310" y2="65.8"/>
+            <text x="35" text-anchor="end" y="68.8">1k</text>
+            <line x1="42" y1="48.4" x2="310" y2="48.4"/>
+            <text x="35" text-anchor="end" y="51.4">10k</text>
+            <line x1="42" y1="31.0" x2="310" y2="31.0"/>
+            <text x="35" text-anchor="end" y="34.0">100k</text>
+            <text x="42" text-anchor="middle" y="134">0</text>
+            <text x="71" text-anchor="middle" y="134">1</text>
+            <text x="100" text-anchor="middle" y="134">2</text>
+            <text x="129" text-anchor="middle" y="134">3</text>
+            <text x="158" text-anchor="middle" y="134">4</text>
+            <text x="187" text-anchor="middle" y="134">5</text>
+            <text x="216" text-anchor="middle" y="134">6</text>
+            <text x="245" text-anchor="middle" y="134">7</text>
+            <text x="274" text-anchor="middle" y="134">8</text>
+            <text x="303" text-anchor="middle" y="134">9</text>
+            <polyline class="curve" points="42,21.47 71,26.75 100,27.25 129,41.66 158,48.1 187,67.16 216,92.55 245,107.52 274,112.76 303,118.0"></polyline>
+            <g id="markers"><circle cx="42" cy="21.47" r="2.6"/><circle cx="71" cy="26.75" r="2.6"/><circle cx="100" cy="27.25" r="2.6"/><circle cx="129" cy="41.66" r="2.6"/><circle cx="158" cy="48.1" r="2.6"/><circle cx="187" cy="67.16" r="2.6"/><circle cx="216" cy="92.55" r="2.6"/><circle cx="245" cy="107.52" r="2.6"/><circle cx="274" cy="112.76" r="2.6"/><circle cx="303" cy="118.0" r="2.6"/></g>
+            <circle id="chosen" r="5" cx="0" cy="0"></circle>
+          </svg>
+          <div class="step">
+            <button type="button" id="earlier" aria-label="Previous test">−</button>
+            <label for="probe">Test <span id="index">3</span> of 9</label>
+            <button type="button" id="later" aria-label="Next test">+</button>
+          </div>
+          <input id="probe" type="range" min="0" max="9" value="3" step="1">
+          <p role="status" id="reading" aria-atomic="true"></p>
+        </div>
+        <p>The first test uses opposite endpoints. The seventh leaves only four choices. The ninth removes the last competitor. Direct enumeration with integer arithmetic independently verifies every exclusion.</p>
+        <details>
+          <summary>See the nine tests and all counts</summary>
+          <table id="counts">
+            <caption>Points rounded to six decimal places. The checker uses exact dyadic values.</caption>
+            <thead><tr><th scope="col">Test</th><th scope="col"><i>x</i></th><th scope="col"><i>y</i></th><th scope="col">Left</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0</th><td>—</td><td>—</td><td>352,716</td></tr>
+              <tr><th scope="row">1</th><td>1.000000</td><td>-1.000000</td><td>175,493</td></tr>
+              <tr><th scope="row">2</th><td>1.000000</td><td>-0.189251</td><td>164,200</td></tr>
+              <tr><th scope="row">3</th><td>-0.327068</td><td>0.281733</td><td>24,395</td></tr>
+              <tr><th scope="row">4</th><td>0.281733</td><td>-1.000000</td><td>10,411</td></tr>
+              <tr><th scope="row">5</th><td>0.281733</td><td>-0.281733</td><td>835</td></tr>
+              <tr><th scope="row">6</th><td>-0.235759</td><td>1.000000</td><td>29</td></tr>
+              <tr><th scope="row">7</th><td>-1.000000</td><td>0.189251</td><td>4</td></tr>
+              <tr><th scope="row">8</th><td>-0.281733</td><td>0.281733</td><td>2</td></tr>
+              <tr><th scope="row">9</th><td>1.000000</td><td>-0.281733</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <p>The squared optimum is between 1.387268256142 and 1.387268256153. Sampling can discard alternatives. Certifying a winner also requires upper bounds over the full interval.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/joins/lorentz-22-2-3.json">Exact certificate</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/checks/lorentz">Enumeration check</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/joins/search.csv">All search cases</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="lower">
+        <h2 id="lower">Why four locations matter</h2>
+        <p>The largest asymptotic coefficient with two root locations is about 2.68. Using a repeated central root and three exceptional roots near the ends raises the coefficient to about 3.68. The table shows rounded costs of certified minimizing assignments for rational versions of the example.</p>
+        <table>
+          <caption>Finite examples and the analytical limit</caption>
+          <thead><tr><th scope="col">Degree of <i>R</i></th><th scope="col">Minimum cost</th><th scope="col">Cost / √<i>D</i></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">32</th><td>9.1032</td><td>2.2758</td></tr>
+            <tr><th scope="row">62</th><td>15.2609</td><td>2.7409</td></tr>
+            <tr><th scope="row">128</th><td>26.0826</td><td>3.2603</td></tr>
+            <tr><th scope="row">254</th><td>38.6844</td><td>3.4327</td></tr>
+            <tr><th scope="row">512</th><td>57.8827</td><td>3.6177</td></tr>
+            <tr><th scope="row">1,022</th><td>81.7703</td><td>3.6173</td></tr>
+            <tr><th scope="row">2,048</th><td>117.3067</td><td>3.6658</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Unrounded family as <i>D</i> grows</th><td>3.68343…</td></tr></tfoot>
+        </table>
+        <p><a href="https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/reserves/edges.csv">Rational enclosures</a> and <a href="https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/software/lag_limit.py">the proof of the constant’s numerical bounds</a> are separate checks.</p>
+      </section>
+      <section aria-labelledby="meaning">
+        <h2 id="meaning">What the comparisons measure</h2>
+        <p>The fourth power of the cost enters a sufficient measurement count for an ideal bounded estimator. The comparison fixes statistical tolerance 0.01 and confidence 95%. Approximation and implementation errors are additional.</p>
+        <p>For the trace of ρ² sin²(4ρ), where ρ is a density matrix, the <a href="https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/joins/gates.csv">direct circuit</a> for the squared degree-15 Taylor polynomial uses 91,653 trials, with trace bias below 0.0001. A <a href="https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/software/sine_gap.py">separate bound</a> gives at least 157,270 trials under the same formula for mixtures of squared Chebyshev products of any degree and odd serial polynomials through degree eight. It allows a free offset and trace bias 0.001 in every finite dimension.</p>
+        <p>Fewer trials can still mean more queries. The direct circuit uses 1,374,795 walk queries. At depth eight an <a href="https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/joins/coupled.csv">optimized exact mixture</a> for the same polynomial uses 167,759 trials and fewer than 580,493 queries in expectation. Across all 18 filters the direct method gives a smaller trial bound than the mixed Chebyshev dictionary at the factor degree cap on three. All 18 favor the mixture when pricing by the weighted second moment and depth. The <a href="https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/joins/README.md">resource tables</a> explain how parity changes the query depth. No device measurements are involved.</p>
+        <p>The <a href="/research/parallel-qsp/">first paper</a> proves polynomial cost at fixed thread count. <a href="https://doi.org/10.22331/q-2025-08-27-1834">Martyn and coauthors</a> introduced the problem and gave measurement bounds using sums of terms. Here one product must realize the entire polynomial. All circuits act on a single scalar signal.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/lean/README.md">Lean 4 results</a> include the finite six-root obstruction, an argument using residues for separated lists and part of the endpoint correction. Other analytical arguments are given in the paper. The preprint has not been peer reviewed.</p>
+      </section>
+    </article>
+    <footer><a href="/research/#parallel-bounds">Back to the paper index</a><a href="https://github.com/nazeeh111/open-physics/tree/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp">Source and credits</a></footer>
+  </main>
+</body>
+</html>

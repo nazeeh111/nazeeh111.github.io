@@ -54,9 +54,8 @@ async function run(browser) {
     await page.goto(width === 390 ? "/research/" : "/");
     // Check both of the parallel QSP experiments against the paper's fixed examples.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 1);
-    assert.equal(await papers.getAttribute("id"), "parallel-qsp");
-    await papers.getByRole("link", {name: "Pair the roots"}).click();
+    assert.equal(await papers.count(), 2);
+    await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
                  await page.locator('meta[name="citation_title"]').getAttribute("content"));
@@ -98,6 +97,43 @@ async function run(browser) {
       await noOverflow();
     }
     console.log(width, "px, parallel QSP search, article, three allocations and four widths passed");
+    await page.goBack();
+    await query.waitFor();
+    assert.equal(await query.inputValue(), "parallel qsp factorization");
+    await page.locator("#parallel-bounds").getByRole("link", {name: "Follow nine tests"}).click();
+    await page.waitForURL("**/research/parallel-bounds/#certificate");
+    assert.equal(await page.locator("h1").innerText(),
+                 await page.locator('meta[name="citation_title"]').getAttribute("content"));
+    const secondPath = "/research/parallel-bounds/endpoints.pdf";
+    assert.equal(await articlePDF.getAttribute("href"), secondPath);
+    assert.equal(await page.locator('meta[name="citation_pdf_url"]').getAttribute("content"),
+                 "https://nazeeh111.github.io" + secondPath);
+    if (width === 320) {
+      const reply = await page.request.get(secondPath);
+      assert.equal(reply.status(), 200);
+      assert.deepEqual(await reply.body(), fs.readFileSync("." + secondPath));
+    }
+    assert.equal(await page.locator("#remaining").innerText(), "24,395");
+    await page.locator("#earlier").click();
+    assert.equal(await page.locator("#index").innerText(), "2");
+    await page.locator("#probe").press("Home");
+    assert(await page.locator("#earlier").isDisabled());
+    const counts = [352716,175493,164200,24395,10411,835,29,4,2,1];
+    for (const [step, left] of counts.entries()) {
+      if (step) await page.locator("#later").click();
+      assert.equal(await page.locator("#remaining").innerText(), left.toLocaleString("en-US"));
+      const removed = step ? counts[step - 1] - left : 0;
+      assert.equal(await page.locator("#removed").innerText(), removed.toLocaleString("en-US"));
+      assert.equal(await page.locator("#chosen").getAttribute("cy"),
+                   await page.locator("#markers circle").nth(step).getAttribute("cy"));
+      await noOverflow();
+    }
+    assert(await page.locator("#later").isDisabled());
+    assert.match(await page.locator("#reading").innerText(), /One split remains/);
+    await page.locator("#certificate summary").click();
+    assert.equal(await page.locator("#counts tbody tr:visible").count(), counts.length);
+    await noOverflow();
+    console.log(width, "px, certificate counts, step controls, paper and table passed");
     await page.goBack();
     await query.waitFor();
     assert.equal(await query.inputValue(), "parallel qsp factorization");
@@ -945,6 +981,11 @@ async function run(browser) {
   await plain.getByText("Browse by subject").click();
   await plain.getByRole("navigation", { name: "Subjects" }).getByText("Graph theory").click();
   await plain.waitForURL("**/#topic-graph-theory");
+  await plain.goto("/research/parallel-bounds/");
+  assert(!await plain.locator(".interactive").isVisible());
+  await plain.locator("#certificate summary").click();
+  assert.equal(await plain.locator("#counts tbody tr:visible").count(), 10);
+  assert.equal(await plain.locator("#counts tbody tr:last-child td:last-child").innerText(), "1");
   await plain.goto("/research/parallel-qsp/");
   assert(!await plain.locator("#root-panel").isVisible());
   assert(!await plain.locator("#moment-panel").isVisible());
