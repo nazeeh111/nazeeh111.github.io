@@ -334,6 +334,24 @@ figure:has(#cut-frame:not(:checked)) .frames { display: none; }
   #order-reader, #order-outline, #order-walk { display: none; }
 }
 
+#transfer-figure { margin-block: 1.2rem; font-variant-numeric: tabular-nums; }
+#transfer-choices { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .9rem; }
+#transfer-choices button { background: transparent; color: var(--accent); border-color: var(--edge); padding: .55rem; }
+#transfer-choices button[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+#transfer-board { display: block; width: 100%; print-color-adjust: exact; }
+#transfer-drawing text { font: 600 21px system-ui, sans-serif; fill: var(--ink); }
+#transfer-drawing .pointer { fill: var(--ink); }
+#transfer-figure figcaption { min-height: 4.3em; }
+#transfer-result { color: var(--ink); }
+@media (max-width: 34rem) {
+  #transfer-drawing text { font-size: 24px; }
+  #transfer-figure figcaption { min-height: 8.4em; }
+}
+@media print {
+  #transfer-figure { break-inside: avoid; }
+  #transfer-choices { display: none; }
+}
+
 #rank-figure { margin-block: 1.2rem; font-variant-numeric: tabular-nums; }
 #rank-board { display: block; width: 100%; print-color-adjust: exact; }
 #rank-marks text { fill: var(--ink); font: 600 21px system-ui, sans-serif; }
