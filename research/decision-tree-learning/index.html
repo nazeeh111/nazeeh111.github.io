@@ -22,6 +22,7 @@
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
+          <li><a href="#hidden-groups">Hidden groups</a></li>
           <li><a href="#partial-certificates">Partial lists</a></li>
           <li><a href="#transversals">Transversals</a></li>
           <li><a href="#forgetting">Forgetting earlier tests</a></li>
@@ -70,8 +71,8 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/profiles.pdf">Boundary points paper</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/profiles.tex">LaTeX source</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/profiles.tar.gz">arXiv source bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7ad45fbb7768642850b8fb72f3b6d4dd3a9688bb/problems/23-decision-tree-learning/gate-rank/code/adaptive.py">Combined learner</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7ad45fbb7768642850b8fb72f3b6d4dd3a9688bb/problems/23-decision-tree-learning/gate-rank/README.md">Run an example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/code/adaptive.py">Combined learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/README.md">Run an example</a></li>
         </ul>
         <p>A second algorithm works in polynomial time for hidden formulas where each input appears once and each gate has a bounded number of classes of interchangeable inputs. The number of inputs in each class can grow freely. A separate paper shows that alternating between highly influential bits and bits from short explanations can require superpolynomially many leaves.</p>
         <ul class="links">
@@ -81,9 +82,25 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/greedy.pdf">Limits of greedy choices</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/greedy.tex">Greedy rules source</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/greedy.tar.gz">Greedy rules bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7ad45fbb7768642850b8fb72f3b6d4dd3a9688bb/problems/23-decision-tree-learning/gate-rank/literature.md">Earlier results and reductions</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7ad45fbb7768642850b8fb72f3b6d4dd3a9688bb/problems/23-decision-tree-learning/gate-rank/lean/README.md">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7ad45fbb7768642850b8fb72f3b6d4dd3a9688bb/problems/23-decision-tree-learning/gate-rank/verification.md">Verification and contributions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/literature.md">Earlier results and reductions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/lean/README.md">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/verification.md">Verification and contributions</a></li>
+        </ul>
+      </section>
+      <section id="hidden-groups">
+        <h2>What if the wiring depends only on counts?</h2>
+        <p>Suppose an unknown rule combines several panels of switches. Inside each panel, swapping two switches never changes the answer. The learner tries exchanges to find groups and uses the number of switches on in each group. When a proposed tree fails, the failing input helps refine those groups.</p>
+        <p>For example, each panel might report a majority vote. Any increasing rule can combine those votes. With the small-tree promise, the learner runs in polynomial time and returns an exact tree when the panels are large enough. For <i>N</i> panels, at least log₂(2<i>N</i>) switches per panel suffice. Neither the grouping nor the rule is supplied.</p>
+        <p>The same class shows the limits of remembering earlier tests. Call two switches connected if fixing the others can leave an AND or OR on that pair. Even if a learner can change earlier answers, a fixed number of sets of pairwise connected switches can be too few to describe the remaining function accurately. The proof starts with a twenty-bit example where restricting the order of tests increases the best worst-case depth from 17 to 19.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/symmetries.pdf">Hidden symmetries paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/symmetries.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/symmetries.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/code/count_classes.py">Exact learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/code/README.md#learning-hidden-counts">Try the thirteen-bit example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/code/evidence/classes_five.jsonl">Five-bit census</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/code/verify_cliques.py">Check the depth gap</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/lean/Monotone/ClassSum.lean">Search bound in Lean</a></li>
         </ul>
       </section>
       <section id="partial-certificates">
@@ -128,7 +145,7 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/23adc533153865c2ae5d2faf4be4be32f7b9ae70/problems/23-decision-tree-learning/gate-rank/code/shadow.py">Exact learner</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/23adc533153865c2ae5d2faf4be4be32f7b9ae70/problems/23-decision-tree-learning/gate-rank/code/residual.py">Approximate learner</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/23adc533153865c2ae5d2faf4be4be32f7b9ae70/problems/23-decision-tree-learning/gate-rank/code/evidence/interaction.jsonl">Ten-bit calculation</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7ad45fbb7768642850b8fb72f3b6d4dd3a9688bb/problems/23-decision-tree-learning/gate-rank/research.md">What remains open</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/research.md">What remains open</a></li>
         </ul>
         <p>A follow-up asks how to choose which bits to leave free while exploring the function. On one family, a choice guided by earlier oracle answers needs just one set per node. Every polynomial-size list of sampling rules fixed in advance needs a growing number. The learner still checks the final error on the uniform distribution.</p>
         <ul class="links">
