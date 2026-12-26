@@ -22,6 +22,7 @@
           <li><a href="#monotone-learning">Boundary points</a></li>
           <li><a href="#forgetting">Forgetting earlier tests</a></li>
           <li><a href="#split-experiment">Try a first test</a></li>
+          <li><a href="#hidden-width-gates">Choosing a branch</a></li>
           <li><a href="#disjoint-substitution">Shared inputs</a></li>
           <li><a href="#variable-comparisons">Comparing variables</a></li>
           <li><a href="#monotone-formulas">Monotone learner</a></li>
@@ -139,6 +140,24 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/profiles.pdf#page=17">Proof and examples</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/code/census.cpp">Six-bit enumeration</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/code/verify_dominance.py">Seven-bit check</a></li>
+        </ul>
+      </section>
+      <section id="hidden-width-gates">
+        <h2>Which parts of the rule can wait?</h2>
+        <p>Imagine four switches. Two or more on means yes, and all off means no. With exactly one on, a separate rule for that switch decides the answer. The learner starts with access to yes or no answers. It has to find the switches and the four rules.</p>
+        <p>In a 36-bit example each of the four rules uses a different group of eight bits. The learner found the structure in 37,582 queries. It wrote a decision tree with 67 leaves that agrees on all 2<sup>36</sup> inputs. Monotonicity lets us check both extreme inputs at each leaf.</p>
+        <p>The proof allows DNF and CNF gates with any number of inputs and a fixed bound on the length of each term or clause. The learner can mark a group of inputs and defer them when every setting of the other inputs leaves at most one marked input relevant. No marks or gates are supplied.</p>
+        <p>Recovering the expression takes polynomial time for fixed width and at most logarithmic arity for the other finite gates. Writing an ordinary tree has a polynomial guarantee when each path passes to an unmarked input at a width gate only a bounded number of times. Repeated competition between two inputs can break this condition. The <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a/open-problem-blanc22a.pdf#page=4">general monotone case</a> remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/49b62178767ff274faf8dc1013eb20a5aa226343/problems/23-decision-tree-learning/weighted-gates/branching.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/49b62178767ff274faf8dc1013eb20a5aa226343/problems/23-decision-tree-learning/weighted-gates/branching.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/49b62178767ff274faf8dc1013eb20a5aa226343/problems/23-decision-tree-learning/weighted-gates/branching.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/49b62178767ff274faf8dc1013eb20a5aa226343/problems/23-decision-tree-learning/weighted-gates/README.md">Run the learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/49b62178767ff274faf8dc1013eb20a5aa226343/problems/23-decision-tree-learning/weighted-gates/code/marked.py">Construct the tree</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/49b62178767ff274faf8dc1013eb20a5aa226343/problems/23-decision-tree-learning/weighted-gates/code/layered.json">Check the example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/49b62178767ff274faf8dc1013eb20a5aa226343/problems/23-decision-tree-learning/barrier/lean/TollAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/51636811940/job/159609432040">Linux replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/49b62178767ff274faf8dc1013eb20a5aa226343/problems/23-decision-tree-learning/weighted-gates/verification.md">Verification and contributions</a></li>
         </ul>
       </section>
       <section id="disjoint-substitution">
