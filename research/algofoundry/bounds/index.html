@@ -19,14 +19,14 @@
       <a href="../evidence/index.html">Evidence lab</a>
       <a href="../precision/index.html">Filter lab</a>
     </nav>
-    <div class="right"><a href="#training">Replay training</a><a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/docs/two-prices.md">Proof ↗</a></div>
+    <div class="right"><a href="#training">Replay training</a><a href="https://github.com/nazeeh111/AlgoFoundry/blob/883e2a432637301d990439cf6dc02178699f0d02/docs/two-prices.md">Proof ↗</a></div>
   </div></header>
   <main class="wrap" id="curves">
     <div class="intro">
       <h1>What can twelve measurements hide?</h1>
       <p>A filter passes if its final cost stays below the limit or lands exactly on it. Change the orange curve to see how the answer can flip while every reported measurement stays the same.</p>
     </div>
-    <noscript>Enable JavaScript for the exact arithmetic. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/docs/two-prices.md">Read the proof</a>.</noscript>
+    <noscript>Enable JavaScript for the exact arithmetic. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/883e2a432637301d990439cf6dc02178699f0d02/docs/two-prices.md">Read the proof</a>.</noscript>
     <div id="error" hidden role="alert"></div>
     <section class="lab" aria-label="Compare compatible convex curves">
       <div class="plot-side">
@@ -110,9 +110,9 @@
     <details>
       <summary>What the browser verifies</summary>
       <p>The chart uses the real weighted absolute cost and another sum of positive absolute terms. The browser computes an integer interval from eighteen linear inequalities, checks the extreme prices, then interpolates the curves to reach each selected price. It compares all twelve measurements exactly. Only the drawing uses floating point.</p>
-      <p>The training replay uses the released integer coefficients and measurements for the 98 contested examples, plus precomputed counts for the unanimous ones. The <a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/verification/blend.py">independent reader</a> reconstructs all 2,160 examples. The <a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/verification/measurement_model.py">certificate checker</a> reconstructs all 640 fits.</p>
+      <p>The training replay uses the released integer coefficients and measurements for the 98 contested examples, plus precomputed counts for the unanimous ones. The <a href="https://github.com/nazeeh111/AlgoFoundry/blob/883e2a432637301d990439cf6dc02178699f0d02/verification/blend.py">independent reader</a> reconstructs all 2,160 examples. The <a href="https://github.com/nazeeh111/AlgoFoundry/blob/883e2a432637301d990439cf6dc02178699f0d02/verification/measurement_model.py">certificate checker</a> reconstructs all 640 fits.</p>
     </details>
-    <footer><a href="../evidence/index.html">Explore the winning policies →</a><a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/docs/convex.md">Derivation of the bounds ↗</a></footer>
+    <footer><a href="../reading/index.html">Choose a reading →</a><a href="../evidence/index.html">Explore the winning policies →</a><a href="https://github.com/nazeeh111/AlgoFoundry/blob/883e2a432637301d990439cf6dc02178699f0d02/docs/convex.md">Derivation of the bounds ↗</a></footer>
   </main>
 </body>
 </html>

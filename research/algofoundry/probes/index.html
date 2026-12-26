@@ -21,7 +21,7 @@
 </header>
 <main class="frame">
   <p id="error" role="alert" hidden></p>
-  <noscript><p>Enable JavaScript to run the experiments offline. In the first example, two 40-vertex graphs need a test of 73 vertices. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/docs/hosts.md">Read the argument.</a></p></noscript>
+  <noscript><p>Enable JavaScript to run the experiments offline. In the first example, two 40-vertex graphs need a test of 73 vertices. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/883e2a432637301d990439cf6dc02178699f0d02/docs/hosts.md">Read the argument.</a></p></noscript>
   <section id="networks" aria-labelledby="net-heading">
     <div class="lead">
       <div><h1 id="net-heading">How big a test can tell them apart?</h1>
@@ -78,7 +78,7 @@
     </div>
     <div class="notes">
       <article><h2>Why branching matters</h2><p>Joining two copies at the root squares the number of placements at each spot. That exposes a difference the next layer can carry. A path can keep getting longer without making that move.</p></article>
-      <article><h2>Size and search cost</h2><p id="compression"></p><a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/docs/hosts.md">Proof for every length ↗</a></article>
+      <article><h2>Size and search cost</h2><p id="compression"></p><a href="https://github.com/nazeeh111/AlgoFoundry/blob/883e2a432637301d990439cf6dc02178699f0d02/docs/hosts.md">Proof for every length ↗</a></article>
       <article><h2>What the system did</h2><p>We designed the two networks. The search takes their adjacency lists and finds a smallest test using linear independence. This page checks the saved search against the expanded tree.</p><a href="#learn">Run the weight-learning experiment →</a></article>
     </div>
   </section>
@@ -130,14 +130,14 @@
         <div class="side">
           <h2>What the model knows</h2>
           <p>It gets a language of fractions and six input values calculated from the measured trees. It learns the coefficients. A classical recurrence gives the same formula.</p>
-          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/model/law.json">Inspect the weights ↗</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/883e2a432637301d990439cf6dc02178699f0d02/model/law.json">Inspect the weights ↗</a>
         </div>
       </aside>
     </div>
     <div class="notes">
       <article><h2>Where the inputs come from</h2><p>All eight scores belong to the new task. Subtracting contributions from smaller trees isolates one coefficient per shape. The model uses those coefficients to predict a longer branch.</p></article>
       <article><h2>Why one direction is enough</h2><p>Scaling every weight by the same nonzero number leaves a fraction unchanged. When only one direction survives, all the remaining weights define the same rule where its denominator is nonzero.</p></article>
-      <article><h2>When the rule breaks</h2><p>The shortcut requires a relationship between the effects of extending a path and adding a branch. A hidden interaction violates it. Directly measuring the last two scores still works.</p><a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/docs/law-plan.md">Read the experiment design ↗</a></article>
+      <article><h2>When the rule breaks</h2><p>The shortcut requires a relationship between the effects of extending a path and adding a branch. A hidden interaction violates it. Directly measuring the last two scores still works.</p><a href="https://github.com/nazeeh111/AlgoFoundry/blob/883e2a432637301d990439cf6dc02178699f0d02/docs/law-plan.md">Read the experiment design ↗</a></article>
     </div>
   </section>
 </main>
