@@ -12,10 +12,10 @@
 <header><div class="wrap bar">
   <a href="../index.html" class="identity"><img src="../mark.svg" alt="" width="28" height="28">AlgoFoundry</a>
   <nav aria-label="Experiments"><a href="#explore" aria-current="page">Bit lab</a><a href="../precision/index.html">Filter lab</a><a href="../probes/index.html">Tree lab</a></nav>
-  <div class="resources"><a href="https://github.com/nazeeh111/AlgoFoundry/blob/fb37866dc859833c533b18671acbafab9a3a9c79/paper/precision/precision.pdf">Paper</a><a href="https://github.com/nazeeh111/AlgoFoundry">GitHub ↗</a></div>
+  <div class="resources"><a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/paper/precision/precision.pdf">Paper</a><a href="https://github.com/nazeeh111/AlgoFoundry">GitHub ↗</a></div>
 </div></header>
 <main class="wrap" id="explore">
-  <noscript>This experiment uses JavaScript for exact integer arithmetic. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/fb37866dc859833c533b18671acbafab9a3a9c79/docs/window-results.md">Read the results</a>.</noscript>
+  <noscript>This experiment uses JavaScript for exact integer arithmetic. <a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/docs/window-results.md">Read the results</a>.</noscript>
   <div class="intro">
     <div><h1>The cost of one more reading</h1>
       <p>One value is missing at site 1. See how many fractional bits it takes to recover it.</p></div>
@@ -67,7 +67,7 @@
     </div>
     <p id="calculation"></p>
     <p>Every lower-depth formula could be doubled to reach the preceding depth. Excluding that depth rules them all out.
-      <a href="https://github.com/nazeeh111/AlgoFoundry/blob/fb37866dc859833c533b18671acbafab9a3a9c79/docs/missing-algorithm.md">Read the argument</a></p>
+      <a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/docs/missing-algorithm.md">Read the argument</a></p>
     <h3>Verify your download in the project directory</h3>
     <pre><code id="command"></code></pre>
   </section>
@@ -92,7 +92,7 @@
       <div id="period" role="img" aria-label="Fractional bits across nine offsets"></div>
       <p class="axis">Offset from the central width</p>
       <p id="dip" aria-live="polite"></p>
-      <a href="https://github.com/nazeeh111/AlgoFoundry/blob/fb37866dc859833c533b18671acbafab9a3a9c79/docs/window-law.md">See the period-nine proof ↗</a>
+      <a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/docs/window-law.md">See the period-nine proof ↗</a>
     </div>
   </section>
   <section class="fixed" id="tolerance" aria-busy="true" aria-labelledby="fixed-title">
@@ -132,7 +132,7 @@
       <p>A polynomial with 367 terms bounds the cost of every candidate. At 120 bits, just one first-coordinate row can meet even the looser budget. Every shallower solution would have to double into it. On each eligible row, convexity reduces the remaining decision to neighboring integers.</p>
       <p>The browser verifies three row minima and tests both neighbors of the best integer at each depth from 101 to 120. It checks a feasible pair at 121. The slider moves between examples, with one for each attainable minimum. A custom input can fall inside a narrow interval where the proof leaves the answer open.</p>
       <div><button id="fixed-download" disabled>Download full proof ↓</button>
-      <a href="https://github.com/nazeeh111/AlgoFoundry/blob/fb37866dc859833c533b18671acbafab9a3a9c79/docs/sensitivity.md">Read the theorem ↗</a></div>
+      <a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/docs/sensitivity.md">Read the theorem ↗</a></div>
       <pre><code>python3 -I verification/staircase.py --input staircase.json</code></pre>
     </details>
   </section>
@@ -142,7 +142,7 @@
     <p>The chart uses 2,048 verified depths. Selecting a width runs the rank algorithm and a separate proof checker on this device. The nine-width display applies a proved formula. These calculations measure coefficient precision. They do not reduce the number of readings or the very large noise amplification at high degrees.</p>
     <p>The precision law was derived during the study. To run the trained model itself, <a href="../precision/index.html#search">replay a filter search</a> and change one of its decisions.</p>
   </section>
-  <footer><a href="../index.html">Explore AlgoFoundry</a><a href="https://github.com/nazeeh111/AlgoFoundry/blob/fb37866dc859833c533b18671acbafab9a3a9c79/docs/window-results.md">Results and limitations ↗</a></footer>
+  <footer><a href="../index.html">Explore AlgoFoundry</a><a href="https://github.com/nazeeh111/AlgoFoundry/blob/858c040652e71c580ae1152dd6c0711d569c2a2a/docs/window-results.md">Results and limitations ↗</a></footer>
 </main>
 <script src="timeline.js"></script>
 <script src="solver.js"></script>
