@@ -64,3 +64,66 @@ if (process.argv[2]) {
   assert.equal(widths.size, 4);
   console.log("The four widths agree with the benchmark certificates.");
 }
+
+const article = path.join(__dirname, "..", "research", "parallel-bounds");
+const page = fs.readFileSync(path.join(article, "index.html"), "utf8");
+const tables = [...page.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map(([, table]) =>
+  [...table.matchAll(/<tr>(.*?)<\/tr>/g)].map(([, row]) =>
+    [...row.matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map(([, value]) => value)));
+const [probes, edge] = tables;
+assert.equal(probes.length, 10);
+assert.equal(edge.length, 7);
+const remaining = probes.map(r => Number(r[3].replaceAll(",", "")));
+const cuts = remaining.slice(1).map((n, i) => remaining[i] - n);
+assert.deepEqual(cuts, [177223,11293,139805,13984,9576,806,25,2,1]);
+assert.equal(remaining[9], 1);
+const dots = [...page.matchAll(/<circle cx="([^"]+)" cy="([^"]+)"/g)];
+assert.equal(dots.length, probes.length);
+dots.forEach(([, x, y], i) => {
+  assert.equal(+x, 42 + 29 * i);
+  near(+y, 118 - 17.4 * Math.log10(remaining[i]), .00501);
+});
+console.log("All nine elimination counts and the logarithmic chart agree.");
+
+if (process.argv[2]) {
+  const read = name => fs.readFileSync(path.join(process.argv[2], name), "utf8");
+  const table = name => {
+    const [fields, ...rows] = read(name).trim().split(/\r?\n/).map(r => r.split(","));
+    return rows.map(r => Object.fromEntries(fields.map((field, i) => [field, r[i]])));
+  };
+  assert.deepEqual(fs.readFileSync(path.join(article, "endpoints.pdf")),
+                   fs.readFileSync(path.join(process.argv[2], "paper", "endpoints.pdf")));
+  const proof = JSON.parse(read("checks/lorentz/answer.json")).certificate;
+  assert.equal(remaining[0], proof.partitions);
+  assert.deepEqual(proof.counts, cuts);
+  const { points } = JSON.parse(read("joins/lorentz-22-2-3.json"));
+  assert.equal(points.length, cuts.length);
+  points.forEach((pair, i) => {
+    assert.equal(probes[i + 1][0], String(i + 1));
+    pair.forEach((v, j) => near(v / 2 ** 128, Number(probes[i + 1][j + 1]), .00000050001));
+  });
+  const examples = table("reserves/edges.csv");
+  assert.equal(examples.length, edge.length);
+  examples.forEach((r, i) => {
+    assert.equal(r.exact, "True");
+    assert.equal(Number(edge[i][0].replaceAll(",", "")), +r.degree);
+    for (const side of ["lo", "hi"]) {
+      assert.equal(edge[i][1], Math.sqrt(+r["K2_" + side]).toFixed(4));
+      assert.equal(edge[i][2], Math.sqrt(+r["K2_over_D_" + side]).toFixed(4));
+    }
+  });
+  const joint = table("joins/coupled.csv");
+  const gates = table("joins/gates.csv");
+  const find = (rows, name) => rows.find(r => r.case === name);
+  assert.equal(joint.length, 18);
+  assert.equal(gates.length, 18);
+  assert.equal(gates.filter(r => +r.runs < +find(joint, r.case).runs).length, 3);
+  assert(gates.every(r => +r.weighted_cost > +find(joint, r.case).W_hi));
+  const sine = find(gates, "sin-15-2-4");
+  const mix = find(joint, sine.case);
+  assert(+sine.total_bias < .0001);
+  for (const n of [sine.runs, sine.total_queries, mix.runs, Math.ceil(+mix.queries_mean_hi)]) {
+    assert(page.includes(Number(n).toLocaleString("en-US")));
+  }
+  console.log("The PDF, probes, costs, weighted comparisons and sine example agree with the source.");
+}

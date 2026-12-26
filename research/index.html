@@ -1166,9 +1166,20 @@
     <section class="topic" aria-labelledby="topic-4">
       <h2 id="topic-4">Quantum information</h2>
       <ul class="papers">
+        <li class="paper" id="parallel-bounds">
+          <h3 id="parallel-bounds-title"><a href="/research/parallel-bounds/">A near-linear bound for two-thread polynomial factorization in parallel quantum signal processing</a></h3>
+          <p>The best two-thread split in direct parallel QSP costs at most a constant times <i>D</i><sup>1+ε</sup> for each ε &gt; 0, where <i>D</i> is half the degree. Four root locations can force about 3.68 √<i>D</i>. Real zeros admit an exponent strictly below one. The unrestricted exponent remains open. The optimizer certifies minimizing assignments on 34 filters.</p>
+          <a aria-describedby="parallel-bounds-title" href="/research/parallel-bounds/endpoints.pdf">Paper PDF</a>
+          <a aria-describedby="parallel-bounds-title" href="/research/parallel-bounds/#certificate">Follow nine tests</a>
+          <a aria-describedby="parallel-bounds-title" href="https://github.com/nazeeh111/open-physics/blob/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/paper/arxiv/endpoints.tar.gz">LaTeX source package</a>
+          <a aria-describedby="parallel-bounds-title" href="https://github.com/nazeeh111/open-physics/tree/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/joins">Optimizer and benchmarks</a>
+          <a aria-describedby="parallel-bounds-title" href="https://github.com/nazeeh111/open-physics/tree/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp/lean">Lean 4 proofs</a>
+          <a aria-describedby="parallel-bounds-title" href="https://github.com/nazeeh111/open-physics/tree/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp">Scope and contributions</a>
+          <a class="permalink" href="#parallel-bounds" aria-describedby="parallel-bounds-title">Permalink</a>
+        </li>
         <li class="paper" id="parallel-qsp">
           <h3 id="parallel-qsp-title"><a href="/research/parallel-qsp/">Direct factorization costs in parallel quantum signal processing</a></h3>
-          <p>A single product of low-degree filters suffices at polynomial measurement cost for any fixed number of parallel QSP threads. For two threads, the worst optimal product of norms lies between square-root and quadratic growth. The square-root order is sharp with a fixed bound of at least two on the number of root types. The preprint gives a construction, a certified optimizer and 22 comparisons in an ideal query model.</p>
+          <p>A single product of low-degree filters suffices at polynomial measurement cost for any fixed number of parallel QSP threads. For two threads, the first paper gives a quadratic bound. Square-root growth is sharp with a fixed bound of at least two on the number of root types. The preprint gives a construction, a certified optimizer and 22 comparisons in an ideal query model.</p>
           <a aria-describedby="parallel-qsp-title" href="/research/parallel-qsp/direct.pdf">Paper PDF</a>
           <a aria-describedby="parallel-qsp-title" href="/research/parallel-qsp/#experiment">Pair the roots</a>
           <a aria-describedby="parallel-qsp-title" href="/research/parallel-qsp/#depth">Compare thread counts</a>
