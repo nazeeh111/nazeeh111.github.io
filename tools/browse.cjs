@@ -827,6 +827,38 @@ async function run(browser) {
     assert.equal(await page.locator("#tight-depth").innerText(),"121");
     await noOverflow();
     console.log(width, "px, verified widths, 19-bit jump, custom tolerance and both proof files passed");
+    await page.goto("/research/");
+    await query.fill("algofoundry");
+    await papers.getByRole("link", {name: "Evidence lab"}).click();
+    await page.waitForURL("**/research/algofoundry/evidence/");
+    const winning = page.locator("#count");
+    await page.getByRole("button", {name:"Hide this result"}).waitFor();
+    assert.equal(await winning.innerText(),"23,439");
+    await labView("evidence");
+    await page.locator("#toggle").click();
+    assert.equal(await winning.innerText(),"831,547");
+    assert.match(await page.locator("#effect").innerText(), /808,108/);
+    await labView("erased");
+    await page.locator("#toggle").press("Enter");
+    assert.equal(await winning.innerText(),"23,439");
+    await page.locator("#next").click();
+    await page.locator("#toggle").click();
+    assert.equal(await winning.innerText(),"808,108");
+    await page.locator("#back").click();
+    await page.locator("#full").click();
+    await page.locator("#x").fill("702");
+    await page.locator("#x").press("Enter");
+    assert.match(await page.locator("#detail").innerText(),/215 failures/);
+    await page.locator("#focus").click();
+    await page.locator("#check").click();
+    await page.getByText("640 fits verified").waitFor({timeout:15000});
+    const [proofCheck]=await Promise.all([page.waitForEvent("download"),page.locator("#download").click()]);
+    assert.equal(proofCheck.suggestedFilename(),"evidence-check.json");
+    const auditLog=JSON.parse(fs.readFileSync(await proofCheck.path()));
+    assert.deepEqual([auditLog.labels,auditLog.demand,auditLog.surplus,
+       auditLog.union,auditLog.more,auditLog.pairs],[1272,108696,92653,870,402,367511]);
+    await labView("certificate");
+    console.log(width, "px, omission, restored evidence, 640 fits and lower proof verified");
     await require("./check-split.cjs")(page, width, noOverflow);
     await page.close();
   }
