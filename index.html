@@ -1403,6 +1403,7 @@
           <p>A polytope admits a Hamiltonian vertex mesh if deleting at most two true edges makes its graph triangle-free. In the triangle-free case a single apex allows a cycle or a path with two prescribed boundary contacts. The paper also treats flat sides of triangular sections and gives a seven-cell repair of the marked seam example.</p>
           <p>Parallel paths across a triangular section preserve the two faces used by an existing traversal under a shortest-path forest condition, with a possible degree-four exception and geometric hypotheses. The example has 26 vertices and a quadrilateral facet. Lean verifies the geometric join for supplied traversals with the specified supports and contacts.</p>
           <p>A computer-assisted proof covers all convex three-polytopes with at most 21 vertices, including arbitrary polygonal facets. At a triangular section with three true edges, a piece of at most 21 vertices can be inserted while preserving both path contacts. The paper also gives conditions for larger pieces. Lean checks the local angle bounds, the choice of simultaneous repairs and a rule for changing the cone vertex under the stated hypotheses.</p>
+          <p>For meshes joined along a polygonal facet under the stated contact and projection conditions, a weighted tree path gives the exact number of tetrahedra that must be replaced. On a 111-vertex example the optimum loss is 27 for a path and 42 for a cycle. Lean verifies that any retained full triangular section separates the path endpoints. The general problem remains open.</p>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">Degree four (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/marked-contacts.pdf">Marked contacts (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/four-passages.pdf">Four contacts (PDF)</a>
@@ -1441,6 +1442,9 @@
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/ec2890a06bdd1d32a7c614ec454ed6bde4a31419/problems/16-hamiltonian-tetrahedralization/four-cycle-cuts.pdf">Four-cycle cuts and the order-21 theorem (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/ec2890a06bdd1d32a7c614ec454ed6bde4a31419/problems/16-hamiltonian-tetrahedralization/four-cycle-cuts.tex">Four-cycle cuts (LaTeX)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/ec2890a06bdd1d32a7c614ec454ed6bde4a31419/problems/16-hamiltonian-tetrahedralization/quadrangles/README.md">Order-21 certificates and reproduction instructions</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/46435d869e03afa7097077d81a53100c321bbd80/problems/16-hamiltonian-tetrahedralization/polygonal-stars.pdf">Hamiltonian tetrahedralizations along a polygonal facet (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/46435d869e03afa7097077d81a53100c321bbd80/problems/16-hamiltonian-tetrahedralization/polygonal-stars.tex">Polygonal attachments (LaTeX)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/46435d869e03afa7097077d81a53100c321bbd80/problems/16-hamiltonian-tetrahedralization/attachments/README.md">Cell orders, exact checks and verification scope</a>
           <a class="permalink" href="#tetrahedralizations" aria-describedby="tetrahedralizations-title">Permalink</a>
         </li>
         <li class="paper" id="integer-lattice-tiles">
@@ -1663,6 +1667,7 @@
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/monotone.pdf">Hidden gates</a>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/greedy.pdf">Limits of greedy choices</a>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/49b62178767ff274faf8dc1013eb20a5aa226343/problems/23-decision-tree-learning/weighted-gates/branching.pdf">Hidden DNF and CNF gates</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/graph-gates/nested.pdf">Arbitrarily nested graph gates</a>
           <a class="permalink" href="#decision-tree-learning" aria-describedby="decision-tree-learning-title">Permalink</a>
         </li>
       </ul>

@@ -22,6 +22,7 @@
           <li><a href="#monotone-learning">Boundary points</a></li>
           <li><a href="#forgetting">Forgetting earlier tests</a></li>
           <li><a href="#split-experiment">Try a first test</a></li>
+          <li><a href="#nested-graph-gates">Nested graph gates</a></li>
           <li><a href="#hidden-width-gates">Choosing a branch</a></li>
           <li><a href="#disjoint-substitution">Shared inputs</a></li>
           <li><a href="#variable-comparisons">Comparing variables</a></li>
@@ -140,6 +141,35 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/profiles.pdf#page=17">Proof and examples</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/code/census.cpp">Six-bit enumeration</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/code/verify_dominance.py">Seven-bit check</a></li>
+        </ul>
+      </section>
+      <section id="nested-graph-gates">
+        <h2>What if two branches compete?</h2>
+        <p>Put an on/off switch at each vertex of a graph. The rule says yes if two neighboring switches are on. Each switch can itself be controlled by a hidden rule on a separate group of bits. When two neighboring switches have complicated controls, the earlier method cannot always defer both.</p>
+        <p>The new learner allows any number of nested graph gates and their duals. It asks for the answer on inputs of its choice, recovers the hidden structure and writes one decision tree. The time bound is polynomial when the other arbitrary gates have at most logarithmically many inputs. The larger <a href="https://proceedings.mlr.press/v178/open-problem-blanc22a/open-problem-blanc22a.pdf#page=4">monotone question</a> remains open.</p>
+        <details>
+          <summary>Follow the five switches around a cycle</summary>
+          <p>Place x, z, w, v, u around a cycle in that order. Switches x and z are single bits. Each of u, v and w is on when both bits of its own pair are one. After checking x and z there are four cases.</p>
+          <ul>
+            <li>Both on gives yes immediately.</li>
+            <li>Only x on leaves the choice between u alone and the pair v, w.</li>
+            <li>Only z on leaves the choice between w alone and the pair u, v.</li>
+            <li>Both off requires v and at least one of u and w.</li>
+          </ul>
+          <p>The proof keeps a record for each unfinished case. A matching pays for moving some tests earlier. A counting argument bounds the total cost through every level of nesting. The <a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/graph-gates/README.md">eight-bit example</a> takes 194 membership queries and returns a 32-leaf tree. It agrees on all 256 inputs.</p>
+        </details>
+        <p>In a test with a 23-bit disjunction at one vertex, the learner stopped at depth 18. The tree made 2,043 errors in 134,217,728 inputs, within its certified limit of 3,072.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/graph-gates/nested.pdf">Paper PDF</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/graph-gates/nested.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/graph-gates/nested.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/graph-gates/code/discovery.py">Learn without an arity bound</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/graph-gates/code/learner.py">Graph algorithm</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/graph-gates/code/cutoff.json">Uniform error check</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/graph-gates/code/examples.json">Nested examples</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/barrier/lean/EdgeGateAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/51911789864/job/160498530944">Linux replay</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/graph-gates/verification.md">Verification and contributions</a></li>
         </ul>
       </section>
       <section id="hidden-width-gates">
