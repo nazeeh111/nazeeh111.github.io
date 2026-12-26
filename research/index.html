@@ -498,6 +498,7 @@
     <header class="masthead">
       <h1>Research papers</h1>
       <p>Mathematics and physics with manuscripts, source files and verification material.</p>
+      <p>Nazeeh Abdul-Hadi works on mathematics and physics, and builds software whose results a reader can rerun or inspect.</p>
     </header>
     <div class="catalog-tools">
       <search hidden>
@@ -528,6 +529,35 @@
         </nav>
       </details>
     </div>
+    <section id="software" aria-labelledby="software-title">
+      <h2 id="software-title">Software</h2>
+      <ul class="papers">
+        <li id="z-factor">
+          <h3 id="z-factor-title"><a href="https://github.com/nazeeh111/Z-Factor">Z-Factor</a></h3>
+          <p>A Python skill for AI research agents that keeps competing designs, resumes saved searches and leaves results another scientist can rerun.</p>
+          <a href="https://github.com/nazeeh111/Z-Factor">GitHub repository</a>
+          <a href="#z-factor" aria-describedby="z-factor-title">Permalink</a>
+        </li>
+        <li id="first-weights">
+          <h3 id="first-weights-title"><a href="https://github.com/nazeeh111/First-Weights">First-Weights</a></h3>
+          <p>Train a small transformer in your browser, rewind to the step where its next guess changed, and replay the run with one update changed.</p>
+          <a href="https://github.com/nazeeh111/First-Weights">GitHub repository</a>
+          <a href="#first-weights" aria-describedby="first-weights-title">Permalink</a>
+        </li>
+        <li id="wirewitness">
+          <h3 id="wirewitness-title"><a href="https://github.com/nazeeh111/WireWitness">WireWitness</a></h3>
+          <p>WireWitness takes your RTL, the event you care about and a probe budget. It finds the cheapest signals that settle the question and exports synthesizable SystemVerilog.</p>
+          <a href="https://github.com/nazeeh111/WireWitness">GitHub repository</a>
+          <a href="#wirewitness" aria-describedby="wirewitness-title">Permalink</a>
+        </li>
+        <li id="toolscope">
+          <h3 id="toolscope-title"><a href="https://github.com/nazeeh111/ToolScope">ToolScope</a></h3>
+          <p>ToolScope compares saved MCP tool definitions offline and checks supplied examples in both directions.</p>
+          <a href="https://github.com/nazeeh111/ToolScope">GitHub repository</a>
+          <a href="#toolscope" aria-describedby="toolscope-title">Permalink</a>
+        </li>
+      </ul>
+    </section>
     <p><a href="/papers/">Indexed papers and direct PDFs</a></p>
     <p class="empty" hidden>No matching papers. Try fewer words or clear the search.</p>
     <section class="topic" aria-labelledby="topic-1">
@@ -1391,7 +1421,8 @@
         </li>
         <li class="paper" id="two-copy-cloning">
           <h3 id="two-copy-cloning-title"><a href="/research/two-copy-cloning/">Bounds for the two-copy quantum cloning game</a></h3>
-          <p>The known strategy scores τ/16 ≈ 0.574815156. The unrestricted value is strictly below 0.5748897384. The gap is less than 0.0000745822. Two expansions agree on all 640,017 coefficients. Two classes of commuting bit readouts now have the exact cubic value and a description of all optimal pure states. Lean checks the strategy and parts of the upper proof. The exact value remains open.</p>
+          <p>The known strategy scores τ/16 ≈ 0.574815156. A signed estimate puts the unrestricted value below 0.574889738306. The gap to the strategy is less than 0.0000745821. The bound also holds when the players act by commuting operations on one space. Two classes of commuting bit readouts now have the exact cubic value and a description of all optimal pure states. Lean checks the strategy and parts of the upper proof. The exact value remains open.</p>
+          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/paper/bellwords.pdf">Pauli words and the signed bound (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/c4bb5b77dd567bc2bda78d2af87653246042b3cb/problems/two-copy-cloning/paper/projection.pdf">Shifted Gram squares (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/af004cd128cea3cb1531bb23b0ccc519aecc894e/problems/two-copy-cloning/paper/moments.pdf">Power sums and trace bounds (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/0b32303f2af049091b2335ff802c97d6fe7c69ba/problems/two-copy-cloning/paper/angles.pdf">Bit flips and near-optimal states (PDF)</a>
@@ -1450,6 +1481,7 @@
           <p>Parallel paths across a triangular section preserve the two faces used by an existing traversal under a shortest-path forest condition, with a possible degree-four exception and geometric hypotheses. The example has 26 vertices and a quadrilateral facet. Lean verifies the geometric join for supplied traversals with the specified supports and contacts.</p>
           <p>A computer-assisted proof covers all convex three-polytopes with at most 21 vertices, including arbitrary polygonal facets. At a triangular section with three true edges, a piece of at most 21 vertices can be inserted while preserving both path contacts. The paper also gives conditions for larger pieces. Lean checks the local angle bounds, the choice of simultaneous repairs and a rule for changing the cone vertex under the stated hypotheses.</p>
           <p>For meshes joined along a polygonal facet under the stated contact and projection conditions, a weighted tree path gives the exact number of tetrahedra that must be replaced. On a 111-vertex example the optimum loss is 27 for a path and 42 for a cycle. Lean verifies that any retained full triangular section separates the path endpoints. The general problem remains open.</p>
+          <p>A theorem on disjoint paths in a triangulated disk permits a specified interior crossing under strict cut inequalities. A convex tile condition gives spanning paths in three dimensions. On ten vertices a fixed set of six contacts prevents a Hamiltonian cycle in every filling. Releasing one contact allows a cycle. Unrestricted path existence remains open.</p>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">Degree four (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/marked-contacts.pdf">Marked contacts (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/four-passages.pdf">Four contacts (PDF)</a>
@@ -1491,6 +1523,9 @@
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/46435d869e03afa7097077d81a53100c321bbd80/problems/16-hamiltonian-tetrahedralization/polygonal-stars.pdf">Hamiltonian tetrahedralizations along a polygonal facet (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/46435d869e03afa7097077d81a53100c321bbd80/problems/16-hamiltonian-tetrahedralization/polygonal-stars.tex">Polygonal attachments (LaTeX)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/46435d869e03afa7097077d81a53100c321bbd80/problems/16-hamiltonian-tetrahedralization/attachments/README.md">Cell orders, exact checks and verification scope</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/42787205b925141d6c5b9a2cdc3ec9921b78a7f7/problems/16-hamiltonian-tetrahedralization/disk-crossings.pdf">Prescribing a crossing in a triangulated disk (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/42787205b925141d6c5b9a2cdc3ec9921b78a7f7/problems/16-hamiltonian-tetrahedralization/disk-crossings.tex">Prescribed crossings (LaTeX)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/42787205b925141d6c5b9a2cdc3ec9921b78a7f7/problems/16-hamiltonian-tetrahedralization/crossings/README.md">Disk algorithm, exact geometric examples and census</a>
           <a class="permalink" href="#tetrahedralizations" aria-describedby="tetrahedralizations-title">Permalink</a>
         </li>
         <li class="paper" id="integer-lattice-tiles">
@@ -1524,11 +1559,12 @@
       <ul class="papers">
         <li class="paper" id="pallet-loading">
           <h3 id="pallet-loading-title"><a href="/research/pallet-loading/" id="pallet-loading-uniform"><span id="pallet-loading-uniform-title">Uniform waste bounds and short certificates for pallet loading</span></a></h3>
-          <p>Fix the shorter tile side after dividing both sides by their greatest common divisor. For each fixed value, a constant number of grids suffices for an optimum on every pallet. The <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/lean/FixedSide.lean">Lean proof</a> covers real placements and both orientations. The finite list argument gives polynomial bit time for each fixed value. TOPP 55 remains open when all five inputs vary.</p>
-          <p>A half-turn and three top rows pack 575 tiles of size 18 × 37 on a 1007 × 381 pallet. <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/lean/TwoSplit.lean">Lean</a> proves this optimum for an infinite family. The paper also decides the remainder-one case under its line conditions when both walls and both tile sizes can be exponentially large.</p>
-          <p>Four grids fit 68 tiles of size 11 × 15 on a 118 × 97 pallet. A 69th would need four groups of intervals where only three are available. <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/lean/FourArms.lean">Lean verifies this family</a>. The matched intervals paper also gives polynomial bit-time decisions for long pallets on which the number of groups can grow exponentially.</p>
-          <p>Six grids fit 423 tiles of size 9 × 31 on a 435 × 272 pallet. A hypothetical 424th tile would leave just 24 empty squares. The order of the columns rules that out. The <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/lean/OrderedColumns.lean">Lean proof</a> covers the whole family. The sample order paper decides two long-strip classes in polynomial bit time.</p>
-          <p>Eight grids fit 141 tiles on a 126 × 79 pallet. Extending the width by 70 adds exactly 79 tiles. A <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/lean/ZeroColumns.lean">Lean proof</a> covers this family. The band movements paper also gives polynomial bit-time decisions for two classes of long pallets with growing tile sides.</p>
+          <p>Fix the shorter tile side after dividing both sides by their greatest common divisor. For each fixed value, a constant number of grids suffices for an optimum on every pallet. The <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/lean/FixedSide.lean">Lean proof</a> covers real placements and both orientations. The finite list argument gives polynomial bit time for each fixed value. TOPP 55 remains open when all five inputs vary.</p>
+          <p>A new strip holds 221 tiles, yet rearranging the whole pallet raises the optimum by 222. The multiples paper also gives exact decisions on squares with exponentially many periods in both directions. <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/lean/Returns.lean">Lean verifies the staircase construction</a> used in the lower bound.</p>
+          <p>A half-turn and three top rows pack 575 tiles of size 18 × 37 on a 1007 × 381 pallet. <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/lean/TwoSplit.lean">Lean</a> proves this optimum for an infinite family. The paper also decides the remainder-one case under its line conditions when both walls and both tile sizes can be exponentially large.</p>
+          <p>Four grids fit 68 tiles of size 11 × 15 on a 118 × 97 pallet. A 69th would need four groups of intervals where only three are available. <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/lean/FourArms.lean">Lean verifies this family</a>. The matched intervals paper also gives polynomial bit-time decisions for long pallets on which the number of groups can grow exponentially.</p>
+          <p>Six grids fit 423 tiles of size 9 × 31 on a 435 × 272 pallet. A hypothetical 424th tile would leave just 24 empty squares. The order of the columns rules that out. The <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/lean/OrderedColumns.lean">Lean proof</a> covers the whole family. The sample order paper decides two long-strip classes in polynomial bit time.</p>
+          <p>Eight grids fit 141 tiles on a 126 × 79 pallet. Extending the width by 70 adds exactly 79 tiles. A <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/lean/ZeroColumns.lean">Lean proof</a> covers this family. The band movements paper also gives polynomial bit-time decisions for two classes of long pallets with growing tile sides.</p>
           <p>Nine grids fit 157 tiles on a 164 × 115 pallet. A count in three columns rules out tile 158. Try the same construction with 2¹²⁰⁰ exchanges and look up any one grid by number.</p>
           <p>On a 50 × 31 board, 55 tiles leave ten squares empty. Read every seventh row to see how a sample can be free of gaps on one side. The resulting algorithm covers the first excess above the bar bound and every count for reduced short sides through six.</p>
           <p>A vertical tile 18 columns wide cannot meet a run of 15 columns without reaching beyond it. Two probes show why the 131 × 148 pallet can hold only 36 tiles. The circle argument also gives an effective algorithm at all compacted heights of at least ⌊3(<i>a</i> − 1)/2⌋<i>b</i>, parameterized by the shorter reduced tile side <i>a</i>.</p>
@@ -1536,48 +1572,51 @@
           <p>For coprime tile sides 4 ≤ <i>a</i> &lt; <i>b</i>, Barnes’s bound is attained once the width reaches 30<i>a</i>²<i>b</i> and the height reaches (3<i>a</i> − 4)<i>b</i> + 4. For every <i>a</i> ≥ 5 and <i>b</i> leaving remainder one modulo <i>a</i>, a height one less can cost a tile however wide the pallet gets. The certificate gives direct access to a packing without expanding it.</p>
           <p>For tiles of size 3 × <i>b</i> with <i>b</i> greater than three and coprime to three, the bar bound is exact once both walls reach 5<i>b</i>. The short-side-three paper proves that the factor five is sharp and gives an explicit algorithm for every pallet size.</p>
           <p>For reduced tile sides <i>a</i> &lt; <i>b</i>, two algorithms give effective bounds in <i>a</i>. One tests exact equality with the waste bound from <i>b</i>. The other finds the optimum whenever the shorter compacted wall is at least <i>a</i><sup>3</sup> from every multiple of <i>b</i>.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/one-change.pdf" aria-label="Pallet loading with one change in each line capacity PDF">Line capacities PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/long-multiples.pdf" aria-label="Pallet loading on multiples of the long side PDF">Multiples PDF</a>
+          <a href="/research/pallet-loading/#periods" aria-describedby="pallet-loading-title">How 222 more fit</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/long-multiples-arxiv.tar.gz" aria-describedby="pallet-loading-title">Multiples LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/one-change.pdf" aria-label="Pallet loading with one change in each line capacity PDF">Line capacities PDF</a>
           <a href="/research/pallet-loading/#half-turn" aria-describedby="pallet-loading-title">Build the 575-tile packing</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/one-change-arxiv.tar.gz" aria-describedby="pallet-loading-title">Line capacities LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/matched-intervals.pdf" aria-label="Projected columns and matched intervals in pallet loading PDF">Matched intervals PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/one-change-arxiv.tar.gz" aria-describedby="pallet-loading-title">Line capacities LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/matched-intervals.pdf" aria-label="Projected columns and matched intervals in pallet loading PDF">Matched intervals PDF</a>
           <a href="/research/pallet-loading/#arms" aria-describedby="pallet-loading-title">Why 68 fit</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/matched-intervals-arxiv.tar.gz" aria-describedby="pallet-loading-title">Matched intervals LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/sample-order.pdf" aria-label="Sample order and exact counts in pallet loading PDF">Sample order PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/matched-intervals-arxiv.tar.gz" aria-describedby="pallet-loading-title">Matched intervals LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/sample-order.pdf" aria-label="Sample order and exact counts in pallet loading PDF">Sample order PDF</a>
           <a href="/research/pallet-loading/#order" aria-describedby="pallet-loading-title">Why 423 fit</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/sample-order-arxiv.tar.gz" aria-describedby="pallet-loading-title">Sample order LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/band-moves.pdf" aria-label="Band movements and sharp bounds for pallet loading PDF">Band movements PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/sample-order-arxiv.tar.gz" aria-describedby="pallet-loading-title">Sample order LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/band-moves.pdf" aria-label="Band movements and sharp bounds for pallet loading PDF">Band movements PDF</a>
           <a href="/research/pallet-loading/#bands" aria-describedby="pallet-loading-title">Inspect a column</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/band-moves-arxiv.tar.gz" aria-describedby="pallet-loading-title">Band movements LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/intervals.pdf" aria-label="Interval selection and repeated exchanges in pallet loading PDF">Interval selection PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/band-moves-arxiv.tar.gz" aria-describedby="pallet-loading-title">Band movements LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/intervals.pdf" aria-label="Interval selection and repeated exchanges in pallet loading PDF">Interval selection PDF</a>
           <a href="/research/pallet-loading/#intervals" aria-describedby="pallet-loading-title">Look up a grid</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/intervals-arxiv.tar.gz" aria-describedby="pallet-loading-title">Interval selection LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/wall-words.pdf" aria-label="Sampled phase words and the first excess in pallet loading PDF">Sampled phase words PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/intervals-arxiv.tar.gz" aria-describedby="pallet-loading-title">Interval selection LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/wall-words.pdf" aria-label="Sampled phase words and the first excess in pallet loading PDF">Sampled phase words PDF</a>
           <a href="/research/pallet-loading/#words" aria-describedby="pallet-loading-title">Read every seventh row</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/wall-words-arxiv.tar.gz" aria-describedby="pallet-loading-title">Sampled phase words LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/turns.pdf" aria-label="Circle covers and width reductions for pallet loading PDF">Circle covers PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/wall-words-arxiv.tar.gz" aria-describedby="pallet-loading-title">Sampled phase words LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/turns.pdf" aria-label="Circle covers and width reductions for pallet loading PDF">Circle covers PDF</a>
           <a href="/research/pallet-loading/#circle" aria-describedby="pallet-loading-title">Move a tile between probes</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/turns-arxiv.tar.gz" aria-describedby="pallet-loading-title">Circle covers LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/four-heights.pdf" aria-label="Pallet loading below four long sides PDF">Below four long sides PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/turns-arxiv.tar.gz" aria-describedby="pallet-loading-title">Circle covers LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/four-heights.pdf" aria-label="Pallet loading below four long sides PDF">Below four long sides PDF</a>
           <a href="/research/pallet-loading/#two-bands" aria-describedby="pallet-loading-title">Count the 55 tiles</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/four-heights-arxiv.tar.gz" aria-describedby="pallet-loading-title">Below four long sides LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/long-strips.pdf" aria-label="A sharp height threshold for pallet loading on long strips PDF">Sharp height threshold PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/four-heights-arxiv.tar.gz" aria-describedby="pallet-loading-title">Below four long sides LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/long-strips.pdf" aria-label="A sharp height threshold for pallet loading on long strips PDF">Sharp height threshold PDF</a>
           <a href="/research/pallet-loading/#long-strips" aria-describedby="pallet-loading-title">Compare heights 124 and 125</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/long-strips-arxiv.tar.gz" aria-describedby="pallet-loading-title">Height threshold LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/bar-equality.pdf" aria-label="Effective bounds for pallet loading with a variable long side PDF">Variable long side PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/long-strips-arxiv.tar.gz" aria-describedby="pallet-loading-title">Height threshold LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/bar-equality.pdf" aria-label="Effective bounds for pallet loading with a variable long side PDF">Variable long side PDF</a>
           <a href="/research/pallet-loading/#nine-grids" aria-describedby="pallet-loading-title">Why only 59 fit</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/bar-equality-arxiv.tar.gz" aria-describedby="pallet-loading-title">Variable long side LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/short-three.pdf" aria-label="Pallet loading with tiles of short side three PDF">Short side three PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/bar-equality-arxiv.tar.gz" aria-describedby="pallet-loading-title">Variable long side LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/short-three.pdf" aria-label="Pallet loading with tiles of short side three PDF">Short side three PDF</a>
           <a href="/research/pallet-loading/#short-three" aria-describedby="pallet-loading-title">Why 97 fit and 98 cannot</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/short-three-arxiv.tar.gz" aria-describedby="pallet-loading-title">Short side three LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/fixed-side.pdf" aria-label="Pallet loading with one tile side fixed PDF">Finite basis PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/short-three-arxiv.tar.gz" aria-describedby="pallet-loading-title">Short side three LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/fixed-side.pdf" aria-label="Pallet loading with one tile side fixed PDF">Finite basis PDF</a>
           <a href="/research/pallet-loading/#fixed-side" aria-describedby="pallet-loading-title">From 45 tiles to 57</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/fixed-side-arxiv.tar.gz" aria-describedby="pallet-loading-title">Finite basis LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/pallet.pdf" aria-label="Pallet loading paper PDF">Uniform bounds PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/fixed-side-arxiv.tar.gz" aria-describedby="pallet-loading-title">Finite basis LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/pallet.pdf" aria-label="Pallet loading paper PDF">Uniform bounds PDF</a>
           <a href="/research/pallet-loading/#experiment" aria-describedby="pallet-loading-title">Find one tile</a>
           <a href="/research/pallet-loading/#grid" aria-describedby="pallet-loading-title">Check the grid bound</a>
           <a href="/research/pallet-loading/#strip" aria-describedby="pallet-loading-title">Why 24 fit and 25 do not</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/verification.md" aria-describedby="pallet-loading-title">Verification</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/ebcb9f4ed8f2cbead724665cc4eb3908f4d88b87/problems/14-pallet-loading/pallet-arxiv.tar.gz" aria-describedby="pallet-loading-title">Uniform bounds LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/verification.md" aria-describedby="pallet-loading-title">Verification</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/25b25c7fa3c102e1c92c690c5e302ae1a00a2214/problems/14-pallet-loading/pallet-arxiv.tar.gz" aria-describedby="pallet-loading-title">Uniform bounds LaTeX</a>
           <a href="/research/pallet-loading/#sixty-two" aria-describedby="pallet-loading-title">How 62 tiles fit</a>
           <a href="https://doi.org/10.5281/zenodo.25298183" aria-describedby="pallet-loading-title">DOI</a>
           <a aria-describedby="pallet-loading-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/pallet-loading-v1.0.0">GitHub release</a>
@@ -1653,12 +1692,6 @@
           <a href="https://github.com/nazeeh111/AlgoFoundry/tree/858c040652e71c580ae1152dd6c0711d569c2a2a">Code and weights</a>
           <a class="permalink" href="#algofoundry" aria-describedby="algofoundry-title">Permalink</a>
         </li>
-        <li class="paper" id="wirewitness">
-          <h3 id="wirewitness-title"><a href="https://github.com/nazeeh111/WireWitness">WireWitness</a></h3>
-          <p>Compile FPGA failure detectors from RTL, explain hidden behavior and check evidence with Rattle and AnTT. The repository publishes a browser studio for the included experiments.</p>
-          <a href="https://github.com/nazeeh111/WireWitness">GitHub repository</a>
-          <a class="permalink" href="#wirewitness" aria-describedby="wirewitness-title">Permalink</a>
-        </li>
         <li class="paper" id="motion-id">
           <h3 id="motion-id-title"><a href="https://github.com/nazeeh111/Motion-ID">Motion-ID</a></h3>
           <p>Fit executable actuator models to command and motion recordings. Replay in MuJoCo or train with batched PyTorch.</p>
@@ -1709,6 +1742,7 @@
           <p>When a smallest tree for an increasing function has one leaf per boundary point, a polynomial-time learner returns an accurate tree. The general monotone problem remains open here.</p>
           <a href="/research/decision-tree-learning/#monotone-learning">Monotone learning results</a>
           <p>A learner can also use partial lists of explanations. It runs in polynomial time for increasing targets separated by a polynomial of fixed degree, under the same small-tree promise.</p>
+          <a href="/research/decision-tree-learning/#hidden-groups">Exact learning with hidden groups</a>
           <a href="/research/decision-tree-learning/#partial-certificates">Learning from partial lists</a>
           <a href="/research/decision-tree-learning/#transversals">Transversals and tree size</a>
           <a href="/research/decision-tree-learning/#forgetting">Forgetting earlier tests</a>
@@ -1718,6 +1752,7 @@
           <a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/greedy.pdf">Limits of greedy choices</a>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/49b62178767ff274faf8dc1013eb20a5aa226343/problems/23-decision-tree-learning/weighted-gates/branching.pdf">Hidden DNF and CNF gates</a>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/graph-gates/nested.pdf">Arbitrarily nested graph gates</a>
+          <a href="/research/decision-tree-learning/#signed-subcubes">Try stopping early</a>
           <a class="permalink" href="#decision-tree-learning" aria-describedby="decision-tree-learning-title">Permalink</a>
         </li>
       </ul>

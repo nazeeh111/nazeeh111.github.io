@@ -334,6 +334,25 @@ figure:has(#cut-frame:not(:checked)) .frames { display: none; }
   #order-reader, #order-outline, #order-walk { display: none; }
 }
 
+#period-figure { margin-block: 1.25rem; font-variant-numeric: tabular-nums; }
+#period-board { display: block; width: 100%; print-color-adjust: exact; }
+#period-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; margin-bottom: .8rem; }
+#period-steps button { color: var(--accent); background: transparent; border-color: var(--edge); padding: .5rem .12rem; font-size: .94rem; }
+#period-steps button[aria-pressed="true"] { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+#period-steps b { margin-left: .25rem; }
+.period-bar { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .35rem .8rem; margin-bottom: .28rem; color: var(--ink); }
+#period-count { font-weight: 650; }
+.period-bar label { display: flex; align-items: center; gap: .42rem; cursor: pointer; }
+#period-mark { margin: 0; width: 1rem; height: 1rem; accent-color: var(--accent); }
+#period-explain { display: block; min-height: 3.2em; }
+@media (max-width: 36rem) {
+  #period-steps b { display: block; margin: 0; }
+  #period-explain { min-height: 5em; }
+}
+@media print {
+  #period-steps, .period-bar label { display: none; }
+  #period-figure { break-inside: avoid; }
+}
 #turn-figure { margin-block: 1.2rem; }
 #turn-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; margin-bottom: .8rem; }
 #turn-steps button { color: var(--accent); background: transparent; border-color: var(--edge); padding: .52rem .15rem; font-size: .94rem; }

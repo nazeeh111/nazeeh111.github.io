@@ -933,6 +933,7 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, both curves, parity, price export and learned rules verified");
     await require("./check-split.cjs")(page, width, noOverflow);
+    await require("./check-depth.cjs")(page, width, noOverflow);
     await page.close();
   }
   const plain = await browser.newPage({baseURL, javaScriptEnabled: false});
@@ -986,6 +987,8 @@ async function run(browser) {
   await plain.goto("/research/decision-tree-learning/#split-experiment");
   assert.match(await plain.locator("#split-experiment").innerText(), /13 leaves/);
   assert(await plain.locator("#split-lab").isHidden());
+  assert.match(await plain.locator("#signed-subcubes").innerText(), /264 leaves/);
+  assert(await plain.locator("#depth-lab").isHidden());
   await plain.close();
   assert.deepEqual(faults, []);
 }
