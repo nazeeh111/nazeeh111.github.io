@@ -105,7 +105,39 @@ const rows=()=>get('sensors').querySelectorAll('input');
     const message=get('proof-status').textContent;
     assert(message.startsWith("Verified all ")); assert(message.includes("both witnesses"));
     assert(get('progress').hidden);
-    console.log(m,original,message);
+    assert(get('initial-channel').textContent.includes(' ≤ τ < '));
+    assert(get('refined-channel').textContent.includes(' ≤ τ < '));
+    assert(get('refined-omega').textContent.includes(' < ω ≤ '));
+    assert(get('alternative').href.endsWith('/radius/'+(m===4?'unit-direction.json':'refined/m'+m+'.json')));
+    assert(get('comparison').textContent.includes(m===9?'overlap':'falls'));
+    for (const [id,x,channel] of [["selected",entry.frame,entry.pair.initial],
+        ["alternative",entry.pair.alternative,entry.pair.channel]]) {
+      const a=get("download-"+id);
+      assert.equal(a.download,"bw-"+key+"-"+id+".json");
+      assert(get("replay-channel").textContent.includes(a.download));
+      assert(get("replay-omega").textContent.includes(a.download));
+      assert(a.href.startsWith("data:application/json;charset=utf-8,"));
+      const content=decodeURIComponent(a.href.slice(a.href.indexOf(",")+1));
+      assert.deepEqual(JSON.parse(content),{...x,channel});
+    }
+    const checkPair=()=>get("compare-check").emit("click");
+    if(m===10){
+      checkPair(); const other=active;
+      assert(!get("compare-progress").hidden);
+      change(4);await other.done;
+      other.onmessage({data:{error:'old'}});
+      assert(get('compare-status').textContent.startsWith("Both checks run"));
+      change(10);
+      checkPair();checkPair();await active.done;
+      assert(get("compare-status").textContent.startsWith("Comparison stopped"));
+      checkPair();window.emit('pagehide');await active.done;
+      assert(get("compare-status").textContent.includes("interrupted"));
+    }
+    checkPair(); await active.done;
+    const pairMessage=get("compare-status").textContent;
+    assert(pairMessage.startsWith("Verified ω and τ"),pairMessage);
+    assert(get('compare-progress').hidden);
+    console.log(m,original,message,pairMessage);
   }
   console.log('Verified script load order, labels, selection, updates, actual worker events, cancellation and stale messages.');
 })().catch(e=>{console.error(e);if(active)active.terminate();process.exitCode=1});

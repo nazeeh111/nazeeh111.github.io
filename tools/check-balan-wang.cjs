@@ -51,6 +51,27 @@ for (const [key, row] of Object.entries(data)) {
   });
   assert.equal(count,expected);
   assert.equal(proof.verifyGain(frame, gain),expected);
+  const pair = row.pair;
+  const alt = pair.alternative;
+  assert.equal(proof.comparison(frame,pair),m===9?0:-1);
+  const [orig,newScore] = [proof.verifyChannel(frame,pair.initial), proof.verifyChannel(alt,pair.channel)];
+  assert.equal(proof.verify(alt),expected);
+  assert.equal(orig.blocks,expected);
+  assert.equal(newScore.blocks,expected);
+  assert.equal(orig.tested,[11,25,72,273,462,1598,9232][m-4]);
+  assert.equal(orig.tested,newScore.tested);
+  if (source) {
+    if (m===4) assert.deepEqual(alt,read(source,"radius","unit-direction.json"));
+    else {
+      const {search,channel,...stored}=read(source,"radius","refined","m"+m+".json");
+      const initial=read(source,"radius","sources.json")[key];
+      assert.deepEqual(alt,stored);
+      assert.deepEqual(channel,pair.channel);
+      assert.deepEqual(pair.initial,initial.channel);
+      assert.deepEqual(search.start_rows,frame.rows);
+      assert.equal(initial.path,"certificates/frames/"+file);
+    }
+  }
   total += count;
   console.log("m",m,"witness",witness.join(" .. "),"first",first.join(" .. "),"blocks",count);
 }
@@ -60,6 +81,13 @@ if (source) {
   assert.deepEqual(fs.readFileSync(path.join(base,"paper.pdf")),fs.readFileSync(path.join(source,"paper.pdf")));
 }
 const a = data[4].frame;
+const c4=data[4].pair.initial;
+assert.throws(()=>proof.verifyChannel(a,{...c4,lo:c4.hi,hi:c4.hi+1}),/lower bound/);
+assert.throws(()=>proof.verifyChannel(a,{...c4,lo:c4.lo-1,hi:c4.lo}),/witness/);
+assert.throws(()=>proof.verifyChannel(a,{...c4,signs:[1,1,false,1]}),/corner/);
+assert.throws(()=>proof.verifyChannel(a,{...c4,signs:Array(4)}),/corner/);
+assert.throws(()=>proof.verifyChannel(a,{...c4,tested_corners:10}),/count/);
+assert.throws(()=>proof.comparison(a,{...data[4].pair,channel:c4}),/increase/);
 const gain = data[4].gain;
 assert.throws(()=>proof.verifyGain(a,{...gain,lo:gain.hi,hi:gain.hi+1}),/lower witness/);
 assert.throws(()=>proof.verifyGain(a,{...gain,lo:gain.lo-2,hi:gain.lo-1}),/upper endpoint/);
@@ -98,4 +126,4 @@ const edge = {format:"bw-direction-v1",rows:[[1,0],[24,7],[24,-7]],lo:1,hi:2,den
 assert.equal(proof.verify(edge),3);
 assert.deepEqual(proof.interval(edge,edge.witness),["0.1999999999","0.2000000000"]);
 assert.throws(()=>proof.verify({...edge,lo:2,hi:3}),/lower bound/);
-console.log("Passed",total,"blocks for both criteria, endpoint orientation and rejection tests"+(source?", source records and PDF":""));
+console.log("Passed",total,"blocks per design for ω and τ, original K, endpoint orientation and rejection tests"+(source?", source records and PDF":""));

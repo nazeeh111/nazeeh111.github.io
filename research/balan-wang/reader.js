@@ -12,6 +12,78 @@
   let selected, record, gain, m, total = 0, worker;
   if (!window.BigInt) return;
 
+  let compareWorker;
+  const pairButton=get("compare-check"), pairMessage=get("compare-status");
+  const meter=get("compare-progress");
+  function stopPair(text="") {
+    if (compareWorker) compareWorker.terminate();
+    compareWorker=null;
+    meter.hidden=true;
+    pairButton.textContent="Check both designs";
+    pairMessage.textContent=text;
+  }
+
+  function preparePair(entry) {
+    const pair=entry.pair;
+    const direction=frameProof.comparison(entry.frame,pair);
+    const range=(x,name)=>decimal(x.lo,x.den)+" ≤ "+name+" < "+decimal(x.hi,x.den);
+    get("initial-channel").textContent=range(pair.initial,"τ");
+    get("refined-channel").textContent=range(pair.channel,"τ");
+    const b=pair.alternative;
+    get("refined-omega").textContent=decimal(b.lo,b.den)+" < ω ≤ "+decimal(b.hi,b.den);
+    get("comparison").textContent="In dimension "+m+" the alternative increases τ. "+
+      (direction<0?"Its Euclidean score ω falls.":direction>0?"Its Euclidean score ω rises.":"The intervals for ω overlap.")+
+      (m===4?" The alternative uses rounded directions from the optimal seven-row solution.":
+       m===9?" Here the relative increase in τ is less than one part per billion.":
+       " The alternative is a feasible design with no claim of optimality.");
+    const base=get("frame-data").dataset.prefix.replace(/certificates$/, "radius/");
+    get("alternative").href=base+(m===4?"unit-direction.json":"refined/m"+m+".json");
+    const files=[];
+    for (const [id,x,channel] of [["selected",entry.frame,pair.initial],["alternative",b,pair.channel]]) {
+      const link=get("download-"+id);
+      link.href="data:application/json;charset=utf-8,"+
+        encodeURIComponent(JSON.stringify({...x,channel},null,2)+"\n");
+      link.download="bw-"+dimension.value+"-"+id+".json";
+      files.push(link.download);
+    }
+    get("replay-channel").textContent="python3 radius/check_channel.py "+files.join(" ");
+    get("replay-omega").textContent="python3 design/certify.py "+files.join(" ");
+    pairMessage.textContent="Both checks run locally. Large dimensions can take longer.";
+  }
+
+  function runPair() {
+    if (!record) return;
+    if (compareWorker) {
+      stopPair("Comparison stopped. No complete result for this run.");
+      return;
+    }
+    const fail=()=>stopPair("Comparison incomplete. The Python checker provides a separate replay.");
+    try {
+      const w=new Worker("proof.js");
+      compareWorker=w;
+      pairButton.textContent="Stop comparison";
+      meter.max=4*total;
+      meter.value=0;
+      meter.hidden=false;
+      pairMessage.textContent="Checking the selected design…";
+      w.onmessage=event=>{
+        if (w!==compareWorker) return;
+        const {done,n,m:other,a,b}=event.data;
+        if (done) {
+          meter.value=done;
+          if (done>2*total) pairMessage.textContent="Checking the alternative…";
+        } else if (n===total && other===total && a?.blocks===total && b?.blocks===total
+                   && a.tested>0 && b.tested>0) {
+          stopPair("Verified ω and τ for both designs over "+format(total)+" blocks each. "+
+            "The sign test left "+ format(a.tested)+" corners on the selected design and "+
+            format(b.tested)+" on the alternative.");
+        } else fail();
+      };
+      w.onerror=()=>{ if (w===compareWorker) fail(); };
+      w.postMessage({mode:"pair",frame:record,pair:frameRecords[dimension.value].pair});
+    } catch { fail(); }
+  }
+
   function renderSubset() {
     const ids = [...selected].sort((a,b) => a-b);
     for (const [i, input] of [...sensors.querySelectorAll("input")].entries()) {
@@ -43,6 +115,7 @@
 
   function setup() {
     stop();
+    stopPair();
     record = gain = null;
     checkButton.disabled = true;
     get("reader").hidden = false;
@@ -50,6 +123,7 @@
     get("load-error").hidden = true;
     try {
       loadDesign(frameRecords[dimension.value]);
+      preparePair(frameRecords[dimension.value]);
       get("reader-content").hidden = false;
       checkButton.disabled = false;
     } catch {
@@ -168,5 +242,13 @@
       message.textContent = "The previous check was interrupted.";
     }
   });
+  get("compare-check").addEventListener("click", runPair);
+  window.addEventListener("pagehide", () => {
+    if (compareWorker) stopPair("The previous comparison was interrupted.");
+  });
   setup();
+  if (window.location?.hash==="#compare") get("compare").open=true;
+  window.addEventListener("hashchange", () => {
+    if (window.location.hash==="#compare") get("compare").open=true;
+  });
 })();

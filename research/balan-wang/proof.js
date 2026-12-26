@@ -184,6 +184,143 @@ const frameProof = (() => {
     need(trial.count === choose(n, m), "Incomplete amplification check");
     return trial.count;
   }
+  // The inverse of the unit-row block is X_B^-1 diag(sqrt(q_i)).
+  // Keep integer lower and upper bounds on its squared length at a corner.
+  function floorRoot(z) {
+    if (z < 2n) return z;
+    let u = 1n << BigInt(Math.ceil(z.toString(2).length / 2));
+    for (;;) {
+      const v = (u + z / u) >> 1n;
+      if (v >= u) return u;
+      u = v;
+    }
+  }
+
+  function validateChannel(frame, c) {
+    const m = shape(frame);
+    need(c && [c.lo,c.hi,c.den].every(Number.isSafeInteger)
+      && c.den > 0 && c.lo > 0 && c.hi > c.lo, "Invalid channel bounds");
+    validate(c.witness, frame.rows.length, m);
+    need(Array.isArray(c.signs) && c.signs.length === m
+      && Array.from(c.signs).every(s => s === 1 || s === -1), "Invalid corner");
+  }
+
+  function verifyChannel(frame, c, progress) {
+    validateChannel(frame,c);
+    const m = frame.rows[0].length, n = frame.rows.length;
+    const rows = frame.rows.map(r => r.map(BigInt));
+    const scale = 10n ** 36n;
+    const radii = rows.map(r=>floorRoot(scale*scale*r.reduce((s,a)=>s+a*a,0n)));
+    const abs = a=>a<0n ? -a : a;
+    function corner(ids, signs, upper) {
+      // Fraction-free elimination on [X | I]. Row swaps include the right side.
+      const a = ids.map((k,i)=>rows[k].concat(ids.map((_,j)=>i===j?1n:0n)));
+      let prev = 1n;
+      for (let k=0; k<m; ++k) {
+        let p = k;
+        while (p<m && a[p][k]===0n) ++p;
+        need(p<m, "Singular channel block");
+        [a[k],a[p]] = [a[p],a[k]];
+        const pivot = a[k][k];
+        for (let i=0; i<m; ++i) {
+          if (i===k) continue;
+          const b = a[i][k];
+          for (let j=0; j<2*m; ++j) {
+            if (j===k) continue;
+            const z = pivot*a[i][j] - b*a[k][j];
+            need(z % prev === 0n, "Inexact channel division");
+            a[i][j] = z/prev;
+          }
+          a[i][k] = 0n;
+        }
+        prev = pivot;
+      }
+      let squared = 0n;
+      for (const row of a) {
+        let value = 0n, err = 0n;
+        for (let j=0; j<m; ++j) {
+          const z = row[m+j];
+          value += z*BigInt(signs[j])*radii[ids[j]];
+          err += abs(z);
+        }
+        const lo = abs(value)-err, hi = abs(value)+err;
+        squared += (upper ? (lo>0n ? lo : 0n) : hi)**2n;
+      }
+      const rhs = (BigInt(c.den)*prev*scale)**2n;
+      if (upper) need(BigInt(c.hi)**2n*squared > rhs,"Channel witness failed");
+      else need(BigInt(c.lo)**2n*squared <= rhs,"Channel lower bound failed");
+    }
+    corner(c.witness, c.signs, true);
+
+    // At most 19 rows. Expand in the final column, visiting the row bits
+    // from highest to lowest. Store only signs of the maximal minors.
+    const end = 1<<n, minor = Array(end);
+    const sign = new Int8Array(end);
+    minor[0]=1n;
+    let blocks=0;
+    for (let mask=1; mask<end; ++mask) {
+      let k=0;
+      for (let t=mask; t; t&=t-1) ++k;
+      if (k>m) continue;
+      let d=0n, positive=true;
+      for (let t=mask; t; positive=!positive) {
+        const i=31-Math.clz32(t), bit=1<<i;
+        const v=minor[mask^bit]*rows[i][k-1];
+        d+=positive ? v : -v;
+        t^=bit;
+      }
+      if (k<m) minor[mask]=d;
+      else {
+        need(d!==0n,"Singular maximal minor");
+        sign[mask]=d>0n ? 1 : -1;
+        ++blocks;
+      }
+    }
+    need(blocks===choose(n,m),"Incomplete channel scan");
+    let tested=0, done=0;
+    const ids=Array(m), signs=Array(m);
+    outer: for (let mask=1; mask<end; ++mask) {
+      if (!sign[mask]) continue;
+      if (++done%1024===0 && progress) progress(done);
+      let p=0;
+      for (let bits=mask; bits; bits&=bits-1) ids[p++]=31-Math.clz32(bits & -bits);
+      // Exchange theorem. Reordering the incoming row changes the sign
+      // at every selected index strictly between the old and new indices.
+      let first=true;
+      for (let j=0; j<n; ++j) {
+        if (mask & (1<<j)) continue;
+        let reference;
+        for (let k=0; k<m; ++k) {
+          const i=ids[k], a=Math.min(i,j), b=Math.max(i,j);
+          const next=(mask^(1<<i)) | (1<<j);
+          let s=sign[next];
+          for (let t=mask & ((1<<b)-(1<<(a+1))); t; t&=t-1) s=-s;
+          if (!k) reference=s;
+          if (first) signs[k]=s*reference;
+          else if (signs[k]!==s*reference) continue outer;
+        }
+        first=false;
+      }
+      corner(ids,signs,false);
+      ++tested;
+    }
+    need(done===blocks && tested>0 && blocks===c.blocks
+      && tested===c.tested_blocks && tested===c.tested_corners, "Incorrect channel count");
+    return {blocks,tested};
+  }
+
+  function comparison(frame, pair) {
+    validateChannel(frame,pair.initial);
+    validateChannel(pair.alternative,pair.channel);
+    const a = frame, b = pair.alternative, i = pair.initial, c = pair.channel;
+    need(shape(a)===shape(b),"Different dimensions");
+    need(BigInt(i.hi)*BigInt(c.den)<=BigInt(c.lo)*BigInt(i.den),
+      "No strict channel increase");
+    if (BigInt(b.hi)*BigInt(a.den)<=BigInt(a.lo)*BigInt(b.den)) return -1;
+    if (BigInt(a.hi)*BigInt(b.den)<=BigInt(b.lo)*BigInt(a.den)) return 1;
+    return 0;
+  }
+
   function display(a, den) {
     need(Number.isSafeInteger(a) && a >= 0 && Number.isSafeInteger(den) && den > 0, "Invalid fraction");
     if (den === 1) return String(a);
@@ -192,7 +329,7 @@ const frameProof = (() => {
     const s = String(a).padStart(digits + 1, "0");
     return s.slice(0, -digits) + "." + s.slice(-digits);
   }
-  return { verify, verifyGain, interval, shape, choose, display, validateGain };
+  return { verify, verifyGain, interval, shape, choose, display, validateGain, comparison, verifyChannel };
 })();
 
 if (typeof module !== "undefined" && module.exports) module.exports = frameProof;
@@ -200,6 +337,16 @@ if (typeof self !== "undefined" && typeof self.document === "undefined") {
   self.onmessage = event => {
     try {
       const {frame, gain} = event.data;
+      if (event.data.mode==="pair") {
+        const {pair} = event.data;
+        frameProof.comparison(frame,pair);
+        const n=frameProof.verify(frame,done=>self.postMessage({done}));
+        const a=frameProof.verifyChannel(frame,pair.initial,i=>self.postMessage({done:n+i}));
+        const m=frameProof.verify(pair.alternative,i=>self.postMessage({done:2*n+i}));
+        const b=frameProof.verifyChannel(pair.alternative,pair.channel,i=>self.postMessage({done:3*n+i}));
+        self.postMessage({n,m,a,b});
+        return;
+      }
       const count = frameProof.verify(frame, done => self.postMessage({ done }));
       const other = frameProof.verifyGain(frame, gain,
         i => self.postMessage({ done: count + i }));

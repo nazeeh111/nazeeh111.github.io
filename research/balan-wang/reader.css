@@ -59,3 +59,4 @@ h2, h3 { line-height: 1.28; }
   #interval, .readout dd { font-size:.95rem; }
 }
 @media print { #reader { display:none; } }
+#compare code { overflow-wrap: anywhere; }
