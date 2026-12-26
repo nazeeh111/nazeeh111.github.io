@@ -14,8 +14,10 @@ assert.match(svg, /transform="translate\(0 381\) scale\(1 -1\)"/);
 assert.match(svg, /<use id="turn-copy" href="#turn-base" transform="translate\(1007 327\) rotate\(180\)"\/>/);
 function parse(id, end) {
   const content = svg.split('<g id="' + id + '">')[1].split(end)[0];
-  return [...content.matchAll(/<g class="(wide|tall)" transform="translate\((\d+) (\d+)\)">\s*<rect width="(\d+)" height="(\d+)"\/>\s*<path d="([^"]*)"\/>/g)]
-    .map(([,type,x,y,width,height,path]) => {
+  return [...content.matchAll(/<g class="(wide|tall)" transform="translate\((\d+) (\d+)\)">\s*<rect fill="(#[0-9a-f]+)" stroke="#142b40" stroke-width="1.7" width="(\d+)" height="(\d+)"\/>\s*<path fill="none" stroke="#fff" stroke-width="1.45" d="([^"]*)"\/>/g)]
+    .map(([,type,x,y,fill,width,height,path]) => {
+      // WebKit can omit ancestor selector rules in a rotated SVG use.
+      assert.equal(fill, type === "wide" ? "#246492" : "#99d2df");
       const [w,h] = type === "wide" ? [37,18] : [18,37];
       const c = width/w, r = height/h;
       assert.ok(Number.isInteger(c) && Number.isInteger(r) && c*r > 0);

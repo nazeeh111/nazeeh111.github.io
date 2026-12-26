@@ -340,10 +340,6 @@ figure:has(#cut-frame:not(:checked)) .frames { display: none; }
 #turn-steps button[aria-pressed="true"] { color: var(--paper); background: var(--accent); border-color: var(--accent); }
 #turn-steps b { margin-left: .3rem; }
 #turn-board { display: block; width: 100%; print-color-adjust: exact; }
-#turn-board .wide { fill: #246492; }
-#turn-board .tall { fill: #99d2df; }
-#turn-board g rect { stroke: #142b40; stroke-width: 1.7; }
-#turn-board path { fill: none; stroke: #fff; stroke-width: 1.45; }
 #turn-count { color: var(--ink); }
 #turn-proof summary { color: var(--accent); }
 #turn-lengths { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: .55rem .9rem; background: var(--panel); padding: .9rem; }
