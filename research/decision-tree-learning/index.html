@@ -28,6 +28,7 @@
           <li><a href="#transversals">Transversals</a></li>
           <li><a href="#forgetting">Forgetting earlier tests</a></li>
           <li><a href="#split-experiment">Try a first test</a></li>
+          <li><a href="#rank-prices">Unequal input costs</a></li>
           <li><a href="#signed-subcubes">Try stopping early</a></li>
           <li><a href="#nested-graph-gates">Nested graph gates</a></li>
           <li><a href="#hidden-width-gates">Choosing a branch</a></li>
@@ -217,6 +218,22 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/profiles.pdf#page=17">Proof and examples</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/code/census.cpp">Six-bit enumeration</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/5eba5e0ac08076eff8d1989b8a9f0e7f6db2bc68/problems/23-decision-tree-learning/gate-rank/code/verify_dominance.py">Seven-bit check</a></li>
+        </ul>
+      </section>
+      <section id="rank-prices">
+        <h2>Which groups of inputs can one path afford to test?</h2>
+        <p>A gate may have thousands of inputs. Some can trade places without changing the answer. Others each have a distinct role and are expensive to evaluate. The learner uses both facts. It discovers groups from incomplete lists of certificates, then limits which groups it tries together.</p>
+        <p>For an increasing target with a small tree, the learner runs in polynomial time when the number of affordable sets of groups is polynomial at every gate. It receives no formula, group list or prices. The open case includes many inexpensive inputs with distinct roles.</p>
+        <p>In an 18-bit example the learner asked for 2,211 labels. It returned a 64-leaf tree with zero errors. Stopping one level earlier gave 46 leaves and 18,432 errors on all 262,144 inputs, a uniform error of 9/128.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d533c13894d17bbb23452482f5e75911af7cbe91/problems/23-decision-tree-learning/priced-gates/search.pdf">Unequal input costs paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d533c13894d17bbb23452482f5e75911af7cbe91/problems/23-decision-tree-learning/priced-gates/search.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d533c13894d17bbb23452482f5e75911af7cbe91/problems/23-decision-tree-learning/priced-gates/search.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d533c13894d17bbb23452482f5e75911af7cbe91/problems/23-decision-tree-learning/priced-gates/code/learner.py">Membership learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d533c13894d17bbb23452482f5e75911af7cbe91/problems/23-decision-tree-learning/priced-gates/example.py">Export both trees</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d533c13894d17bbb23452482f5e75911af7cbe91/problems/23-decision-tree-learning/priced-gates/code/histories.json">Budget comparisons</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d533c13894d17bbb23452482f5e75911af7cbe91/problems/23-decision-tree-learning/barrier/lean/BudgetAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d533c13894d17bbb23452482f5e75911af7cbe91/problems/23-decision-tree-learning/priced-gates/verification.md">Checks and credit</a></li>
         </ul>
       </section>
       <section id="signed-subcubes">
