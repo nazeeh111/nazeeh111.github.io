@@ -10,6 +10,8 @@ With Node 20 or later, run `node tools/check-balan-wang.cjs` to check all 125,49
 
 ## Split a polynomial between parallel threads
 
+[Change the power of a band-pass filter](https://nazeeh111.github.io/research/parallel-counts/#passband) and compare the exact assignments, ideal sampling counts and certificate sizes. The [third paper and compressed proofs](https://github.com/nazeeh111/open-physics/tree/63dd79dce1ae8645386202e8a32c1a692840fd06/problems/parallel-qsp) bound the cost for arbitrary roots by a linear factor times a fixed power of a logarithm. Run `node tools/check-parallel-counts.cjs` to check the curve and counts. Supply the path to `problems/parallel-qsp` to compare the displayed data and the paper with the pinned source.
+
 [Follow nine tests](https://nazeeh111.github.io/research/parallel-bounds/#certificate) that certify one split among 352,716 choices for a degree-44 filter. The [second paper and checks](https://github.com/nazeeh111/open-physics/tree/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp) improve the two-thread upper bound, compare 18 filters with mixed estimators and certify minimizing assignments for all 34 inputs. The unrestricted exponent remains open.
 
 [Try all three root pairings](https://nazeeh111.github.io/research/parallel-qsp/#experiment) and [change the number of threads](https://nazeeh111.github.io/research/parallel-qsp/#depth) on a fixed damped moment. The display gives sufficient run counts under the paper’s ideal measurement assumptions. The [checked study](https://github.com/nazeeh111/open-physics/tree/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp) includes the direct optimizer, alternative decompositions and proof scope.

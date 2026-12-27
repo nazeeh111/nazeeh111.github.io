@@ -22,6 +22,7 @@
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
+          <li><a href="#selected-pairs">Two data inputs</a></li>
           <li><a href="#gate-inputs">Gate inputs</a></li>
           <li><a href="#hidden-groups">Hidden groups</a></li>
           <li><a href="#partial-certificates">Partial lists</a></li>
@@ -87,6 +88,23 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/literature.md">Earlier results and reductions</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/lean/README.md">Lean 4 coverage</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/verification.md">Verification and contributions</a></li>
+        </ul>
+      </section>
+      <section id="selected-pairs">
+        <h2>When two data inputs still matter</h2>
+        <p>Four control bits can select a pair from six other bits. With exactly two controls on, the rule asks whether both members of the pair are on or whether either one is on. All other control settings decide the answer immediately.</p>
+        <p>On this ten-bit example the learner found an exact tree with 26 leaves and depth six. Its first successful search budget was 16. The earlier method, which tries to reduce the choice to one data input, needed a budget of 128 for the same labels.</p>
+        <p>The proof allows pairs to overlap and the same kind of choice to occur at any height in a hidden formula on disjoint inputs. It gives polynomial time when the controls at each gate can be split into logarithmically many decision lists. The general problem for increasing targets remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7017bdfe1c3f5bd70b2798734a03d534fa921d3/problems/23-decision-tree-learning/gate-rank/sections.pdf">Paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7017bdfe1c3f5bd70b2798734a03d534fa921d3/problems/23-decision-tree-learning/gate-rank/sections.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7017bdfe1c3f5bd70b2798734a03d534fa921d3/problems/23-decision-tree-learning/gate-rank/sections.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7017bdfe1c3f5bd70b2798734a03d534fa921d3/problems/23-decision-tree-learning/gate-rank/code/sections.py">Learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7017bdfe1c3f5bd70b2798734a03d534fa921d3/problems/23-decision-tree-learning/gate-rank/code/README.md#locating-gate-inputs">Run the ten-bit example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7017bdfe1c3f5bd70b2798734a03d534fa921d3/problems/23-decision-tree-learning/gate-rank/code/evidence/sections_cases.jsonl">Pair and cutoff checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7017bdfe1c3f5bd70b2798734a03d534fa921d3/problems/23-decision-tree-learning/gate-rank/code/evidence/mixed_cases.jsonl">Three-input checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7017bdfe1c3f5bd70b2798734a03d534fa921d3/problems/23-decision-tree-learning/gate-rank/lean/Monotone/Cancel.lean">Cancellation in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7017bdfe1c3f5bd70b2798734a03d534fa921d3/problems/23-decision-tree-learning/gate-rank/lean/Monotone/SurveyFace.lean">Support tests in Lean</a></li>
         </ul>
       </section>
       <section id="gate-inputs">

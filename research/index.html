@@ -1210,6 +1210,16 @@
     <section class="topic" aria-labelledby="topic-4">
       <h2 id="topic-4">Quantum information</h2>
       <ul class="papers">
+        <li class="paper" id="parallel-counts">
+          <h3 id="parallel-counts-title"><a href="/research/parallel-counts/">Quantitative bounds for direct polynomial factorization in parallel quantum signal processing</a></h3>
+          <p>For parallel QSP with arbitrary roots the two-thread upper bound is now <i>D</i> times a fixed power of log(10<i>D</i>). The exponent approaches one half under a growing bound on the number of root locations. The factorization search checks a band-pass filter with over 10<sup>35</sup> possible count vectors in eleven proof steps. The sharp unrestricted power remains open.</p>
+          <a aria-describedby="parallel-counts-title" href="/research/parallel-counts/quantitative.pdf">Paper PDF</a>
+          <a aria-describedby="parallel-counts-title" href="/research/parallel-counts/#passband">Narrow the filter</a>
+          <a aria-describedby="parallel-counts-title" href="https://github.com/nazeeh111/open-physics/blob/63dd79dce1ae8645386202e8a32c1a692840fd06/problems/parallel-qsp/paper/arxiv/quantitative.tar.gz">LaTeX source package</a>
+          <a aria-describedby="parallel-counts-title" href="https://github.com/nazeeh111/open-physics/tree/63dd79dce1ae8645386202e8a32c1a692840fd06/problems/parallel-qsp/countcuts">Optimizer and proofs</a>
+          <a aria-describedby="parallel-counts-title" href="https://github.com/nazeeh111/open-physics/tree/63dd79dce1ae8645386202e8a32c1a692840fd06/problems/parallel-qsp/lean">Lean 4 proofs</a>
+          <a class="permalink" href="#parallel-counts" aria-describedby="parallel-counts-title">Permalink</a>
+        </li>
         <li class="paper" id="parallel-bounds">
           <h3 id="parallel-bounds-title"><a href="/research/parallel-bounds/">A near-linear bound for two-thread polynomial factorization in parallel quantum signal processing</a></h3>
           <p>The best two-thread split in direct parallel QSP costs at most a constant times <i>D</i><sup>1+ε</sup> for each ε &gt; 0, where <i>D</i> is half the degree. Four root locations can force about 3.68 √<i>D</i>. Real zeros admit an exponent strictly below one. The unrestricted exponent remains open. The optimizer certifies minimizing assignments on 34 filters.</p>
@@ -1271,11 +1281,11 @@
         <li class="paper" id="cqc-proof">
           <h3 id="cqc-proof-title"><a href="/research/cqc-2x3/">Complementary quantum correlations on a qubit and a qutrit</a></h3>
           <p>The preprint gives a computer-assisted proof of the CQC inequality for all qubit–qutrit states and all locally mutually unbiased projective basis pairs. It characterizes equality and gives an explicit positive fraction of quantum mutual information as a lower bound on the gap when both qubit measurements are biased.</p>
-          <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/paper/cover.pdf">Preprint (PDF)</a>
+          <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/paper/cover.pdf">Preprint (PDF)</a>
           <a aria-describedby="cqc-proof-title" href="/research/cqc-2x3/#cover">Explore the proof map</a>
-          <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/paper/arxiv/cover.tar.gz">LaTeX and certificates</a>
-          <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/tree/bbce5128a57a78a4d2ea2f5aa43c6faf37cc5882/problems/cqc-2x3/checks/cover">Exact checks</a>
-          <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/d58df590714e86c5e164f570ce87522d6b648b31/problems/cqc-2x3/lean/Cover.md">Lean 4 coverage</a>
+          <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/paper/arxiv/cover.tar.gz">LaTeX and certificates</a>
+          <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/tree/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/checks/cover">Exact checks</a>
+          <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/e9ea5a1b46c6bdf4ff9ad9ed2e15a8b1b77acb17/problems/cqc-2x3/lean/Cover.md">Lean 4 coverage</a>
           <a class="permalink" href="#cqc-proof" aria-describedby="cqc-proof-title">Permalink</a>
         </li>
         <li class="paper" id="cqc-2x3">
@@ -1437,7 +1447,8 @@
         </li>
         <li class="paper" id="two-copy-cloning">
           <h3 id="two-copy-cloning-title"><a href="/research/two-copy-cloning/">Bounds for the two-copy quantum cloning game</a></h3>
-          <p>The known strategy scores τ/16 ≈ 0.574815156. The unrestricted value is strictly below 0.57488973830424. The gap to the strategy is less than 0.0000745821. Allowing k distinct Schmidt coefficients in a related optimization gives an error of at most 2/(k + 2) with no bound on rank. The bound also holds when the players act by commuting operations on one space. Two classes of commuting bit readouts now have the exact cubic value and a description of all optimal pure states. Lean checks the strategy and parts of the upper proof. The exact value remains open.</p>
+          <p>The known strategy scores τ/16 ≈ 0.574815156. The unrestricted value is strictly below 0.57488973659604. This bound also holds for commuting operations on a shared space. The gap to the strategy is less than 0.0000745804. Using k distinct Schmidt coefficients in a related optimization gives an error of at most 2/(k + 2) with no bound on rank. Two classes with commuting bit readouts have the exact cubic value. Lean checks the strategy and parts of the upper proof. The exact unrestricted value remains open.</p>
+          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/aa80bdfed11503d7cf080cfab915f1623f4a9788/problems/two-copy-cloning/paper/increments.pdf">Varying the accepted inputs (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/a8448fd86837002538ef020e4b225b9afb2457e2/problems/two-copy-cloning/paper/levels.pdf">Few distinct Schmidt coefficients (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/943c6a545beeb192d3a6b9591de79d6667c94034/problems/two-copy-cloning/paper/rounding.pdf">Rounding and the upper bound (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/paper/bellwords.pdf">Pauli words and the signed bound (PDF)</a>
@@ -1782,6 +1793,7 @@
           <p>When a smallest tree for an increasing function has one leaf per boundary point, a polynomial-time learner returns an accurate tree. The general monotone problem remains open here.</p>
           <a href="/research/decision-tree-learning/#monotone-learning">Monotone learning results</a>
           <p>A learner can also use partial lists of explanations. It runs in polynomial time for increasing targets separated by a polynomial of fixed degree, under the same small-tree promise.</p>
+          <a href="/research/decision-tree-learning/#selected-pairs">Choosing two data inputs</a>
           <a href="/research/decision-tree-learning/#gate-inputs">Postponing data tests in hidden gates</a>
           <a href="/research/decision-tree-learning/#hidden-groups">Exact learning with hidden groups</a>
           <a href="/research/decision-tree-learning/#partial-certificates">Learning from partial lists</a>
