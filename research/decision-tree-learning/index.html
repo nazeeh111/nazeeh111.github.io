@@ -22,6 +22,7 @@
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
+          <li><a href="#weighted-hits">39 or 950 leaves</a></li>
           <li><a href="#selected-pairs">Two data inputs</a></li>
           <li><a href="#gate-inputs">Gate inputs</a></li>
           <li><a href="#hidden-groups">Hidden groups</a></li>
@@ -88,6 +89,34 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/literature.md">Earlier results and reductions</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/lean/README.md">Lean 4 coverage</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/verification.md">Verification and contributions</a></li>
+        </ul>
+      </section>
+      <section id="weighted-hits">
+        <h2>How the same 15-bit rule takes 39 or 950 leaves</h2>
+        <p>Consider two layers of switches above a single bit. Each layer can settle the answer, ask for a count or pass the question to the next layer. Testing the bits used for the count too early makes the tree copy the same remaining work many times.</p>
+        <p>The learner found a tree with <strong>39 leaves</strong>. Always asking for the first available control in the given order used <strong>950 leaves</strong>. Both trees were correct on all 32,768 inputs.</p>
+        <details>
+          <summary>Where the 950 leaves come from</summary>
+          <p>Each layer has two switches, a and b, a bit d and four more bits. If the switches agree, use their value. With only b on, check whether at least two of the five other bits are on. With only a on, return zero if d is off and ask the next layer if d is on.</p>
+          <p>Try the four extra bits first, then d, a and b, skipping irrelevant bits. One layer has 59 paths that decide the answer and 11 that still need the next layer. Each of those 11 paths gets its own copy of the rest of the tree.</p>
+          <ul>
+            <li>The final bit alone takes 2 leaves.</li>
+            <li>One layer takes 59 + 11 × 2 = 81 leaves.</li>
+            <li>Two layers take 59 + 11 × 81 = 950 leaves.</li>
+            <li>Three layers take 59 + 11 × 950 = 10,509 leaves.</li>
+          </ul>
+        </details>
+        <p>The algorithm uses weighted hitting sets to find which inputs to test together. Its polynomial-time cases include hidden formulas of arbitrary height in which logarithmically many read-once controls at each gate leave at most two other inputs relevant. The paper also treats larger groups under a restriction on nesting. The general problem for increasing functions remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/96854d1ec8ac40a4b01b2bd6169fe4bd090adb5d/problems/23-decision-tree-learning/gate-rank/histories.pdf">Paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/96854d1ec8ac40a4b01b2bd6169fe4bd090adb5d/problems/23-decision-tree-learning/gate-rank/histories.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/96854d1ec8ac40a4b01b2bd6169fe4bd090adb5d/problems/23-decision-tree-learning/gate-rank/histories.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/96854d1ec8ac40a4b01b2bd6169fe4bd090adb5d/problems/23-decision-tree-learning/gate-rank/code/histories.py">Learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/96854d1ec8ac40a4b01b2bd6169fe4bd090adb5d/problems/23-decision-tree-learning/gate-rank/code/README.md#weighted-hitting-sets">Run the 15-bit comparison</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/96854d1ec8ac40a4b01b2bd6169fe4bd090adb5d/problems/23-decision-tree-learning/gate-rank/code/evidence/priority.jsonl">Leaf counts</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/96854d1ec8ac40a4b01b2bd6169fe4bd090adb5d/problems/23-decision-tree-learning/gate-rank/code/evidence/histories_rare.jsonl">Rare branches</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/96854d1ec8ac40a4b01b2bd6169fe4bd090adb5d/problems/23-decision-tree-learning/gate-rank/lean/Monotone/Discount.lean">Error bound in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/96854d1ec8ac40a4b01b2bd6169fe4bd090adb5d/problems/23-decision-tree-learning/gate-rank/lean/Monotone/Hits.lean">Hitting sets in Lean</a></li>
         </ul>
       </section>
       <section id="selected-pairs">
