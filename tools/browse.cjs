@@ -52,9 +52,9 @@ async function run(browser) {
     assert.match(await page.locator("#exclusion-164").innerText(), /164/);
     console.log(width, "px, Golay search, article, manuscript and length-164 link passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check both of the parallel QSP experiments against the paper's fixed examples.
+    // Check the three parallel QSP experiments against the paper's fixed examples.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 2);
+    assert.equal(await papers.count(), 3);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -134,6 +134,41 @@ async function run(browser) {
     assert.equal(await page.locator("#counts tbody tr:visible").count(), counts.length);
     await noOverflow();
     console.log(width, "px, certificate counts, step controls, paper and table passed");
+    await page.goBack();
+    await query.waitFor();
+    assert.equal(await query.inputValue(), "parallel qsp factorization");
+    await page.locator("#parallel-counts").getByRole("link", {name: "Narrow the filter"}).click();
+    await page.waitForURL("**/research/parallel-counts/#passband");
+    const bandPath = "/research/parallel-counts/quantitative.pdf";
+    assert.equal(await articlePDF.getAttribute("href"), bandPath);
+    assert.equal(await page.locator("h1").innerText(),
+                 await page.locator('meta[name="citation_title"]').getAttribute("content"));
+    assert.equal(await page.locator('meta[name="citation_pdf_url"]').getAttribute("content"),
+                 "https://nazeeh111.github.io" + bandPath);
+    if (width === 320) {
+      const reply = await page.request.get(bandPath);
+      assert.equal(reply.status(), 200);
+      assert.deepEqual(await reply.body(), fs.readFileSync("." + bandPath));
+    }
+    await page.locator("#interactive").waitFor();
+    assert.equal(await page.locator("#direct").innerText(), "83,775");
+    await page.locator("#case").press("Home");
+    assert.match(await page.locator("#result").innerText(), /too low/);
+    for (let i = 1; i < 6; ++i) {
+      await page.locator("#case").press("ArrowRight");
+      assert.match(await page.locator("#result").innerText(), /below the lower bound/);
+      await noOverflow();
+    }
+    assert.equal(await page.locator("#columns").innerText(),
+                 "750,000,000,000,000,003,000,000,000,000,000,003");
+    assert.equal(await page.locator("#proof-size").innerText(), "1,247");
+    await page.locator("#zoom").check();
+    assert.match(await page.locator("#axis").textContent(), /Offset/);
+    assert(!/NaN|Infinity/.test(await page.locator("#response").getAttribute("d")));
+    await page.locator("#passband summary").click();
+    assert.equal(await page.locator("#passband tbody tr:visible").count(), 6);
+    await noOverflow();
+    console.log(width, "px, passband powers, exact integer counts, plot and paper passed");
     await page.goBack();
     await query.waitFor();
     assert.equal(await query.inputValue(), "parallel qsp factorization");
@@ -1018,6 +1053,10 @@ async function run(browser) {
   await plain.getByText("Browse by subject").click();
   await plain.getByRole("navigation", { name: "Subjects" }).getByText("Graph theory").click();
   await plain.waitForURL("**/#topic-graph-theory");
+  await plain.goto("/research/parallel-counts/");
+  assert(!await plain.locator("#interactive").isVisible());
+  await plain.locator("#passband summary").click();
+  assert.equal(await plain.locator("#passband tbody tr:visible").count(), 6);
   await plain.goto("/research/parallel-bounds/");
   assert(!await plain.locator(".interactive").isVisible());
   await plain.locator("#certificate summary").click();

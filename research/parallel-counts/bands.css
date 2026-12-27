@@ -1,0 +1,52 @@
+#passband { padding-block: 1.5rem; border-block: 1px solid var(--edge); }
+#interactive {
+  margin: 1.35rem 0;
+  padding: clamp(.75rem, 3vw, 1.5rem);
+  background: var(--panel);
+  font-variant-numeric: tabular-nums;
+  --mark: #aa3526;
+}
+@media (prefers-color-scheme: dark) { #interactive { --mark: #ff9989; } }
+.control { display: block; color: var(--muted); }
+.control strong { color: var(--ink); font-size: 1.2rem; }
+#case {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.8rem;
+  margin: .2rem 0;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+svg { display: block; width: 100%; height: auto; margin-bottom: .2rem; }
+.grid path { fill: none; stroke: var(--edge); stroke-width: .6; }
+svg text { font-size: 11px; fill: var(--muted); }
+#response { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; }
+#center { fill: var(--accent); }
+#width { stroke: var(--mark); stroke-width: 2.4; stroke-linecap: round; }
+.zoom { display: inline-flex; gap: .5rem; min-height: 2.8rem; align-items: center; cursor: pointer; }
+#zoom { flex: none; margin: 0; width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem 1rem; margin: .6rem 0; }
+dl div { border-top: 1px solid var(--edge); padding-block: .45rem .3rem; }
+dl .full { grid-column: 1 / -1; }
+dt { font-size: .92rem; color: var(--muted); }
+dd { margin: .15rem 0 0; font-size: 1.08rem; font-weight: 640; }
+#direct { color: var(--accent); }
+#result { color: var(--ink); margin-bottom: .8rem; }
+#proof-link { padding-block: .6rem; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: var(--muted); padding: .75rem 0; }
+th, td { text-align: right; padding: .35rem .2rem; border-bottom: 1px solid var(--edge); }
+th:first-child { text-align: left; }
+@media (max-width: 30rem) {
+  dt, table { font-size: .84rem; }
+  dd { font-size: .96rem; }
+  dl div:nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
+  dl div:first-child { grid-column: 1 / -1; }
+}
+@media print {
+  #interactive { display: none; }
+  details > * { display: block; }
+  table { break-inside: avoid; }
+}
