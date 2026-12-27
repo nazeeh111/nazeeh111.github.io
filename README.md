@@ -8,6 +8,14 @@
 
 With Node 20 or later, run `node tools/check-balan-wang.cjs` to check all 125,497 blocks for both objectives and test invalid inputs. Pass the path to the `problems/balan-wang` directory as an argument to compare each of the eight frames and the interval data with the pinned source files. For a headless test of the controls, worker messages and failure cases, run `node tools/check-balan-wang-reader.cjs`.
 
+## See how a root assignment changes the cost
+
+[Compare the peaks of two circuits](https://nazeeh111.github.io/research/pqsp-quadratics/#peaks) on the worst degree-six and degree-eight inputs. [Read the short paper](https://nazeeh111.github.io/research/pqsp-quadratics/two.pdf) or [run the three-pairing check](https://github.com/nazeeh111/open-physics/tree/54a2d2a072cdf5c20772565948c8e0cd5c19cfb7/problems/parallel-qsp/tradeoffs/quadratic). The interactive figure illustrates the formula. The companion Python programs certify the bounds.
+
+[Exchange two roots](https://nazeeh111.github.io/research/pqsp-tradeoffs/#experiment) to compare the two peak magnitudes. Then [balance the angles](https://nazeeh111.github.io/research/pqsp-tradeoffs/#angles) to see how the same polynomial can produce very different measurement scales. [Set an error tolerance](https://nazeeh111.github.io/research/pqsp-tradeoffs/#budget) to compare seven walk budgets. The [tradeoffs paper and software](https://github.com/nazeeh111/open-physics/tree/54a2d2a072cdf5c20772565948c8e0cd5c19cfb7/problems/parallel-qsp/tradeoffs) give the approximation and statistical assumptions.
+
+Run `node tools/check-pqsp-quadratics.cjs` for the two-circuit figure. Run `node tools/check-pqsp-tradeoffs.cjs` to check the quadratic examples and both angle assignments through degree 24 and all 350 budget entries. Append `../open-physics/problems/parallel-qsp/tradeoffs/matching` to compare every displayed quadratic assignment with its checked partition and cost interval.
+
 ## Split a polynomial between parallel threads
 
 [Move the roots](https://nazeeh111.github.io/research/parallel-stability/#roots) in 24 examples of direct parallel factorization. The [fifth paper and certificates](https://github.com/nazeeh111/open-physics/tree/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp) include degree-independent bounds for approximating the response. Run `node tools/check-rings.cjs` to check the root plots. Add the path to `problems/parallel-qsp` to compare all assignments and trial counts against the certified data and check the PDF bytes.
