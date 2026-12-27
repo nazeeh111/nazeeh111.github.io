@@ -334,6 +334,34 @@ figure:has(#cut-frame:not(:checked)) .frames { display: none; }
   #order-reader, #order-outline, #order-walk { display: none; }
 }
 
+#pair-controls { margin: 1.15rem 0; font-variant-numeric: tabular-nums; }
+#pair-controls label { font-weight: 650; }
+#pair-example { display: block; width: 100%; padding: .55rem; color: var(--ink); background: var(--paper); font: inherit; border: 1px solid var(--edge); border-radius: .2rem; margin: .35rem 0 .7rem; }
+#pair-heights { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; }
+#pair-heights button { color: var(--accent); background: transparent; border-color: var(--edge); padding: .55rem .08rem; font-size: .94rem; }
+#pair-heights button[aria-pressed="true"] { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+#pair-output { background: var(--panel); padding: .9rem 1rem; margin-top: .75rem; overflow-wrap: anywhere; }
+#pair-output dl { display: grid; gap: .25rem 1.1rem; grid-template-columns: auto minmax(0,1fr); margin: .5rem 0; }
+#pair-output dd { text-align: right; margin: 0; }
+#pair-count, #pair-verdict { font-weight: 700; }
+#pair-explain { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+#pair-trace summary { cursor: pointer; font-weight: 650; color: var(--accent); }
+#pair-plot { display: block; margin: .9rem 0 .4rem; width: 100%; print-color-adjust: exact; }
+#pair-drawing text { fill: var(--ink); font: 600 21px system-ui, sans-serif; }
+#pair-drawing .bed { fill: var(--panel); stroke: var(--edge); }
+#pair-drawing .tag { fill: white; }
+#pair-drawing .join { stroke: var(--muted); stroke-width: 1.6; }
+@media (max-width: 35rem) {
+  #pair-output dl { font-size: .94rem; grid-template-columns: minmax(0,1fr); gap: 0; }
+  #pair-output dt { color: var(--muted); }
+  #pair-output dd { text-align: left; margin-bottom: .28rem; }
+  #pair-heights button { font-size: .86rem; }
+}
+@media print {
+  #pair-controls, #pair-trace { break-inside: avoid; }
+  #pair-heights, #pair-example, #pair-controls label { display: none; }
+}
+
 #transfer-figure { margin-block: 1.2rem; font-variant-numeric: tabular-nums; }
 #transfer-choices { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .9rem; }
 #transfer-choices button { background: transparent; color: var(--accent); border-color: var(--edge); padding: .55rem; }
