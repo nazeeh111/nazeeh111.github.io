@@ -49,7 +49,7 @@ const Legendre333 = (() => {
     for (const [i, row] of input.entries()) {
       const label = i ? "B" : "A";
       if (!Array.isArray(row)) throw new Error("Enter row " + label + " as an array.");
-      if (row.length !== n) throw new Error("Row " + label + " has " + row.length + " entries. It needs " + n + ".");
+      if (row.length !== n) throw new Error("Row " + label + " has " + row.length + (row.length === 1 ? " entry." : " entries.") + " It needs " + n + ".");
       for (const x of row) {
         if (x !== 1 && x !== -1) throw new Error("Use integer signs 1 and -1 only.");
       }

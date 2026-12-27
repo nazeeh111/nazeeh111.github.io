@@ -35,6 +35,8 @@ const negative = check([a.map(s=>-s), b]);
 assert.equal(negative.ready,false);
 assert.equal(negative.accepted,false);
 assert.deepEqual(negative.correlations,check([a,b]).correlations);
+assert.throws(()=>read("[[1],[-1]]"), /Row A has 1 entry\. It needs 333\./);
+assert.throws(()=>read("[[1,1],[-1]]"), /Row A has 2 entries\. It needs 333\./);
 for (const bad of ["", "[[1],[-1]]", "[]", "null", "[", JSON.stringify([a,a.slice(1)]),
   JSON.stringify([a,b]).replace("1","1.0"), JSON.stringify([a,b]).replace("-1","true"),
   JSON.stringify([a,b]).replace("-1","0"), JSON.stringify([a,b]).replace("-1","11")]) {
