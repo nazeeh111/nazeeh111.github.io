@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two quadratic amplitudes in parallel quantum signal processing</title>
+  <meta name="description" content="See why even the best split of a degree-eight polynomial can keep just 2.27% of its peak signal in two parallel quantum circuits.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-quadratics/">
+  <meta name="citation_title" content="Two quadratic amplitudes in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/27">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-quadratics/two.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-quadratics/">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    #peaks { font-variant-numeric: tabular-nums; }
+    #peaks figure { margin: 1.3rem 0; }
+    .planes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,17rem),1fr)); gap: 1.1rem; }
+    .planes h3 { text-align: center; font-size: 1.16rem; font-weight: 500; }
+    .planes svg { width: 100%; display: block; margin-top: .32rem; }
+    svg text { font: 14px system-ui, sans-serif; fill: var(--muted); }
+    .axes { stroke: var(--edge); stroke-width: .8; }
+    .rule { stroke: var(--edge); stroke-opacity: .28; }
+    .cursor { stroke: var(--muted); stroke-dasharray: 3 3; }
+    .ink { color: var(--ink); }
+    .first { color: var(--accent); }
+    .second { color: #995324; }
+    @media (prefers-color-scheme: dark) { .second { color: #ffbb81; } }
+    polyline { fill: none; stroke: currentColor; stroke-linejoin: round; stroke-width: 2.4; }
+    polyline.second { stroke-dasharray: 6 3; }
+    circle { fill: currentColor; stroke: var(--paper); stroke-width: 1.3; }
+    #peaks figcaption, .legend, #split-readout { color: var(--muted); font-size: .93rem; }
+    .legend { display: flex; gap: .3rem 1.3rem; justify-content: center; flex-wrap: wrap; }
+    .legend span::before { content: ""; width: 1.6rem; border-top: .16rem solid; display: inline-block; vertical-align: middle; margin-right: .45rem; }
+    .legend .second::before { border-top-style: dashed; }
+    #peak-controls { margin-top: 1.2rem; }
+    #peak-controls fieldset { min-width: 0; margin: 0; padding: 0; border: none; }
+    #peak-controls legend { padding: 0; font-weight: 650; }
+    #peak-controls label { display: inline-flex; gap: .42rem; align-items: center; min-height: 2.75rem; margin-right: .7rem; }
+    #peak-controls input { padding: 0; accent-color: var(--accent); cursor: pointer; margin: 0; }
+    #peak-controls input[type=radio] { flex: none; width: 1.1rem; height: 1.1rem; }
+    .probe { display: grid; grid-template-columns: 7.4rem 1fr; align-items: center; }
+    #peak-input { width: 100%; height: 2.6rem; }
+    #peak-controls button { padding: .5rem .7rem; min-height: 2.75rem; color: var(--accent); background: var(--panel); }
+    .jump { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .reading { padding: .82rem 0; border-block: 1px solid var(--edge); margin-top: 1rem; }
+    .reading p { margin: .05rem 0; }
+    .reading strong { font-weight: 650; font-size: 1.28rem; }
+    #joint-readout { color: var(--accent); }
+    @media print { #peak-controls { display: none; } .second { color: var(--ink); } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 27 December 2026</p>
+        <h1>Two quadratic amplitudes in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Two small quantum circuits can run side by side. Each must keep its own probability below one. If their peaks occur at opposite ends of the input range, even the best split can keep just 2.27% of the target signal.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-quadratics/two.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/quadratic">Factorizer and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/quadratic/arxiv/two.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/quadratic/lean/Dual.lean">Lean 4 lemmas</a></li>
+        </ul>
+      </header>
+      <section id="peaks" aria-labelledby="demonstration">
+        <h2 id="demonstration">Why very little survives</h2>
+        <p>Both circuits receive the same input <i>x</i>. For a joint success, both have to succeed. Multiply their probabilities and compare the result with the target. At the left endpoint the first circuit always succeeds, while the second rarely does. At the right endpoint their roles reverse.</p>
+        <figure>
+          <div class="planes">
+          <div>
+            <h3>Target response</h3>
+            <svg viewBox="0 0 356 186" role="img" aria-labelledby="peak-target-title peak-target-desc">
+              <title id="peak-target-title">Target response</title>
+              <desc id="peak-target-desc">The target reaches one at both endpoints and once between the two roots.</desc>
+              <path class="rule" d="M39 15H339 M39 50.25H339 M39 85.5H339 M39 120.75H339"/>
+              <path class="axes" d="M39 15V156H339" fill="none"/>
+              <g text-anchor="end"><text x="31" y="20">1</text><text x="31" y="90">0.5</text><text x="31" y="160">0</text></g>
+              <g text-anchor="middle"><text x="39" y="177">−1</text><text x="189" y="177">0</text><text x="339" y="177">1</text></g>
+              <line class="cursor" x1="39" x2="39" y1="15" y2="156"/>
+              <polyline class="target" id="curve-target" points="39.00,15.00 40.56,31.43 42.13,46.19 43.69,59.42 45.25,71.26 46.81,81.84 48.38,91.26 49.94,99.64 51.50,107.07 53.06,113.65 54.63,119.46 56.19,124.57 57.75,129.06 59.31,132.98 60.88,136.41 62.44,139.39 64.00,141.98 65.56,144.21 67.13,146.13 68.69,147.78 70.25,149.19 71.81,150.39 73.38,151.40 74.94,152.25 76.50,152.97 78.06,153.56 79.62,154.05 81.19,154.46 82.75,154.79 84.31,155.06 85.88,155.28 87.44,155.45 89.00,155.58 90.56,155.69 92.13,155.77 93.69,155.84 95.25,155.88 96.81,155.92 98.37,155.95 99.94,155.96 101.50,155.98 103.06,155.99 104.63,155.99 106.19,155.99 107.75,156.00 109.31,156.00 110.88,156.00 112.44,156.00 114.00,156.00 115.56,156.00 117.13,156.00 118.69,156.00 120.25,156.00 121.81,156.00 122.88,156.00 123.38,156.00 124.94,156.00 126.50,156.00 128.06,156.00 129.63,156.00 131.19,156.00 132.75,156.00 134.31,156.00 135.88,156.00 137.44,156.00 139.00,156.00 140.56,155.99 142.13,155.99 143.69,155.99 145.25,155.98 146.81,155.97 148.38,155.96 149.94,155.94 151.50,155.92 153.06,155.89 154.63,155.85 156.19,155.81 157.75,155.75 159.31,155.69 160.88,155.60 162.44,155.51 164.00,155.39 165.56,155.25 167.13,155.09 168.69,154.90 170.25,154.68 171.81,154.43 173.38,154.14 174.94,153.82 176.50,153.45 178.06,153.03 179.63,152.57 181.19,152.05 182.75,151.47 184.31,150.83 185.88,150.12 187.44,149.35 189.00,148.50 190.56,147.57 192.13,146.56 193.69,145.47 195.25,144.28 196.81,143.01 198.38,141.63 199.94,140.16 201.50,138.59 203.06,136.91 204.63,135.12 206.19,133.23 207.75,131.22 209.31,129.10 210.88,126.87 212.44,124.53 214.00,122.07 215.56,119.50 217.13,116.82 218.69,114.04 220.25,111.14 221.81,108.14 223.38,105.04 224.94,101.85 226.50,98.57 228.06,95.20 229.63,91.76 231.19,88.25 232.75,84.68 234.31,81.05 235.88,77.39 237.44,73.69 239.00,69.97 240.56,66.25 242.13,62.53 243.69,58.83 245.25,55.16 246.81,51.55 248.38,48.00 249.94,44.53 251.50,41.17 253.06,37.92 254.63,34.81 256.19,31.85 257.75,29.06 259.31,26.47 260.88,24.09 262.44,21.95 264.00,20.06 265.56,18.43 267.13,17.10 268.69,16.08 270.25,15.39 271.81,15.04 272.54,15.00 273.38,15.05 274.94,15.44 276.50,16.22 278.06,17.41 279.63,19.00 281.19,21.02 282.75,23.47 284.31,26.35 285.88,29.67 287.44,33.42 289.00,37.59 290.56,42.19 292.13,47.18 293.69,52.57 295.25,58.31 296.81,64.39 298.38,70.77 299.94,77.41 301.50,84.27 303.06,91.28 304.63,98.39 306.19,105.53 307.75,112.62 309.31,119.57 310.88,126.28 312.44,132.64 314.00,138.53 315.56,143.83 317.13,148.37 318.69,152.02 320.25,154.58 321.81,155.88 322.43,156.00 323.38,155.71 324.94,153.85 326.50,150.05 328.06,144.08 329.63,135.63 331.19,124.43 332.75,110.14 334.31,92.44 335.88,70.94 337.44,45.27 339.00,15.00"/>
+              <circle class="target" id="dot-target" cx="39" cy="15" r="4.4"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Local probabilities</h3>
+            <svg viewBox="0 0 356 186" role="img" aria-labelledby="peak-local-title peak-local-desc">
+              <title id="peak-local-title">Local probabilities</title>
+              <desc id="peak-local-desc">The first circuit peaks on the left and the second on the right.</desc>
+              <path class="rule" d="M39 15H339 M39 50.25H339 M39 85.5H339 M39 120.75H339"/>
+              <path class="axes" d="M39 15V156H339" fill="none"/>
+              <g text-anchor="end"><text x="31" y="20">1</text><text x="31" y="90">0.5</text><text x="31" y="160">0</text></g>
+              <g text-anchor="middle"><text x="39" y="177">−1</text><text x="189" y="177">0</text><text x="339" y="177">1</text></g>
+              <line class="cursor" x1="39" x2="39" y1="15" y2="156"/>
+              <polyline class="first" id="curve-first" points="39.00,15.00 40.56,21.70 42.13,28.18 43.69,34.44 45.25,40.50 46.81,46.35 48.38,52.00 49.94,57.45 51.50,62.70 53.06,67.77 54.63,72.65 56.19,77.35 57.75,81.87 59.31,86.21 60.88,90.39 62.44,94.40 64.00,98.24 65.56,101.93 67.13,105.45 68.69,108.83 70.25,112.06 71.81,115.14 73.38,118.08 74.94,120.88 76.50,123.55 78.06,126.08 79.62,128.49 81.19,130.77 82.75,132.92 84.31,134.96 85.88,136.89 87.44,138.70 89.00,140.40 90.56,141.99 92.13,143.49 93.69,144.88 95.25,146.17 96.81,147.37 98.37,148.48 99.94,149.50 101.50,150.44 103.06,151.29 104.63,152.06 106.19,152.75 107.75,153.37 109.31,153.92 110.88,154.39 112.44,154.80 114.00,155.15 115.56,155.43 117.13,155.65 118.69,155.82 120.25,155.93 121.81,155.99 122.88,156.00 123.38,156.00 124.94,155.96 126.50,155.87 128.06,155.75 129.63,155.58 131.19,155.37 132.75,155.13 134.31,154.85 135.88,154.53 137.44,154.19 139.00,153.82 140.56,153.42 142.13,153.00 143.69,152.55 145.25,152.08 146.81,151.59 148.38,151.09 149.94,150.56 151.50,150.03 153.06,149.48 154.63,148.92 156.19,148.35 157.75,147.77 159.31,147.19 160.88,146.60 162.44,146.01 164.00,145.41 165.56,144.81 167.13,144.22 168.69,143.62 170.25,143.03 171.81,142.45 173.38,141.87 174.94,141.29 176.50,140.72 178.06,140.16 179.63,139.62 181.19,139.08 182.75,138.55 184.31,138.04 185.88,137.54 187.44,137.05 189.00,136.58 190.56,136.12 192.13,135.69 193.69,135.27 195.25,134.86 196.81,134.48 198.38,134.11 199.94,133.77 201.50,133.45 203.06,133.14 204.63,132.86 206.19,132.60 207.75,132.36 209.31,132.15 210.88,131.96 212.44,131.79 214.00,131.64 215.56,131.52 217.13,131.42 218.69,131.35 220.25,131.30 221.81,131.28 223.38,131.28 224.94,131.30 226.50,131.35 228.06,131.42 229.63,131.51 231.19,131.63 232.75,131.78 234.31,131.94 235.88,132.13 237.44,132.35 239.00,132.58 240.56,132.84 242.13,133.12 243.69,133.42 245.25,133.74 246.81,134.09 248.38,134.45 249.94,134.83 251.50,135.23 253.06,135.65 254.63,136.09 256.19,136.54 257.75,137.01 259.31,137.50 260.88,138.00 262.44,138.51 264.00,139.04 265.56,139.57 267.13,140.12 268.69,140.68 270.25,141.25 271.81,141.82 272.54,142.09 273.38,142.40 274.94,142.99 276.50,143.58 278.06,144.17 279.63,144.77 281.19,145.36 282.75,145.96 284.31,146.55 285.88,147.14 287.44,147.73 289.00,148.30 290.56,148.88 292.13,149.44 293.69,149.99 295.25,150.52 296.81,151.05 298.38,151.55 299.94,152.04 301.50,152.51 303.06,152.96 304.63,153.39 306.19,153.79 307.75,154.16 309.31,154.51 310.88,154.82 312.44,155.10 314.00,155.35 315.56,155.56 317.13,155.73 318.69,155.87 320.25,155.95 321.81,156.00 322.43,156.00 323.38,155.99 324.94,155.94 326.50,155.83 328.06,155.67 329.63,155.45 331.19,155.17 332.75,154.83 334.31,154.43 335.88,153.95 337.44,153.41 339.00,152.80"/>
+              <circle class="first" id="dot-first" cx="39" cy="15" r="4.4"/>
+              <polyline class="second" id="curve-second" points="39.00,152.80 40.56,153.03 42.13,153.25 43.69,153.46 45.25,153.65 46.81,153.84 48.38,154.01 49.94,154.17 51.50,154.32 53.06,154.46 54.63,154.60 56.19,154.72 57.75,154.84 59.31,154.94 60.88,155.04 62.44,155.14 64.00,155.22 65.56,155.30 67.13,155.38 68.69,155.44 70.25,155.50 71.81,155.56 73.38,155.61 74.94,155.66 76.50,155.70 78.06,155.74 79.62,155.77 81.19,155.80 82.75,155.83 84.31,155.86 85.88,155.88 87.44,155.90 89.00,155.91 90.56,155.93 92.13,155.94 93.69,155.95 95.25,155.96 96.81,155.97 98.37,155.98 99.94,155.98 101.50,155.99 103.06,155.99 104.63,155.99 106.19,155.99 107.75,156.00 109.31,156.00 110.88,156.00 112.44,156.00 114.00,156.00 115.56,156.00 117.13,156.00 118.69,156.00 120.25,156.00 121.81,156.00 122.88,156.00 123.38,156.00 124.94,156.00 126.50,156.00 128.06,156.00 129.63,156.00 131.19,156.00 132.75,156.00 134.31,156.00 135.88,156.00 137.44,156.00 139.00,156.00 140.56,155.99 142.13,155.99 143.69,155.99 145.25,155.98 146.81,155.98 148.38,155.97 149.94,155.97 151.50,155.96 153.06,155.95 154.63,155.93 156.19,155.92 157.75,155.90 159.31,155.89 160.88,155.87 162.44,155.84 164.00,155.82 165.56,155.79 167.13,155.75 168.69,155.72 170.25,155.67 171.81,155.63 173.38,155.58 174.94,155.53 176.50,155.47 178.06,155.40 179.63,155.33 181.19,155.25 182.75,155.17 184.31,155.08 185.88,154.98 187.44,154.88 189.00,154.76 190.56,154.64 192.13,154.51 193.69,154.38 195.25,154.23 196.81,154.07 198.38,153.90 199.94,153.72 201.50,153.53 203.06,153.33 204.63,153.11 206.19,152.89 207.75,152.65 209.31,152.39 210.88,152.12 212.44,151.84 214.00,151.54 215.56,151.23 217.13,150.90 218.69,150.55 220.25,150.19 221.81,149.81 223.38,149.41 224.94,148.99 226.50,148.55 228.06,148.09 229.63,147.61 231.19,147.11 232.75,146.58 234.31,146.03 235.88,145.46 237.44,144.87 239.00,144.25 240.56,143.60 242.13,142.93 243.69,142.23 245.25,141.51 246.81,140.75 248.38,139.97 249.94,139.16 251.50,138.31 253.06,137.44 254.63,136.53 256.19,135.59 257.75,134.61 259.31,133.61 260.88,132.56 262.44,131.48 264.00,130.37 265.56,129.21 267.13,128.02 268.69,126.79 270.25,125.51 271.81,124.20 272.54,123.57 273.38,122.85 274.94,121.45 276.50,120.01 278.06,118.52 279.63,116.99 281.19,115.41 282.75,113.78 284.31,112.11 285.88,110.38 287.44,108.61 289.00,106.78 290.56,104.90 292.13,102.97 293.69,100.99 295.25,98.95 296.81,96.85 298.38,94.69 299.94,92.48 301.50,90.21 303.06,87.88 304.63,85.48 306.19,83.03 307.75,80.51 309.31,77.92 310.88,75.27 312.44,72.55 314.00,69.77 315.56,66.91 317.13,63.99 318.69,60.99 320.25,57.92 321.81,54.78 322.43,53.51 323.38,51.56 324.94,48.27 326.50,44.90 328.06,41.45 329.63,37.92 331.19,34.31 332.75,30.62 334.31,26.84 335.88,22.98 337.44,19.03 339.00,15.00"/>
+              <circle class="second" id="dot-second" cx="39" cy="152.801" r="4.4"/>
+            </svg>
+          </div>
+          </div>
+          <div class="legend"><span class="ink">Target</span><span class="first">First circuit</span><span class="second">Second circuit</span></div>
+          <div id="peak-controls" hidden>
+            <fieldset>
+              <legend>Target degree</legend>
+              <label><input type="radio" name="degree" value="3" checked>Eight</label>
+              <label><input type="radio" name="degree" value="2">Six</label>
+            </fieldset>
+            <div class="probe">
+              <label for="peak-input"><i>x</i> = <output id="x-readout" for="peak-input">−1.0000</output></label>
+              <input type="range" id="peak-input" min="-1000" max="1000" step="1" value="-1000">
+            </div>
+            <div class="jump" role="group" aria-label="Compare the three target peaks">
+              <button type="button" data-peak="left">Left peak</button>
+              <button type="button" data-peak="middle">Middle peak</button>
+              <button type="button" data-peak="right">Right peak</button>
+            </div>
+          </div>
+          <div class="reading" role="status" aria-live="polite" aria-atomic="true">
+            <p>Target <strong id="target-readout">100.00%</strong> · Joint success <strong id="joint-readout">2.27%</strong></p>
+            <p>Local probabilities <span id="split-readout">100.00% × 2.27%</span></p>
+            <p>Multiply joint success by <b id="scale-readout">44.0795</b> to recover the target.</p>
+          </div>
+          <figcaption>The horizontal axis runs from −1 to 1. The scale factor stays constant as the input moves. Displayed values are rounded. These are ideal probabilities for a scalar input.</figcaption>
+        </figure>
+        <p>At degree eight the largest possible value of the optimal amplitude cost <i>K</i> is about 6.63924. The probability multiplier is its square, about 44.08. At degree six, <i>K</i> = 3.355301397… and the peak joint probability rises to 8.88%. Both statements allow complex polynomial coefficients.</p>
+      </section>
+      <section>
+        <h2>Why can’t we pair the roots differently?</h2>
+        <p>The hardest degree-eight response is the normalized square of a degree-four polynomial. Three roots coincide and the fourth is separate. However we group them into pairs, one circuit gets two identical roots and the other gets a mixed pair.</p>
+        <p>The proof also has to rule out every more expensive arrangement of four roots. It chooses partners by comparing the values at the two endpoints. If a proposed pair peaks inside the interval, interpolation limits how much the other pair can hide there. The equality conditions force the repeated-root example or its reflection.</p>
+      </section>
+      <section>
+        <h2>What if a small change is allowed?</h2>
+        <p>A small constant lift can separate the repeated roots. For this exact degree-eight example the log cost drops on the scale of the sixth root of the error tolerance. But a nearby input can already have its roots separated in just the wrong places. After improving each possible input, the worst log cost drops only on the smaller cube-root scale.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/quadratic/cases/study.csv">16 test cases</a> show why the choice of change matters. The lift wins on each fixed example and makes every moving example worse. The <a href="https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/quadratic/software/solve.py">solver</a> also tries two changes from the proof and keeps the original as an option. Its <a href="https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/quadratic/software/check.py">checker</a> bounds the error over the entire interval and tests every pairing for the chosen response.</p>
+      </section>
+      <section>
+        <h2>What the result covers</h2>
+        <p>The cost is for one product with two amplitudes of degree at most two. Its multiplier affects a sufficient measurement budget. Other ways of recording outcomes can have different costs. No universal minimum number of quantum measurements follows from the plot.</p>
+        <p>See the <a href="/research/pqsp-tradeoffs/">general degree and measurement tradeoffs</a> or the <a href="/research/parallel-stability/">study of sensitivity to changes in the target</a>. The earlier <a href="https://github.com/nazeeh111/open-physics/tree/255b6a2be2c5270238b972653396d82a7b981eaf/problems/parallel-qsp">direct factorization study</a> obtains the candidates within the two-root family. The short paper optimizes over all root locations at these degrees.</p>
+        <p>This is an unrefereed preprint. The eight Lean lemmas cover algebraic steps in the approximation proof. The remaining arguments are in the manuscript and its rational verification programs.</p>
+      </section>
+    </article>
+  </main>
+  <script id="probability-model">
+    "use strict";
+    // Each list has m copies of -a and one copy of b.
+    function parameters(m) {
+      if (m !== 2 && m !== 3) throw new RangeError("Choose degree six or eight");
+      const r = m === 2 ? 0.29803581899166 : 0.38809748376337;
+      const s = r ** m;
+      const peak = 2 * (r / (1 + r) + m / (1 + s)) / (m + 1) - 1;
+      const K = r ** (1 - m);
+      return { r, s, m, peak, K };
+    }
+
+    function atSignal(model, x) {
+      const {r, s, m} = model;
+      const u = (1 + x) / 2, v = 1 - u;
+      const left = u - r * v, right = v - s * u;
+      const target = (left ** m * right / s) ** 2;
+      const first = (left * right / r) ** 2;
+      const second = left ** (2 * (m - 1));
+      return { target, first, second, joint: first * second };
+    }
+
+    function trace(model, key) {
+      const nodes = Array.from({length: 193}, (_,i) => i/96 - 1);
+      nodes.push(model.peak, (model.r - 1)/(model.r + 1), (1 - model.s)/(1 + model.s));
+      return nodes.sort((x, y) => x - y).map(x =>
+        (189 + 150*x).toFixed(2) + "," + (156 - 141*atSignal(model, x)[key]).toFixed(2)
+      ).join(" ");
+    }
+  </script>
+  <script>
+    (() => {
+      const node = id => document.getElementById(id);
+      const picker = node("peak-input");
+      const keys = ["target", "first", "second"];
+      let model, anchor = "left";
+
+      function percent(p) {
+        if (p > 0 && p < .00005) return "<0.01%";
+        return Math.min(100, 100*p).toFixed(2) + "%";
+      }
+
+      function show() {
+        const x = anchor === "left" ? -1 : anchor === "right" ? 1 :
+                  anchor === "middle" ? model.peak : Number(picker.value) / 1000;
+        if (anchor) picker.value = Math.round(x * 1000);
+        const label = x.toFixed(4).replace("-", "−");
+        node("x-readout").textContent = label;
+        picker.setAttribute("aria-valuetext", label);
+        const p = atSignal(model, x);
+        keys.forEach(key => {
+          const dot = node("dot-" + key);
+          dot.setAttribute("cx", 189 + 150*x);
+          dot.setAttribute("cy", 156 - 141*p[key]);
+        });
+        document.querySelectorAll(".cursor").forEach(line => {
+          line.setAttribute("x1", 189 + 150*x);
+          line.setAttribute("x2", 189 + 150*x);
+        });
+        node("target-readout").textContent = percent(p.target);
+        node("joint-readout").textContent = percent(p.joint);
+        node("split-readout").textContent = percent(p.first) + " × " + percent(p.second);
+        node("scale-readout").textContent = (model.K ** 2).toFixed(4);
+      }
+      function select() {
+        model = parameters(Number(document.querySelector('input[name="degree"]:checked').value));
+        keys.forEach(k => node("curve-" + k).setAttribute("points", trace(model, k)));
+        show();
+      }
+      picker.addEventListener("input", () => { anchor = null; show(); });
+      for (const radio of document.querySelectorAll('input[name="degree"]'))
+        radio.addEventListener("change", select);
+      for (const button of document.querySelectorAll("[data-peak]")) {
+        button.addEventListener("click", () => { anchor = button.dataset.peak; show(); });
+      }
+      select();
+      node("peak-controls").hidden = false;
+    })();
+  </script>
+</body>
+</html>

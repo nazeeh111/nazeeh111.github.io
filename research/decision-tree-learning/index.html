@@ -8,8 +8,10 @@
   <link rel="stylesheet" href="/research/style.css">
   <link rel="stylesheet" href="split-lab.css">
   <link rel="stylesheet" href="depth-lab.css">
+  <link rel="stylesheet" href="leaf-copies.css">
   <script defer src="split-lab.js"></script>
   <script defer src="depth-lab.js"></script>
+  <script defer src="leaf-copies.js"></script>
 </head>
 <body>
   <main class="page">
@@ -22,6 +24,9 @@
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
+          <li><a href="#leaf-copies">Count the copies</a></li>
+          <li><a href="#comparison-paths">Two comparison paths</a></li>
+          <li><a href="#exact-selectors">Six states, 126 leaves</a></li>
           <li><a href="#dense-triples">Three data inputs</a></li>
           <li><a href="#weighted-hits">39 or 950 leaves</a></li>
           <li><a href="#selected-pairs">Two data inputs</a></li>
@@ -90,6 +95,95 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/literature.md">Earlier results and reductions</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/lean/README.md">Lean 4 coverage</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/verification.md">Verification and contributions</a></li>
+        </ul>
+      </section>
+      <section id="comparison-paths">
+        <h2>When the expensive input stops mattering</h2>
+        <p>Suppose a switch selects the rule <strong>A AND (C OR G)</strong>. Each letter can stand for a whole group of bits. We only need to look inside G when A is on and C is off. It seems natural to check A and C first.</p>
+        <p>But what if another switch tells us that a different rule applies? We may need to inspect two other expensive groups, after spending much of our budget on A and C.</p>
+        <p>The proof follows two paths through a tree known to exist. It keeps track of tests both paths have already made. Even if G stops mattering, those tests still count against each path’s budget. This limits how much more we can spend. The learner finds a plan without seeing the hidden tree.</p>
+        <p>On a 26-bit example the learner asked <strong>14,885 questions</strong> and returned a tree with <strong>5,092 leaves</strong>. A separate check certified the answers on all 67,108,864 inputs.</p>
+        <details>
+          <summary>How can one test per leaf check every answer?</summary>
+          <p>The hidden rule is increasing. Changing an input bit from zero to one can never turn a yes into a no. At a yes leaf, set every untested bit to zero. If the answer is still yes, it must be yes for every input reaching that leaf. At a no leaf, do the reverse and set every untested bit to one.</p>
+        </details>
+        <details>
+          <summary>When is the learner fast?</summary>
+          <p>At each prime gate, switches of logarithmic cost must leave at most three relevant groups for each setting. One group can be arbitrarily large. When several groups are large, their sizes must be within a fixed factor of one another. The paper defines size by the fewest tests with two leaf children in an exact tree.</p>
+          <p>The rule can be nested to any depth. The learner may return a larger tree than the unknown one. Polynomial time for every increasing target remains open.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/paths.pdf">Two comparison paths</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/paths.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/paths.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/README.md">Run the learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/learn.py">Learner code</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/tree.json">26-bit output tree</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/inspect_tree.py">Check the leaves</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/return_path.py">Replay the return</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/barrier/lean/TwinAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/verification.md">Checks and credit</a></li>
+        </ul>
+      </section>
+      <section id="leaf-copies">
+        <h2>Why four groups need 121 leaves in this tree</h2>
+        <p>Split twelve switches into four groups of three. The answer is 1 if any group has all three switches on. Test one group at a time. A group can fail on its first, second or third switch. Each of those three exits needs its own copy of the next test.</p>
+        <div id="copy-count" hidden>
+          <label for="copy-groups">Groups of three <span id="copy-label"></span></label>
+          <input id="copy-groups" type="range" min="1" max="6" value="4" step="1" aria-describedby="copy-help">
+          <table aria-label="Repeated tests in the expanded decision tree">
+            <thead><tr><th scope="col">Group</th><th scope="col">Copies of the test</th><th scope="col">Exits after a zero</th></tr></thead>
+            <tbody id="copy-rows"></tbody>
+          </table>
+          <p class="copy-sum" aria-live="polite" aria-atomic="true"><span id="copy-result"></span><strong id="copy-total"></strong></p>
+        </div>
+        <p id="copy-help">Each copy has one way to accept. Only the last group’s zero exits are final answers. For four groups this gives 1 + 3 + 9 + 27 = 40 accepting leaves and 81 rejecting leaves.</p>
+        <p><strong>Can the learner discover the groups?</strong> On this example it needed 240 questions about inputs of its choice. It wrote a 121-leaf tree that got all 4,096 inputs right. The learner received only the number of bits, a size bound, an error tolerance and the answers to its questions.</p>
+        <details>
+          <summary>When does this method stay fast?</summary>
+          <p>Leave two bits free and fix the rest. Join the two bits if the answer can be their AND. Do the same for OR in a second graph. Either graph can help. Remove a few bits so that the remaining groups of connected bits are small.</p>
+          <p>The exact learner takes polynomial time when the number removed and the largest group both fit a logarithmic bound. A second learner can ignore interactions that occur very rarely. It fixes all its questions before seeing any answers. Its worst-case sample bound is large.</p>
+          <p>A short address can choose any pair of data bits and ask for their AND or OR. This has a small tree, yet every pair of data bits can be joined in both graphs. The polynomial-time question for all increasing functions remains open.</p>
+        </details>
+        <details>
+          <summary>What did the graph argument settle?</summary>
+          <p>Remove some vertices from a graph. Add the number removed to the size of the largest remaining connected group. The smallest possible sum is called <em>vertex integrity</em>.</p>
+          <p>For any fixed percentage of error the new deterministic algorithm approximates this minimum in time single-exponential in the minimum, times a polynomial in the input length. This answers the <a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol306-mfcs2024/LIPIcs.MFCS.2024.58/LIPIcs.MFCS.2024.58.pdf#page=12">approximation question of Hanaka and coauthors</a>. Finding the exact minimum with the same time guarantee remains open.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/93f45b3540d03a90f6253ebd7fb94a6342d084bb/problems/23-decision-tree-learning/gate-rank/integrity.pdf">Graph theorem and exact learner (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/93f45b3540d03a90f6253ebd7fb94a6342d084bb/problems/23-decision-tree-learning/gate-rank/integrity.tex">Graph paper LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/93f45b3540d03a90f6253ebd7fb94a6342d084bb/problems/23-decision-tree-learning/gate-rank/integrity.tar.gz">Graph source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/93f45b3540d03a90f6253ebd7fb94a6342d084bb/problems/23-decision-tree-learning/gate-rank/interleaving.pdf">Frequent interactions (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/93f45b3540d03a90f6253ebd7fb94a6342d084bb/problems/23-decision-tree-learning/gate-rank/interleaving.tex">Learning paper LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/93f45b3540d03a90f6253ebd7fb94a6342d084bb/problems/23-decision-tree-learning/gate-rank/interleaving.tar.gz">Learning source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/93f45b3540d03a90f6253ebd7fb94a6342d084bb/problems/23-decision-tree-learning/gate-rank/code/README.md#learning-from-groups-of-bits">Run the 12-bit example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/93f45b3540d03a90f6253ebd7fb94a6342d084bb/problems/23-decision-tree-learning/gate-rank/code/prime_components.py">Exact learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/93f45b3540d03a90f6253ebd7fb94a6342d084bb/problems/23-decision-tree-learning/gate-rank/code/frequent.py">Fixed-query learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/93f45b3540d03a90f6253ebd7fb94a6342d084bb/problems/23-decision-tree-learning/gate-rank/lean/README.md">Lean proof coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/93f45b3540d03a90f6253ebd7fb94a6342d084bb/problems/23-decision-tree-learning/gate-rank/verification.md">Checks and contributions</a></li>
+        </ul>
+      </section>
+      <section id="exact-selectors">
+        <h2>How six planning states become 126 leaves</h2>
+        <p>Imagine a row of 32 switches and one extra switch. If the row is all off, the answer is no. If it is all on, the answer is yes. In every other case the extra switch decides.</p>
+        <p>The learner knows there are 33 switches and that some tree with 66 leaves works. It can ask for the answer at any setting. It discovers that the switches in the row are interchangeable. It needs just <strong>six states</strong> to plan what to ask, but must write a separate copy of each test wherever the tree uses it.</p>
+        <details>
+          <summary>Why write 126 leaves if 66 suffice?</summary>
+          <p>Start at one end of the row. If the first switch is off, scan the other 31 until you find one that is on. Each of those 31 possible stops needs a two-leaf test of the extra switch. Add one leaf for the case where the entire row is off. This branch uses 31 × 2 + 1 = 63 leaves. The other branch needs another 63.</p>
+          <p>For the smaller tree, start with the extra switch. If it is off, check whether every switch in the row is on. If it is on, check whether any switch in the row is on. Each scan has 33 possible exits. Both trees get every answer right.</p>
+        </details>
+        <p>The paper proves that the learner runs in polynomial time when a small group of controls at each step can select which other input matters. These choices can nest to any depth. Finding the right tests quickly for every increasing rule remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/selectors.pdf">Paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/selectors.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/selectors.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/code/selector_exact.py">Exact learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/code/README.md#exact-selectors">Run the 33-bit example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/code/evidence/selector_endpoints.jsonl">Counts for 4, 12 and 32 switches</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/code/evidence/selector_transient.jsonl">A false symmetry and its correction</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/lean/Monotone/SelectorTree.lean">Expanded tree bound in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/verification.md">Checks and scope</a></li>
         </ul>
       </section>
       <section id="dense-triples">

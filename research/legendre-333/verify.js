@@ -1,0 +1,122 @@
+/* Public sign examples in the order used by the integer checker. */
+"use strict";
+const Legendre333 = (() => {
+  const examples = {
+    "trivial": [
+      "--++-----++++-+--++--+---+-++-+--++-+---++--++++--+--+----+---++++-+---+-++-+--+-++--++--++----+-+--+-+-+-+-++++++-++++-+--+-----+++-+-+-+------+----+--+-++----+-++++++---+++-++-+-+--++++-++--+-+++---+++--++---+++-+-+-++-+++-+++---+++++--+---+---+++-++++-+-+--+-+--+---++-+-----+-++--+++++-++++-+++-++--++++++-+-+----+++---+--+--++--",
+      "-++-+-+-+----+-+-++++--+-----+--+-++-+--+-++---+++++--+----++-+--++-+---+---+-++-++---++-+--++-+-++--+-+-+++++++-++---++-+++++++++++-+++-++-+++-+--+++++----+-----+++++-+---++--+++++-++------++-+-----++-+-+++++---+---++--+-+-+-+++--+-+-++----++-+-+-+-----+--+-+++--++++++---+---+++-++++--+++-++--------++--+---+-++++--++-+-+----+----+"
+    ],
+    "id1-axes": [
+      "++-+--+--++++++-+--+-+++-++-+-+--+--+-++++----++-++-+-++--------+---+-++-+--++++-++--++-------++---+-++-+++++-++--+++-+-+++---++----++---+-+++-++----+--+-++-++++---+--+-+---+-+++-----+---+++--+-+++--+-+++-+-++++++------+++++-+-+--+--++------------+++--+++++--++-----++-+--++++--+++-++++-+-+---+-+++--+-++-+--+---+++--+--+-+++++--++++",
+      "-++-+++-+----+++---+--++-----+--+-+-++-+---+-+----++-++++++-+-++-++-+---++--++-+++++-+---+--+-+-+-+-+----++----+--+-+-++-+---++----+--+-+---+-++--+---++---++----+++++-++-++++-++--+---+-+-+--++--++-+----++++++-+-+-----++-+-++---++-+-+--+++++++--+++--++++-++---+-+-++---+-+++-+-++++---+--+-++++++++-+--+-+----++++--++--++++----+++--++-"
+    ],
+    "id3-axes": [
+      "+-+++-+++--++----+++++---++--++--+++--+-++----++-+-+----+-+++-+++-++--+--+--+++-++-+-++--+--+-++---+-++-++--+-+++-++--+-++++---+-----+++-+-+-+--++---+-+-+--++++----+-+--++----++++-++--+-----+---+---+-++----+--++++--------++++-++++-+++-++-++--++---++++---+-+++++-+---++-+-+++++------+++--+-++-++--++--+--+--+++---++-+------+++--++++++",
+      "--+++++-+--++++-----+-+++-+---+-++---++++--+-+-+--+-++++++--+-+-++++++--++--+--++--+----+--++++-+++--+-------+++----++--+-+-+++-+-+-+++--+--+-++--+--------------++++-++---+++-----+-----+-+-+--++---+-+++++-+++-+--+++-++-+++++-+-+-++-+----+--++--+------++++++--+++--++-+-+--+++-+-++-+-+---++---+-+---+-++++++-+++---++-++-++++--+-++-++-"
+    ],
+    "id4": [
+      "---++++--++++++--++-+-+-+-+--++--++---+----++-+++-+--+--+--++-++++-+-+-+-++-+++--+-+-++--+++---++---+---+-+-+-+++++++-+-+-++-------++--++-++-+--+-++-+-++-+-----+-+++-+--+--++-++--++-+-+++-+-+-++++++--++---++-+--++++-+-++--+++------++-+---+-++-----++-+--+-+------++--++-+--+---+-+-+---++++++--+-++++--+--++-++--+-+----+-+-+-+--+--++++",
+      "--++----+-++-+-+++-++-+++-+---+++-+--+--+-++++-++--+--++---+-++--+++++--+---+--++------+++-+---+--+------+----++-+-+-+++--+++++-++++-----++-+-----+++++--++-+++--+++++-++-++-+--+++---++------+-+++--++-+--+++++++-++---++-++-+++-+++--+---++---+++-+++----+--++-+-++++--------+-+---+-+--+++--++-+++-------+++-+------+++++-+++---+-+-+++-++"
+    ],
+    "id5": [
+      "-+++++-+-++++-----------+++---+--+-+--+--+-+----+----+-++-++--++++++-+-+-+++-----+++++---+++---++--+----+-+++-++++--+---+--+----++-+-+--+++++-+-++-+-+-++--++-+--+-----+-----++++-++--+-++--++--+-+-++--++---++-+--++------++++--++-+--++++++-+-++++--+---+-+--+------+--++-++-++++++---+-+++-++---++-++++++++-++-+++-+-+----+-+--++++++-++--",
+      "--+-+-+-+-++-+++--+++-++--------++-+-+-+--++-+-+--++--++-+-++++--+++--+++------++-++---+++--++-+-++----+-++--+++++---++----++---++++---+-+--+-----+-++++--++---+--+--++-+-++-+--+++++--+-----+++-+---+--+-+-++++----+---++---++-++++--++-+-+++++-++-+++-++-++++-+-+++-+-+--+++-+-+++--+----++--++-++------+--+-+-----+-++++--++++-++---+-+++-"
+    ]
+  };
+  const sum = row => row.reduce((a, x) => a + x, 0);
+
+  function read(text) {
+    let input;
+    if (/[^\s\-1,\[\]]/.test(text)) throw new Error("Use integer signs 1 and -1 only.");
+    try {
+      input = JSON.parse(text);
+    } catch {
+      throw new Error("Enter two arrays in one JSON list. Separate entries with commas.");
+    }
+    validate(input, 333);
+    return input;
+  }
+
+  function example(key) {
+    if (!Object.hasOwn(examples, key)) throw new Error("Choose one of the five examples.");
+    return examples[key].map(row => Array.from(row, s => s === "+" ? 1 : -1));
+  }
+
+  function validate(input, n) {
+    if (!Array.isArray(input) || input.length !== 2) {
+      throw new Error("The outer list must contain exactly two arrays.");
+    }
+    for (const [i, row] of input.entries()) {
+      const label = i ? "B" : "A";
+      if (!Array.isArray(row)) throw new Error("Enter row " + label + " as an array.");
+      if (row.length !== n) throw new Error("Row " + label + " has " + row.length + (row.length === 1 ? " entry." : " entries.") + " It needs " + n + ".");
+      for (const x of row) {
+        if (x !== 1 && x !== -1) throw new Error("Use integer signs 1 and -1 only.");
+      }
+    }
+  }
+
+  function correlate(row) {
+    const c = [];
+    for (let s = 0; s < row.length; s++) {
+      let total = 0;
+      for (let i = 0; i < row.length; i++) total += row[i] * row[(i+s) % row.length];
+      c.push(total);
+    }
+    return c;
+  }
+
+  // A separate count using only the ordered pairs of negative positions.
+  function differences(rows, n) {
+    const count = Array(n).fill(0);
+    let negatives = 0;
+    for (const row of rows) {
+      const sites = [];
+      for (const [i, x] of row.entries()) if (x === -1) sites.push(i);
+      negatives += sites.length;
+      for (const i of sites) for (const j of sites) count[(j-i+n) % n]++;
+    }
+    return count.map(v => 2*n - 4*negatives + 4*v);
+  }
+
+  function shortChecks(rows) {
+    return [1, 3, 9, 37, 111].map(d => {
+      const c = rows.map(row => {
+        const short = Array(d).fill(0);
+        row.forEach((v, i) => { short[i % d] += v; });
+        return correlate(short);
+      });
+      return {length: d, pass: c[0].every((v, s) => v + c[1][s] === (s ? 0 : 668) - 666/d)};
+    });
+  }
+
+  function check(rows, n = 333) {
+    validate(rows, n);
+    const sums = rows.map(sum);
+    const [a, b] = rows.map(correlate);
+    const correlations = a.map((v, i) => v + b[i]);
+    const fromCounts = differences(rows, n);
+    if (correlations.some((v, i) => v !== fromCounts[i])) {
+      throw new Error("The two calculations disagree. Please check with the Python program.");
+    }
+    const failed_lags = [];
+    for (let i = 1; i < n; i++) if (correlations[i] !== -2) failed_lags.push(i);
+    const normalized = sums.every(v => v === 1);
+    const accepted = normalized && !failed_lags.length && correlations[0] === 2*n;
+    const controls = {};
+    if (n === 333) {
+      const projections = shortChecks(rows);
+      const axes = s => s % 3 === 0 || s % 37 === 0;
+      // This list matches Remaining.lean, including the omitted residue 19.
+      const test = s => (s%9 === 1 || s%9 === 4) && s%37 !== 0 && s%37 !== 19;
+      const axesFailed = failed_lags.filter(axes);
+      const remainingFailed = failed_lags.filter(test);
+      const ready = normalized && !axesFailed.length && projections.every(d => d.pass);
+      if (ready && !remainingFailed.length && !accepted) throw new Error("The lag reduction failed.");
+      Object.assign(controls, {projections, axesFailed, remainingFailed, ready});
+    }
+    return {accepted, sums, correlations, failed_lags, a, b, ...controls};
+  }
+  return {read, example, check};
+})();
+if (typeof module === "object") module.exports = Legendre333;

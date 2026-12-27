@@ -590,12 +590,16 @@
         </li>
         <li class="paper" id="map-folding">
           <h3 id="map-folding-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/47576d11cd24ff189a96d3ca8fe4b839f7ae5b49/problems/09-map-folding/grid-hardness.pdf">Flat foldability of three-row maps is NP-complete</a></h3>
-          <p>Deciding static flat foldability of a fully mountain–valley-labelled 3×n square-grid map is NP-complete, in the static layer-order model of Morgan’s thesis on map folding. The statement is Lean-verified in Lean’s one-tape machine model of NP.</p>
+          <p>Can all the cells fit in a single stack that respects the crease labels without crossing? For three rows this decision is NP-complete. Lean verifies the result in a one-tape machine model.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/47576d11cd24ff189a96d3ca8fe4b839f7ae5b49/problems/09-map-folding/grid-hardness.pdf" aria-label="Paper PDF for three-row map folding">Paper PDF</a>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/47576d11cd24ff189a96d3ca8fe4b839f7ae5b49/problems/09-map-folding/changing-page.pdf" aria-label="Counting paper for three-row map folding">Counting paper</a>
           <a aria-describedby="map-folding-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/map-folding-v1.0.1">Revision 1.0.1</a>
           <a href="https://doi.org/10.5281/zenodo.25297019" aria-describedby="map-folding-title">DOI</a>
           <p>Submitted to Journal of Computational Geometry, submission 7595.</p>
+          <p>For two rows, Demaine and Morgan gave a polynomial algorithm. Lean verifies the running time of our interval test and proves that every map it accepts folds. The converse for this test remains to be proved.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/66f024e93af4c0edd5b8eddf69ffb80f7eee8f14/problems/09-map-folding/two-rows.pdf" aria-describedby="map-folding-title">Two-row paper</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/66f024e93af4c0edd5b8eddf69ffb80f7eee8f14/problems/09-map-folding/two-rows.md" aria-describedby="map-folding-title">Proof guide</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/66f024e93af4c0edd5b8eddf69ffb80f7eee8f14/problems/09-map-folding/joint-replay.md" aria-describedby="map-folding-title">Joint kernel replay</a>
           <a class="permalink" href="#map-folding" aria-describedby="map-folding-title">Permalink</a>
         </li>
         <li class="paper" id="counting-three-row-folds">
@@ -615,128 +619,152 @@
           <h3 id="balan-wang-title"><a href="/research/balan-wang/">An inverse-square bound for real phase retrieval at the injectivity threshold</a></h3>
           <p>With 2m − 1 unit-bounded real measurements, the weakest set of m rows has least singular value at most C/m². The Balan–Wang exponential conjecture remains open. A separate fixed-surplus conjecture fails at three extra rows.</p>
           <a href="/research/balan-wang/paper.pdf" aria-describedby="balan-wang-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/paper-arxiv.tar.gz" aria-describedby="balan-wang-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/paper-arxiv.tar.gz" aria-describedby="balan-wang-title">LaTeX package</a>
           <a href="/research/balan-wang/#experiment" aria-describedby="balan-wang-title">Check a frame</a>
           <a class="permalink" href="#balan-wang" aria-describedby="balan-wang-title">Permalink</a>
+        </li>
+        <li class="paper" id="balan-wang-gain">
+          <h3 id="balan-wang-gain-title"><a href="/research/balan-wang/#study-gain">A power improvement in deterministic instability at the real phase retrieval threshold</a></h3>
+          <p>For any real array of 2m − 1 rows of length at most one in dimension m, some m rows have least singular value at most C divided by m to the power 2.00003125. The power is 2.50003125 for the analogous bound with separate error limits on the readings. Exponential decay remains open.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/gain.pdf" aria-describedby="balan-wang-gain-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/gain-arxiv.tar.gz" aria-describedby="balan-wang-gain-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/gain" aria-describedby="balan-wang-gain-title">Exact checks</a>
+          <a class="permalink" href="#balan-wang-gain" aria-describedby="balan-wang-gain-title">Permalink</a>
+        </li>
+        <li class="paper" id="balan-wang-lines">
+          <h3 id="balan-wang-lines-title"><a href="/research/balan-wang/#study-lines">Rank loss in real Paley measurements over nonprime fields</a></h3>
+          <p>Delete one measurement from a real Paley conference frame. The remaining sensors determine every signal up to sign exactly when the field order is prime. At order 125 the full array splits into two halves, each missing six dimensions. Even ten extra sensors cannot guarantee recovery for this array.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/lines.pdf" aria-describedby="balan-wang-lines-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/lines-arxiv.tar.gz" aria-describedby="balan-wang-lines-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/lines" aria-describedby="balan-wang-lines-title">Rank examples</a>
+          <a class="permalink" href="#balan-wang-lines" aria-describedby="balan-wang-lines-title">Permalink</a>
+        </li>
+        <li class="paper" id="balan-wang-orbits">
+          <h3 id="balan-wang-orbits-title"><a href="/research/balan-wang/#study-orbits">Optimizing real phase retrieval within a projective class</a></h3>
+          <p>How much can one change of coordinates improve a fixed set of sensing directions? The paper gives a unique optimal metric, checkable bounds on the best possible score and a way to protect weak signal directions. The practical comparison uses fresh simulated signals and noise.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/orbits.pdf" aria-describedby="balan-wang-orbits-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/orbits-arxiv.tar.gz" aria-describedby="balan-wang-orbits-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/orbits" aria-describedby="balan-wang-orbits-title">Design tools</a>
+          <a class="permalink" href="#balan-wang-orbits" aria-describedby="balan-wang-orbits-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-elliptic">
           <h3 id="balan-wang-elliptic-title"><a href="/research/balan-wang/#study-elliptic">Real phase retrieval on the two circles of an elliptic curve</a></h3>
           <p>Two grids of unequal sizes give an exactly tight family in every dimension. Its exponential base exceeds 0.4784266948571. This constrains any universal upper bound while still giving exponential decay.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/elliptic.pdf" aria-describedby="balan-wang-elliptic-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/elliptic-arxiv.tar.gz" aria-describedby="balan-wang-elliptic-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/elliptic" aria-describedby="balan-wang-elliptic-title">Interval certificates</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/elliptic.pdf" aria-describedby="balan-wang-elliptic-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/elliptic-arxiv.tar.gz" aria-describedby="balan-wang-elliptic-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/elliptic" aria-describedby="balan-wang-elliptic-title">Interval certificates</a>
           <a class="permalink" href="#balan-wang-elliptic" aria-describedby="balan-wang-elliptic-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-positive">
           <h3 id="balan-wang-positive-title"><a href="/research/balan-wang/#study-positive">Worst Fourier row sets and optimal stability on the positive Grassmannian</a></h3>
           <p>Consecutive rows are eventually the worst at fixed density for consecutive Fourier columns. A weighted design gives sharp asymptotics on one class of determinant signs. With two extra rows the unrestricted optimum is determined exactly.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/positive.pdf" aria-describedby="balan-wang-positive-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/positive-arxiv.tar.gz" aria-describedby="balan-wang-positive-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/design/two_extra.py" aria-describedby="balan-wang-positive-title">Formula checker</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/positive.pdf" aria-describedby="balan-wang-positive-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/positive-arxiv.tar.gz" aria-describedby="balan-wang-positive-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/design/two_extra.py" aria-describedby="balan-wang-positive-title">Formula checker</a>
           <a class="permalink" href="#balan-wang-positive" aria-describedby="balan-wang-positive-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-spectrum">
           <h3 id="balan-wang-spectrum-title"><a href="/research/balan-wang/#study-spectrum">Small singular values on the nonnegative Grassmannian and stability under changes of rank</a></h3>
           <p>One interval has a positive fraction of its singular values exponentially small. Changing the measurement matrix by a perturbation of sublinear rank preserves the sharp exponential obstruction for this class.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/spectrum.pdf" aria-describedby="balan-wang-spectrum-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/spectrum-arxiv.tar.gz" aria-describedby="balan-wang-spectrum-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/spectrum.pdf" aria-describedby="balan-wang-spectrum-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/spectrum-arxiv.tar.gz" aria-describedby="balan-wang-spectrum-title">LaTeX package</a>
           <a href="/research/balan-wang/#question" aria-describedby="balan-wang-spectrum-title">Scope</a>
           <a class="permalink" href="#balan-wang-spectrum" aria-describedby="balan-wang-spectrum-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-concentration">
           <h3 id="balan-wang-concentration-title"><a href="/research/balan-wang/#study-concentration">Exponential concentration in nonnegative subspaces</a></h3>
           <p>A subspace with nonnegative ordered maximal minors concentrates many independent directions on any prescribed small fraction of the sites. Even partial containment of such a space can force exponential instability.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/concentration.pdf" aria-describedby="balan-wang-concentration-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/concentration-arxiv.tar.gz" aria-describedby="balan-wang-concentration-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/concentration.pdf" aria-describedby="balan-wang-concentration-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/concentration-arxiv.tar.gz" aria-describedby="balan-wang-concentration-title">LaTeX package</a>
           <a href="/research/balan-wang/#question" aria-describedby="balan-wang-concentration-title">Scope</a>
           <a class="permalink" href="#balan-wang-concentration" aria-describedby="balan-wang-concentration-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-seven">
           <h3 id="balan-wang-seven-title"><a href="/research/balan-wang/#study-seven">The optimal seven real measurements for phase retrieval in dimension four</a></h3>
           <p>The optimum is between 0.18452481556396 and 0.18452481556397. The computer-assisted proof covers all eleven determinant sign classes and identifies one optimizer up to orthogonal coordinates, row signs and row permutations.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/seven.pdf" aria-describedby="balan-wang-seven-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/seven-arxiv.tar.gz" aria-describedby="balan-wang-seven-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/four" aria-describedby="balan-wang-seven-title">Exact checker</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/seven.pdf" aria-describedby="balan-wang-seven-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/seven-arxiv.tar.gz" aria-describedby="balan-wang-seven-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/four" aria-describedby="balan-wang-seven-title">Exact checker</a>
           <a class="permalink" href="#balan-wang-seven" aria-describedby="balan-wang-seven-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-exchange">
           <h3 id="balan-wang-exchange-title"><a href="/research/balan-wang/#study-exchange">Row exchanges, worst Fourier blocks and optimal positive measurement arrays</a></h3>
           <p>A sign test on neighboring blocks bounds every block spectrum. The worst square restrictions for consecutive Fourier columns are exactly the consecutive row sets. For a bound on each channel, the optimal positive design has explicit weights at every size.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/exchange.pdf" aria-describedby="balan-wang-exchange-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/exchange-arxiv.tar.gz" aria-describedby="balan-wang-exchange-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/exchange" aria-describedby="balan-wang-exchange-title">Weight calculator</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/exchange.pdf" aria-describedby="balan-wang-exchange-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/exchange-arxiv.tar.gz" aria-describedby="balan-wang-exchange-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/exchange" aria-describedby="balan-wang-exchange-title">Weight calculator</a>
           <a class="permalink" href="#balan-wang-exchange" aria-describedby="balan-wang-exchange-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-radius">
           <h3 id="balan-wang-radius-title"><a href="/research/balan-wang/#study-radius">Recovery and optimal design with bounded errors in each real phase retrieval measurement</a></h3>
           <p>If every sensor has the same error budget, the optimal seven rows change. An exact decoder achieves the sharp error multiplier through dimension four up to a linear noise threshold. In dimension five some designs require a quadratic threshold.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/radius.pdf" aria-describedby="balan-wang-radius-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/radius-arxiv.tar.gz" aria-describedby="balan-wang-radius-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/radius" aria-describedby="balan-wang-radius-title">Designs and checker</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/radius.pdf" aria-describedby="balan-wang-radius-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/radius-arxiv.tar.gz" aria-describedby="balan-wang-radius-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/radius" aria-describedby="balan-wang-radius-title">Designs and checker</a>
           <a class="permalink" href="#balan-wang-radius" aria-describedby="balan-wang-radius-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-smoothing">
           <h3 id="balan-wang-smoothing-title"><a href="/research/balan-wang/#study-smoothing">Gaussian perturbations of deterministic measurement arrays at the phase retrieval threshold</a></h3>
           <p>Start with any fixed array of bounded rows. Add independent Gaussian errors of typical row length 1/m. At the critical count the worst singular value has limiting exponential base 1/4 almost surely. The proof also counts the small restrictions.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/smoothing.pdf" aria-describedby="balan-wang-smoothing-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/smoothing-arxiv.tar.gz" aria-describedby="balan-wang-smoothing-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/calibration" aria-describedby="balan-wang-smoothing-title">Calibration study</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/smoothing.pdf" aria-describedby="balan-wang-smoothing-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/smoothing-arxiv.tar.gz" aria-describedby="balan-wang-smoothing-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/calibration" aria-describedby="balan-wang-smoothing-title">Calibration study</a>
           <a class="permalink" href="#balan-wang-smoothing" aria-describedby="balan-wang-smoothing-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-crowding">
           <h3 id="balan-wang-crowding-title"><a href="/research/balan-wang/#study-crowding">Crowding in projections of real measurement arrays</a></h3>
-          <p>What would a design reaching the inverse-square scale look like? The paper proves that projected directions would cluster and that averages of reciprocal volumes would satisfy strict inequalities. The software checks angles, row deletions and volume ratios on individual designs.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/crowding.pdf" aria-describedby="balan-wang-crowding-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/crowding-arxiv.tar.gz" aria-describedby="balan-wang-crowding-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/crowding" aria-describedby="balan-wang-crowding-title">Projection tests</a>
+          <p>An earlier test for the inverse-square order uses the clustering of projected directions and inequalities between averages of reciprocal volumes. The power improvement now excludes this order. The software checks angles, row deletions and volume ratios on individual designs.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/crowding.pdf" aria-describedby="balan-wang-crowding-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/crowding-arxiv.tar.gz" aria-describedby="balan-wang-crowding-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/crowding" aria-describedby="balan-wang-crowding-title">Projection tests</a>
           <a class="permalink" href="#balan-wang-crowding" aria-describedby="balan-wang-crowding-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-volumes">
           <h3 id="balan-wang-volumes-title"><a href="/research/balan-wang/#study-volumes">Reciprocal volumes of random row sets and the effect of a sparse column shift</a></h3>
           <p>Changing a small number of entries in one Gaussian column can make a frame pass every fixed volume test while its worst-case score still has exponential base 1/4. Deleting those rows and projecting off the same number of others reveals the difference.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/volumes.pdf" aria-describedby="balan-wang-volumes-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/volumes-arxiv.tar.gz" aria-describedby="balan-wang-volumes-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/volumes" aria-describedby="balan-wang-volumes-title">Restriction search</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/volumes.pdf" aria-describedby="balan-wang-volumes-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/volumes-arxiv.tar.gz" aria-describedby="balan-wang-volumes-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/volumes" aria-describedby="balan-wang-volumes-title">Restriction search</a>
           <a class="permalink" href="#balan-wang-volumes" aria-describedby="balan-wang-volumes-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-incidence">
           <h3 id="balan-wang-incidence-title"><a href="/research/balan-wang/#study-incidence">Affine interpolation in thin slabs and a test for real measurement arrays</a></h3>
           <p>A test on projections to five dimensions improves the inverse-square estimate when the projected data satisfy distribution and volume conditions. Whether every design admits the required projections remains open.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/incidence.pdf" aria-describedby="balan-wang-incidence-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/incidence-arxiv.tar.gz" aria-describedby="balan-wang-incidence-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/incidence.tex" aria-describedby="balan-wang-incidence-title">Hypotheses</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/incidence.pdf" aria-describedby="balan-wang-incidence-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/incidence-arxiv.tar.gz" aria-describedby="balan-wang-incidence-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/incidence.tex" aria-describedby="balan-wang-incidence-title">Hypotheses</a>
           <a class="permalink" href="#balan-wang-incidence" aria-describedby="balan-wang-incidence-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-near">
           <h3 id="balan-wang-near-title"><a href="/research/balan-wang/#study-near">Erasing rows near the square threshold</a></h3>
           <p>Adding one or two measurements still gives a polynomial upper bound on stability for arbitrary real arrays. For six measurements in dimension three, the six axes of the icosahedron give the exact optimum.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/near.pdf" aria-describedby="balan-wang-near-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/near-arxiv.tar.gz" aria-describedby="balan-wang-near-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/near.pdf" aria-describedby="balan-wang-near-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/near-arxiv.tar.gz" aria-describedby="balan-wang-near-title">LaTeX package</a>
           <a href="/research/balan-wang/#question" aria-describedby="balan-wang-near-title">Scope</a>
           <a class="permalink" href="#balan-wang-near" aria-describedby="balan-wang-near-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-criteria">
           <h3 id="balan-wang-criteria-title"><a href="/research/balan-wang/#study-criteria">Optimal distortion and least-squares stability for seven real measurements</a></h3>
           <p>The smallest distortion is 7.262709215724… in dimension four. The rows that limit worst-case least-squares error differ from those that maximize the amplitude lower bound. Exact certificates cover all eleven sign classes.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/criteria.pdf" aria-describedby="balan-wang-criteria-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/criteria-arxiv.tar.gz" aria-describedby="balan-wang-criteria-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/criteria" aria-describedby="balan-wang-criteria-title">Exact checks</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/criteria.pdf" aria-describedby="balan-wang-criteria-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/criteria-arxiv.tar.gz" aria-describedby="balan-wang-criteria-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/criteria" aria-describedby="balan-wang-criteria-title">Exact checks</a>
           <a class="permalink" href="#balan-wang-criteria" aria-describedby="balan-wang-criteria-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-designs">
           <h3 id="balan-wang-designs-title"><a href="/research/balan-wang/#study-designs">Certified frame design and small-noise risk in real phase retrieval</a></h3>
           <p>Tight designs beat every cyclic column space in dimensions 4, 5, 6, 8 and 10. In a simulated amplitude-noise experiment the dimension-seven design reduced large errors while barely changing the median.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/designs.pdf" aria-describedby="balan-wang-designs-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/designs-arxiv.tar.gz" aria-describedby="balan-wang-designs-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/designs.pdf" aria-describedby="balan-wang-designs-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/designs-arxiv.tar.gz" aria-describedby="balan-wang-designs-title">LaTeX package</a>
           <a href="/research/balan-wang/#experiment" aria-describedby="balan-wang-designs-title">Test measurements</a>
           <a class="permalink" href="#balan-wang-designs" aria-describedby="balan-wang-designs-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-recovery">
           <h3 id="balan-wang-recovery-title"><a href="/research/balan-wang/#study-recovery">Sharp error bounds for recovery up to sign with unknown noise</a></h3>
           <p>The optimal worst-case error at small relative noise is the noise radius divided by the lower stability constant. Clipped amplitude least squares has a different exact constant. In dimension three its best design differs from the minimax design.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/recovery.pdf" aria-describedby="balan-wang-recovery-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/recovery-arxiv.tar.gz" aria-describedby="balan-wang-recovery-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/a1a01bf5d413b0854f137f0928d1dec979479ea6/problems/balan-wang/decoder" aria-describedby="balan-wang-recovery-title">Rational decoder</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/recovery.pdf" aria-describedby="balan-wang-recovery-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/recovery-arxiv.tar.gz" aria-describedby="balan-wang-recovery-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/52dcf81a0ae779fdac4cce3a16a91d40406ee39d/problems/balan-wang/decoder" aria-describedby="balan-wang-recovery-title">Rational decoder</a>
           <a class="permalink" href="#balan-wang-recovery" aria-describedby="balan-wang-recovery-title">Permalink</a>
         </li>
         <li class="paper" id="real-gtz">
@@ -763,96 +791,115 @@
           <a href="/research/golay-lengths/#exclusion-164" aria-describedby="golay-lengths-title">Length 164 certificates</a>
           <a class="permalink" href="#golay-lengths" aria-describedby="golay-lengths-title">Permalink</a>
         </li>
+        <li class="paper" id="legendre-333">
+          <h3 id="legendre-333-title"><a href="/research/legendre-333/">Multiplier descent and the limits of compression for Legendre pairs of length 333</a></h3>
+          <p>Can two circles of 333 signs give 332 matches and 334 mismatches at every nonzero shift? The problem remains open. Five examples pass every proper compression test and all nonzero shifts divisible by 3 or 37, but each fails elsewhere. The common multiplier group has five remaining possibilities, including the identity alone.</p>
+          <a href="/research/legendre-333/#check" aria-describedby="legendre-333-title">Check the signs</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/b5ea5ac6e06306710801464c5e37d2cdb408eb63/problems/41-legendre-333/paper.pdf" aria-describedby="legendre-333-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b5ea5ac6e06306710801464c5e37d2cdb408eb63/problems/41-legendre-333/paper/paper.tex" aria-describedby="legendre-333-title">LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b5ea5ac6e06306710801464c5e37d2cdb408eb63/problems/41-legendre-333/arxiv.tar.gz" aria-describedby="legendre-333-title">Source bundle</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b5ea5ac6e06306710801464c5e37d2cdb408eb63/problems/41-legendre-333/" aria-describedby="legendre-333-title">Results and verification</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b5ea5ac6e06306710801464c5e37d2cdb408eb63/problems/41-legendre-333/lean/" aria-describedby="legendre-333-title">Lean scope</a>
+          <a class="permalink" href="#legendre-333" aria-describedby="legendre-333-title">Permalink</a>
+        </li>
         <li class="paper" id="nowhere-zero">
-          <h3 id="nowhere-zero-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/README.md">Dividing products and nowhere-zero vectors in dimension twenty-seven</a></h3>
-          <p>Over the five-element field, every invertible matrix through dimension 27 admits a vector avoiding a prescribed value at each input and output coordinate. Through dimension 22, the nowhere-zero witnesses span the whole space. Lean 4 verifies parts of these arguments and the complete assertion over every other eligible field. The case of five in unbounded dimension remains open here.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/division.pdf" aria-label="PDF for Dividing products and nowhere-zero vectors in dimension twenty-seven">Order 27 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/division.tex" aria-label="LaTeX for Dividing products and nowhere-zero vectors in dimension twenty-seven">Order 27 LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/division-arxiv.zip" aria-label="Source and exact checks for Dividing products and nowhere-zero vectors in dimension twenty-seven">Order 27 source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/division/Bounds.lean" aria-label="Order 27 bounds in Lean for Dividing products and nowhere-zero vectors in dimension twenty-seven">Order 27 bounds</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/division/Coordinate.lean" aria-label="Coordinate cancellation in Lean for Dividing products and nowhere-zero vectors in dimension twenty-seven">Coordinate cancellation</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/division/Fibres.lean" aria-label="Affine lines in Lean for Dividing products and nowhere-zero vectors in dimension twenty-seven">Affine lines</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/columns.pdf" aria-label="PDF for Combining columns and nowhere-zero vectors in dimension twenty-six">Order 26 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/columns.tex" aria-label="LaTeX for Combining columns and nowhere-zero vectors in dimension twenty-six">Order 26 LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/columns-arxiv.zip" aria-label="Source and exact checks for Combining columns and nowhere-zero vectors in dimension twenty-six">Order 26 source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/columns/Combine.lean" aria-label="Column substitution in Lean for Combining columns and nowhere-zero vectors in dimension twenty-six">Column substitution</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/columns/Lower.lean" aria-label="Lowering identities in Lean for Combining columns and nowhere-zero vectors in dimension twenty-six">Lowering identities</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/columns/Bounds.lean" aria-label="Order 26 bounds in Lean for Combining columns and nowhere-zero vectors in dimension twenty-six">Order 26 bounds</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/joining.pdf" aria-label="PDF for Joining annihilator tests and nowhere-zero vectors over the five-element field">Rank 22 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/joining.tex" aria-label="LaTeX for Joining annihilator tests and nowhere-zero vectors over the five-element field">Rank 22 LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/joining-arxiv.zip" aria-label="Source and exact checks for Joining annihilator tests and nowhere-zero vectors over the five-element field">Rank 22 source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/joining/Rows.lean" aria-label="Nine-position argument in Lean for Joining annihilator tests and nowhere-zero vectors over the five-element field">Nine-position argument</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/joining/Counts.lean" aria-label="Rank 22 bounds in Lean for Joining annihilator tests and nowhere-zero vectors over the five-element field">Rank 22 bounds</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/cubic.pdf" aria-label="PDF for Cubic conditions and nowhere-zero vectors in dimension twenty-five">Order 25 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/cubic.tex" aria-label="LaTeX for Cubic conditions and nowhere-zero vectors in dimension twenty-five">Order 25 LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/cubic-arxiv.zip" aria-label="Source and exact checks for Cubic conditions and nowhere-zero vectors in dimension twenty-five">Order 25 source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/cubic/Verify.lean" aria-label="Lean verification of the five list bounds">Order 25 bounds</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/cubic/Equations.lean" aria-label="Derivative coefficient equations in Lean">Derivative equations</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/cubic/Excess.lean" aria-label="Minimal excess proof in Lean">Excess bound</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/polar.pdf" aria-label="PDF for Polar forms and one extra linear form in the Alon–Jaeger–Tarsi problem">Rank 21 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/polar.tex" aria-label="LaTeX for Polar forms and one extra linear form in the Alon–Jaeger–Tarsi problem">Rank 21 LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/polar-arxiv.zip" aria-label="Source and exact checks for Polar forms and one extra linear form in the Alon–Jaeger–Tarsi problem">Rank 21 source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/polar/Branch.lean" aria-label="Lean proof of the rank and intersection rules for polar forms">Branching proof</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/polar/Witness.lean" aria-label="Lean proof of the witness spanning equivalence">Spanning proof</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/polar/Numbers.lean" aria-label="Numerical implications in Lean for one extra form through rank 21">Rank 21 bounds</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/incidence.pdf" aria-label="PDF for Incidences of short equations and nowhere-zero vectors in dimension twenty-four">Order 24 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/incidence.tex" aria-label="LaTeX for Incidences of short equations and nowhere-zero vectors in dimension twenty-four">Order 24 LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/incidence-arxiv.zip" aria-label="Source and checks for Incidences of short equations and nowhere-zero vectors in dimension twenty-four">Order 24 source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/incidence/Verify.lean" aria-label="Lean proof of the six certificate bounds in order 24">Order 24 Lean</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/incidence/TraceBound.lean" aria-label="Lean proof of the general trace bound">Trace bound</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/critical.pdf" aria-label="Exterior contraction and one extra form in the Alon–Jaeger–Tarsi problem">Rank 20 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/critical.tex" aria-label="LaTeX for the rank-20 extra-form proof">Rank 20 LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/critical-arxiv.zip" aria-label="Rank 20 source and checks">Rank 20 source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/critical/Blocks.lean" aria-label="Incidence inequalities in Lean">Rank 20 incidences</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/critical/Arithmetic.lean" aria-label="Projection and sumset checks in Lean">Rank 20 arithmetic</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/residues.pdf" aria-label="PDF for Residues on triangles and quartic forms in the Alon–Jaeger–Tarsi problem">Rank 19 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/residues.tex" aria-label="LaTeX for Residues on triangles and quartic forms in the Alon–Jaeger–Tarsi problem">Rank 19 LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/residues-arxiv.zip" aria-label="Source and checks for Residues on triangles and quartic forms in the Alon–Jaeger–Tarsi problem">Rank 19 source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/residues/Arithmetic.lean" aria-label="Lean arithmetic for the rank-19 extra-form theorem">Rank 19 arithmetic</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/pivots.pdf" aria-label="PDF for Pivots, parity checks and nowhere-zero vectors over the five-element field">Order 23 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/pivots.tex" aria-label="LaTeX for Pivots, parity checks and nowhere-zero vectors over the five-element field">Order 23 LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/pivots-arxiv.zip" aria-label="Source and checks for Pivots, parity checks and nowhere-zero vectors over the five-element field">Order 23 source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/pivots/Profiles.lean" aria-label="Lean arithmetic for the order-23 proof">Order 23 arithmetic</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/pivots/Acceptance.lean" aria-label="Lean equivalence of the homogeneous and affine matrix statements">Lean affine equivalence</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/fibres.pdf" aria-label="PDF for Affine fibres and nowhere-zero vectors over the five-element field">Order 22 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/fibres.tex" aria-label="LaTeX for Affine fibres and nowhere-zero vectors over the five-element field">Order 22 LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/fibres-arxiv.zip" aria-label="Source and checks for Affine fibres and nowhere-zero vectors over the five-element field">Order 22 source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/fibres/Profiles.lean" aria-label="Lean 4 arithmetic for the affine fibre proof through dimension twenty-two">Order 22 arithmetic</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/collisions.pdf" aria-label="PDF for Collisions in projections and nowhere-zero vectors in dimension twenty-one">Order 21 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/collisions.tex" aria-label="LaTeX for Collisions in projections and nowhere-zero vectors in dimension twenty-one">Order 21 LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/collisions-arxiv.zip" aria-label="Source and checks for Collisions in projections and nowhere-zero vectors in dimension twenty-one">Order 21 source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/collisions/Profiles.lean" aria-label="Lean 4 arithmetic table for the collision proof through dimension twenty-one">Order 21 arithmetic</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/projections.pdf" aria-label="PDF for Projections and nowhere-zero vectors over the five-element field">Order 20 PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/projections.tex" aria-label="LaTeX for Projections and nowhere-zero vectors over the five-element field">Order 20 LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/projections-arxiv.zip" aria-label="Source and checks for Projections and nowhere-zero vectors over the five-element field">Order 20 source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/projections/Profiles.lean" aria-label="Lean 4 arithmetic table for the projection proof through dimension twenty">Order 20 arithmetic</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/seven.pdf" aria-label="PDF for Nowhere-zero vectors over the seven-element field">Seven-element field PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/seven.tex" aria-label="LaTeX for Nowhere-zero vectors over the seven-element field">Seven-element field LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/seven-arxiv.zip" aria-label="Source and checks for Nowhere-zero vectors over the seven-element field">Seven-element field source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/formal/Sharp/Field.lean" aria-label="Lean 4 statements of the matrix theorems outside the five-element field">Lean 4 proof</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/formal/Sharp/Seven.lean" aria-label="Lean 4 proof of the two additional exclusions for primes at least seven">Extra hyperplanes</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/formal/Sharp/Group.lean" aria-label="Lean 4 proof of the logarithmic bounds for irredundant finite abelian covers">Coset proof</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/generic.pdf" aria-label="PDF for Irredundant coset covers and the Alon–Jaeger–Tarsi problem">Coset covers PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/generic.tex" aria-label="LaTeX for Irredundant coset covers and the Alon–Jaeger–Tarsi problem">Coset covers LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/generic-arxiv.zip" aria-label="Source package for Irredundant coset covers and the Alon–Jaeger–Tarsi problem">Coset covers source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/formal/Generic.lean" aria-label="Earlier Lean proof for prime fields from eleven and nonprime fields">Earlier Lean proof</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/formal/Audit.lean" aria-label="Earlier Lean statements in matrix coordinates outside five and seven">Earlier coordinate checks</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/formal/replay.txt" aria-label="Lean source hashes and axiom reports for the affine matrix theorem">Lean replay record</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/nowhere-zero.pdf" aria-label="PDF for Nowhere-zero vectors and small hyperplane covers over the five-element field">Five-element field PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/nowhere-zero.tex" aria-label="LaTeX for Nowhere-zero vectors and small hyperplane covers over the five-element field">Five-element field LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/nowhere-zero-arxiv.zip" aria-label="Source package for Nowhere-zero vectors and small hyperplane covers over the five-element field">Five-element field source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/supports.pdf" aria-label="PDF for Small supports and restricted grids in the Alon–Jaeger–Tarsi problem">Small supports PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/supports.tex" aria-label="LaTeX for Small supports and restricted grids in the Alon–Jaeger–Tarsi problem">Small supports LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/supports-arxiv.zip" aria-label="Source package for Small supports and restricted grids in the Alon–Jaeger–Tarsi problem">Small supports source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/cyclic.pdf" aria-label="PDF for Cyclic flats and nowhere-zero vectors in positive characteristic">Cyclic flats PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/cyclic.tex" aria-label="LaTeX for Cyclic flats and nowhere-zero vectors in positive characteristic">Cyclic flats LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/cyclic-arxiv.zip" aria-label="Source package for Cyclic flats and nowhere-zero vectors in positive characteristic">Cyclic flats source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/matrix-weights.pdf" aria-label="PDF for Positive matrix weights for the Alon–Jaeger–Tarsi problem">Matrix weights PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/matrix-weights.tex" aria-label="LaTeX for Positive matrix weights for the Alon–Jaeger–Tarsi problem">Matrix weights LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/matrix-weights-arxiv.zip" aria-label="Source package for Positive matrix weights for the Alon–Jaeger–Tarsi problem">Matrix weights source</a>
-          <a aria-describedby="nowhere-zero-title" href="https://github.com/nazeeh111/open-mathematics/blob/efed15b50e9f6b383f075cd1bdcb3e9eb1ecdf9e/problems/27-alon-jaeger-tarsi/verification.md">Proof and verification</a>
-          <a href="https://doi.org/10.5281/zenodo.25333738" aria-describedby="nowhere-zero-title">DOI</a>
-          <a aria-describedby="nowhere-zero-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/alon-jaeger-tarsi-v1.0.0">GitHub release</a>
+          <h3 id="nowhere-zero-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/README.md">Alon–Jaeger–Tarsi and one more factor in characteristic five</a></h3>
+          <p>Guoqing Wang and Wenkai Yang proved the nowhere-zero vector conjecture for every finite field with at least four elements. The paper here uses their result to prove that over the five-element field, even with arbitrary coordinate exclusions, the witnesses affinely span the whole space. This completes Amir Jafari’s sharp interpolation bound. Lean 4 checks parts of the extension and the full matrix theorem outside field order five.</p>
+          <a href="https://hexagonmath.org/pdf/2612.08926v1" aria-label="Wang and Yang’s proof of the Alon–Jaeger–Tarsi conjecture">Wang–Yang proof</a>
+          <a href="https://hexagonmath.org/pdf/2612.04439v1" aria-label="Jafari’s graded injectivity paper">Jafari’s paper</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/graded.pdf" aria-label="Two bases and one more factor in characteristic five, PDF">One more factor PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/graded.tex" aria-label="LaTeX for Two bases and one more factor in characteristic five">LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/graded-arxiv.zip" aria-label="Source and checks for Two bases and one more factor in characteristic five">Source and checks</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/verification/README.md" aria-label="Replay guide and formal scope for the characteristic-five argument">Replay guide</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/verification/Duality.lean" aria-label="Truncated polynomial calculation in Lean">Lean duality</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/verification/Replacement.lean" aria-label="Replacement of the extra copy in Lean">Lean replacement</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/division.pdf" aria-label="PDF for Dividing products and nowhere-zero vectors in dimension twenty-seven">Order 27 PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/division.tex" aria-label="LaTeX for Dividing products and nowhere-zero vectors in dimension twenty-seven">Order 27 LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/division-arxiv.zip" aria-label="Source and exact checks for Dividing products and nowhere-zero vectors in dimension twenty-seven">Order 27 source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/division/Bounds.lean" aria-label="Order 27 bounds in Lean for Dividing products and nowhere-zero vectors in dimension twenty-seven">Order 27 bounds</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/division/Coordinate.lean" aria-label="Coordinate cancellation in Lean for Dividing products and nowhere-zero vectors in dimension twenty-seven">Coordinate cancellation</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/division/Fibres.lean" aria-label="Affine lines in Lean for Dividing products and nowhere-zero vectors in dimension twenty-seven">Affine lines</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/columns.pdf" aria-label="PDF for Combining columns and nowhere-zero vectors in dimension twenty-six">Order 26 PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/columns.tex" aria-label="LaTeX for Combining columns and nowhere-zero vectors in dimension twenty-six">Order 26 LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/columns-arxiv.zip" aria-label="Source and exact checks for Combining columns and nowhere-zero vectors in dimension twenty-six">Order 26 source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/columns/Combine.lean" aria-label="Column substitution in Lean for Combining columns and nowhere-zero vectors in dimension twenty-six">Column substitution</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/columns/Lower.lean" aria-label="Lowering identities in Lean for Combining columns and nowhere-zero vectors in dimension twenty-six">Lowering identities</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/columns/Bounds.lean" aria-label="Order 26 bounds in Lean for Combining columns and nowhere-zero vectors in dimension twenty-six">Order 26 bounds</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/joining.pdf" aria-label="PDF for Joining annihilator tests and nowhere-zero vectors over the five-element field">Rank 22 PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/joining.tex" aria-label="LaTeX for Joining annihilator tests and nowhere-zero vectors over the five-element field">Rank 22 LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/joining-arxiv.zip" aria-label="Source and exact checks for Joining annihilator tests and nowhere-zero vectors over the five-element field">Rank 22 source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/joining/Rows.lean" aria-label="Nine-position argument in Lean for Joining annihilator tests and nowhere-zero vectors over the five-element field">Nine-position argument</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/joining/Counts.lean" aria-label="Rank 22 bounds in Lean for Joining annihilator tests and nowhere-zero vectors over the five-element field">Rank 22 bounds</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/cubic.pdf" aria-label="PDF for Cubic conditions and nowhere-zero vectors in dimension twenty-five">Order 25 PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/cubic.tex" aria-label="LaTeX for Cubic conditions and nowhere-zero vectors in dimension twenty-five">Order 25 LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/cubic-arxiv.zip" aria-label="Source and exact checks for Cubic conditions and nowhere-zero vectors in dimension twenty-five">Order 25 source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/cubic/Verify.lean" aria-label="Lean verification of the five list bounds">Order 25 bounds</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/cubic/Equations.lean" aria-label="Derivative coefficient equations in Lean">Derivative equations</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/cubic/Excess.lean" aria-label="Minimal excess proof in Lean">Excess bound</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/polar.pdf" aria-label="PDF for Polar forms and one extra linear form in the Alon–Jaeger–Tarsi problem">Rank 21 PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/polar.tex" aria-label="LaTeX for Polar forms and one extra linear form in the Alon–Jaeger–Tarsi problem">Rank 21 LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/polar-arxiv.zip" aria-label="Source and exact checks for Polar forms and one extra linear form in the Alon–Jaeger–Tarsi problem">Rank 21 source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/polar/Branch.lean" aria-label="Lean proof of the rank and intersection rules for polar forms">Branching proof</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/polar/Witness.lean" aria-label="Lean proof of the witness spanning equivalence">Spanning proof</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/polar/Numbers.lean" aria-label="Numerical implications in Lean for one extra form through rank 21">Rank 21 bounds</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/incidence.pdf" aria-label="PDF for Incidences of short equations and nowhere-zero vectors in dimension twenty-four">Order 24 PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/incidence.tex" aria-label="LaTeX for Incidences of short equations and nowhere-zero vectors in dimension twenty-four">Order 24 LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/incidence-arxiv.zip" aria-label="Source and checks for Incidences of short equations and nowhere-zero vectors in dimension twenty-four">Order 24 source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/incidence/Verify.lean" aria-label="Lean proof of the six certificate bounds in order 24">Order 24 Lean</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/incidence/TraceBound.lean" aria-label="Lean proof of the general trace bound">Trace bound</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/critical.pdf" aria-label="Exterior contraction and one extra form in the Alon–Jaeger–Tarsi problem">Rank 20 PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/critical.tex" aria-label="LaTeX for the rank-20 extra-form proof">Rank 20 LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/critical-arxiv.zip" aria-label="Rank 20 source and checks">Rank 20 source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/critical/Blocks.lean" aria-label="Incidence inequalities in Lean">Rank 20 incidences</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/critical/Arithmetic.lean" aria-label="Projection and sumset checks in Lean">Rank 20 arithmetic</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/residues.pdf" aria-label="PDF for Residues on triangles and quartic forms in the Alon–Jaeger–Tarsi problem">Rank 19 PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/residues.tex" aria-label="LaTeX for Residues on triangles and quartic forms in the Alon–Jaeger–Tarsi problem">Rank 19 LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/residues-arxiv.zip" aria-label="Source and checks for Residues on triangles and quartic forms in the Alon–Jaeger–Tarsi problem">Rank 19 source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/residues/Arithmetic.lean" aria-label="Lean arithmetic for the rank-19 extra-form theorem">Rank 19 arithmetic</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/pivots.pdf" aria-label="PDF for Pivots, parity checks and nowhere-zero vectors over the five-element field">Order 23 PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/pivots.tex" aria-label="LaTeX for Pivots, parity checks and nowhere-zero vectors over the five-element field">Order 23 LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/pivots-arxiv.zip" aria-label="Source and checks for Pivots, parity checks and nowhere-zero vectors over the five-element field">Order 23 source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/pivots/Profiles.lean" aria-label="Lean arithmetic for the order-23 proof">Order 23 arithmetic</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/pivots/Acceptance.lean" aria-label="Lean equivalence of the homogeneous and affine matrix statements">Lean affine equivalence</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/fibres.pdf" aria-label="PDF for Affine fibres and nowhere-zero vectors over the five-element field">Order 22 PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/fibres.tex" aria-label="LaTeX for Affine fibres and nowhere-zero vectors over the five-element field">Order 22 LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/fibres-arxiv.zip" aria-label="Source and checks for Affine fibres and nowhere-zero vectors over the five-element field">Order 22 source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/fibres/Profiles.lean" aria-label="Lean 4 arithmetic for the affine fibre proof through dimension twenty-two">Order 22 arithmetic</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/collisions.pdf" aria-label="PDF for Collisions in projections and nowhere-zero vectors in dimension twenty-one">Order 21 PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/collisions.tex" aria-label="LaTeX for Collisions in projections and nowhere-zero vectors in dimension twenty-one">Order 21 LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/collisions-arxiv.zip" aria-label="Source and checks for Collisions in projections and nowhere-zero vectors in dimension twenty-one">Order 21 source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/collisions/Profiles.lean" aria-label="Lean 4 arithmetic table for the collision proof through dimension twenty-one">Order 21 arithmetic</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/projections.pdf" aria-label="PDF for Projections and nowhere-zero vectors over the five-element field">Order 20 PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/projections.tex" aria-label="LaTeX for Projections and nowhere-zero vectors over the five-element field">Order 20 LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/projections-arxiv.zip" aria-label="Source and checks for Projections and nowhere-zero vectors over the five-element field">Order 20 source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/projections/Profiles.lean" aria-label="Lean 4 arithmetic table for the projection proof through dimension twenty">Order 20 arithmetic</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/seven.pdf" aria-label="PDF for Nowhere-zero vectors over the seven-element field">Seven-element field PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/seven.tex" aria-label="LaTeX for Nowhere-zero vectors over the seven-element field">Seven-element field LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/seven-arxiv.zip" aria-label="Source and checks for Nowhere-zero vectors over the seven-element field">Seven-element field source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/formal/Sharp/Field.lean" aria-label="Lean 4 statements of the matrix theorems outside the five-element field">Lean 4 proof</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/formal/Sharp/Seven.lean" aria-label="Lean 4 proof of the two additional exclusions for primes at least seven">Extra hyperplanes</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/formal/Sharp/Group.lean" aria-label="Lean 4 proof of the logarithmic bounds for irredundant finite abelian covers">Coset proof</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/generic.pdf" aria-label="PDF for Irredundant coset covers and the Alon–Jaeger–Tarsi problem">Coset covers PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/generic.tex" aria-label="LaTeX for Irredundant coset covers and the Alon–Jaeger–Tarsi problem">Coset covers LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/generic-arxiv.zip" aria-label="Source package for Irredundant coset covers and the Alon–Jaeger–Tarsi problem">Coset covers source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/formal/Generic.lean" aria-label="Earlier Lean proof for prime fields from eleven and nonprime fields">Earlier Lean proof</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/formal/Audit.lean" aria-label="Earlier Lean statements in matrix coordinates outside five and seven">Earlier coordinate checks</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/formal/replay.txt" aria-label="Lean source hashes and axiom reports for the affine matrix theorem">Lean replay record</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/nowhere-zero.pdf" aria-label="PDF for Nowhere-zero vectors and small hyperplane covers over the five-element field">Five-element field PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/nowhere-zero.tex" aria-label="LaTeX for Nowhere-zero vectors and small hyperplane covers over the five-element field">Five-element field LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/nowhere-zero-arxiv.zip" aria-label="Source package for Nowhere-zero vectors and small hyperplane covers over the five-element field">Five-element field source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/supports.pdf" aria-label="PDF for Small supports and restricted grids in the Alon–Jaeger–Tarsi problem">Small supports PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/supports.tex" aria-label="LaTeX for Small supports and restricted grids in the Alon–Jaeger–Tarsi problem">Small supports LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/supports-arxiv.zip" aria-label="Source package for Small supports and restricted grids in the Alon–Jaeger–Tarsi problem">Small supports source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/cyclic.pdf" aria-label="PDF for Cyclic flats and nowhere-zero vectors in positive characteristic">Cyclic flats PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/cyclic.tex" aria-label="LaTeX for Cyclic flats and nowhere-zero vectors in positive characteristic">Cyclic flats LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/cyclic-arxiv.zip" aria-label="Source package for Cyclic flats and nowhere-zero vectors in positive characteristic">Cyclic flats source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/matrix-weights.pdf" aria-label="PDF for Positive matrix weights for the Alon–Jaeger–Tarsi problem">Matrix weights PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/matrix-weights.tex" aria-label="LaTeX for Positive matrix weights for the Alon–Jaeger–Tarsi problem">Matrix weights LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/matrix-weights-arxiv.zip" aria-label="Source package for Positive matrix weights for the Alon–Jaeger–Tarsi problem">Matrix weights source</a>
+          <a aria-describedby="nowhere-zero-title" href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/verification.md">Proof and verification</a>
+          <a href="https://doi.org/10.5281/zenodo.25333738" aria-describedby="nowhere-zero-title">Earlier DOI</a>
+          <a aria-describedby="nowhere-zero-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/alon-jaeger-tarsi-v1.0.0">Earlier release</a>
           <a class="permalink" href="#nowhere-zero" aria-describedby="nowhere-zero-title">Permalink</a>
         </li>
         <li class="paper" id="alon-jaeger-tarsi-order-17">
@@ -1218,6 +1265,27 @@
     <section class="topic" aria-labelledby="topic-4">
       <h2 id="topic-4">Quantum information</h2>
       <ul class="papers">
+        <li class="paper" id="parallel-windows">
+          <h3 id="parallel-windows-title"><a href="/research/parallel-windows/">Root allocation and exact optimization in parallel quantum signal processing</a></h3>
+          <p>How much can one swap cost in a parallel QSP factorization? Explore eleven Gaussian filters. A degree-108 example has over 973 trillion possible splits, yet only 126 reach the last comparison. An interval test also improves the upper bound for many complex roots. The sharp unrestricted exponent remains open.</p>
+          <a aria-describedby="parallel-windows-title" href="/research/parallel-windows/windows.pdf">Paper PDF</a>
+          <a aria-describedby="parallel-windows-title" href="/research/parallel-windows/#swap">Swap two roots</a>
+          <a aria-describedby="parallel-windows-title" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/paper/arxiv/windows.tar.gz">LaTeX source package</a>
+          <a aria-describedby="parallel-windows-title" href="https://github.com/nazeeh111/open-physics/tree/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection">Certified splits</a>
+          <a aria-describedby="parallel-windows-title" href="https://github.com/nazeeh111/open-physics/tree/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/markers">Marker counts</a>
+          <a aria-describedby="parallel-windows-title" href="https://github.com/nazeeh111/open-physics/tree/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/lean">Lean 4 proofs</a>
+          <a class="permalink" href="#parallel-windows" aria-describedby="parallel-windows-title">Permalink</a>
+        </li>
+        <li class="paper" id="parallel-stability">
+          <h3 id="parallel-stability-title"><a href="/research/parallel-stability/">Stability and concentration for optimal direct factorization in parallel quantum signal processing</a></h3>
+          <p>How accurately do we need to specify a filter? Two almost identical inputs in parallel QSP have optimal direct trial bounds a thousandfold apart. If a small change to the input is allowed, a single product has a cost bound independent of degree. The sharp exponent for exact inputs remains open.</p>
+          <a aria-describedby="parallel-stability-title" href="/research/parallel-stability/stability.pdf">Paper PDF</a>
+          <a aria-describedby="parallel-stability-title" href="/research/parallel-stability/#roots">Move the roots</a>
+          <a aria-describedby="parallel-stability-title" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/paper/arxiv/stability.tar.gz">LaTeX source package</a>
+          <a aria-describedby="parallel-stability-title" href="https://github.com/nazeeh111/open-physics/tree/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings">Certified filters</a>
+          <a aria-describedby="parallel-stability-title" href="https://github.com/nazeeh111/open-physics/tree/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/lean">Lean 4 proofs</a>
+          <a class="permalink" href="#parallel-stability" aria-describedby="parallel-stability-title">Permalink</a>
+        </li>
         <li class="paper" id="parallel-energy">
           <h3 id="parallel-energy-title"><a href="/research/parallel-energy/">Balancing roots and certifying optimal splits in parallel quantum signal processing</a></h3>
           <p>In parallel QSP, a lower count of roots in each angular interval gives the square-root exponent as a factorization bound at scale 1/√<i>D</i>. The unrestricted exponent remains open. A separate exact formula compares the best split and the best signed sum for filters built from a Chebyshev signal.</p>
@@ -1227,6 +1295,30 @@
           <a aria-describedby="parallel-energy-title" href="https://github.com/nazeeh111/open-physics/tree/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic">Certified filters</a>
           <a aria-describedby="parallel-energy-title" href="https://github.com/nazeeh111/open-physics/tree/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/lean">Lean 4 proofs</a>
           <a class="permalink" href="#parallel-energy" aria-describedby="parallel-energy-title">Permalink</a>
+        </li>
+        <li class="paper" id="pqsp-quadratics">
+          <h3 id="pqsp-quadratics-title"><a href="/research/pqsp-quadratics/">Two quadratic amplitudes in parallel quantum signal processing</a></h3>
+          <p>Even the best direct factorization in parallel QSP can keep just 2.27% of a degree-eight target’s peak signal. The paper gives the exact worst input and shows why a different family becomes hardest when a small error is allowed.</p>
+          <a aria-describedby="pqsp-quadratics-title" href="/research/pqsp-quadratics/two.pdf">Paper PDF</a>
+          <a aria-describedby="pqsp-quadratics-title" href="/research/pqsp-quadratics/#peaks">Move the input</a>
+          <a aria-describedby="pqsp-quadratics-title" href="https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/quadratic/arxiv/two.tar.gz">LaTeX and data</a>
+          <a aria-describedby="pqsp-quadratics-title" href="https://github.com/nazeeh111/open-physics/tree/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/quadratic">Factorizer and verification</a>
+          <a aria-describedby="pqsp-quadratics-title" href="https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/quadratic/lean/Dual.lean">Lean 4 lemmas</a>
+          <a class="permalink" href="#pqsp-quadratics" aria-describedby="pqsp-quadratics-title">Permalink</a>
+        </li>
+        <li class="paper" id="pqsp-tradeoffs">
+          <h3 id="pqsp-tradeoffs-title"><a href="/research/pqsp-tradeoffs/">Polynomial factorization and measurement tradeoffs in parallel quantum signal processing</a></h3>
+          <p>How much does the choice of factors matter in parallel QSP? On one two-thread family, alternating roots costs 4<i>q</i>² and balancing the angles costs 4 at the same degree <i>q</i>. The paper gives worst-case bounds for exact splitting, additive and relative accuracy, and trace estimation under specified measurements.</p>
+          <a aria-describedby="pqsp-tradeoffs-title" href="/research/pqsp-tradeoffs/tradeoffs.pdf">Paper PDF</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/START.md">Worked example</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="/research/pqsp-tradeoffs/#experiment">Swap two roots</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="/research/pqsp-tradeoffs/#angles">Balance the angles</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="/research/pqsp-tradeoffs/#budget">Compare walk budgets</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/paper/arxiv/tradeoffs.tar.gz">LaTeX source package</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="https://github.com/nazeeh111/open-physics/tree/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/software">Factorizer and benchmarks</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="https://github.com/nazeeh111/open-physics/tree/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/bridge">Lean 4 bounds</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="https://github.com/nazeeh111/open-physics/tree/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs">Scope and contributions</a>
+          <a class="permalink" href="#pqsp-tradeoffs" aria-describedby="pqsp-tradeoffs-title">Permalink</a>
         </li>
         <li class="paper" id="parallel-counts">
           <h3 id="parallel-counts-title"><a href="/research/parallel-counts/">Quantitative bounds for direct polynomial factorization in parallel quantum signal processing</a></h3>
@@ -1298,12 +1390,13 @@
         </li>
         <li class="paper" id="cqc-proof">
           <h3 id="cqc-proof-title"><a href="/research/cqc-2x3/">Complementary quantum correlations on a qubit and a qutrit</a></h3>
-          <p>The preprint gives a computer-assisted proof of the CQC inequality for all qubit–qutrit states and all locally mutually unbiased projective basis pairs. It characterizes equality and gives an explicit positive fraction of quantum mutual information as a lower bound on the gap when both qubit measurements are biased.</p>
+          <p>How much information can two measurement settings reveal? For a qubit and a qutrit with locally mutually unbiased bases, the sum of the measured correlations is at most the quantum mutual information. The computer-assisted proof of this complementary quantum correlations (CQC) inequality covers every state and identifies exactly when equality holds.</p>
+          <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/444d4c4bc05a1c3e87937832fb4ee0a17351ad63/problems/cqc-2x3/paper/reader.pdf">Six-page guide (PDF)</a>
           <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/paper/cover.pdf">Preprint (PDF)</a>
           <a aria-describedby="cqc-proof-title" href="/research/cqc-2x3/#cover">Explore the proof map</a>
           <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/paper/arxiv/cover.tar.gz">LaTeX and certificates</a>
           <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/tree/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/checks/cover">Exact checks</a>
-          <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/e9ea5a1b46c6bdf4ff9ad9ed2e15a8b1b77acb17/problems/cqc-2x3/lean/Cover.md">Lean 4 coverage</a>
+          <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/d4e1e043dfa7a3ebf1db19067719d81ef93deafe/problems/cqc-2x3/lean/Cover.md">Lean 4 (partial)</a>
           <a class="permalink" href="#cqc-proof" aria-describedby="cqc-proof-title">Permalink</a>
         </li>
         <li class="paper" id="cqc-2x3">
@@ -1452,21 +1545,24 @@
         </li>
         <li class="paper" id="seven-qubit-qutrit">
           <h3 id="seven-qubit-qutrit-title"><a href="/research/seven-qubit-qutrit/">Can seven qubits protect one logical qutrit?</a></h3>
-          <p>Can seven qubits protect a qutrit against one arbitrary error? The question remains open. In any product of local orthonormal bases, every nonzero encoded state would need at least 11 nonzero entries. Two of its possible outcomes must differ in just one or two bits. Drop any one of the 210 tests and the maximum dimension becomes four. Try each omission in the interactive example.</p>
-          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/54dceaad9073bf6aba3b3a917b16020f42901ff8/problems/seven-qubit-qutrit/paper/qutrit.pdf">Paper (PDF)</a>
-          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/54dceaad9073bf6aba3b3a917b16020f42901ff8/problems/seven-qubit-qutrit/leakage/proximity.pdf">Pauli checks (PDF)</a>
-          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/54dceaad9073bf6aba3b3a917b16020f42901ff8/problems/seven-qubit-qutrit/extension/extension.pdf">Error spans (PDF)</a>
-          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/54dceaad9073bf6aba3b3a917b16020f42901ff8/problems/seven-qubit-qutrit/axes/axes.pdf">Spectra and symmetries (PDF)</a>
-          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/54dceaad9073bf6aba3b3a917b16020f42901ff8/problems/seven-qubit-qutrit/orders/orders.pdf">Transversal groups (PDF)</a>
-          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/54dceaad9073bf6aba3b3a917b16020f42901ff8/problems/seven-qubit-qutrit/support/support.pdf">Individual codewords (PDF)</a>
-          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/54dceaad9073bf6aba3b3a917b16020f42901ff8/problems/seven-qubit-qutrit/separation/separation.pdf">Hamming distance (PDF)</a>
-          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/tree/54dceaad9073bf6aba3b3a917b16020f42901ff8/problems/seven-qubit-qutrit">Proofs and checks</a>
+          <p>Can seven qubits protect a qutrit against one arbitrary error? The question remains open. Choose a measurement basis for each qubit. Every possible input must give each seven-bit outcome probability below 0.167729. For a pure code the bound falls below one eighth. Drop any one of the 210 tests and four dimensions become possible. Try each omission in the interactive example.</p>
+          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/df58ac0e0525f414ce1ff3d8f53e836cf06d51ef/problems/seven-qubit-qutrit/paper/qutrit.pdf">Paper (PDF)</a>
+          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/df58ac0e0525f414ce1ff3d8f53e836cf06d51ef/problems/seven-qubit-qutrit/leakage/proximity.pdf">Pauli checks (PDF)</a>
+          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/df58ac0e0525f414ce1ff3d8f53e836cf06d51ef/problems/seven-qubit-qutrit/extension/extension.pdf">Error spans (PDF)</a>
+          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/df58ac0e0525f414ce1ff3d8f53e836cf06d51ef/problems/seven-qubit-qutrit/axes/axes.pdf">Spectra and symmetries (PDF)</a>
+          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/df58ac0e0525f414ce1ff3d8f53e836cf06d51ef/problems/seven-qubit-qutrit/orders/orders.pdf">Transversal groups (PDF)</a>
+          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/df58ac0e0525f414ce1ff3d8f53e836cf06d51ef/problems/seven-qubit-qutrit/support/support.pdf">Individual codewords (PDF)</a>
+          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/df58ac0e0525f414ce1ff3d8f53e836cf06d51ef/problems/seven-qubit-qutrit/separation/separation.pdf">Hamming distance (PDF)</a>
+          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/blob/df58ac0e0525f414ce1ff3d8f53e836cf06d51ef/problems/seven-qubit-qutrit/probability/probability.pdf">Product probabilities (PDF)</a>
+          <a aria-describedby="seven-qubit-qutrit-title" href="https://github.com/nazeeh111/open-physics/tree/df58ac0e0525f414ce1ff3d8f53e836cf06d51ef/problems/seven-qubit-qutrit">Proofs and checks</a>
           <a class="permalink" href="#seven-qubit-qutrit" aria-describedby="seven-qubit-qutrit-title">Permalink</a>
         </li>
         <li class="paper" id="two-copy-cloning">
           <h3 id="two-copy-cloning-title"><a href="/research/two-copy-cloning/">Bounds for the two-copy quantum cloning game</a></h3>
-          <p>The known strategy scores τ/16 ≈ 0.574815156. The unrestricted value is strictly below 0.57488973659604. This bound also holds for commuting operations on a shared space. The gap to the strategy is less than 0.0000745804. Using k distinct Schmidt coefficients in a related optimization gives an error of at most 2/(k + 2) with no bound on rank. Two classes with commuting bit readouts have the exact cubic value. Lean checks the strategy and parts of the upper proof. The exact unrestricted value remains open.</p>
+          <p>The known strategy scores τ/16 ≈ 0.574815156. The unrestricted value is strictly below 0.57488973659604. This bound also holds for commuting operations on a shared space. The gap to the strategy is less than 0.0000745804. Using k distinct Schmidt coefficients in a related optimization gives an error of at most 2/(k + 2) with no bound on rank. When all four tested bits on each side commute, the upper bound falls to 0.57482785455. One additional angle condition per mixed question gives the exact cubic value. In a related model with invariant label supports, the optimum is known for all paired question weights. Lean checks the strategy and parts of the upper proof. The exact unrestricted value remains open.</p>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/aa80bdfed11503d7cf080cfab915f1623f4a9788/problems/two-copy-cloning/paper/increments.pdf">Varying the accepted inputs (PDF)</a>
+          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/64f0d50f95f5daae24a3c029bb4f3a73b70a8232/problems/two-copy-cloning/paper/readouts.pdf">When the computational bits commute (PDF)</a>
+          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/12d2bbf2ffc41c1ce78810c83d51d556ff0528e0/problems/two-copy-cloning/paper/supportweights.pdf">Weighted cloning with invariant supports (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/a8448fd86837002538ef020e4b225b9afb2457e2/problems/two-copy-cloning/paper/levels.pdf">Few distinct Schmidt coefficients (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/943c6a545beeb192d3a6b9591de79d6667c94034/problems/two-copy-cloning/paper/rounding.pdf">Rounding and the upper bound (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/paper/bellwords.pdf">Pauli words and the signed bound (PDF)</a>
@@ -1532,6 +1628,8 @@
           <p>Under explicit geometric conditions, four contacts let local replacements join cycles. For a tree of fans the paper gives sharp cell losses against arbitrary remeshing. In a 72-vertex example a path needs three old cells replaced, rising to 36 when both end facets are prescribed. The unrestricted existence question remains open.</p>
           <p>Every cubic polyhedral graph that becomes bipartite after deleting two edges has a Hamiltonian cycle. The proof gives prescribed passages and a way to insert a piece at certain triangular or quadrilateral sections. The parity and facet hypotheses leave TOPP 29 open in general.</p>
           <p>A matching of triangle corners gives a sufficient condition for insertion at two specified end faces. On a 28-vertex example, moving one vertex across a coplanarity changes the minimum from two parallel rounds to one. Two successive flips suffice throughout. This concerns the marked cone. TOPP 29 remains open.</p>
+          <p>A gluing criterion identifies which triangular faces a traversal can keep when each projected region has at most two triangles and the ends are prescribed. Retaining specified faces is NP-complete even with free ends and a supplied traversal. In an exact family, freeing both ends saves two faces. These results leave the unrestricted existence question open.</p>
+          <p>Can the tetrahedra be chosen before the coordinates are known? For some families, exponentially many candidate lists are needed to cover all placements of the same labeled vertices with the same facets. Each placement has a solution, and a linear number of orientation tests suffices to choose one. The general existence problem remains open.</p>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">Degree four (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/marked-contacts.pdf">Marked contacts (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/four-passages.pdf">Four contacts (PDF)</a>
@@ -1585,6 +1683,12 @@
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/e58caf0fa49a2b90062b421c7be668e5e3c07086/problems/16-hamiltonian-tetrahedralization/corner-assignments.pdf">Corner assignments and marked tetrahedralizations (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/e58caf0fa49a2b90062b421c7be668e5e3c07086/problems/16-hamiltonian-tetrahedralization/corner-assignments.tex">Corner assignments (LaTeX)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/e58caf0fa49a2b90062b421c7be668e5e3c07086/problems/16-hamiltonian-tetrahedralization/corners/README.md">Six splices, exact flip counts and Lean scope</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/baa2227100d09281bf6c9486e4541a66b0ce032d/problems/16-hamiltonian-tetrahedralization/radial-interfaces.pdf">Preserving radial interfaces (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/baa2227100d09281bf6c9486e4541a66b0ce032d/problems/16-hamiltonian-tetrahedralization/radial-interfaces.tex">Radial interfaces (LaTeX)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/baa2227100d09281bf6c9486e4541a66b0ce032d/problems/16-hamiltonian-tetrahedralization/interfaces/README.md">Ten meshes, wall counts and Lean verification</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/d46e0be2b6a857344a9c468e43836eace595e3e0/problems/16-hamiltonian-tetrahedralization/realization-covers.pdf">Hamiltonian tetrahedralizations across realizations (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/d46e0be2b6a857344a9c468e43836eace595e3e0/problems/16-hamiltonian-tetrahedralization/realization-covers.tex">Realization covers (LaTeX)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/d46e0be2b6a857344a9c468e43836eace595e3e0/problems/16-hamiltonian-tetrahedralization/rigidity/README.md">Exact traversals and Lean counting proof</a>
           <a class="permalink" href="#tetrahedralizations" aria-describedby="tetrahedralizations-title">Permalink</a>
         </li>
         <li class="paper" id="integer-lattice-tiles">
@@ -1751,33 +1855,35 @@
       <h2 id="topic-learning">Computational learning theory</h2>
       <ul class="papers">
         <li class="paper" id="algofoundry">
-          <h3 id="algofoundry-title"><a href="https://github.com/nazeeh111/AlgoFoundry/blob/5dd96564f6cda666ae79edc0d80cae3da3c52da7/paper/transfer/transfer.pdf">When better proofs teach a worse algorithm</a></h3>
+          <h3 id="algofoundry-title"><a href="https://github.com/nazeeh111/AlgoFoundry/blob/69b5cc61332f344e733c948ee558ec52b5238ea3/paper/transfer/transfer.pdf">When better proofs teach a worse algorithm</a></h3>
           <p>Two valid shortcuts change what AlgoFoundry learns to measure first. Retraining saves work on past examples but costs more on four other families, even across every tied optimum. Find the smallest repair, then run the trained search on a spectrum where the original tree misses every solution.</p>
+          <a href="/research/algofoundry/rice/">22-bit memory lab</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/69b5cc61332f344e733c948ee558ec52b5238ea3/docs/rice-space.md">Compression proof</a>
           <a href="/research/algofoundry/geometry/">Search lab</a>
           <a href="/research/algofoundry/reversal/#repair">Repair the order</a>
-          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/5dd96564f6cda666ae79edc0d80cae3da3c52da7/paper/transfer/arxiv.zip">LaTeX</a>
-          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/5dd96564f6cda666ae79edc0d80cae3da3c52da7/paper/transfer/source.zip">Proof kit</a>
-          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/5dd96564f6cda666ae79edc0d80cae3da3c52da7/paper/evidence/evidence.pdf">Search experiments</a>
-          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/5dd96564f6cda666ae79edc0d80cae3da3c52da7/paper/evidence/arxiv.zip">Experiment source</a>
-          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/5dd96564f6cda666ae79edc0d80cae3da3c52da7/paper/precision/precision.pdf">Bit-depth study</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/69b5cc61332f344e733c948ee558ec52b5238ea3/paper/transfer/arxiv.zip">LaTeX</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/69b5cc61332f344e733c948ee558ec52b5238ea3/paper/transfer/source.zip">Proof kit</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/69b5cc61332f344e733c948ee558ec52b5238ea3/paper/evidence/evidence.pdf">Search experiments</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/69b5cc61332f344e733c948ee558ec52b5238ea3/paper/evidence/arxiv.zip">Experiment source</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/69b5cc61332f344e733c948ee558ec52b5238ea3/paper/precision/precision.pdf">Bit-depth study</a>
           <a href="/research/algofoundry/width/#tolerance">Bit lab</a>
           <a href="/research/algofoundry/evidence/">Evidence lab</a>
           <a href="/research/algofoundry/bounds/">Cost curves</a>
           <a href="/research/algofoundry/reading/">Reading lab</a>
           <a href="/research/algofoundry/reversal/">Transfer lab</a>
-          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/5dd96564f6cda666ae79edc0d80cae3da3c52da7/paper/precision/arxiv.zip">Bit-depth source</a>
-          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/5dd96564f6cda666ae79edc0d80cae3da3c52da7/paper/precision/source.zip">Bit-depth proof kit</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/69b5cc61332f344e733c948ee558ec52b5238ea3/paper/precision/arxiv.zip">Bit-depth source</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/69b5cc61332f344e733c948ee558ec52b5238ea3/paper/precision/source.zip">Bit-depth proof kit</a>
           <a href="/research/algofoundry/">Run AlgoFoundry</a>
           <a href="/research/algofoundry/precision/">Test a forecast</a>
           <a href="/research/algofoundry/#selector">Pick a test</a>
           <a href="/research/algofoundry/#edits">Block a sum</a>
           <a href="/research/algofoundry/probes/">Separate networks</a>
           <a href="/research/algofoundry/probes/#learn">Train a formula</a>
-          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/5dd96564f6cda666ae79edc0d80cae3da3c52da7/paper/transition/transition.pdf">Transfer study</a>
-          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/5dd96564f6cda666ae79edc0d80cae3da3c52da7/paper/experiments/experiments.pdf">Tree study</a>
-          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/5dd96564f6cda666ae79edc0d80cae3da3c52da7/paper/experiments/source.zip">Tree study source</a>
-          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/5dd96564f6cda666ae79edc0d80cae3da3c52da7/paper/paper.pdf">Neural study</a>
-          <a href="https://github.com/nazeeh111/AlgoFoundry/tree/5dd96564f6cda666ae79edc0d80cae3da3c52da7">Code and weights</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/69b5cc61332f344e733c948ee558ec52b5238ea3/paper/transition/transition.pdf">Transfer study</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/69b5cc61332f344e733c948ee558ec52b5238ea3/paper/experiments/experiments.pdf">Tree study</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/69b5cc61332f344e733c948ee558ec52b5238ea3/paper/experiments/source.zip">Tree study source</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/blob/69b5cc61332f344e733c948ee558ec52b5238ea3/paper/paper.pdf">Neural study</a>
+          <a href="https://github.com/nazeeh111/AlgoFoundry/tree/69b5cc61332f344e733c948ee558ec52b5238ea3">Code and weights</a>
           <a class="permalink" href="#algofoundry" aria-describedby="algofoundry-title">Permalink</a>
         </li>
         <li class="paper" id="motion-id">
@@ -1829,6 +1935,7 @@
           <a href="https://github.com/nazeeh111/open-mathematics/blob/84c844b4d4a9349fe576383e7245f2746b80c17b/problems/23-decision-tree-learning/hierarchies/substitution.pdf">Disjoint substitution</a>
           <p>When a smallest tree for an increasing function has one leaf per boundary point, a polynomial-time learner returns an accurate tree. The general monotone problem remains open here.</p>
           <a href="/research/decision-tree-learning/#monotone-learning">Monotone learning results</a>
+          <a href="/research/decision-tree-learning/#leaf-copies">Count the leaves from repeated tests</a>
           <p>A learner can also use partial lists of explanations. It runs in polynomial time for increasing targets separated by a polynomial of fixed degree, under the same small-tree promise.</p>
           <a href="/research/decision-tree-learning/#weighted-hits">Weighted hitting sets and the cost of test order</a>
           <a href="/research/decision-tree-learning/#selected-pairs">Choosing two data inputs</a>
@@ -1845,7 +1952,9 @@
           <a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/graph-gates/nested.pdf">Arbitrarily nested graph gates</a>
           <a href="/research/decision-tree-learning/#signed-subcubes">Try stopping early</a>
           <a href="/research/decision-tree-learning/#rank-prices">Which groups to test</a>
+          <a href="/research/decision-tree-learning/#exact-selectors">Exact learning and the cost of finding which inputs matter</a>
           <a href="/research/decision-tree-learning/#dense-triples">When an address selects three inputs</a>
+          <a href="/research/decision-tree-learning/#comparison-paths">When the expensive input stops mattering</a>
           <a class="permalink" href="#decision-tree-learning" aria-describedby="decision-tree-learning-title">Permalink</a>
         </li>
       </ul>
