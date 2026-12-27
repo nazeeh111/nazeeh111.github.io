@@ -22,6 +22,7 @@
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
+          <li><a href="#comparison-paths">Two comparison paths</a></li>
           <li><a href="#dense-triples">Three data inputs</a></li>
           <li><a href="#weighted-hits">39 or 950 leaves</a></li>
           <li><a href="#selected-pairs">Two data inputs</a></li>
@@ -90,6 +91,34 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/literature.md">Earlier results and reductions</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/lean/README.md">Lean 4 coverage</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/verification.md">Verification and contributions</a></li>
+        </ul>
+      </section>
+      <section id="comparison-paths">
+        <h2>When the expensive input stops mattering</h2>
+        <p>Suppose a switch selects the rule <strong>A AND (C OR G)</strong>. Each letter can stand for a whole group of bits. We only need to look inside G when A is on and C is off. It seems natural to check A and C first.</p>
+        <p>But what if another switch tells us that a different rule applies? We may need to inspect two other expensive groups, after spending much of our budget on A and C.</p>
+        <p>The proof follows two paths through a tree known to exist. It keeps track of tests both paths have already made. Even if G stops mattering, those tests still count against each path’s budget. This limits how much more we can spend. The learner finds a plan without seeing the hidden tree.</p>
+        <p>On a 26-bit example the learner asked <strong>14,885 questions</strong> and returned a tree with <strong>5,092 leaves</strong>. A separate check certified the answers on all 67,108,864 inputs.</p>
+        <details>
+          <summary>How can one test per leaf check every answer?</summary>
+          <p>The hidden rule is increasing. Changing an input bit from zero to one can never turn a yes into a no. At a yes leaf, set every untested bit to zero. If the answer is still yes, it must be yes for every input reaching that leaf. At a no leaf, do the reverse and set every untested bit to one.</p>
+        </details>
+        <details>
+          <summary>When is the learner fast?</summary>
+          <p>At each prime gate, switches of logarithmic cost must leave at most three relevant groups for each setting. One group can be arbitrarily large. When several groups are large, their sizes must be within a fixed factor of one another. The paper defines size by the fewest tests with two leaf children in an exact tree.</p>
+          <p>The rule can be nested to any depth. The learner may return a larger tree than the unknown one. Polynomial time for every increasing target remains open.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/paths.pdf">Two comparison paths</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/paths.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/paths.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/README.md">Run the learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/learn.py">Learner code</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/tree.json">26-bit output tree</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/inspect_tree.py">Check the leaves</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/return_path.py">Replay the return</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/barrier/lean/TwinAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/verification.md">Checks and credit</a></li>
         </ul>
       </section>
       <section id="dense-triples">
