@@ -23,6 +23,7 @@
           <li><a href="#uniform-barrier">Original problem</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
           <li><a href="#comparison-paths">Two comparison paths</a></li>
+          <li><a href="#exact-selectors">Six states, 126 leaves</a></li>
           <li><a href="#dense-triples">Three data inputs</a></li>
           <li><a href="#weighted-hits">39 or 950 leaves</a></li>
           <li><a href="#selected-pairs">Two data inputs</a></li>
@@ -119,6 +120,28 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/return_path.py">Replay the return</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/barrier/lean/TwinAcceptance.lean">Lean statements</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/verification.md">Checks and credit</a></li>
+        </ul>
+      </section>
+      <section id="exact-selectors">
+        <h2>How six planning states become 126 leaves</h2>
+        <p>Imagine a row of 32 switches and one extra switch. If the row is all off, the answer is no. If it is all on, the answer is yes. In every other case the extra switch decides.</p>
+        <p>The learner knows there are 33 switches and that some tree with 66 leaves works. It can ask for the answer at any setting. It discovers that the switches in the row are interchangeable. It needs just <strong>six states</strong> to plan what to ask, but must write a separate copy of each test wherever the tree uses it.</p>
+        <details>
+          <summary>Why write 126 leaves if 66 suffice?</summary>
+          <p>Start at one end of the row. If the first switch is off, scan the other 31 until you find one that is on. Each of those 31 possible stops needs a two-leaf test of the extra switch. Add one leaf for the case where the entire row is off. This branch uses 31 × 2 + 1 = 63 leaves. The other branch needs another 63.</p>
+          <p>For the smaller tree, start with the extra switch. If it is off, check whether every switch in the row is on. If it is on, check whether any switch in the row is on. Each scan has 33 possible exits. Both trees get every answer right.</p>
+        </details>
+        <p>The paper proves that the learner runs in polynomial time when a small group of controls at each step can select which other input matters. These choices can nest to any depth. Finding the right tests quickly for every increasing rule remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/selectors.pdf">Paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/selectors.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/selectors.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/code/selector_exact.py">Exact learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/code/README.md#exact-selectors">Run the 33-bit example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/code/evidence/selector_endpoints.jsonl">Counts for 4, 12 and 32 switches</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/code/evidence/selector_transient.jsonl">A false symmetry and its correction</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/lean/Monotone/SelectorTree.lean">Expanded tree bound in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1248f297398e652eccdf79ecce8c9a7f08f5f0b0/problems/23-decision-tree-learning/gate-rank/verification.md">Checks and scope</a></li>
         </ul>
       </section>
       <section id="dense-triples">
