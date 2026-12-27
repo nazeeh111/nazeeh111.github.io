@@ -1089,6 +1089,7 @@ async function run(browser) {
     assert.equal(transferRun.enabled.length,53);
     await noOverflow();
     console.log(width, "px, signed cost differences, rule switches and commitment game checked");
+    await require("./check-foundry.cjs")(page, width, noOverflow, labView);
     await require("./check-split.cjs")(page, width, noOverflow);
     await require("./check-depth.cjs")(page, width, noOverflow);
     await page.close();
