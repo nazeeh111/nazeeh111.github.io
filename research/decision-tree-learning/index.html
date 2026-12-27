@@ -22,6 +22,7 @@
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
+          <li><a href="#dense-triples">Three data inputs</a></li>
           <li><a href="#weighted-hits">39 or 950 leaves</a></li>
           <li><a href="#selected-pairs">Two data inputs</a></li>
           <li><a href="#gate-inputs">Gate inputs</a></li>
@@ -89,6 +90,29 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/literature.md">Earlier results and reductions</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/lean/README.md">Lean 4 coverage</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/verification.md">Verification and contributions</a></li>
+        </ul>
+      </section>
+      <section id="dense-triples">
+        <h2>When an address selects three inputs</h2>
+        <p>Six switches select from four groups of three bits. Each group votes by majority. At some settings one group decides the answer. At others, the answer is the majority vote of three groups. Any three groups can be selected.</p>
+        <p>Given a leaf bound and an accuracy target, the learner could ask for the answer on any 18-bit word. After <strong>6,881 queries</strong> it returned a tree with <strong>630 leaves</strong> and depth 15. A separate check found zero errors on all 262,144 words.</p>
+        <details>
+          <summary>How the switches work</summary>
+          <p>Fewer than three switches on gives zero. More than three gives one. Sort the 20 remaining settings by their binary value. The first four select the triples ABC, ABD, ACD and BCD in order. The others select A, B, C and D in rotation.</p>
+          <p>Even a simple change of rule can hide an input. For A AND (B OR C), changing C only matters when A is on and B is off. Setting A and B both on or both off misses C. The proof simulates answers in the order the tree asks its questions.</p>
+        </details>
+        <p>The result allows arbitrarily many nested gates of this kind. One polynomial-time guarantee requires logarithmic control cost at each prime gate and bounds the size of each child. The size measure counts the fewest tests with two leaf children in an exact tree. Each child’s count must be at most the square root of its parent’s count. The paper gives another condition for an unusually large child. Polynomial time for all increasing targets remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/two-data/simulations.pdf">Charging data requests</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/two-data/simulations.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/two-data/simulations.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/two-data/code/learner.py">Membership learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/two-data/README.md">Run the example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/two-data/code/dense.json">Selector results</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/two-data/code/reset_test.py">Check the restarts</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/barrier/lean/PilotAcceptance.lean">Pair bounds in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/barrier/lean/RelayAcceptance.lean">Triple bounds in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/two-data/verification.md">Verification and credit</a></li>
         </ul>
       </section>
       <section id="weighted-hits">
