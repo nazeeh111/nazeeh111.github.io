@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stability and concentration for optimal direct factorization in parallel quantum signal processing</title>
+  <meta name="description" content="Explore how a small uniform change to a polynomial can reduce ideal sampling costs in parallel quantum signal processing. Choose from 24 certified examples.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/parallel-stability/">
+  <meta name="citation_title" content="Stability and concentration for optimal direct factorization in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/27">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/parallel-stability/stability.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/parallel-stability/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="radius.css">
+  <script defer src="radius.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 27 December 2026</p>
+        <h1>Stability and concentration for optimal direct factorization in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Two degree-16,386 filters agree to more than 83,600 bits on the entire interval. Under the same ideal sampling rule, the best direct split of one takes over a thousand times as many trials as the other.</p>
+        <ul class="links">
+          <li><a href="/research/parallel-stability/stability.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/paper/arxiv/stability.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings">Certified filters</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/lean">Formal results</a></li>
+        </ul>
+      </header>
+      <section id="roots" aria-labelledby="compare-title">
+        <h2 id="compare-title">What changes when the roots move?</h2>
+        <p>Write <i>u</i> = 2<i>x</i>² − 1. The filter multiplies <i>x</i>² by the expression (<i>u</i> − <i>c</i>)<sup>2<i>m</i></sup> + <i>r</i><sup>2<i>m</i></sup> and divides by its value at <i>x</i> = 1. The term that changes with radius <i>r</i> is tiny. Its effect on the factor norms can be large.</p>
+        <div id="explore" hidden>
+          <div class="choices">
+            <div><label for="order">Degree in <i>x</i></label>
+              <select id="order">
+                <option value="4" data-c="1/32">18</option>
+                <option value="8" data-c="1/32">34</option>
+                <option value="12" data-c="1/32">50</option>
+                <option value="16" data-c="1/32">66</option>
+                <option value="64" data-c="4058939/268435456">258</option>
+                <option value="256" data-c="1271921/268435456">1,026</option>
+                <option value="1024" data-c="363409/268435456">4,098</option>
+                <option value="4096" data-c="113565/268435456" selected>16,386</option>
+              </select>
+            </div>
+            <fieldset>
+              <legend>Radius of the roots</legend>
+              <div class="picks">
+                <label><input type="radio" value="0" name="radius" checked>0</label>
+                <label><input type="radio" value="1" name="radius"><i>c</i></label>
+                <label><input type="radio" value="2" name="radius">2<i>c</i></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="pair">
+            <div class="plot">
+              <svg role="img" aria-labelledby="orbit-title" aria-describedby="legend point" viewBox="0 0 240 210">
+                <title id="orbit-title">Two groups of complex roots shown in units of the center c</title>
+                <path class="axis" d="M10 100H230 M78 7V193 M120 96V105 M74 16H82 M74 184H82 M36 97V103 M204 97V103"/>
+                <g class="ticks">
+                  <text x="36" y="116">−1</text><text x="69" y="116">0</text><text x="120" y="116">1</text><text x="204" y="116">3</text>
+                  <text x="62" y="20">2i</text><text x="59" y="188">−2i</text>
+                  <text x="214" y="202">z / c</text>
+                </g>
+                <g id="dots"></g>
+                <circle id="mark" r="6.5" cy="100" cx="120"></circle>
+              </svg>
+              <p id="legend"><span class="a">First factor</span><span class="b">Second factor</span></p>
+            </div>
+            <div class="numbers" role="status">
+              <span>Optimal amplitude <i>K</i>₂²</span>
+              <strong id="amplitude"></strong>
+              <span>Direct trials</span>
+              <strong id="direct"></strong>
+              <span id="word-label">Signed trials</span>
+              <strong id="signed"></strong>
+              <span id="change"></span>
+            </div>
+          </div>
+          <div class="detail">
+            <p id="center"></p>
+            <label for="index">Inspect root <b id="num"></b> of <b id="count"></b></label>
+            <input type="range" id="index" min="1" max="4096" value="2048">
+            <output for="index" id="point"></output>
+            <p id="assignment"></p>
+          </div>
+          <a href="https://github.com/nazeeh111/open-physics/tree/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings" id="evidence">Check this split</a>
+        </div>
+        <p>Each plotted root <i>z</i> represents one block <i>u</i> − <i>z</i>. Its two roots in <i>x</i> go into the same factor. The first factor gets the left half of the circle. The second takes the right half and an extra <i>x</i>. At zero radius, all the blocks coincide. The proof of optimality also allows a competing split to separate the two roots in a block.</p>
+        <details>
+          <summary>All 24 splits and trial bounds</summary>
+          <table id="records">
+            <caption>Each degree links to the split for its row. Trial counts use exact bounds.</caption>
+            <thead><tr><th scope="col">Degree</th><th scope="col">Radius</th><th scope="col">Direct</th><th scope="col">Signed</th></tr></thead>
+            <tbody>
+              <tr data-m="4" data-radius="0" data-price="1.284129976471" data-bits=""><th scope="row"><a aria-label="Degree 18, radius 0, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m4-r0.proof.json">18</a></th><td>0</td><td>121,663</td><td>73,875</td></tr>
+              <tr data-m="4" data-radius="1" data-price="1.090486085093" data-bits="39"><th scope="row"><a aria-label="Degree 18, radius c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m4-r1.proof.json">18</a></th><td>c</td><td>87,737</td><td>73,875</td></tr>
+              <tr data-m="4" data-radius="2" data-price="1" data-bits="31"><th scope="row"><a aria-label="Degree 18, radius 2c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m4-r2.proof.json">18</a></th><td>2c</td><td>73,780</td><td>73,875</td></tr>
+              <tr data-m="8" data-radius="0" data-price="1.648989796471" data-bits=""><th scope="row"><a aria-label="Degree 34, radius 0, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m8-r0.proof.json">34</a></th><td>0</td><td>200,621</td><td>73,781</td></tr>
+              <tr data-m="8" data-radius="1" data-price="1.196645330317" data-bits="79"><th scope="row"><a aria-label="Degree 34, radius c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m8-r1.proof.json">34</a></th><td>c</td><td>105,651</td><td>73,781</td></tr>
+              <tr data-m="8" data-radius="2" data-price="1" data-bits="63"><th scope="row"><a aria-label="Degree 34, radius 2c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m8-r2.proof.json">34</a></th><td>2c</td><td>73,780</td><td>73,781</td></tr>
+              <tr data-m="12" data-radius="0" data-price="2.117517228542" data-bits=""><th scope="row"><a aria-label="Degree 50, radius 0, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m12-r0.proof.json">50</a></th><td>0</td><td>330,821</td><td>73,781</td></tr>
+              <tr data-m="12" data-radius="1" data-price="1.311273203536" data-bits="118"><th scope="row"><a aria-label="Degree 50, radius c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m12-r1.proof.json">50</a></th><td>c</td><td>126,861</td><td>73,781</td></tr>
+              <tr data-m="12" data-radius="2" data-price="1" data-bits="94"><th scope="row"><a aria-label="Degree 50, radius 2c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m12-r2.proof.json">50</a></th><td>2c</td><td>73,780</td><td>73,781</td></tr>
+              <tr data-m="16" data-radius="0" data-price="2.719167348863" data-bits=""><th scope="row"><a aria-label="Degree 66, radius 0, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m16-r0.proof.json">66</a></th><td>0</td><td>545,520</td><td>73,781</td></tr>
+              <tr data-m="16" data-radius="1" data-price="1.436384653676" data-bits="158"><th scope="row"><a aria-label="Degree 66, radius c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m16-r1.proof.json">66</a></th><td>c</td><td>152,223</td><td>73,781</td></tr>
+              <tr data-m="16" data-radius="2" data-price="1" data-bits="126"><th scope="row"><a aria-label="Degree 66, radius 2c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m16-r2.proof.json">66</a></th><td>2c</td><td>73,780</td><td>73,781</td></tr>
+              <tr data-m="64" data-radius="0" data-price="6.928202938141" data-bits=""><th scope="row"><a aria-label="Degree 258, radius 0, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m64-r0.proof.json">258</a></th><td>0</td><td>3,541,440</td><td>2,034,402</td></tr>
+              <tr data-m="64" data-radius="1" data-price="2.019962008083" data-bits="771"><th scope="row"><a aria-label="Degree 258, radius c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m64-r1.proof.json">258</a></th><td>c</td><td>301,041</td><td>2,034,402</td></tr>
+              <tr data-m="64" data-radius="2" data-price="1" data-bits="643"><th scope="row"><a aria-label="Degree 258, radius 2c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m64-r2.proof.json">258</a></th><td>2c</td><td>73,780</td><td>2,034,402</td></tr>
+              <tr data-m="256" data-radius="0" data-price="11.31370628414" data-bits=""><th scope="row"><a aria-label="Degree 1,026, radius 0, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m256-r0.proof.json">1,026</a></th><td>0</td><td>9,443,837</td><td>1,494,045</td></tr>
+              <tr data-m="256" data-radius="1" data-price="2.414607878345" data-bits="3949"><th scope="row"><a aria-label="Degree 1,026, radius c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m256-r1.proof.json">1,026</a></th><td>c</td><td>430,162</td><td>1,494,045</td></tr>
+              <tr data-m="256" data-radius="2" data-price="1" data-bits="3437"><th scope="row"><a aria-label="Degree 1,026, radius 2c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m256-r2.proof.json">1,026</a></th><td>2c</td><td>73,780</td><td>1,494,045</td></tr>
+              <tr data-m="1024" data-radius="0" data-price="16.00005774129" data-bits=""><th scope="row"><a aria-label="Degree 4,098, radius 0, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m1024-r0.proof.json">4,098</a></th><td>0</td><td>18,887,817</td><td>1,037,535</td></tr>
+              <tr data-m="1024" data-radius="1" data-price="2.738753097510" data-bits="19510"><th scope="row"><a aria-label="Degree 4,098, radius c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m1024-r1.proof.json">4,098</a></th><td>c</td><td>553,407</td><td>1,037,535</td></tr>
+              <tr data-m="1024" data-radius="2" data-price="1" data-bits="17462"><th scope="row"><a aria-label="Degree 4,098, radius 2c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m1024-r2.proof.json">4,098</a></th><td>2c</td><td>73,780</td><td>1,037,535</td></tr>
+              <tr data-m="4096" data-radius="0" data-price="31.99977804025" data-bits=""><th scope="row"><a aria-label="Degree 16,386, radius 0, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m4096-r0.proof.json">16,386</a></th><td>0</td><td>75,549,672</td><td>1,037,526</td></tr>
+              <tr data-m="4096" data-radius="1" data-price="3.523226211849" data-bits="91801"><th scope="row"><a aria-label="Degree 16,386, radius c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m4096-r1.proof.json">16,386</a></th><td>c</td><td>915,841</td><td>1,037,526</td></tr>
+              <tr data-m="4096" data-radius="2" data-price="1" data-bits="83609"><th scope="row"><a aria-label="Degree 16,386, radius 2c, certificate" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/u2-k2-m4096-r2.proof.json">16,386</a></th><td>2c</td><td>73,780</td><td>1,037,526</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <p>Each count suffices for sampling error 0.01 at 95% confidence using two copies per trial. The signed comparison uses products of squared Chebyshev polynomials under the same degree cap. Up to degree 66 it uses the minimum amplitude in that dictionary. At the higher degrees it uses an explicit upper bound. All counts are theoretical. The <a href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings/certified.csv">full data</a> also include query counts and bias estimates.</p>
+      </section>
+      <section>
+        <h2>Choosing a nearby filter</h2>
+        <p>At degree 16,386, the direct count drops from 75,549,672 to 73,780 when the radius goes from 0 to 2<i>c</i>. Both filters estimate the trace of the 32,772nd power of a density matrix with bias below 0.000567. The difference between the two responses is at most 2<sup>−83,609</sup> throughout [−1, 1]. This is a worst-case bound on the difference, separate from the bias against the desired trace.</p>
+        <p>In general, an input of degree 2<i>D</i> can require 2<i>D</i> log₂ <i>D</i> + <i>O</i>(<i>D</i>) bits of uniform precision to keep the optimal cost within a fixed factor. If we may choose a nearby input, we can instead bound its direct cost in terms of the allowed error alone, at the same degree. The paper gives the bounds for any fixed number of threads.</p>
+        <p>For an exact input with arbitrary roots, the sharp two-thread exponent remains open. The paper proves a square-root upper bound under a condition on the number and shape of the regions where the response is large. See the earlier <a href="/research/parallel-energy/">angular count result</a> and the <a href="/research/parallel-counts/#passband">band-pass comparison</a> for other classes.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

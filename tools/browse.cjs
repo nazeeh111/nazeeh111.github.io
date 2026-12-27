@@ -52,9 +52,9 @@ async function run(browser) {
     assert.match(await page.locator("#exclusion-164").innerText(), /164/);
     console.log(width, "px, Golay search, article, manuscript and length-164 link passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the four parallel QSP experiments against the paper's fixed examples.
+    // Check the five parallel QSP experiments against the paper's fixed examples.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 4);
+    assert.equal(await papers.count(), 5);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -216,6 +216,50 @@ async function run(browser) {
       await page.locator("#explorer").screenshot({path: process.env.PAPER_SCREENS + "/quartics-" + width + ".png"});
     }
     console.log(width, "px, all quartic filters, costs, cursor, table and PDF passed");
+    await page.goBack();
+    await query.waitFor();
+    assert.equal(await query.inputValue(), "parallel qsp factorization");
+    await page.locator("#parallel-stability").getByRole("link", {name: "Move the roots"}).click();
+    await page.waitForURL("**/research/parallel-stability/#roots");
+    const stabilityPath = "/research/parallel-stability/stability.pdf";
+    assert.equal(await articlePDF.getAttribute("href"), stabilityPath);
+    assert.equal(await page.locator('meta[name="citation_pdf_url"]').getAttribute("content"),
+                 "https://nazeeh111.github.io" + stabilityPath);
+    assert.equal(await page.locator("h1").innerText(),
+                 await page.locator('meta[name="citation_title"]').getAttribute("content"));
+    await page.locator("#explore").waitFor();
+    assert.equal(await page.locator("#direct").innerText(), "75,549,672");
+    if (width === 320) {
+      const reply = await page.request.get(stabilityPath);
+      assert.equal(reply.status(), 200);
+      assert.deepEqual(await reply.body(), fs.readFileSync("." + stabilityPath));
+    }
+    const order5 = page.locator("#order");
+    for (let i=0; i<8; ++i) {
+      await order5.selectOption({index:i});
+      for (let j=0; j<3; ++j) {
+        await page.locator('input[name="radius"]').nth(j).check();
+        const row = page.locator("#records tbody tr").nth(3*i+j);
+        assert.equal(await page.locator("#direct").innerText(), await row.locator("td").nth(1).textContent());
+        assert.equal(await page.locator("#signed").innerText(), await row.locator("td").nth(2).textContent());
+        assert.equal(await page.locator("#evidence").getAttribute("href"),await row.locator("a").getAttribute("href"));
+        assert.equal(await page.locator("#dots path").count(), 2);
+      }
+    }
+    assert.equal(await page.locator("#direct").innerText(), "73,780");
+    assert.equal(await page.locator("#amplitude").innerText(), "1");
+    assert.match(await page.locator("#change").innerText(), /83,609/);
+    await page.locator("#index").press("End");
+    assert.match(await page.locator("#assignment").innerText(), /Second factor/);
+    assert.equal(await page.locator("#num").innerText(), "4,096");
+    await noOverflow();
+    await page.locator("#roots summary").click();
+    assert.equal(await page.locator("#records tbody tr:visible").count(), 24);
+    await noOverflow();
+    if (process.env.PAPER_SCREENS) {
+      await page.locator("#explore").screenshot({path: process.env.PAPER_SCREENS + "/roots-" + width + ".png"});
+    }
+    console.log(width, "px, all 24 root assignments, trial prices, slider, table and PDF passed");
     await page.goBack();
     await query.waitFor();
     assert.equal(await query.inputValue(), "parallel qsp factorization");
@@ -1102,6 +1146,10 @@ async function run(browser) {
   await plain.getByText("Browse by subject").click();
   await plain.getByRole("navigation", { name: "Subjects" }).getByText("Graph theory").click();
   await plain.waitForURL("**/#topic-graph-theory");
+  await plain.goto("/research/parallel-stability/");
+  assert(!await plain.locator("#explore").isVisible());
+  await plain.locator("#roots summary").click();
+  assert.equal(await plain.locator("#records tbody tr:visible").count(), 24);
   await plain.goto("/research/parallel-energy/");
   assert(!await plain.locator("#explorer").isVisible());
   await plain.locator("#comparison summary").click();
