@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balancing roots and certifying optimal splits in parallel quantum signal processing</title>
+  <meta name="description" content="Compare exact single-product and signed costs for thirteen Chebyshev filters. See when the best factors peak at different points.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/parallel-energy/">
+  <meta name="citation_title" content="Balancing roots and certifying optimal splits in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/27">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/parallel-energy/energy.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/parallel-energy/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="filters.css">
+  <script defer src="filters.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 27 December 2026</p>
+        <h1>Balancing roots and certifying optimal splits in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Two factors can each have a peak of one while their product barely rises above zero. For a family of filters, we can calculate exactly how much this costs even with the best split.</p>
+        <ul class="links">
+          <li><a href="/research/parallel-energy/energy.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/paper/arxiv/energy.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic">Certified filters</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/lean">Formal results</a></li>
+        </ul>
+      </header>
+      <section id="comparison" aria-labelledby="compare-title">
+        <h2 id="compare-title">When do the peaks line up?</h2>
+        <p>Each filter has the form <i>At</i>⁴ + <i>Bt</i>² + <i>C</i>, divided by its peak. Here <i>t</i> = <i>T<sub>m</sub></i>(<i>x</i>) is a Chebyshev signal. The horizontal axis shows its value, so the same plot works for very high orders.</p>
+        <div id="explorer" hidden>
+          <label for="selection"><strong>Choose a certified filter</strong></label>
+          <select id="selection">
+            <option value="pure">Fourth power · m = 1</option>
+            <option value="simple-zero">Simple zero · m = 3</option>
+            <option value="symmetric-notch">Symmetric notch · m = 4</option>
+            <option value="lifted-notch" selected>Lifted notch · m = 5</option>
+            <option value="shifted-floor">Shifted floor · m = 6</option>
+            <option value="quadratic-touch">Equal shifts · m = 3</option>
+            <option value="separate-offsets">Unequal shifts · m = 4</option>
+            <option value="smooth-odd">Smooth, odd order · m = 5</option>
+            <option value="positive-minimum">Positive minimum · m = 6</option>
+            <option value="long-notch">Long notch · m = 256</option>
+            <option value="long-floor">Raised floor · m = 4,096</option>
+            <option value="binary-negative">Binary, negative middle term · m = 1,000,000,000,000,000,001</option>
+            <option value="binary-positive">Binary, positive middle term · m = 1,000,000,000,000,000,000</option>
+          </select>
+          <p id="formula"></p>
+          <div class="keys"><span class="target">Target <b id="rval"></b></span><span class="product">Product <b id="pval"></b></span></div>
+          <div class="keys" id="pair-key"><span class="first">First factor squared</span><span class="last">Second factor squared</span></div>
+          <svg class="chart" role="img" aria-labelledby="chart-title" aria-describedby="cost" viewBox="0 0 364 176">
+            <title id="chart-title">Target response and product of the two squared factor magnitudes after separate normalization</title>
+            <path class="grid" d="M30 16V151H350 M30 16H350 M30 83.5H350"></path>
+            <g text-anchor="end"><text x="24" y="20">1</text><text x="24" y="87">½</text><text x="24" y="154">0</text></g>
+            <g id="pair"><path id="fcurve"></path><path id="gcurve"></path></g>
+            <path id="target"></path><path id="product"></path>
+            <line id="probe" y1="16" y2="151"></line>
+            <circle id="rt" r="3"></circle><circle id="pt" r="3"></circle>
+            <text x="30" y="168">−1</text><text x="190" y="168" text-anchor="middle">0</text><text x="350" y="168" text-anchor="end">1</text>
+          </svg>
+          <label for="signal">Signal <i>t</i> = <output id="tval" for="signal"></output></label>
+          <input id="signal" type="range" min="-100" max="100" value="0" step="1">
+          <label class="switch"><input type="checkbox" id="show-factors" checked> Show both squared magnitudes</label>
+          <p id="cost">The target has degree <b id="degree"></b> in <i>x</i>. Multiply the dashed product by <b id="price"></b> to recover the target.</p>
+          <table id="score" aria-label="Ideal trial bounds and peak query counts">
+            <thead><tr><th scope="col">Cost</th><th scope="col">Direct split</th><th scope="col">Signed sum</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Trials</th><td id="trial-d"></td><td id="trial-w"></td></tr>
+              <tr><th scope="row">Depth</th><td id="depth-d"></td><td id="depth-w"></td></tr>
+            </tbody>
+          </table>
+          <p id="label" role="status"></p>
+          <a id="proof" href="https://github.com/nazeeh111/open-physics/tree/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic">View the selected proof</a>
+        </div>
+        <details>
+          <summary>See all 13 trial comparisons</summary>
+          <table id="filters">
+            <caption>Each filter name links to its arithmetic certificate.</caption>
+            <thead><tr><th scope="col">Filter</th><th scope="col">Direct</th><th scope="col">Signed</th></tr></thead>
+            <tbody>
+              <tr data-a="1" data-b="0" data-c="0" data-depth="1" data-order="1"><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/pure.proof.json">Fourth power</a></th><td>73,780</td><td>73,780</td></tr>
+              <tr data-a="1" data-b="5" data-c="0" data-depth="6" data-order="3"><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/simple-zero.proof.json">Simple zero</a></th><td>73,780</td><td>73,780</td></tr>
+              <tr data-a="4" data-b="-4" data-c="1" data-depth="4" data-order="4"><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/symmetric-notch.proof.json">Symmetric notch</a></th><td>85,142,057</td><td>5,976,180</td></tr>
+              <tr data-a="2" data-b="-2" data-c="1" data-depth="10" data-order="5"><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/lifted-notch.proof.json">Lifted notch</a></th><td>33,368,626</td><td>1,844,500</td></tr>
+              <tr data-a="1" data-b="-0.5" data-c="0.125" data-depth="6" data-order="6"><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/shifted-floor.proof.json">Shifted floor</a></th><td>6,830,127</td><td>498,753</td></tr>
+              <tr data-a="1" data-b="2" data-c="1" data-depth="6" data-order="3"><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/quadratic-touch.proof.json">Equal shifts</a></th><td>73,780</td><td>73,780</td></tr>
+              <tr data-a="2" data-b="4" data-c="1" data-depth="4" data-order="4"><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/separate-offsets.proof.json">Unequal shifts</a></th><td>73,780</td><td>73,780</td></tr>
+              <tr data-a="1" data-b="1" data-c="1" data-depth="10" data-order="5"><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/smooth-odd.proof.json">Smooth, odd order</a></th><td>664,020</td><td>73,780</td></tr>
+              <tr data-a="2" data-b="-1" data-c="5" data-depth="6" data-order="6"><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/positive-minimum.proof.json">Positive minimum</a></th><td>3,346,230</td><td>131,165</td></tr>
+              <tr data-a="4" data-b="-4" data-c="1" data-depth="256" data-order="256"><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/long-notch.proof.json">Long notch</a></th><td>85,142,057</td><td>5,976,180</td></tr>
+              <tr data-a="64" data-b="-64" data-c="17" data-depth="4096" data-order="4096"><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/long-floor.proof.json">Raised floor</a></th><td>78,171,929</td><td>5,367,559</td></tr>
+              <tr data-a="4" data-b="-4" data-c="1" data-depth="2000000000000000002" data-order="1000000000000000001"><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/binary-negative.proof.json">Binary, negative middle term</a></th><td>85,142,057</td><td>5,976,180</td></tr>
+              <tr data-a="10" data-b="9" data-c="1" data-depth="1000000000000000000" data-order="1000000000000000000"><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/binary-positive.proof.json">Binary, positive middle term</a></th><td>73,780</td><td>73,780</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <p>Trials are sufficient counts for a sampling error of 0.01 at 95% confidence in the ideal two-copy estimator. Depth counts peak queries in the stated walk model. A factor mixing even and odd powers uses twice its degree. The graph is numerical. The counts come from <a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic/certified.csv">checked bounds</a>. No hardware run is involved.</p>
+        <p>The signed sum uses squared Chebyshev products packable into two threads of degree at most <i>m</i>. Its trial bound wins or ties on all these filters. On a different family, the <a href="/research/parallel-counts/#passband">band-pass examples</a> favor a single direct product.</p>
+      </section>
+      <section>
+        <h2>A condition on the distribution of roots</h2>
+        <p>The same paper studies arbitrary filters of degree 2<i>D</i>. Represent each root as cos(<i>φ</i> + <i>iu</i>) and take <i>φ</i> in [0, π]. Count one root per conjugate pair and half of each real multiplicity.</p>
+        <p class="formula">If every angular interval of length 1/√<i>D</i> contains at least <i>c</i>√<i>D</i> roots of height |<i>u</i>| at most 1/√<i>D</i>, then the cost is at most <i>D</i><sup>1/2 + o(1)</sup> for fixed <i>c</i> &gt; 0. Other roots can be anywhere.</p>
+        <p>The result allows a subpower loss. The worst exponent for unrestricted roots remains open. The <a href="https://github.com/nazeeh111/open-physics/blob/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/AUDIT.md">audit</a> lists the analytic arguments, Lean coverage and numerical checks. These are preprint results awaiting external review.</p>
+      </section>
+    </article>
+    <footer><a href="/research/#parallel-energy">Back to the paper index</a><a href="https://github.com/nazeeh111/open-physics/tree/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp">Source and credits</a></footer>
+  </main>
+</body>
+</html>
