@@ -10,6 +10,8 @@ With Node 20 or later, run `node tools/check-balan-wang.cjs` to check all 125,49
 
 ## Split a polynomial between parallel threads
 
+[Compare the peaks](https://nazeeh111.github.io/research/parallel-energy/#comparison) of a target filter and two factors after normalization. The [fourth paper and exact filter formulas](https://github.com/nazeeh111/open-physics/tree/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp) include a bound under an angular count condition. Use `node tools/check-quartics.cjs` to test 13,013 signal values. Supply the path to `problems/parallel-qsp` to check each trial count and query depth against the certified data, as well as the PDF bytes.
+
 [Change the power of a band-pass filter](https://nazeeh111.github.io/research/parallel-counts/#passband) and compare the exact assignments, ideal sampling counts and certificate sizes. The [third paper and compressed proofs](https://github.com/nazeeh111/open-physics/tree/63dd79dce1ae8645386202e8a32c1a692840fd06/problems/parallel-qsp) bound the cost for arbitrary roots by a linear factor times a fixed power of a logarithm. Run `node tools/check-parallel-counts.cjs` to check the curve and counts. Supply the path to `problems/parallel-qsp` to compare the displayed data and the paper with the pinned source.
 
 [Follow nine tests](https://nazeeh111.github.io/research/parallel-bounds/#certificate) that certify one split among 352,716 choices for a degree-44 filter. The [second paper and checks](https://github.com/nazeeh111/open-physics/tree/fe2ec4e2dae8d4185a872a0c36c37fc229b54e84/problems/parallel-qsp) improve the two-thread upper bound, compare 18 filters with mixed estimators and certify minimizing assignments for all 34 inputs. The unrestricted exponent remains open.

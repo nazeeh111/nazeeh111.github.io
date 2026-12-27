@@ -52,9 +52,9 @@ async function run(browser) {
     assert.match(await page.locator("#exclusion-164").innerText(), /164/);
     console.log(width, "px, Golay search, article, manuscript and length-164 link passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the three parallel QSP experiments against the paper's fixed examples.
+    // Check the four parallel QSP experiments against the paper's fixed examples.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 3);
+    assert.equal(await papers.count(), 4);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -169,6 +169,53 @@ async function run(browser) {
     assert.equal(await page.locator("#passband tbody tr:visible").count(), 6);
     await noOverflow();
     console.log(width, "px, passband powers, exact integer counts, plot and paper passed");
+    await page.goBack();
+    await query.waitFor();
+    assert.equal(await query.inputValue(), "parallel qsp factorization");
+    await page.locator("#parallel-energy").getByRole("link", {name: "Compare the peaks"}).click();
+    await page.waitForURL("**/research/parallel-energy/#comparison");
+    const energyPath = "/research/parallel-energy/energy.pdf";
+    assert.equal(await articlePDF.getAttribute("href"), energyPath);
+    assert.equal(await page.locator('meta[name="citation_pdf_url"]').getAttribute("content"),
+                 "https://nazeeh111.github.io" + energyPath);
+    assert.equal(await page.locator("h1").innerText(),
+                 await page.locator('meta[name="citation_title"]').getAttribute("content"));
+    await page.locator("#explorer").waitFor();
+    assert.equal(await page.locator("#trial-d").innerText(), "33,368,626");
+    if (width === 320) {
+      const reply = await page.request.get(energyPath);
+      assert.equal(reply.status(), 200);
+      assert.deepEqual(await reply.body(), fs.readFileSync("." + energyPath));
+    }
+    const select = page.locator("#selection");
+    for (let index=0; index<13; ++index) {
+      await select.selectOption({index});
+      const row = page.locator("#filters tbody tr").nth(index);
+      assert.equal(await page.locator("#trial-d").innerText(), await row.locator("td").first().textContent());
+      assert.equal(await page.locator("#trial-w").innerText(), await row.locator("td").last().textContent());
+      assert.equal(await page.locator("#proof").getAttribute("href"),await row.locator("a").getAttribute("href"));
+      for (const shape of ["target","product","fcurve","gcurve"]) {
+        const points = await page.locator("#"+shape).getAttribute("d");
+        assert(points.startsWith("M") && !/NaN|Infinity/.test(points));
+      }
+      await noOverflow();
+    }
+    assert.equal(await page.locator("#degree").innerText(), "4,000,000,000,000,000,000");
+    await select.selectOption("pure");
+    await page.locator("#signal").press("End");
+    assert.equal(await page.locator("#rval").innerText(), "1.0000");
+    assert.equal(await page.locator("#pval").innerText(), "1.0000");
+    await page.locator("#show-factors").uncheck();
+    assert(!await page.locator("#fcurve").isVisible());
+    await page.locator("#comparison summary").click();
+    assert.equal(await page.locator("#filters tbody tr:visible").count(),13);
+    await noOverflow();
+    if (process.env.PAPER_SCREENS) {
+      await select.selectOption("lifted-notch");
+      await page.locator("#show-factors").check();
+      await page.locator("#explorer").screenshot({path: process.env.PAPER_SCREENS + "/quartics-" + width + ".png"});
+    }
+    console.log(width, "px, all quartic filters, costs, cursor, table and PDF passed");
     await page.goBack();
     await query.waitFor();
     assert.equal(await query.inputValue(), "parallel qsp factorization");
@@ -1053,6 +1100,10 @@ async function run(browser) {
   await plain.getByText("Browse by subject").click();
   await plain.getByRole("navigation", { name: "Subjects" }).getByText("Graph theory").click();
   await plain.waitForURL("**/#topic-graph-theory");
+  await plain.goto("/research/parallel-energy/");
+  assert(!await plain.locator("#explorer").isVisible());
+  await plain.locator("#comparison summary").click();
+  assert.equal(await plain.locator("#filters tbody tr:visible").count(), 13);
   await plain.goto("/research/parallel-counts/");
   assert(!await plain.locator("#interactive").isVisible());
   await plain.locator("#passband summary").click();
