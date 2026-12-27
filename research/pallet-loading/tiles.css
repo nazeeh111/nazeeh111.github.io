@@ -469,3 +469,21 @@ figure:has(#cut-frame:not(:checked)) .frames { display: none; }
   .arm-layout { grid-template-columns: 1fr; max-width: 22rem; margin: 1rem auto; }
   #arm-board { print-color-adjust: exact; }
 }
+
+#staggered-viewer { margin: 1.1rem 0; font-variant-numeric: tabular-nums; }
+#staggered-controls { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; margin-bottom: .9rem; }
+#staggered-controls button { padding: .55rem .12rem; font-size: .94rem; border-color: var(--edge); background: transparent; color: var(--accent); }
+#staggered-controls button[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+#staggered-plot { display: block; width: 100%; background: var(--paper); outline: 1px solid var(--edge); cursor: crosshair; print-color-adjust: exact; }
+#staggered-plot path { stroke: #233d4c; stroke-width: .52; vector-effect: non-scaling-stroke; }
+#staggered-plot .horizontal { fill: #b6dded; }
+#staggered-plot .vertical { fill: #f8d390; }
+#staggered-plot .focus { fill: #d62b32; stroke: #6e0e19; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+#staggered-id { display: block; font-weight: 650; margin-top: 1rem; }
+#staggered-number { display: block; width: 100%; min-height: 2rem; margin: 0; accent-color: var(--accent); }
+#staggered-readout { display: block; line-height: 1.5; }
+#staggered-viewer .credit { margin-top: .25rem; }
+@media print {
+  #staggered-viewer { break-inside: avoid; }
+  #staggered-controls, #staggered-number, #staggered-viewer .credit { display: none; }
+}
