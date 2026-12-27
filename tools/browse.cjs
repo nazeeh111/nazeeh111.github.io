@@ -52,9 +52,9 @@ async function run(browser) {
     assert.match(await page.locator("#exclusion-164").innerText(), /164/);
     console.log(width, "px, Golay search, article, manuscript and length-164 link passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the seven parallel QSP entries and the fixed examples.
+    // Check the eight parallel QSP entries and the fixed examples.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 7);
+    assert.equal(await papers.count(), 8);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -260,6 +260,12 @@ async function run(browser) {
       await page.locator("#explore").screenshot({path: process.env.PAPER_SCREENS + "/roots-" + width + ".png"});
     }
     console.log(width, "px, all 24 root assignments, trial prices, slider, table and PDF passed");
+    await page.goBack();
+    await query.waitFor();
+    assert.equal(await query.inputValue(), "parallel qsp factorization");
+    await page.locator("#parallel-windows").getByRole("link", {name: "Swap two roots"}).click();
+    await page.waitForURL("**/research/parallel-windows/#swap");
+    await require("./check-windows.cjs")(page, width, noOverflow);
     await page.goBack();
     await query.waitFor();
     assert.equal(await query.inputValue(), "parallel qsp factorization");
@@ -1200,6 +1206,10 @@ async function run(browser) {
   await plain.getByText("Browse by subject").click();
   await plain.getByRole("navigation", { name: "Subjects" }).getByText("Graph theory").click();
   await plain.waitForURL("**/#topic-graph-theory");
+  await plain.goto("/research/parallel-windows/");
+  assert(!await plain.locator("#demo").isVisible());
+  await plain.locator("#swap summary").click();
+  assert.equal(await plain.locator("#all tbody tr:visible").count(), 11);
   await plain.goto("/research/parallel-stability/");
   assert(!await plain.locator("#explore").isVisible());
   await plain.locator("#roots summary").click();

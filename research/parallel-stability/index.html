@@ -133,6 +133,7 @@
         <h2>Choosing a nearby filter</h2>
         <p>At degree 16,386, the direct count drops from 75,549,672 to 73,780 when the radius goes from 0 to 2<i>c</i>. Both filters estimate the trace of the 32,772nd power of a density matrix with bias below 0.000567. The difference between the two responses is at most 2<sup>−83,609</sup> throughout [−1, 1]. This is a worst-case bound on the difference, separate from the bias against the desired trace.</p>
         <p>In general, an input of degree 2<i>D</i> can require 2<i>D</i> log₂ <i>D</i> + <i>O</i>(<i>D</i>) bits of uniform precision to keep the optimal cost within a fixed factor. If we may choose a nearby input, we can instead bound its direct cost in terms of the allowed error alone, at the same degree. The paper gives the bounds for any fixed number of threads.</p>
+        <p>The <a href="/research/parallel-windows/#swap">next experiment</a> holds the polynomial fixed and shows how one swap can change the cost.</p>
         <p>For an exact input with arbitrary roots, the sharp two-thread exponent remains open. The paper proves a square-root upper bound under a condition on the number and shape of the regions where the response is large. See the earlier <a href="/research/parallel-energy/">angular count result</a> and the <a href="/research/parallel-counts/#passband">band-pass comparison</a> for other classes.</p>
       </section>
     </article>

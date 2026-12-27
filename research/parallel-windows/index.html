@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Root allocation and exact optimization in parallel quantum signal processing</title>
+  <meta name="description" content="Swap two roots of a Gaussian filter and compare the certified trial counts. Explore the best assignments for eleven polynomials in parallel quantum signal processing.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/parallel-windows/">
+  <meta name="citation_title" content="Root allocation and exact optimization in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/27">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/parallel-windows/windows.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/parallel-windows/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="windows.css">
+  <script defer src="filters.js"></script>
+  <script defer src="windows.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 27 December 2026</p>
+        <h1>Root allocation and exact optimization in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">A degree-108 filter has more than 973 trillion ways to divide its roots between two circuits. Testing the circuits at opposite inputs leaves only 126 cases to compare. The best split is almost perfectly balanced.</p>
+        <ul class="links">
+          <li><a href="/research/parallel-windows/windows.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/paper/arxiv/windows.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection">Certified splits</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/lean">Formal results</a></li>
+        </ul>
+      </header>
+      <section id="swap" aria-labelledby="swap-title">
+        <h2 id="swap-title">What happens if we swap two roots?</h2>
+        <p>Each circuit evaluates one factor. Their peaks can occur at different inputs, so the product of the two peak magnitudes can be much bigger than the peak of the product. That difference can increase the number of trials needed for the same accuracy.</p>
+        <div id="demo" hidden>
+          <div class="controls">
+            <label for="degree">Filter degree
+              <select id="degree">
+                <option value="28">28</option>
+                <option value="36">36</option>
+                <option value="44">44</option>
+                <option value="52">52</option>
+                <option value="60">60</option>
+                <option value="68">68</option>
+                <option value="76">76</option>
+                <option value="84">84</option>
+                <option value="92">92</option>
+                <option value="100">100</option>
+                <option value="108" selected>108</option>
+              </select>
+            </label>
+            <fieldset>
+              <legend>Assignment</legend>
+              <div class="choices">
+                <label><input type="radio" name="mode" value="best" checked>Best split</label>
+                <label><input type="radio" name="mode" value="swap">After swap</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="pair">
+            <figure>
+              <svg viewBox="0 0 258 206" role="img" aria-labelledby="chart-title chart-desc">
+                <title id="chart-title">Roots above the real line, grouped by factor</title>
+                <desc id="chart-desc">Diamonds belong to the first factor, circles to the second. Two rings mark the selected roots.</desc>
+                <g class="scale">
+                  <path d="M16 188H242 M129 10V192 M79 184V192 M179 184V192 M29 184V192 M229 184V192 M125 138H133 M125 88H133 M125 38H133"/>
+                  <text x="29" y="202">−2</text><text x="79" y="202">−1</text>
+                  <text x="129" y="202">0</text><text x="179" y="202">1</text><text x="229" y="202">2</text>
+                  <text x="118" y="141">i</text><text x="116" y="91">2i</text><text x="116" y="41">3i</text>
+                </g>
+                <g id="points"></g>
+                <circle class="halo" id="left" r="6"/><circle class="halo" id="right" r="6"/>
+              </svg>
+              <figcaption><span class="one">◆ First factor</span><span class="two">● Second factor</span></figcaption>
+            </figure>
+            <div>
+              <p class="kicker">Ideal trials</p>
+              <strong id="runs"></strong>
+              <span id="relative"></span>
+              <hr>
+              <p class="kicker">Possible splits</p>
+              <b id="count"></b>
+              <p class="kicker">Final comparisons</p>
+              <b id="checks"></b>
+            </div>
+          </div>
+          <label for="index">Choose a swap <span id="which"></span></label>
+          <input id="index" type="range" min="1" max="27" value="1" step="1">
+          <div id="summary" role="status"></div>
+          <p id="note">Only the two circled roots change factors. Each swap starts from the best split. The degree of each factor and the full polynomial stay fixed.</p>
+          <a id="proof" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection/gauss-54.proof.json">Open the winning certificate</a>
+        </div>
+        <p>Each point above the real axis represents a root and its conjugate below the axis. Plotted positions are rounded. The counts use certified bounds over the entire interval. The same formula sets the random error to 0.01 and the confidence to at least 95% throughout. No device was run.</p>
+        <details>
+          <summary>See all eleven results</summary>
+          <table id="all">
+            <caption>Open a degree to read the proof of its best split. The last column counts the remaining comparisons, including the winner.</caption>
+            <thead><tr><th scope="col">Degree</th><th scope="col">Possible splits</th><th scope="col">Final</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a aria-label="Degree 28 winning certificate" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection/gauss-14.proof.json">28</a></th><td>1,716</td><td>1</td></tr>
+              <tr><th scope="row"><a aria-label="Degree 36 winning certificate" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection/gauss-18.proof.json">36</a></th><td>24,310</td><td>1</td></tr>
+              <tr><th scope="row"><a aria-label="Degree 44 winning certificate" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection/gauss-22.proof.json">44</a></th><td>352,716</td><td>3</td></tr>
+              <tr><th scope="row"><a aria-label="Degree 52 winning certificate" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection/gauss-26.proof.json">52</a></th><td>5,200,300</td><td>1</td></tr>
+              <tr><th scope="row"><a aria-label="Degree 60 winning certificate" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection/gauss-30.proof.json">60</a></th><td>77,558,760</td><td>126</td></tr>
+              <tr><th scope="row"><a aria-label="Degree 68 winning certificate" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection/gauss-34.proof.json">68</a></th><td>1,166,803,110</td><td>126</td></tr>
+              <tr><th scope="row"><a aria-label="Degree 76 winning certificate" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection/gauss-38.proof.json">76</a></th><td>17,672,631,900</td><td>35</td></tr>
+              <tr><th scope="row"><a aria-label="Degree 84 winning certificate" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection/gauss-42.proof.json">84</a></th><td>269,128,937,220</td><td>35</td></tr>
+              <tr><th scope="row"><a aria-label="Degree 92 winning certificate" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection/gauss-46.proof.json">92</a></th><td>4,116,715,363,800</td><td>126</td></tr>
+              <tr><th scope="row"><a aria-label="Degree 100 winning certificate" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection/gauss-50.proof.json">100</a></th><td>63,205,303,218,876</td><td>10</td></tr>
+              <tr><th scope="row"><a aria-label="Degree 108 winning certificate" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection/gauss-54.proof.json">108</a></th><td>973,469,712,824,056</td><td>126</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+      <section>
+        <h2>Why two samples can rule out so many choices</h2>
+        <p>These filters approximate the Gaussian exp(−4<i>x</i>²). The full polynomial is even and largest at zero. A good split keeps both factors close to their own maxima there. Try one at <i>t</i> and the other at −<i>t</i>, then reverse the inputs. If either product is already too big, the split cannot win.</p>
+        <p>The two tests sort each reflected pair into three groups. It can be split in either direction or kept together. Only the surviving patterns need a decision about where the unsplit pairs go. Bounds on root location and rounding protect the winner. The <a href="https://github.com/nazeeh111/open-physics/tree/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection">worked example</a> explains the proof and why a different input could still require exponential work.</p>
+        <p>For degree 108, the optimal squared cost exceeds one by about 4.30 × 10<sup>−25</sup>. A number that close to one rounds to one in ordinary double precision. The distinction matters when confirming the winner.</p>
+      </section>
+      <section>
+        <h2>Which approach uses fewer trials?</h2>
+        <p>The degree-108 example gives 73,781 trials for the best direct split, compared with 289,740 for the best signed sum of parallel Chebyshev products. If the sum can also use an odd serial response at depth 54, its bound drops to 3,393. A separate cost that charges for depth favors the alternatives here.</p>
+        <p>These are sufficient counts under one measurement rule. The Gaussian approximation error is separate. See the <a href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection/certified.csv">full comparison</a> and the <a href="/research/pqsp-tradeoffs/">study of measurement models</a>.</p>
+      </section>
+      <section>
+        <h2>What can we guarantee for other polynomials?</h2>
+        <p>Write 2<i>D</i> for the input degree. If the number of distinct roots grows no faster than a fixed power of log <i>D</i>, the upper exponent is at most 11/13. If the roots also stay a fixed distance from both ends of the interval, it drops to 1/2. These asymptotic statements allow a factor growing more slowly than every positive power of <i>D</i>.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/tree/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/markers">interval test</a> extends these guarantees to some inputs with many more distinct roots. With arbitrary roots the sharp exponent is still open. The <a href="/research/parallel-stability/">previous paper</a> explains why allowing a small approximation can change the answer.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
