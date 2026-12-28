@@ -21,6 +21,10 @@ const Legendre333 = (() => {
     "id5": [
       "-+++++-+-++++-----------+++---+--+-+--+--+-+----+----+-++-++--++++++-+-+-+++-----+++++---+++---++--+----+-+++-++++--+---+--+----++-+-+--+++++-+-++-+-+-++--++-+--+-----+-----++++-++--+-++--++--+-+-++--++---++-+--++------++++--++-+--++++++-+-++++--+---+-+--+------+--++-++-++++++---+-+++-++---++-++++++++-++-+++-+-+----+-+--++++++-++--",
       "--+-+-+-+-++-+++--+++-++--------++-+-+-+--++-+-+--++--++-+-++++--+++--+++------++-++---+++--++-+-++----+-++--+++++---++----++---++++---+-+--+-----+-++++--++---+--+--++-+-++-+--+++++--+-----+++-+---+--+-+-++++----+---++---++-++++--++-+-+++++-++-+++-++-++++-+-+++-+-+--+++-+-+++--+----++--++-++------+--+-+-----+-++++--++++-++---+-+++-"
+    ],
+    "triples": [
+      "+-+-+-++---++---++++--++--+++-+--++--++-+---+--+++-+-+----+-+--++--+--+--+++--+-++---++--+++++-----+-++-++--+-++++++--+++++-++-----++--+++-++--+-++--+-++---+++-+++-+--+--+--+-++++-++--+--+----+-++----+-----+---++++--+++--+++-+++++-++++---++--++---++---+--++++-+-+-+--+++----+--+--+++++--++++-++-----+++---+-+++--+---++--+-++------+++",
+      "--++-+++---+--+----++++++-+--++-++---+-+---+-+----+++-+++--++++--++++---+---+-++-+-+-+++---++++++-+--+-+-++-+++++---++-++++-+-+--+---+------++++-+---+++-++-+-+--+-+++-++---+--+----+---++-+-+++++---+-++-++-+--++-++-+-++--+++--+++--+---++++-+-+--++--+----+++-+-++--------+--++++-+++--+-+--++-+-+-+---+---+-++----+-+++-++++++--+-----++-"
     ]
   };
   const sum = row => row.reduce((a, x) => a + x, 0);
@@ -38,8 +42,31 @@ const Legendre333 = (() => {
   }
 
   function example(key) {
-    if (!Object.hasOwn(examples, key)) throw new Error("Choose one of the five examples.");
+    if (!Object.hasOwn(examples, key)) throw new Error("Choose one of the six examples.");
     return examples[key].map(row => Array.from(row, s => s === "+" ? 1 : -1));
+  }
+
+
+  // Three mixed triples at t=0 in Table 4. 37 is 1 modulo 9,
+  // 297 is 1 modulo 37, and the complementary residues vanish.
+  function cycle(positions) {
+    const columns = [1,10,26];
+    const rows = example("triples");
+    const indices = columns.map(j => [0,1,2].map(k => (37*3*k+297*j)%333));
+    if (positions === undefined) {
+      positions = indices.map(group => group.findIndex(i => rows[0][i] === 1));
+    }
+    if (!Array.isArray(positions) || positions.length !== 3 ||
+        positions.some(k => !Number.isInteger(k) || k < 0 || k > 2)) {
+      throw new Error("Choose one of three positions in each column.");
+    }
+    for (const [s,group] of indices.entries()) {
+      group.forEach((i,k) => { rows[0][i] = k === positions[s] ? 1 : -1; });
+    }
+    const sums = indices.map(group => group.reduce((n,i) => n+rows[0][i],0));
+    const step = (positions[1] - positions[0] + 3) % 3;
+    const regular = (positions[2] - positions[1] + 3) % 3 === step;
+    return {columns, rows, indices, positions: [...positions], sums, regular, step};
   }
 
   function validate(input, n) {
@@ -117,6 +144,6 @@ const Legendre333 = (() => {
     }
     return {accepted, sums, correlations, failed_lags, a, b, ...controls};
   }
-  return {read, example, check};
+  return {read, example, check, cycle};
 })();
 if (typeof module === "object") module.exports = Legendre333;

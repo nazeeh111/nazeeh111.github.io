@@ -111,4 +111,74 @@
   byId("next").addEventListener("click", () => step(1));
   choose();
   byId("lab").hidden = false;
+
+  const initial = Legendre333.cycle();
+  const reference = Legendre333.check(initial.rows);
+  let active;
+  const groups = initial.columns.map((column,j) => {
+    const group = document.createElement("div");
+    group.className = "cycle";
+    group.setAttribute("role","group");
+    group.setAttribute("aria-label","Column " + column);
+    const title = document.createElement("div");
+    title.textContent = "j = " + column;
+    title.className = "cycle-label";
+    group.append(title);
+    const buttons = initial.indices[j].map((index,k) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label","Put the plus sign at position " + index);
+      const sign = document.createElement("span");
+      const number = document.createElement("small");
+      number.textContent = index;
+      button.append(sign,number);
+      button.addEventListener("click", () => {
+        const next = [...active.positions];
+        next[j] = k;
+        updateCycle(next);
+      });
+      group.append(button);
+      return button;
+    });
+    const sum = document.createElement("div");
+    sum.className = "cycle-label";
+    group.append(sum);
+    byId("cycle-columns").append(group);
+    return {buttons,sum};
+  });
+
+  function updateCycle(positions) {
+    active = Legendre333.cycle(positions);
+    for (const [j,group] of groups.entries()) {
+      for (const [k,button] of group.buttons.entries()) {
+        const plus = active.positions[j] === k;
+        button.firstChild.textContent = plus ? "+" : "−";
+        button.setAttribute("aria-pressed",String(plus));
+      }
+      group.sum.textContent = "Sum " + signed(active.sums[j]);
+    }
+    const trial = Legendre333.check(active.rows);
+    const changed = trial.correlations.filter((v,s) => v !== reference.correlations[s]).length;
+    const label = !active.regular ? "Irregular motion" : active.step ? "Regular rotation" : "Stationary";
+    byId("motion").textContent = label + ". The plus signs are in places " +
+      active.positions.map(k => k+1).join(", ") + " from the top.";
+    byId("changed").textContent = (changed === 0 ? "Original signs. Try position 297." :
+      changed + " shift totals differ from Table 4.") +
+      " All 111 triple sums stay fixed. Shift 9 gives " + signed(trial.correlations[9]) +
+      ". " + trial.failed_lags.length + " of 332 shifts fail.";
+    byId("restore").disabled = changed === 0;
+  }
+
+  byId("restore").addEventListener("click", () => updateCycle(initial.positions));
+  byId("inspect").addEventListener("click", () => {
+    picker.value = active.positions.every((k,i) => k === initial.positions[i]) ? "triples" : "custom";
+    signs.value = JSON.stringify(active.rows);
+    display(active.rows);
+    showShift(9);
+    range.focus({preventScroll:true});
+    byId("report").scrollIntoView({block:"start"});
+  });
+  updateCycle(initial.positions);
+  byId("triple-demo").hidden = false;
+
 })();
