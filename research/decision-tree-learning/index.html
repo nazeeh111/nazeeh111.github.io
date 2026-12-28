@@ -8,10 +8,12 @@
   <link rel="stylesheet" href="/research/style.css">
   <link rel="stylesheet" href="split-lab.css">
   <link rel="stylesheet" href="depth-lab.css">
+  <link rel="stylesheet" href="rank-example.css">
   <link rel="stylesheet" href="leaf-copies.css">
   <link rel="stylesheet" href="erased-bit.css">
   <script defer src="split-lab.js"></script>
   <script defer src="depth-lab.js"></script>
+  <script defer src="rank-example.js"></script>
   <script defer src="leaf-copies.js"></script>
   <script defer src="erased-bit.js"></script>
 </head>
@@ -28,6 +30,7 @@
           <li><a href="#edge-probes">Two graph probes</a></li>
           <li><a href="#one-missing-answer">Find the missing bit</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
+          <li><a href="#rank-search">Try six bits</a></li>
           <li><a href="#lookahead">Six leaves or eight?</a></li>
           <li><a href="#leaf-copies">Count the copies</a></li>
           <li><a href="#comparison-paths">Two comparison paths</a></li>
@@ -151,6 +154,91 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/literature.md">Earlier results and reductions</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/lean/README.md">Lean 4 coverage</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d72fbf92a696438d6b25e2036055444f61bc4acf/problems/23-decision-tree-learning/gate-rank/verification.md">Verification and contributions</a></li>
+        </ul>
+      </section>
+      <section id="rank-search">
+        <h2>What does a smaller tree miss?</h2>
+        <p>Six bits give four ways to get a yes. Each term below asks whether all its bits are one. For example, <i>cd</i> means that both <i>c</i> and <i>d</i> must be one.</p>
+        <p class="formula"><i>abd</i> &nbsp; or &nbsp; <i>cd</i> &nbsp; or &nbsp; <i>ae</i> &nbsp; or &nbsp; <i>abcf</i></p>
+        <p>The two bits most likely to change the answer when flipped are <i>a</i> and <i>d</i>. Both trees read <i>a</i> first. When <i>a</i> is one, <i>e</i> moves ahead of <i>d</i>. The smaller tree reads <i>e</i> next and drops a rare case. The other tree keeps the original pair of tests.</p>
+        <figure id="rank-example">
+          <div hidden data-rank-controls>
+            <p id="rank-instructions">Keep <i>a</i> at one. Change any other bit and follow the solid branches.</p>
+            <div class="rank-controls" role="group" aria-labelledby="rank-instructions">
+              <button type="button" data-bit="2" aria-label="Bit b" aria-pressed="true"><i>b</i> <span>1</span></button>
+              <button type="button" data-bit="4" aria-label="Bit c" aria-pressed="true"><i>c</i> <span>1</span></button>
+              <button type="button" data-bit="8" aria-label="Bit d" aria-pressed="false"><i>d</i> <span>0</span></button>
+              <button type="button" data-bit="16" aria-label="Bit e" aria-pressed="false"><i>e</i> <span>0</span></button>
+              <button type="button" data-bit="32" aria-label="Bit f" aria-pressed="true"><i>f</i> <span>1</span></button>
+              <button type="button" data-original>Reset</button>
+            </div>
+          </div>
+          <div class="rank-compare">
+            <div data-tree="pruned">
+              <h3>Pruned tree</h3>
+              <svg role="img" viewBox="0 0 300 144" aria-labelledby="rank-pruned-title rank-pruned-desc" text-anchor="middle">
+                <title id="rank-pruned-title">The e test after a is one</title>
+                <desc id="rank-pruned-desc">When e is zero, require d and at least one of b or c, otherwise answer yes.</desc>
+                <g data-edge="0" class="rank-active">
+                  <path d="M 139 52 L 73 109"/>
+                  <text x="89" y="72">0</text>
+                  <text x="73" y="131">d AND (b OR c)</text>
+                </g>
+                <g data-edge="1" class="">
+                  <path d="M 161 52 L 227 109"/>
+                  <text x="211" y="72">1</text>
+                  <text x="227" y="131">yes</text>
+                </g>
+                <circle cx="150" cy="37" r="19"/>
+                <text x="150" y="42" style="font-size:21px;font-style:italic">e</text>
+              </svg>
+              <div class="rank-outcome"><strong data-result>no</strong> · 8 leaves · 63/64 correct</div>
+            </div>
+            <div data-tree="grouped">
+              <h3>Grouped tests</h3>
+              <svg role="img" viewBox="0 0 300 144" aria-labelledby="rank-grouped-title rank-grouped-desc" text-anchor="middle">
+                <title id="rank-grouped-title">The d test after a is one</title>
+                <desc id="rank-grouped-desc">When d is zero require e or all of b, c and f, otherwise accept if b, c or e is one.</desc>
+                <g data-edge="0" class="rank-active">
+                  <path d="M 139 52 L 73 109"/>
+                  <text x="89" y="72">0</text>
+                  <text x="73" y="131">e OR bcf</text>
+                </g>
+                <g data-edge="1" class="">
+                  <path d="M 161 52 L 227 109"/>
+                  <text x="211" y="72">1</text>
+                  <text x="227" y="131">b OR c OR e</text>
+                </g>
+                <circle cx="150" cy="37" r="19"/>
+                <text x="150" y="42" style="font-size:21px;font-style:italic">d</text>
+              </svg>
+              <div class="rank-outcome"><strong data-result>yes</strong> · 12 leaves · 64/64 correct</div>
+            </div>
+          </div>
+          <figcaption>
+            <span data-explanation role="status" aria-live="polite" aria-atomic="true">111001 · Correct answer yes. The grouped tree says yes. Pruning misses the term bcf and says no.</span>
+            The diagrams show the rules left after two tests. Totals count every leaf and all 64 inputs, including those with <i>a</i> equal to zero. Only <strong>111001</strong> needs the fourth term. Both trees meet the requested error of at most one in eight.
+          </figcaption>
+        </figure>
+        <details>
+          <summary>How did the learner choose two tests?</summary>
+          <p>Suppose that after the first two tests the rule has to fit a list. At each step in a list, one answer ends the search. The other answer sends us to the next test. If we read <i>a</i> and <i>e</i> and get one and zero, the exact rule still needs <i>bd</i>, <i>cd</i> or <i>bcf</i>. No single bit can finish that rule on either answer.</p>
+          <p>The learner tries one leading bit, then the first two together. Choosing <i>a</i> and <i>d</i> leaves a list or a constant in every case. The proof counts time spent on choices it later rejects.</p>
+        </details>
+        <details>
+          <summary>What does the proof cover?</summary>
+          <p>Before each test, predict the answer. The fewest wrong predictions needed on the worst path is called the tree’s rank. A list has rank at most one. The paper gives polynomial time when the rank is sufficiently small, or when separated groups of influential tests leave such a rule. For increasing targets these results use ordinary uniform examples. A separate theorem uses membership queries to learn hidden formulas from incomplete labels.</p>
+          <p>The general increasing case remains open. None of these bounds guarantees a fast search for every small tree.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/pieces.pdf">Learning from estimates and partial labels</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/pieces.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/pieces.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/README.md">Run the learners</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/code/verify_figures.py">Check the figures</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/code/verify_figures.json">Exact counts</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/barrier/lean/BucketAcceptance.lean">Fixed-query proofs</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/verification.md">Checks and credit</a></li>
         </ul>
       </section>
       <section id="comparison-paths">

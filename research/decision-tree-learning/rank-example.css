@@ -1,0 +1,72 @@
+#rank-example {
+  --rank-branch: #866018;
+  margin: 1.5rem 0;
+  padding-block: 1rem;
+  border-block: 1px solid var(--edge);
+}
+@media (prefers-color-scheme: dark) {
+  #rank-example { --rank-branch: #ffca79; }
+}
+#rank-example .rank-compare {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.75rem), 1fr));
+}
+#rank-example .rank-compare > div { text-align: center; }
+#rank-example h3 { font-size: 1.15rem; }
+#rank-example svg {
+  max-width: 21rem;
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  overflow: visible;
+}
+#rank-example text { fill: var(--ink); font: 16px Georgia, serif; }
+#rank-example [data-edge] path { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+#rank-example .rank-active path { stroke: var(--rank-branch); stroke-width: 3.25; }
+#rank-example .rank-active text { fill: var(--rank-branch); font-weight: 700; }
+#rank-example [data-edge]:not(.rank-active) path { stroke-dasharray: 4 3; }
+#rank-example circle { fill: var(--panel); stroke: var(--edge); stroke-width: 1.5; }
+#rank-example [data-rank-controls] { margin-bottom: 1.25rem; }
+#rank-example .rank-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .375rem;
+  flex-wrap: wrap;
+}
+#rank-example button {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  font-size: 1rem;
+  min-width: 2.85rem;
+  min-height: 2.85rem;
+  border-radius: .4rem;
+  padding: .45rem .6rem;
+  white-space: nowrap;
+}
+#rank-example button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+#rank-example button span { font-variant-numeric: tabular-nums; }
+#rank-example button i { font-family: Georgia, serif; font-size: 1.18rem; }
+#rank-example button:focus-visible {
+  outline: 3px solid var(--rank-branch);
+  outline-offset: 2px;
+}
+#rank-example .rank-outcome { font-size: .95rem; color: var(--muted); }
+#rank-example [data-result] { color: var(--ink); text-transform: uppercase; }
+#rank-example figcaption { margin-top: 1.15rem; }
+#rank-example [data-explanation] {
+  display: block;
+  margin-block: 0 .5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media print {
+  #rank-example [data-rank-controls] { display: none; }
+  #rank-example { break-inside: avoid; }
+}
