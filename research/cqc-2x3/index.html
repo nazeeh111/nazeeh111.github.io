@@ -10,6 +10,7 @@
   <script src="cover-data.js" defer></script>
   <script src="cover.js" defer></script>
   <script src="gap.js" defer></script>
+  <script src="worked.js" defer></script>
   <script src="exclusion.js" defer></script>
   <script src="biases.js" defer></script>
   <script src="lift.js" defer></script>
@@ -33,14 +34,14 @@
         <h1>Complementary quantum correlations on a qubit and a qutrit</h1>
         <p class="result">Two complementary pairs of measurements on a qubit and a qutrit can reveal at most the quantum mutual information of the state. The preprint gives a computer-assisted proof for <strong>all states and all allowed bases</strong>, including mixed states with zero eigenvalues.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/444d4c4bc05a1c3e87937832fb4ee0a17351ad63/problems/cqc-2x3/paper/reader.pdf">Start with the six-page guide (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/paper/cover.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/fb5dbd3efa009bf7cc778661422e000e60d50915/problems/cqc-2x3/paper/reader.pdf">Start with the six-page guide (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/paper/cover.pdf">Read the preprint (PDF)</a></li>
           <li><a href="#cover">Explore the proof map</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/paper/arxiv/cover.tar.gz">LaTeX and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/checks/cover">Reproduce the checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/lean/Cover.md">Lean 4 (partial)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/paper/arxiv/cover.tar.gz">LaTeX and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/checks/cover">Reproduce the checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/lean/Cover.md">Lean 4 (partial)</a></li>
         </ul>
-        <p>The guide works through a mixed state with four zero eigenvalues. Both measurements reveal information. Their sum is about 0.09544 bits below the quantum mutual information. <a href="https://github.com/nazeeh111/open-physics/blob/444d4c4bc05a1c3e87937832fb4ee0a17351ad63/problems/cqc-2x3/paper/arxiv/reader.tar.gz">Download the guide’s LaTeX and the exact calculation</a>.</p>
+        <p>The guide works through a <a href="#worked-example">mixed state with four zero eigenvalues</a>. Both measurements reveal information. Their sum is about 0.09544 bits below the quantum mutual information. <a href="https://github.com/nazeeh111/open-physics/blob/fb5dbd3efa009bf7cc778661422e000e60d50915/problems/cqc-2x3/paper/arxiv/reader.tar.gz">Download the guide’s LaTeX and the exact calculation</a>.</p>
         <details class="earlier-links">
           <summary>Earlier papers and interactive examples</summary>
           <ul class="links">
@@ -71,6 +72,54 @@
         <p>Each local basis consists of rank-one projectors. The squared overlaps are 1/2 for Alice and 1/3 for Bob. Subtract the two classical mutual informations from the quantum mutual information. The result is a nonnegative gap in bits.</p>
         <p class="formula"><strong>Gap</strong> = S(A) + S(B) − S(AB) − I(Z:Q) − I(X:R)</p>
         <p><strong>Equality.</strong> Products have zero gap. For every other equality state, one setting reads a classical record carrying all the information, and the other reveals none. The qutrit can still have coherence between outcomes that give the same conditional qubit distribution.</p>
+      </section>
+      <section id="worked-example">
+        <h2>What changes when the state changes?</h2>
+        <p>In Figure 1 of the paper, Alice and Bob always agree in the first setting. In the second, their results depend on the <em>coherence</em> <var>s</var>, which measures how strongly the two possibilities |00⟩ and |11⟩ interfere. The state has diagonal entries 1/2 and off-diagonal entries <var>s</var>/2 on those two vectors. All other entries vanish. Alice’s outcomes label the rows and Bob’s label the columns.</p>
+        <div class="reader" id="worked">
+          <div id="worked-controls" hidden>
+            <div class="control">
+              <label for="worked-slider">Coherence <var>s</var></label>
+              <output for="worked-slider" id="worked-value">0.50</output>
+            </div>
+            <input type="range" min="0" max="100" step="1" value="50" id="worked-slider" aria-describedby="worked-help">
+            <div class="worked-select">
+              <button type="button" id="worked-record">Classical record</button>
+              <button type="button" id="worked-reference">Paper example</button>
+              <button type="button" id="worked-pure">Pure state</button>
+            </div>
+          </div>
+          <div class="worked-tables">
+            <table>
+              <caption>First setting · <var>Q</var></caption>
+              <thead><tr><th scope="col">A/B</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0</th><td class="worked-half">1/2</td><td>0</td><td>0</td></tr>
+                <tr><th scope="row">1</th><td>0</td><td class="worked-half">1/2</td><td>0</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>Second setting · <var>R</var></caption>
+              <thead><tr><th scope="col">A/B</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">+</th><td id="worked-cell-0">6/24</td><td id="worked-cell-1">3/24</td><td id="worked-cell-2">3/24</td></tr>
+                <tr><th scope="row">−</th><td id="worked-cell-3">2/24</td><td id="worked-cell-4">5/24</td><td id="worked-cell-5">5/24</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="worked-help">The fractions are exact probabilities. A zero cell contributes zero to mutual information. The amounts below are in bits, rounded to five decimal places.</p>
+          <div class="bar-label"><span>Quantum mutual information</span><span id="worked-total">1.18872</span></div>
+          <div class="worked-bar" aria-hidden="true">
+            <span id="worked-bar-q"></span><span id="worked-bar-r"></span><span id="worked-bar-gap"></span>
+          </div>
+          <dl class="worked-split">
+            <div><dt>First setting</dt><dd>1</dd></div>
+            <div><dt>Second setting</dt><dd id="worked-second">0.09328</dd></div>
+            <div><dt>Gap</dt><dd id="worked-gap">0.09544</dd></div>
+          </dl>
+          <p id="worked-note" role="status">The paper’s example. The two nonzero eigenvalues are 3/4 and 1/4. Both measurements reveal information.</p>
+        </div>
+        <p>In the paper’s example, the gap is exactly log₂(6912/3125) divided by 12. Since 6912 is greater than twice 3125, the gap exceeds 1/12 bit. This calculation uses a state with four zero eigenvalues.</p>
       </section>
       <section id="cover">
         <h2>Find the proof for two qubit means</h2>
@@ -792,16 +841,16 @@
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/pdf/2608.14806v4">Zhang and Qian</a> prove the inequality when either qubit readout is fair, even with arbitrary finite measurements for Bob. Their strict bound in Corollary VII.6 concerns one equal mixture with orthogonal records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers states classical in some basis on either subsystem. The qutrit argument builds on the covariance method of <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed the arguments, proofs and checks and prepared the manuscript. Separate Codex reviews and exact calculations are documented in the <a href="https://github.com/nazeeh111/open-physics/blob/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/README.md#contributions-and-review">project record</a>. The <a href="https://openquantumproblems.com/np/PN5">Open Quantum Problems catalogue</a> lists a claimed solution. Its reviewers reran the archived verifier and inspected an earlier Lean version. The catalogue review used AI assistance. External peer review is pending.</p>
-        <p>Lean 4 proves the inequality and classifies equality at every rank for <a href="https://github.com/nazeeh111/open-physics/blob/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/lean/Sector.md">a fair qubit readout or the supporting-plane region</a>. It also proves both conclusions in <a href="https://github.com/nazeeh111/open-physics/blob/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/lean/Regions.md">two closed regions</a>, where the larger absolute qubit mean is at most 1/5 or at least 1999/2000. One check uses a <a href="https://github.com/nazeeh111/open-physics/blob/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/lean/Support.md">singular mixed state</a> with an empty measurement column.</p>
-        <p>Lean verifies <a href="https://github.com/nazeeh111/open-physics/blob/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/lean/FixedComparisons.md">all 77 fixed qutrit comparisons</a> and <a href="https://github.com/nazeeh111/open-physics/blob/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/lean/RectangleChecks.md">33,504 signed moment matrices</a>. It also proves the inequality and characterizes equality on <a href="https://github.com/nazeeh111/open-physics/blob/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/lean/PhysicalReplay.md">a further closed rectangle</a> at every rank. Assign the two qubit outcomes scores of +1 and −1. On that rectangle the smaller absolute mean score is at most 1/100, and the larger is between 59/160 and 3/8 inclusive.</p>
-        <p><strong>Paused with one finite check remaining in Lean.</strong> The <a href="https://github.com/nazeeh111/open-physics/blob/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/lean/certificates/CQC/GlobalRelease.lean">unrestricted Lean theorem</a> assumes that <a href="https://github.com/nazeeh111/open-physics/blob/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/lean/Table.md">a fixed table of 1,753 rectangles</a> passes. That table is independent of the state and bases. Separate integer programs checked all 100,944 matrix controls and 3,226 disk directions. The Lean kernel has yet to certify the whole calculation.</p>
+        <p>Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed the arguments, proofs and checks and prepared the manuscript. Separate Codex reviews and exact calculations are documented in the <a href="https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/README.md#contributions-and-review">project record</a>. The <a href="https://openquantumproblems.com/np/PN5">Open Quantum Problems catalogue</a> lists a claimed solution. Its reviewers reran the archived verifier and inspected an earlier Lean version. The catalogue review used AI assistance. External peer review is pending.</p>
+        <p>Lean 4 proves the inequality and classifies equality at every rank for <a href="https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/lean/Sector.md">a fair qubit readout or the supporting-plane region</a>. It also proves both conclusions in <a href="https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/lean/Regions.md">two closed regions</a>, where the larger absolute qubit mean is at most 1/5 or at least 1999/2000. One check uses a <a href="https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/lean/Support.md">singular mixed state</a> with an empty measurement column.</p>
+        <p>Lean verifies <a href="https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/lean/FixedComparisons.md">all 77 fixed qutrit comparisons</a> and <a href="https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/lean/RectangleChecks.md">33,504 signed moment matrices</a>. It also proves the inequality and characterizes equality on <a href="https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/lean/PhysicalReplay.md">two adjoining closed rectangles</a> at every rank. For a smaller absolute qubit mean of at most 1/100, the larger can range from 59/160 to 2/5. If the smaller mean exceeds 1/100 but is at most 1/25, the larger can range from 3/8 to 2/5.</p>
+        <p><strong>Paused with one finite check remaining in Lean.</strong> The <a href="https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/lean/certificates/CQC/GlobalRelease.lean">unrestricted Lean theorem</a> assumes that <a href="https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/lean/Table.md">a fixed table of 1,753 rectangles</a> passes. That table is independent of the state and bases. Separate integer programs checked all 100,944 matrix controls and 3,226 disk directions. Lean has verified individual rows, including all the inputs at addresses 1,272 and 1,282. The remaining rows still need kernel proofs.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/lean/PhysicalReplay.md">What Lean proves and how to check it</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/feffe0261838db63f50408d4b3006a13281f3dd5/problems/cqc-2x3/paper/price.pdf">A test using one measured table (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/lean/PhysicalReplay.md">What Lean proves and how to check it</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/f48be3bde854200f3afd75343989c72fec357fff/problems/cqc-2x3/paper/price.pdf">A test using one measured table (PDF)</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>
