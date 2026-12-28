@@ -52,9 +52,9 @@ async function run(browser) {
     assert.match(await page.locator("#exclusion-164").innerText(), /164/);
     console.log(width, "px, Golay search, article, manuscript and length-164 link passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the eight parallel QSP entries and the fixed examples.
+    // Check the ten parallel QSP entries and the fixed examples.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 8);
+    assert.equal(await papers.count(), 10);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -269,6 +269,14 @@ async function run(browser) {
     await page.goBack();
     await query.waitFor();
     assert.equal(await query.inputValue(), "parallel qsp factorization");
+    for (const [name, action, hash] of [["powers","Change the power","switch"],["spread","Remove a marker","markers"]]) {
+      await page.locator("#parallel-"+name).getByRole("link",{name:action}).click();
+      await page.waitForURL("**/research/parallel-"+name+"/#"+hash);
+      await require("./check-factors.cjs")(page,width,noOverflow,name);
+      await page.goBack();
+      await query.waitFor();
+      assert.equal(await query.inputValue(),"parallel qsp factorization");
+    }
     await query.fill("latin imbalance");
     assert.equal(await papers.count(), 1);
     await query.fill("zzzxq");
@@ -1265,6 +1273,12 @@ async function run(browser) {
   await plain.getByText("Browse by subject").click();
   await plain.getByRole("navigation", { name: "Subjects" }).getByText("Graph theory").click();
   await plain.waitForURL("**/#topic-graph-theory");
+  for (const [name, n] of [["powers",15],["spread",3]]) {
+    await plain.goto("/research/parallel-"+name+"/");
+    assert(!await plain.locator("#demo").isVisible());
+    await plain.locator("details summary").click();
+    assert.equal(await plain.locator("#all tbody tr:visible").count(),n);
+  }
   await plain.goto("/research/parallel-windows/");
   assert(!await plain.locator("#demo").isVisible());
   await plain.locator("#swap summary").click();

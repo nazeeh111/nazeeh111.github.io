@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An interval count bound for direct factorization in parallel quantum signal processing</title>
+  <meta name="description" content="Three filters have the same degree, yet they need one, three and thirteen markers. Counting these points helps bound the price of sharing a polynomial between two quantum circuits.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/parallel-spread/">
+  <meta name="citation_title" content="An interval count bound for direct factorization in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/28">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/parallel-spread/spread.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/parallel-spread/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="experiment.css">
+  <script defer src="data.js"></script>
+  <script defer src="spread.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 28 December 2026</p>
+        <h1>An interval count bound for direct factorization in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Three filters have the same degree, yet they need one, three and thirteen markers. Counting these points helps bound the price of sharing a polynomial between two quantum circuits.</p>
+        <ul class="links">
+          <li><a href="/research/parallel-spread/spread.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/paper/arxiv/spread.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers">Interval certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/lean">Lean proofs</a></li>
+        </ul>
+      </header>
+      <section id="markers" aria-labelledby="marker-title">
+        <h2 id="marker-title">How many markers do we need?</h2>
+        <p>Each input value has a neighborhood where the roots need attention. A marker can serve every neighborhood that contains it. Keeping the degree at 32, switch filters to see how the minimum changes.</p>
+        <div id="demo" class="experiment" hidden>
+          <div class="control">
+            <label for="filter">Filter</label>
+            <select id="filter">
+              <option value="0">Power</option>
+              <option value="1" selected>Squared cosine approximation</option>
+              <option value="2">Squared Chebyshev</option>
+            </select>
+          </div>
+          <figure>
+            <figcaption id="figtitle">The response on the interval</figcaption>
+            <svg viewBox="0 0 440 220" role="img" aria-labelledby="chart-title chart-desc">
+              <title id="chart-title">A degree-32 response, its markers and a family of disjoint intervals</title>
+              <desc id="chart-desc">Dashed vertical lines locate the markers. Each dark horizontal segment below the curve requires a separate marker.</desc>
+              <g class="axis">
+                <path d="M23 14H420M23 97H420M23 191H420"/>
+                <text x="5" y="18">1</text><text x="5" y="101">0</text>
+                <text x="23" y="210" text-anchor="middle">−1</text>
+                <text x="221.5" y="210" text-anchor="middle">0</text>
+                <text x="420" y="210" text-anchor="middle">1</text>
+              </g>
+              <g id="pins"></g>
+              <path id="curve" class="signal"/>
+              <g id="witness"></g>
+            </svg>
+            <div class="legend">
+              <span><i class="solid"></i>Filter</span><span><i class="dash"></i>Marker</span>
+              <span><i class="bar"></i>Required interval</span>
+            </div>
+          </figure>
+          <div id="verdict" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="control">
+            <label for="remove">Test a removal</label>
+            <select id="remove"></select>
+          </div>
+          <p id="why" class="explain"></p>
+          <a id="proof" href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers/cos-16-2-4.json">Open the interval proof</a>
+        </div>
+        <p>The minimum is one for the power, three for the squared cosine approximation and thirteen for the squared Chebyshev polynomial. The graph displays only the intervals that prove a lower bound. A separate calculation verifies that the same markers cover every input between −1 and 1.</p>
+        <details>
+          <summary>See the certificates for all three filters</summary>
+          <table id="all">
+            <caption>The last column counts the intervals visited by the verifier when it checks the whole domain.</caption>
+            <thead><tr><th scope="col">Degree 32</th><th scope="col">Minimum</th><th scope="col">Checks</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers/power-16-2-0.json">Power</a></th><td>1</td><td>1</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers/cos-16-2-4.json">Cosine</a></th><td>3</td><td>39</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers/cheb-16-2-0.json">Chebyshev</a></th><td>13</td><td>465</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+      <section>
+        <h2>How a root determines a neighborhood</h2>
+        <p>At each real input, measure the squared distance to each root of the amplitude polynomial. Increase all of those squared distances by the same small amount, stopping at a limit set by the full product. The smallest adjusted distance is the radius of the interval around that input.</p>
+        <p>Every dark segment in the illustration encloses one required interval, clipped to the domain. The segments do not overlap. Each therefore forces its own marker. The <a href="https://github.com/nazeeh111/open-physics/tree/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers">34 proof files</a> also certify that a proposed cover works between sample points.</p>
+      </section>
+      <section>
+        <h2>What the count tells us about cost</h2>
+        <p>Two circuits apply one factor each. The cost is the product of their separate maximum magnitudes after normalizing the whole response to have peak one. The proof distributes changes across groups of nearby roots, which makes a useful upper bound possible for a larger range of marker counts.</p>
+        <p>Write <i>D</i> for half the degree and <i>r</i> for the marker count, with a minimum of two for the formula. If log <i>r</i> grows more slowly than log <i>D</i> divided by log log <i>D</i>, the upper exponent is 11/13. If all the roots also stay a fixed distance away from both endpoints, the upper exponent is 1/2. Both statements allow factors growing more slowly than any fixed positive power of <i>D</i>.</p>
+        <p>The count alone does not identify the best factorization. See the <a href="/research/parallel-powers/#switch">four-root optimizer</a> for an example of that calculation. The sharp worst-case exponent for unrestricted roots remains open.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

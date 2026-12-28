@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimal factorizations of Chebyshev powers for parallel quantum signal processing</title>
+  <meta name="description" content="A split can look best at all five peaks of the target and still lose by a factor of three. See why the best way to share four roots changes when their multiplicity rises from 15 to 17.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/parallel-powers/">
+  <meta name="citation_title" content="Optimal factorizations of Chebyshev powers for parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/28">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/parallel-powers/powers.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/parallel-powers/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="experiment.css">
+  <script defer src="data.js"></script>
+  <script defer src="powers.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 28 December 2026</p>
+        <h1>Optimal factorizations of Chebyshev powers for parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">A split can look best at all five peaks of the target and still lose by a factor of three. See why the best way to share four roots changes when their multiplicity rises from 15 to 17.</p>
+        <ul class="links">
+          <li><a href="/research/parallel-powers/powers.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/paper/arxiv/powers.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers">Optimal splits and prices</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/lean">Lean proofs</a></li>
+        </ul>
+      </header>
+      <section id="switch" aria-labelledby="switch-title">
+        <h2 id="switch-title">When does the best split change?</h2>
+        <p>Four roots are shared between two circuits. Each root has <i>p</i> copies. A balanced split gives one circuit just one extra copy at each root. The triangular split lets the middle roots differ by three.</p>
+        <div class="experiment" id="demo" hidden>
+          <div class="control">
+            <label for="power">Copies per root <output id="p" for="power">15</output></label>
+            <div class="steps">
+              <button type="button" id="prev" aria-label="Previous odd power">−</button>
+              <input type="range" min="3" max="31" step="2" value="15" id="power">
+              <button type="button" id="next" aria-label="Next odd power">+</button>
+            </div>
+          </div>
+          <figure>
+            <figcaption>Where the triangular split reaches its peak</figcaption>
+            <svg viewBox="0 0 440 199" role="img" aria-labelledby="chart-title chart-desc">
+              <title id="chart-title">Cost of two ways to split four roots</title>
+              <desc id="chart-desc">The first factor's squared magnitude over the whole interval. The second factor is its reflection. The dashed line shows the cost of the balanced split.</desc>
+              <g id="axes" class="axis"></g>
+              <path id="balance" class="baseline"/>
+              <path id="curve" class="signal"/>
+              <g id="samples"></g>
+              <g id="peak"></g>
+            </svg>
+            <div class="legend">
+              <span><i class="solid"></i>Triangular</span>
+              <span><i class="dash"></i>Balanced cost</span>
+              <span><i class="circle"></i>Five samples</span>
+            </div>
+          </figure>
+          <div role="status" aria-live="polite" aria-atomic="true" id="verdict"></div>
+          <div class="totals">
+            <div><b>Balanced</b><strong id="bk">5.828427</strong><span id="br">85,142,057 trials</span></div>
+            <div><b>Triangular</b><strong id="tk"></strong><span id="tr"></span></div>
+          </div>
+          <p class="explain" id="counts"></p>
+          <a id="proof" href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-15.proof.json">Check the winning certificate</a>
+        </div>
+        <p>Compare powers 3, 15 and 17. Sampling the original filter at its five peaks gives a triangular cost of only 5.038 each time. At power 3 the actual cost is 16.259. At 15 it is 5.855, still above the balanced cost. At 17 it drops to 5.748 and stays below the balanced cost for every larger odd power.</p>
+        <details>
+          <summary>See all 15 powers and the two trial budgets</summary>
+          <table id="all">
+            <caption>Each power links to the certificate of the optimum. Costs are rounded. Both columns of trial counts are certified.</caption>
+            <thead><tr><th scope="col">Power</th><th scope="col">Best cost</th><th scope="col">Direct trials</th><th scope="col">Signed trials</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-3.proof.json">3</a></th><td>5.8284</td><td>85,142,057</td><td>475,423</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-5.proof.json">5</a></th><td>5.8284</td><td>85,142,057</td><td>81,010</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-7.proof.json">7</a></th><td>5.8284</td><td>85,142,057</td><td>74,461</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-9.proof.json">9</a></th><td>5.8284</td><td>85,142,057</td><td>73,866</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-11.proof.json">11</a></th><td>5.8284</td><td>85,142,057</td><td>73,796</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-13.proof.json">13</a></th><td>5.8284</td><td>85,142,057</td><td>73,784</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-15.proof.json">15</a></th><td>5.8284</td><td>85,142,057</td><td>73,781</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-17.proof.json">17</a></th><td>5.7478</td><td>80,529,090</td><td>73,781</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-19.proof.json">19</a></th><td>5.6653</td><td>76,005,190</td><td>73,781</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-21.proof.json">21</a></th><td>5.6000</td><td>72,561,156</td><td>73,781</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-23.proof.json">23</a></th><td>5.5471</td><td>69,853,906</td><td>73,781</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-25.proof.json">25</a></th><td>5.5032</td><td>67,671,135</td><td>73,781</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-27.proof.json">27</a></th><td>5.4663</td><td>65,874,631</td><td>73,781</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-29.proof.json">29</a></th><td>5.4348</td><td>64,370,643</td><td>73,781</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/powers/t4-31.proof.json">31</a></th><td>5.4077</td><td>63,093,389</td><td>73,781</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+      <section>
+        <h2>Why one peak decides this comparison</h2>
+        <p>The filter is a power of the wave <i>T</i><sub>4</sub>(<i>x</i>) = 8<i>x</i><sup>4</sup> − 8<i>x</i>² + 1. The full response is the wave raised to <i>2p</i>. Each circuit must be normalized by its own maximum magnitude. The product of these two maxima is the direct cost.</p>
+        <p>For the triangular split, the two factor magnitudes are mirror images. Their product of maxima is the peak of the squared magnitude shown above. Adding two copies per root multiplies each factor by the original wave, whose magnitude never exceeds one. This pushes the off-grid peak down. The balanced split reaches its cost on the grid itself.</p>
+        <p>The proof excludes all other splits using five evaluations and then checks every gap between active roots. The plotted curves are illustrations. The <a href="https://github.com/nazeeh111/open-physics/tree/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/checks/powers">independent check</a> proves the switch with rational inequalities.</p>
+      </section>
+      <section>
+        <h2>Fewer trials can mean deeper circuits</h2>
+        <p>At power 17, changing the split saves 4,612,967 trials under the paper’s rule, but doubles the per-trial query depth from 34 to 68. A signed sum of Chebyshev products at the same degree cap needs just 73,781 trials under that rule. The <a href="/research/parallel-windows/#swap">Gaussian example</a> shows a target where direct factorization has the smaller trial bound.</p>
+        <p>These are sufficient counts for ideal independent trials, with sampling error 0.01 and confidence at least 95%. Failed filtering attempts count. No hardware was run.</p>
+      </section>
+      <section>
+        <h2>What survives with more roots?</h2>
+        <p>With <i>m</i> distinct roots of an even-order Chebyshev polynomial, every optimizer belongs to a search of at most 3<sup><i>m</i>−2</sup> lists, independent of the power. As even <i>m</i> and odd <i>p</i> both grow, the best direct cost approaches 4.789268. The triangular split becomes optimal on the scale of <i>m</i> to the fourth power. If <i>p</i> is even, equal factors cost one.</p>
+        <p>The <a href="/research/parallel-spread/">interval count bound</a> applies to a broader class with complex roots. The worst growth rate for arbitrary roots remains open.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
