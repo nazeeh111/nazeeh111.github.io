@@ -64,7 +64,7 @@
             </svg>
             <div class="legend">
               <span><i class="solid"></i>Filter</span><span><i class="dash"></i>Marker</span>
-              <span><i class="bar"></i>Required interval</span>
+              <span><i class="bar"></i>Interval bound</span>
             </div>
           </figure>
           <div id="verdict" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -75,7 +75,7 @@
           <p id="why" class="explain"></p>
           <a id="proof" href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers/cos-16-2-4.json">Open the interval proof</a>
         </div>
-        <p>The minimum is one for the power, three for the squared cosine approximation and thirteen for the squared Chebyshev polynomial. The graph displays only the intervals that prove a lower bound. A separate calculation verifies that the same markers cover every input between −1 and 1.</p>
+        <p>The minimum is one for the power, three for the squared cosine approximation and thirteen for the squared Chebyshev polynomial. Each dark segment encloses a required interval. Together they prove a lower bound. A separate calculation verifies that the same markers cover every input between −1 and 1.</p>
         <details>
           <summary>See the certificates for all three filters</summary>
           <table id="all">
@@ -92,7 +92,7 @@
       <section>
         <h2>How a root determines a neighborhood</h2>
         <p>At each real input, measure the squared distance to each root of the amplitude polynomial. Increase all of those squared distances by the same small amount, stopping at a limit set by the full product. The smallest adjusted distance is the radius of the interval around that input.</p>
-        <p>Every dark segment in the illustration encloses one required interval, clipped to the domain. The segments do not overlap. Each therefore forces its own marker. The <a href="https://github.com/nazeeh111/open-physics/tree/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers">34 proof files</a> also certify that a proposed cover works between sample points.</p>
+        <p>Each dark segment in the illustration encloses one required interval, clipped to the domain. The segments do not overlap. Each therefore forces its own marker. The <a href="https://github.com/nazeeh111/open-physics/tree/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers">34 proof files</a> also certify that a proposed cover works between sample points.</p>
       </section>
       <section>
         <h2>What the count tells us about cost</h2>
