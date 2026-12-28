@@ -1272,6 +1272,32 @@ async function run(browser) {
       });
     }
     console.log(width, "px, quadratic assignments and product invariance passed");
+    await page.goto("/research/hamiltonian/#walk");
+    await page.locator("#controls").waitFor();
+    await noOverflow();
+    assert.equal(await page.getByRole("img").count(), 4);
+    assert.match(await page.locator("#outcome").innerText(), /only the three-cell filling works/);
+    assert.equal(await page.locator("#three [marker-end]").count(), 2);
+    if (process.env.PAPER_SCREENS) {
+      await page.locator("#walk").screenshot({
+        path: process.env.PAPER_SCREENS + "/hamiltonian-" + width + ".png"
+      });
+    }
+    await page.locator("#exit").selectOption("pad");
+    assert.match(await page.locator("#outcome").innerText(), /only the two-cell filling works/);
+    await page.locator("#apart").check();
+    await page.locator("#swap").click();
+    assert.equal(await page.locator("#entrance").inputValue(), "pad");
+    await page.getByRole("button", {name: "Try pac to pbd"}).click();
+    assert.match(await page.locator("#outcome").innerText(), /both fillings work/);
+    assert(await page.locator("#entrance").evaluate(el => el === document.activeElement));
+    await noOverflow();
+    if (process.env.PAPER_SCREENS) {
+      await page.locator("#walk").screenshot({
+        path: process.env.PAPER_SCREENS + "/hamiltonian-apart-" + width + ".png"
+      });
+    }
+    console.log(width, "px, marked paths in both fillings passed");
     await page.close();
   }
   for (const width of [320, 390, 768, 1440]) {
@@ -1409,6 +1435,11 @@ async function run(browser) {
   assert(!await plain.locator("#swap-test").isVisible());
   assert(!await plain.locator("#budget-test").isVisible());
   await plain.getByText(/719 other assignments/).waitFor();
+  await plain.goto("/research/hamiltonian/");
+  assert(await plain.locator("#controls").isHidden());
+  assert.match(await plain.locator("#outcome").innerText(), /only the three-cell filling works/);
+  assert.equal(await plain.locator("#walk svg").count(), 4);
+  assert(await plain.locator("#pairs table").isVisible());
   await plain.close();
   assert.deepEqual(faults, []);
 }

@@ -1687,6 +1687,14 @@
       <ul class="papers">
         <li class="paper" id="tetrahedralizations">
           <h3 id="tetrahedralizations-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">Hamiltonian tetrahedralizations of convex three-polytopes</a></h3>
+          <p>Cut a convex three-polytope into tetrahedra using only its own vertices. Can you always choose the cuts so a walk across shared triangular faces visits every tetrahedron exactly once? TOPP 29 is open in general. The answer is yes when at most four edges meet at each vertex. For that theorem Lean 4 checks a finite parity calculation. The <a href="https://github.com/nazeeh111/open-mathematics/blob/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/lean/README.md">Lean index</a> lists separate proofs for other papers.</p>
+          <a aria-describedby="tetrahedralizations-title" href="/research/hamiltonian/#walk">Try all 15 face pairs</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/guide.md">Guide to 15 illustrated preprints</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/verification.md">Verification record</a>
+          <p>A flip can replace two tetrahedra with three. Their shared triangle is a <a href="/research/hamiltonian/#walls">blocked wall</a> if the two cannot flip in the starting mesh. In a 355-vertex example, every filling that allows a complete walk loses at least one such wall. In a separate 86-vertex example with fixed end faces, a single round needs three flips. Reusing a new tetrahedron in a second round brings the total down to two.</p>
+          <a class="permalink" href="#tetrahedralizations" aria-describedby="tetrahedralizations-title">Permalink</a>
+          <details id="tetrahedralizations-results">
+            <summary>Earlier results and proof status</summary>
           <p>Every convex 3-polytope of maximum vertex degree at most four has a tetrahedralization on its own vertices whose dual has a Hamiltonian path, with no general-position assumption. This is the maximum-degree-four case of TOPP Problem 29, which remains open in general. Lean 4 checks supporting lemmas only, namely a finite parity enumeration.</p>
           <p>Every convex three-polytope whose graph is triangle-free and has maximum degree at most four has a tetrahedralization on its own vertices whose face-adjacency graph has a Hamiltonian path, with all tetrahedra sharing one degree-three vertex. This is partial progress on TOPP Problem 29. Lean checks only a small example and a local degree bound.</p>
           <p>For convex three-polytopes with at least five vertices that admit a tetrahedralization with tree dual and four marked triangular facets, two disjoint paths covering the dual can always pair the four marks. The preprint does not settle TOPP Problem 29. The geometric reductions are written proofs. A later Lean build and import verified the seven restricted exclusion calculations.</p>
@@ -1709,6 +1717,10 @@
           <p>A gluing criterion identifies which triangular faces a traversal can keep when each projected region has at most two triangles and the ends are prescribed. Retaining specified faces is NP-complete even with free ends and a supplied traversal. In an exact family, freeing both ends saves two faces. These results leave the unrestricted existence question open.</p>
           <p>Can the tetrahedra be chosen before the coordinates are known? For some families, exponentially many candidate lists are needed to cover all placements of the same labeled vertices with the same facets. Each placement has a solution, and a linear number of orientation tests suffices to choose one. The general existence problem remains open.</p>
           <p>When a traversal crosses a cut several times, which ends can be joined? For sufficiently many regular layers of triangles, one parity test decides whether a prescribed pairing is possible. The construction gives a way to extend a traversal through a triangular section while preserving both neighboring faces. An exact example has 444 vertices and two nonagonal facets.</p>
+          </details>
+          <details>
+            <summary>Earlier papers, source files and checks</summary>
+            <div class="links">
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">Degree four (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/marked-contacts.pdf">Marked contacts (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/four-passages.pdf">Four contacts (PDF)</a>
@@ -1771,7 +1783,8 @@
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/04f96d2e1751a09acf5d734f3ba9db49bf08fc7c/problems/16-hamiltonian-tetrahedralization/triangular-annuli.pdf">Spanning paths across hexagonal layers (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/04f96d2e1751a09acf5d734f3ba9db49bf08fc7c/problems/16-hamiltonian-tetrahedralization/triangular-annuli.tex">Hexagonal layers (LaTeX)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/04f96d2e1751a09acf5d734f3ba9db49bf08fc7c/problems/16-hamiltonian-tetrahedralization/annuli/README.md">Exact example and tests of the path construction</a>
-          <a class="permalink" href="#tetrahedralizations" aria-describedby="tetrahedralizations-title">Permalink</a>
+            </div>
+          </details>
         </li>
         <li class="paper" id="integer-lattice-tiles">
           <h3 id="integer-lattice-tiles-title"><a href="/research/integer-lattice-tiles/">A strict surface-area gap for convex integer lattice tiles</a></h3>

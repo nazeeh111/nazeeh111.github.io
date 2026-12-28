@@ -1,0 +1,148 @@
+:root {
+  --exit: #a63a12;
+  --cut: #006c65;
+  --rule: #becbda;
+  --facet-a: #eef3fa;
+  --facet-b: #dbe6f4;
+  --facet-c: #d0deee;
+  --facet-d: #bfd2e9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --exit: #ffac82;
+    --cut: #6fe2cb;
+    --rule: #435675;
+    --facet-a: #314668;
+    --facet-b: #2a3a59;
+    --facet-c: #223551;
+    --facet-d: #1c2b44;
+  }
+}
+
+.page { max-width: 56rem; padding-top: clamp(1.2rem, 2.5vw, 2rem); }
+main > nav, .page-heading { margin-bottom: 1.5rem; }
+.page-heading p, section > p, details { max-width: 75ch; }
+.page-heading p { margin-block: .8rem; }
+article h2 { font-size: 1.35rem; line-height: 1.25; text-wrap: balance; }
+section > p { margin-block: .8rem; }
+#walls h3 { margin-top: 1.4rem; font-size: 1.3rem; }
+i, svg text { font-family: Georgia, "Times New Roman", serif; font-style: italic; letter-spacing: .035em; }
+i { font-size: 1.1em; white-space: nowrap; }
+.note, .key { color: var(--muted); font-size: .94rem; }
+#controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  gap: .75rem;
+  align-items: end;
+  margin-top: 1.15rem;
+}
+#controls label { font-size: .94rem; font-weight: 650; }
+.symbol { display: inline-block; width: .72em; height: .72em; margin: 0 .46em .04em .05em; }
+.enter { border-radius: 50%; background: var(--accent); }
+.leave { background: var(--exit); transform: rotate(45deg); }
+select {
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.26rem/1.3 Georgia, "Times New Roman", serif;
+  letter-spacing: .06em;
+  display: block;
+  width: 100%;
+  padding: .4rem .7rem;
+  margin: .25rem 0 0;
+  border-radius: .2rem;
+  border: 1px solid var(--edge);
+  cursor: pointer;
+}
+#swap, select, #separation, td button { min-height: 2.9rem; }
+#swap { font-weight: 600; padding: .45rem .9rem; }
+#separation { display: flex; align-items: center; gap: .5rem; cursor: pointer; margin-left: .8rem; }
+#apart { flex: none; width: 1.22rem; height: 1.22rem; cursor: pointer; accent-color: var(--accent); margin: 0; }
+#outcome {
+  max-width: none;
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 600;
+  padding: .62rem .95rem;
+  margin: .9rem 0;
+  border-left: .25rem solid var(--accent);
+  background: var(--panel);
+}
+.fillings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 1.35rem 1.1rem; }
+figure { margin: 0; }
+#two { padding-right: 1.25rem; }
+#three { border-left: 1px solid var(--rule); padding-left: 1.25rem; }
+figure h3, .cut { text-align: center; }
+.cut { margin: .15rem 0 .45rem; font-size: .98rem; color: var(--cut); font-weight: 550; }
+figcaption { line-height: 1.48; margin-top: .55rem; }
+svg { width: 100%; max-width: 22rem; display: block; margin-inline: auto; }
+svg text { text-anchor: middle; font-size: 22px; fill: var(--ink); }
+#vertices { fill: var(--ink); }
+#vertices text { paint-order: stroke fill; stroke: var(--paper); stroke-width: 4; }
+.edge, .spine, .joint path { fill: none; stroke-linejoin: round; stroke: var(--ink); stroke-width: 2; }
+.upper-left { fill: var(--facet-a); }
+.upper-right { fill: var(--facet-b); }
+.lower-left { fill: var(--facet-c); }
+.lower-right { fill: var(--facet-d); }
+.slice { fill: var(--cut); fill-opacity: .2; }
+.rim { stroke: var(--cut); stroke-width: 3; }
+.hidden-edge, .spine { stroke-dasharray: 6 5; }
+.spine { stroke: var(--cut); stroke-width: 4; }
+.contacts { stroke: var(--paper); stroke-width: 2; }
+.entry, #arrow path { fill: var(--accent); }
+.departure { fill: var(--exit); }
+.pieces, .apart .together { display: none; }
+.apart .pieces { display: inline; }
+.pieces polygon { stroke: var(--ink); stroke-width: 1.75; stroke-linejoin: round; }
+.pieces .spine:not(.hidden-edge) { stroke-dasharray: none; }
+.joint path { stroke: var(--edge); }
+.joint .forward, .joint .backward { stroke: var(--accent); stroke-width: 3.5; }
+.joint text { font-size: 20px; fill: var(--muted); }
+.node rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.8; }
+.node text { font-size: 21px; }
+.dual { border-top: 1px solid var(--rule); padding-top: .4rem; }
+
+table { border-collapse: collapse; text-align: left; width: 100%; margin: 1.1rem 0; }
+caption { text-align: left; color: var(--muted); margin-bottom: .5rem; font-size: .94rem; }
+th, td { padding: .45rem .75rem; border-bottom: 1px solid var(--rule); line-height: 1.42; }
+th { font-weight: 620; }
+thead { background: var(--panel); }
+th span { font-weight: 400; color: var(--muted); white-space: nowrap; }
+td button { padding: .25rem .55rem; background: var(--panel); color: var(--accent); white-space: nowrap; }
+summary { color: var(--accent); padding-block: .6rem; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; }
+dt { font-weight: 620; }
+dd { margin: 0; }
+.reading { padding-left: 1.25rem; }
+.reading li + li { margin-top: .65rem; }
+footer { border-top: 1px solid var(--rule); margin-top: 2rem; }
+@media (max-width: 41rem) {
+  #controls { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .25rem .6rem; }
+  #swap { padding-inline: .65rem; }
+  select { padding-inline: .35rem; }
+  #separation { grid-column: 1 / -1; margin: 0; justify-self: start; }
+  #outcome { margin-top: .25rem; }
+  .fillings { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  #two, #three { padding: 0; border: none; }
+  #three { padding-top: 1.4rem; border-top: 1px solid var(--edge); }
+  figure { max-width: 26rem; justify-self: center; width: 100%; }
+  th, td { padding: .45rem .3rem; font-size: .92rem; }
+  th span { display: block; }
+  td button { padding-inline: .3rem; }
+}
+@media (forced-colors: active) {
+  .symbol { background: CanvasText; }
+  .edge, .spine, .joint path, .node rect, .pieces polygon { stroke: CanvasText; }
+  .entry, .departure, #arrow path, #vertices, svg text { fill: CanvasText; }
+  .node rect, .solid polygon { fill: Canvas; }
+  .contacts { stroke: Canvas; }
+}
+@media print {
+  :root { --cut: black; --exit: black; --rule: #aaa; --edge: #666; }
+  #controls { display: none; }
+  .fillings { grid-template-columns: repeat(2, minmax(0, 1fr)); break-inside: avoid; gap: 1rem; }
+  #two, #three { padding: 0; border: none; }
+  svg { max-width: 17rem; }
+  table, details { break-inside: avoid; }
+  td button { min-height: 0; padding: 0; }
+  summary { display: none; }
+}

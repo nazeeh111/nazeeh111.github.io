@@ -2,6 +2,12 @@
 
 [Find a paper](https://nazeeh111.github.io/research/) in mathematics or physics. Search for a result such as `Golay 164` or browse by subject. Each entry has a permalink. The summaries distinguish proved results, numerical evidence and questions that remain open.
 
+## Walk through a triangular bipyramid
+
+[Choose an entrance and an exit](https://nazeeh111.github.io/research/hamiltonian/#walk). The same five vertices support two fillings. Separate the tetrahedra and compare the two dual graphs to see which filling allows a complete walk. The [guide to 15 illustrated preprints](https://github.com/nazeeh111/open-mathematics/blob/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/guide.md) and [verification record](https://github.com/nazeeh111/open-mathematics/blob/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/verification.md) explain the results and their limits. The general question in TOPP 29 remains open.
+
+With Node 20 or later, run `node tools/check-hamiltonian.cjs` to verify the geometry, enumerate all cell orders and check all 15 pairs of outside faces in both directions.
+
 ## Check a real phase retrieval design
 
 [Compare four singular directions](https://nazeeh111.github.io/research/balan-wang/#spectrum) on three blocks of a seven-sensor array. The [35 spectra](https://github.com/nazeeh111/open-mathematics/blob/373dcc876cb080f59de66fe4d6d8dedd7cfef430/problems/balan-wang/gain/spectra.csv) reproduce the figure in the [deterministic bound](https://github.com/nazeeh111/open-mathematics/blob/373dcc876cb080f59de66fe4d6d8dedd7cfef430/problems/balan-wang/gain.pdf). Run `python3 -B tools/check-balan-wang-spectrum.py path/to/problems/balan-wang` to compare the displayed values and row labels to that data.
