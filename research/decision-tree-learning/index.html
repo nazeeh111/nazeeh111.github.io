@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Wang’s conditional answer for uniform decision tree learning, graph access bounds, an interactive missing-value problem and results for increasing functions.">
+  <meta name="description" content="Learn an increasing rule from examples, compare the average costs of partitions and trees, and explore Wang’s conditional answer for general targets.">
   <title>Proper learning of decision trees under uniform error</title>
   <link rel="stylesheet" href="/research/style.css">
   <link rel="stylesheet" href="split-lab.css">
   <link rel="stylesheet" href="depth-lab.css">
   <link rel="stylesheet" href="rank-example.css">
+  <link rel="stylesheet" href="partition-cost.css">
   <link rel="stylesheet" href="leaf-copies.css">
   <link rel="stylesheet" href="erased-bit.css">
   <script defer src="split-lab.js"></script>
   <script defer src="depth-lab.js"></script>
   <script defer src="rank-example.js"></script>
+  <script defer src="partition-cost.js"></script>
   <script defer src="leaf-copies.js"></script>
   <script defer src="erased-bit.js"></script>
 </head>
@@ -24,9 +26,11 @@
       <header class="page-heading">
         <p class="subject">Computational learning theory</p>
         <h1>Proper learning of decision trees under uniform error</h1>
-        <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang proved a conditional barrier for general targets. Explore how much information one answer needs, try recovering a missing bit, or see what changes for increasing functions.</p>
+        <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang proved a conditional barrier for general targets. The increasing case remains open. Switch on a cube’s edges to see how hidden tests work, compare two ways to explain a six-bit answer, or try recovering a missing bit.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#hidden-controls">Light up a cube</a></li>
+          <li><a href="#partition-cost">Compare two costs</a></li>
           <li><a href="#edge-probes">Two graph probes</a></li>
           <li><a href="#one-missing-answer">Find the missing bit</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
@@ -77,6 +81,124 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="hidden-controls">
+        <h2>Which switches control the answer?</h2>
+        <p>A corner lights up if all three edges that touch it are on. The rule says yes if at least two corners light up. Imagine learning this rule from examples without seeing the cube. Each of the twelve switches changes the answer on exactly 686 of the 4,096 possible inputs. Their scores alone cannot tell us which switches meet.</p>
+        <figure class="switch-figure" id="control-cube">
+          <div class="switch-pair">
+            <svg viewBox="0 0 298 242" role="img" aria-labelledby="cube-name cube-caption">
+              <title id="cube-name">Cube with eight named corners and twelve switches</title>
+              <g data-wire="0" class="edge conducting"><line class="hit" x1="41" y1="216" x2="189" y2="216"/><line class="wire" x1="41" y1="216" x2="189" y2="216"/></g>
+              <g data-wire="1" class="edge conducting"><line class="hit" x1="41" y1="216" x2="41" y2="79"/><line class="wire" x1="41" y1="216" x2="41" y2="79"/></g>
+              <g data-wire="2" class="edge conducting"><line class="hit" x1="41" y1="216" x2="109" y2="162"/><line class="wire" x1="41" y1="216" x2="109" y2="162"/></g>
+              <g data-wire="3" class="edge conducting"><line class="hit" x1="189" y1="216" x2="189" y2="79"/><line class="wire" x1="189" y1="216" x2="189" y2="79"/></g>
+              <g data-wire="4" class="edge conducting"><line class="hit" x1="189" y1="216" x2="257" y2="162"/><line class="wire" x1="189" y1="216" x2="257" y2="162"/></g>
+              <g data-wire="5" class="edge"><line class="hit" x1="41" y1="79" x2="189" y2="79"/><line class="wire" x1="41" y1="79" x2="189" y2="79"/></g>
+              <g data-wire="6" class="edge"><line class="hit" x1="41" y1="79" x2="109" y2="25"/><line class="wire" x1="41" y1="79" x2="109" y2="25"/></g>
+              <g data-wire="7" class="edge"><line class="hit" x1="189" y1="79" x2="257" y2="25"/><line class="wire" x1="189" y1="79" x2="257" y2="25"/></g>
+              <g data-wire="8" class="edge"><line class="hit" x1="109" y1="162" x2="257" y2="162"/><line class="wire" x1="109" y1="162" x2="257" y2="162"/></g>
+              <g data-wire="9" class="edge"><line class="hit" x1="109" y1="162" x2="109" y2="25"/><line class="wire" x1="109" y1="162" x2="109" y2="25"/></g>
+              <g data-wire="10" class="edge"><line class="hit" x1="257" y1="162" x2="257" y2="25"/><line class="wire" x1="257" y1="162" x2="257" y2="25"/></g>
+              <g data-wire="11" class="edge"><line class="hit" x1="109" y1="25" x2="257" y2="25"/><line class="wire" x1="109" y1="25" x2="257" y2="25"/></g>
+              <g data-corner="A" class="bright" transform="translate(41 216)"><circle r="15"/><text text-anchor="middle" y="5">A</text></g>
+              <g data-corner="B" class="bright" transform="translate(189 216)"><circle r="15"/><text text-anchor="middle" y="5">B</text></g>
+              <g data-corner="C" class="lamp" transform="translate(41 79)"><circle r="15"/><text text-anchor="middle" y="5">C</text></g>
+              <g data-corner="D" class="lamp" transform="translate(189 79)"><circle r="15"/><text text-anchor="middle" y="5">D</text></g>
+              <g data-corner="E" class="lamp" transform="translate(109 162)"><circle r="15"/><text text-anchor="middle" y="5">E</text></g>
+              <g data-corner="F" class="lamp" transform="translate(257 162)"><circle r="15"/><text text-anchor="middle" y="5">F</text></g>
+              <g data-corner="G" class="lamp" transform="translate(109 25)"><circle r="15"/><text text-anchor="middle" y="5">G</text></g>
+              <g data-corner="H" class="lamp" transform="translate(257 25)"><circle r="15"/><text text-anchor="middle" y="5">H</text></g>
+            </svg>
+            <div>
+              <output aria-live="polite"><span data-cube-answer>Yes</span>. <span data-cube-details>5 of 12 switches on. 2 corners lit (A, B).</span></output>
+              <div data-switches hidden>
+                <div class="switch-buttons" role="group" aria-label="Cube edge switches">
+                  <button type="button" data-switch="0" aria-pressed="true" aria-label="Switch AB">AB</button>
+                  <button type="button" data-switch="1" aria-pressed="true" aria-label="Switch AC">AC</button>
+                  <button type="button" data-switch="2" aria-pressed="true" aria-label="Switch AE">AE</button>
+                  <button type="button" data-switch="3" aria-pressed="true" aria-label="Switch BD">BD</button>
+                  <button type="button" data-switch="4" aria-pressed="true" aria-label="Switch BF">BF</button>
+                  <button type="button" data-switch="5" aria-pressed="false" aria-label="Switch CD">CD</button>
+                  <button type="button" data-switch="6" aria-pressed="false" aria-label="Switch CG">CG</button>
+                  <button type="button" data-switch="7" aria-pressed="false" aria-label="Switch DH">DH</button>
+                  <button type="button" data-switch="8" aria-pressed="false" aria-label="Switch EF">EF</button>
+                  <button type="button" data-switch="9" aria-pressed="false" aria-label="Switch EG">EG</button>
+                  <button type="button" data-switch="10" aria-pressed="false" aria-label="Switch FH">FH</button>
+                  <button type="button" data-switch="11" aria-pressed="false" aria-label="Switch GH">GH</button>
+                </div>
+                <div class="presets">
+                  <button type="button" data-adjacent>Adjacent corners</button>
+                  <button type="button" data-opposite>Opposite corners</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption id="cube-caption">Solid edges are on. Start with adjacent corners and turn off AB. Both lights go out together. Opposite corners need six switches because they share no edge.</figcaption>
+        </figure>
+        <p>The learner can make progress without reconstructing the wiring. It tries a bit and an answer that might simplify the rule. It limits the time spent on a guess. When a guess works it keeps the whole subtree.</p>
+        <p><strong>What the theorem needs.</strong> For an increasing rule, a hidden test can be a conjunction such as “all three switches are on.” Tests may share bits. Once the tests are decided, consider any face left by fixing more bits. A bounded number of the remaining bits must suffice to force some answer on that face. The time is polynomial when the total control cost is logarithmic in the product of dimension, leaf bound and inverse error. The <a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/controls.pdf#page=3">precise statement</a> includes weighted tests. A <a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/controls.pdf#page=19">separate algorithm</a> randomly deletes bits and asks whether the answer changed. It works when short explanations are common on every face.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/controls.pdf">Hidden controls paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/controls.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/controls.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/code">Learners and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/verification.md">Lean scope and credit</a></li>
+        </ul>
+      </section>
+      <section id="partition-cost">
+        <h2>Can a partition cost less than a tree?</h2>
+        <p>Yes, even for an increasing rule on six fair bits. Group inputs with the same answer into cells. Each cell fixes some bits and leaves the others free. Its cost is the number it fixes. A tree must find the answer by asking questions in order. At the best possible average, the partition fixes <strong>4.125 bits</strong> and the tree reads <strong>4.1875</strong>.</p>
+        <p>An input gets a no if the set of positions showing one fits inside one of the triples below. For example, 156 means the first, fifth and sixth positions. All other inputs get a yes.</p>
+        <p><code>123 124 135 146 156 236 245 256 345 346</code></p>
+        <figure class="switch-figure" id="partition-comparison">
+          <div class="position-row letter-row" aria-hidden="true"><i>Position</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></div>
+          <div class="position-row" role="group" aria-label="Six-bit comparison input" data-live-controls hidden>
+            <b>Input</b>
+                <button type="button" data-which="1" aria-pressed="false" aria-label="Change position 1">0</button>
+                <button type="button" data-which="2" aria-pressed="false" aria-label="Change position 2">0</button>
+                <button type="button" data-which="3" aria-pressed="false" aria-label="Change position 3">0</button>
+                <button type="button" data-which="4" aria-pressed="false" aria-label="Change position 4">0</button>
+                <button type="button" data-which="5" aria-pressed="true" aria-label="Change position 5">1</button>
+                <button type="button" data-which="6" aria-pressed="true" aria-label="Change position 6">1</button>
+          </div>
+          <div class="position-row" data-band="card"><b>Cell fixes <span data-card-count>5</span></b><span class="omitted">–</span><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span></div>
+          <div class="position-row" data-band="tree"><b>Tree reads <span data-tree-count>6</span></b><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span></div>
+          <p class="details" aria-live="polite"><strong data-cost-summary>Both say no on 000011. The tree reads 1 extra bit.</strong><br>Query order &nbsp; <span data-cost-path>1 → 2 → 5 → 6 → 3 → 4</span></p>
+          <button type="button" data-cost-start data-live-controls hidden>Restore 000011 and fair bits</button>
+          <div class="switch-pair">
+            <div>
+              <div data-live-controls hidden>
+                <label for="bit-probability">Chance of a one &nbsp; <strong data-bias>50%</strong></label>
+                <input type="range" min="1" max="99" value="50" id="bit-probability" step="1">
+              </div>
+              <dl aria-live="polite">
+                <div><dt>Mean cell cost</dt><dd data-cost-card>4.125</dd></div>
+                <div><dt>Mean tree cost</dt><dd data-cost-tree>4.1875</dd></div>
+                <div><dt>Extra bits on average</dt><dd data-gap>0.0625</dd></div>
+              </dl>
+            </div>
+            <svg viewBox="0 0 350 157" role="img" aria-label="The average gap peaks at one sixteenth of a bit when the chance of a one is fifty percent.">
+              <path class="axis" d="M28 22 V117 H322" fill="none"/>
+              <text x="175" y="17" text-anchor="middle">Extra bits on average</text>
+              <path class="curve" d="M28.00 117.00 L30.94 116.86 L33.88 116.46 L36.82 115.81 L39.76 114.92 L42.70 113.82 L45.64 112.52 L48.58 111.03 L51.52 109.37 L54.46 107.56 L57.40 105.60 L60.34 103.51 L63.28 101.30 L66.22 98.99 L69.16 96.59 L72.10 94.11 L75.04 91.57 L77.98 88.97 L80.92 86.33 L83.86 83.65 L86.80 80.96 L89.74 78.25 L92.68 75.54 L95.62 72.84 L98.56 70.16 L101.50 67.50 L104.44 64.88 L107.38 62.30 L110.32 59.78 L113.26 57.31 L116.20 54.91 L119.14 52.58 L122.08 50.33 L125.02 48.17 L127.96 46.10 L130.90 44.13 L133.84 42.26 L136.78 40.50 L139.72 38.85 L142.66 37.31 L145.60 35.90 L148.54 34.61 L151.48 33.45 L154.42 32.42 L157.36 31.52 L160.30 30.75 L163.24 30.12 L166.18 29.63 L169.12 29.28 L172.06 29.07 L175.00 29.00 L177.94 29.07 L180.88 29.28 L183.82 29.63 L186.76 30.12 L189.70 30.75 L192.64 31.52 L195.58 32.42 L198.52 33.45 L201.46 34.61 L204.40 35.90 L207.34 37.31 L210.28 38.85 L213.22 40.50 L216.16 42.26 L219.10 44.13 L222.04 46.10 L224.98 48.17 L227.92 50.33 L230.86 52.58 L233.80 54.91 L236.74 57.31 L239.68 59.78 L242.62 62.30 L245.56 64.88 L248.50 67.50 L251.44 70.16 L254.38 72.84 L257.32 75.54 L260.26 78.25 L263.20 80.96 L266.14 83.65 L269.08 86.33 L272.02 88.97 L274.96 91.57 L277.90 94.11 L280.84 96.59 L283.78 98.99 L286.72 101.30 L289.66 103.51 L292.60 105.60 L295.54 107.56 L298.48 109.37 L301.42 111.03 L304.36 112.52 L307.30 113.82 L310.24 114.92 L313.18 115.81 L316.12 116.46 L319.06 116.86 L322.00 117.00"/>
+              <line data-bar x1="175" y1="29" x2="175" y2="117"/>
+              <circle cx="175" cy="29" r="5"/>
+              <text x="28" y="139" text-anchor="middle">0%</text>
+              <text x="175" y="139" text-anchor="middle">50%</text>
+              <text x="322" y="139" text-anchor="middle">100%</text>
+            </svg>
+          </div>
+          <figcaption>A dash marks a bit this cell or path leaves open. Individual inputs can favor either method. The graph averages over all 64 inputs under independent bits with a common probability <i>p</i> of a one. The exact excess is <i>p</i>²(1 − <i>p</i>)².</figcaption>
+        </figure>
+        <p>This example answers <a href="https://research.chalmers.se/publication/551459/file/551459_Fulltext.pdf#page=11">Köhler-Schindler and Steif’s Question 2.1</a>. For larger rules the ratio can grow as a power of the dimension, even allowing errors on one third of inputs. This concerns the cost of evaluating a function from its bits. The challenge of learning an arbitrary increasing target given a small tree bound remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/average-cost/partitions.pdf">Average cost paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/average-cost/partitions.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/average-cost/partitions.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/barrier/lean/SixAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/average-cost/verification.md">Verification and credit</a></li>
         </ul>
       </section>
       <section id="edge-probes">

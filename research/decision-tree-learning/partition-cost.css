@@ -1,0 +1,124 @@
+/* The article supplies the text and theme colors. */
+.switch-figure {
+  --wire: #94521b;
+  padding: 1.25rem 0;
+  margin: 1.2rem 0;
+  border-block: 1px solid var(--edge);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  .switch-figure { --wire: #ffbd75; }
+}
+.switch-figure [hidden] { display: none !important; }
+.switch-figure button {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: .35rem;
+  padding: .42rem .5rem;
+  min-height: 2.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+.switch-figure button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 700;
+  border-color: var(--accent);
+}
+.switch-figure :is(input,button):focus-visible {
+  outline: 3px solid var(--wire);
+  outline-offset: 2px;
+}
+.switch-figure .switch-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr));
+  gap: 1.6rem;
+  align-items: center;
+}
+.switch-figure svg { width: 100%; height: auto; display: block; margin-inline: auto; }
+.switch-figure text { font: 15px Georgia,serif; fill: var(--ink); }
+.switch-figure .details { font-size: .96rem; color: var(--ink); margin: .65rem 0; }
+.switch-figure figcaption { margin-top: 1rem; }
+#control-cube svg { max-width: 19.5rem; }
+#control-cube [data-wire] { cursor: pointer; }
+#control-cube .hit { stroke: transparent; stroke-width: 18; }
+#control-cube .wire { stroke: var(--muted); stroke-width: 1.7; stroke-dasharray: 5 5; }
+#control-cube .conducting .wire { stroke: var(--accent); stroke-width: 4; stroke-dasharray: none; }
+#control-cube [data-corner] circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; }
+#control-cube .bright circle { fill: var(--accent); stroke-width: 2.5; }
+#control-cube .bright text { fill: var(--paper); font-weight: bold; }
+#control-cube .switch-buttons {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: .4rem;
+}
+#control-cube .presets { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .85rem; }
+#control-cube .presets button { font-size: .94rem; flex: 1 1 7rem; }
+#control-cube output { display: block; min-height: 2.8em; line-height: 1.45; }
+#control-cube [data-cube-answer] { color: var(--accent); font-weight: 700; }
+#partition-comparison { --label: 8rem; }
+#partition-comparison .position-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--label) repeat(6,minmax(0,1fr));
+  gap: .42rem;
+  max-width: 36rem;
+  margin: 0 auto .45rem;
+  text-align: center;
+}
+#partition-comparison .position-row > :first-child {
+  text-align: right;
+  padding-right: .5rem;
+  font: 1rem Georgia,serif;
+}
+#partition-comparison .position-row > span {
+  display: grid; place-items:center;
+  height: 2.3rem;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: .3rem;
+}
+#partition-comparison .position-row > span.omitted {
+  background: transparent; color: var(--muted);
+  border-style: dashed;
+}
+#partition-comparison .position-row > b > span { font-weight: bold; }
+#partition-comparison .letter-row { font-size: .9rem; color: var(--muted); }
+#partition-comparison [data-cost-start] { display: block; margin: .75rem auto; font-size: .96rem; }
+#partition-comparison .details { text-align: center; }
+#partition-comparison .switch-pair {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--edge);
+}
+#partition-comparison input { display: block; width: 100%; padding-block: .7rem; accent-color: var(--accent); }
+#partition-comparison dl { margin: .25rem 0 0; font-size: .96rem; }
+#partition-comparison dl div {
+  display: flex; justify-content: space-between; flex-wrap: wrap;
+  padding: .23rem 0;
+}
+#partition-comparison dd { margin: 0; }
+#partition-comparison dl div:last-child { font-weight: bold; color: var(--accent); }
+#partition-comparison svg { max-width: 23rem; }
+#partition-comparison .curve { stroke: var(--accent); stroke-width: 2.6; fill: none; }
+#partition-comparison .axis { stroke: var(--muted); stroke-width: 1.1; }
+#partition-comparison [data-bar] { stroke: var(--wire); stroke-width: 2; stroke-dasharray: 4 3; }
+#partition-comparison circle { fill: var(--wire); stroke: var(--paper); stroke-width: 1.5; }
+@media (max-width: 36rem) {
+  #partition-comparison .position-row {
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    gap: .33rem;
+  }
+  #partition-comparison .position-row > :first-child {
+    text-align:left; grid-column: 1 / -1; padding-right: 0;
+  }
+  #partition-comparison .position-row button { min-width: 0; padding-inline: 0; }
+  #partition-comparison .letter-row { display: none; }
+  #partition-comparison .switch-pair { gap: .75rem; }
+}
+@media print {
+  .switch-figure [data-live-controls], .switch-figure [data-switches] { display: none; }
+  .switch-figure { break-inside: avoid; }
+}
