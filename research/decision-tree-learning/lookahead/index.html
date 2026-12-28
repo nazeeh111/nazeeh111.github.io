@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two exact decision trees for the same four switches. Follow all 16 inputs and see why optimizing two tests ahead can make the tree larger.">
+<title>When two steps ahead costs two extra leaves</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper:#f8f9fc; --ink:#172137; --line:#687b95; --muted:#40516b;
+  --wash:#cfe9e8; --zone:#e8eef8; --hot:#006563; --link:#164d96;
+  font: 100%/1.55 system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark) {
+  :root { --paper:#141a27; --ink:#edf1f9; --line:#a1afc4; --muted:#c2cde0;
+    --wash:#173c40; --zone:#222e45; --hot:#80e2d5; --link:#a9caff; }
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--paper); color:var(--ink)}
+main {max-width:52rem; margin:auto; padding:clamp(1rem,4vw,3rem)}
+a {color:var(--link); text-underline-offset:.18em}
+h1,h2 {font:600 clamp(1.9rem,5vw,3.1rem)/1.13 Georgia,serif; letter-spacing:-.026em; text-wrap:balance}
+h1 {margin:.58em 0 .35em; max-width:23ch}
+h2 {font-size:1.5rem; margin:1.3em 0 .35em}
+p {max-width:67ch; margin:.5em 0}
+.lead {font-size:1.1rem}
+a:focus-visible,label:focus-within {outline:3px solid var(--link); outline-offset:3px}
+fieldset {min-width:0; margin:1.35rem 0 .4rem; padding:0; border:0}
+legend {padding:0; font-weight:650}
+.choices {margin-top:.55rem; display:flex; gap:.55rem; max-width:25rem}
+label {border:1px solid var(--line); border-radius:.26rem; position:relative;
+  padding:.55rem .25rem; flex:1; display:flex; justify-content:center; align-items:center; gap:.4rem; cursor:pointer}
+label>span:first-child {font:italic 1.2rem Georgia,serif}
+label input {position:absolute; width:1px; height:1px; opacity:0}
+label .value {font-weight:650; font-variant-numeric:tabular-nums}
+label:has(:checked) {background:var(--wash); border-color:var(--hot)}
+label input:checked+.value span:first-child,label input:not(:checked)+.value span:last-child {display:none}
+output {display:block; min-height:1.8em; margin-block:.55rem .9rem}
+output strong {color:var(--hot)}
+.controls,output span {display:none}
+@supports selector(main:has(input:checked)) {
+  .controls {display:block}
+  main:has(#b:not(:checked)) .pMl {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#b:checked) .pMr {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#b:not(:checked)):has(#c:not(:checked)) .pMll {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#b:not(:checked)):has(#c:checked) .pMlr {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#b:checked):has(#c:not(:checked)) .pMrl {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#b:checked):has(#c:checked) .pMrr {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#b:not(:checked)):has(#c:checked):has(#d:not(:checked)) .pMlrl {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#b:not(:checked)):has(#c:checked):has(#d:checked) .pMlrr {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#b:checked):has(#c:not(:checked)):has(#a:not(:checked)) .pMrll {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#b:checked):has(#c:not(:checked)):has(#a:checked) .pMrlr {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:not(:checked)) .pEl {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:checked) .pEr {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:not(:checked)):has(#c:not(:checked)) .pEll {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:not(:checked)):has(#c:checked) .pElr {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:checked):has(#b:not(:checked)) .pErl {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:checked):has(#b:checked) .pErr {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:not(:checked)):has(#c:checked):has(#b:not(:checked)) .pElrl {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:not(:checked)):has(#c:checked):has(#b:checked) .pElrr {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:checked):has(#b:not(:checked)):has(#c:not(:checked)) .pErll {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:checked):has(#b:not(:checked)):has(#c:checked) .pErlr {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:not(:checked)):has(#c:checked):has(#b:not(:checked)):has(#d:not(:checked)) .pElrll {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:not(:checked)):has(#c:checked):has(#b:not(:checked)):has(#d:checked) .pElrlr {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:checked):has(#b:not(:checked)):has(#c:checked):has(#d:not(:checked)) .pErlrl {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:checked):has(#b:not(:checked)):has(#c:checked):has(#d:checked) .pErlrr {--branch:var(--hot); --width:3; --focus:var(--wash);}
+  main:has(#a:not(:checked)):has(#b:not(:checked)):has(#c:not(:checked)):has(#d:not(:checked)) .word0000 {display:inline;}
+  main:has(#a:checked):has(#b:not(:checked)):has(#c:not(:checked)):has(#d:not(:checked)) .word1000 {display:inline;}
+  main:has(#a:not(:checked)):has(#b:checked):has(#c:not(:checked)):has(#d:not(:checked)) .word0100 {display:inline;}
+  main:has(#a:checked):has(#b:checked):has(#c:not(:checked)):has(#d:not(:checked)) .word1100 {display:inline;}
+  main:has(#a:not(:checked)):has(#b:not(:checked)):has(#c:checked):has(#d:not(:checked)) .word0010 {display:inline;}
+  main:has(#a:checked):has(#b:not(:checked)):has(#c:checked):has(#d:not(:checked)) .word1010 {display:inline;}
+  main:has(#a:not(:checked)):has(#b:checked):has(#c:checked):has(#d:not(:checked)) .word0110 {display:inline;}
+  main:has(#a:checked):has(#b:checked):has(#c:checked):has(#d:not(:checked)) .word1110 {display:inline;}
+  main:has(#a:not(:checked)):has(#b:not(:checked)):has(#c:not(:checked)):has(#d:checked) .word0001 {display:inline;}
+  main:has(#a:checked):has(#b:not(:checked)):has(#c:not(:checked)):has(#d:checked) .word1001 {display:inline;}
+  main:has(#a:not(:checked)):has(#b:checked):has(#c:not(:checked)):has(#d:checked) .word0101 {display:inline;}
+  main:has(#a:checked):has(#b:checked):has(#c:not(:checked)):has(#d:checked) .word1101 {display:inline;}
+  main:has(#a:not(:checked)):has(#b:not(:checked)):has(#c:checked):has(#d:checked) .word0011 {display:inline;}
+  main:has(#a:checked):has(#b:not(:checked)):has(#c:checked):has(#d:checked) .word1011 {display:inline;}
+  main:has(#a:not(:checked)):has(#b:checked):has(#c:checked):has(#d:checked) .word0111 {display:inline;}
+  main:has(#a:checked):has(#b:checked):has(#c:checked):has(#d:checked) .word1111 {display:inline;}
+}
+.grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:1.5rem 2rem}
+figure {margin:0; min-width:0; break-inside:avoid}
+figcaption,.score {display:flex; flex-wrap:wrap; gap:.1rem .6rem; justify-content:space-between; align-items:baseline}
+figcaption {padding-top:.78em; border-top:1px solid var(--line); font-weight:600}
+figcaption strong {font:600 1.35rem Georgia,serif}
+.view {overflow-x:auto; margin-top:.5rem}
+svg {display:block; width:100%; min-width:288px; max-width:356px; margin:auto}
+.arm {fill:none; stroke:var(--branch,var(--line)); stroke-width:var(--width,1.5); stroke-linecap:round}
+.zero {stroke-dasharray:4 4}
+.zone {fill:var(--zone)}
+.vertex {stroke:var(--branch,var(--line)); stroke-width:var(--width,1.4); fill:var(--focus,var(--paper))}
+.root {stroke:var(--hot); stroke-width:2; fill:var(--wash)}
+.vertex text {text-anchor:middle; stroke:none; fill:var(--ink); font:italic 18px Georgia,serif}
+.leaf {fill:var(--branch,var(--ink)); stroke:var(--branch,var(--ink));}
+.leaf text {font:650 15px system-ui,sans-serif; fill:var(--paper)}
+.legend,figure p {font-size:.95rem; color:var(--muted)}
+.legend {margin-bottom:1.35rem}
+.score {font-variant-numeric:tabular-nums;color:var(--ink);padding-block:.38em;border-block:1px solid var(--zone)}
+section {border-top:1px solid var(--line); margin-top:1.6rem}
+footer {margin:2rem 0 .5rem}
+@media print {
+  :root {--paper:white; --ink:black; --line:#333; --zone:#eee; --wash:white; --hot:black}
+  .controls,nav,footer {display:none}
+  main {padding:0}
+  .grid {grid-template-columns:1fr 1fr;gap:1rem}
+  svg {min-width:0}
+  .arm,.vertex {--width:1.5 !important}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../#lookahead">Decision tree learning</a></nav>
+<h1>When two steps ahead costs two extra leaves</h1>
+<p class="lead">Four switches sit in a row. Return 1 if any two neighbors are on. Both trees always give the right answer. The one that looks better after two tests takes more leaves to finish.</p>
+<div class="controls">
+<fieldset><legend>Try any of the 16 inputs</legend>
+<div class="choices">
+<label for="a"><span>a</span><input type="checkbox" id="a"><span class="value"><span>0</span><span>1</span></span></label>
+<label for="b"><span>b</span><input type="checkbox" id="b"><span class="value"><span>0</span><span>1</span></span></label>
+<label for="c"><span>c</span><input type="checkbox" id="c" checked><span class="value"><span>0</span><span>1</span></span></label>
+<label for="d"><span>d</span><input type="checkbox" id="d" checked><span class="value"><span>0</span><span>1</span></span></label>
+</div></fieldset>
+<output for="a b c d" aria-live="polite" aria-atomic="true">
+<span class="word0000"><strong>Answer 0</strong> · 2 tests from the middle · 2 from the end</span>
+<span class="word1000"><strong>Answer 0</strong> · 2 tests from the middle · 3 from the end</span>
+<span class="word0100"><strong>Answer 0</strong> · 3 tests from the middle · 2 from the end</span>
+<span class="word1100"><strong>Answer 1</strong> · 3 tests from the middle · 2 from the end</span>
+<span class="word0010"><strong>Answer 0</strong> · 3 tests from the middle · 4 from the end</span>
+<span class="word1010"><strong>Answer 0</strong> · 3 tests from the middle · 4 from the end</span>
+<span class="word0110"><strong>Answer 1</strong> · 2 tests from the middle · 3 from the end</span>
+<span class="word1110"><strong>Answer 1</strong> · 2 tests from the middle · 2 from the end</span>
+<span class="word0001"><strong>Answer 0</strong> · 2 tests from the middle · 2 from the end</span>
+<span class="word1001"><strong>Answer 0</strong> · 2 tests from the middle · 3 from the end</span>
+<span class="word0101"><strong>Answer 0</strong> · 3 tests from the middle · 2 from the end</span>
+<span class="word1101"><strong>Answer 1</strong> · 3 tests from the middle · 2 from the end</span>
+<span class="word0011"><strong>Answer 1</strong> · 3 tests from the middle · 4 from the end</span>
+<span class="word1011"><strong>Answer 1</strong> · 3 tests from the middle · 4 from the end</span>
+<span class="word0111"><strong>Answer 1</strong> · 2 tests from the middle · 3 from the end</span>
+<span class="word1111"><strong>Answer 1</strong> · 2 tests from the middle · 2 from the end</span>
+</output>
+</div>
+<p class="legend">A circle asks for a switch. Follow the dashed left branch for 0 or the solid right branch for 1. A square gives the answer. Count all the squares to measure the size of a tree.</p>
+<div class="grid">
+<figure><figcaption><span>Middle first</span><strong>6 leaves</strong></figcaption>
+<div class="view">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288" role="img" aria-labelledby="tree-M-title tree-M-desc">
+<title id="tree-M-title">Middle first, 6 leaves</title>
+<desc id="tree-M-desc">Testing b first gives a tree with 6 possible stopping points for the adjacent pair rule.</desc>
+<rect class="zone" x="2" y="123" width="284" height="42" rx="5"/>
+<path class="arm zero pMl" d="M 138 38 v 8 q 0 8 -8 8 H 80 q -8 0 -8 8 V 68"/>
+<path class="arm one pMr" d="M 150 38 v 8 q 0 8 8 8 H 208 q 8 0 8 8 V 68"/>
+<path class="arm zero pMll" d="M 66 98 v 8 q 0 8 -8 8 H 32 q -8 0 -8 8 V 128"/>
+<path class="arm one pMlr" d="M 78 98 v 8 q 0 8 8 8 H 92 q 8 0 8 8 V 128"/>
+<path class="arm zero pMrl" d="M 210 98 v 8 q 0 8 -8 8 H 196 q -8 0 -8 8 V 128"/>
+<path class="arm one pMrr" d="M 222 98 v 8 q 0 8 8 8 H 256 q 8 0 8 8 V 128"/>
+<path class="arm zero pMlrl" d="M 94 158 v 8 q 0 8 -8 8 H 84 q -8 0 -8 8 V 188"/>
+<path class="arm one pMlrr" d="M 106 158 v 8 q 0 8 8 8 H 116 q 8 0 8 8 V 188"/>
+<path class="arm zero pMrll" d="M 182 158 v 8 q 0 8 -8 8 H 172 q -8 0 -8 8 V 188"/>
+<path class="arm one pMrlr" d="M 194 158 v 8 q 0 8 8 8 H 204 q 8 0 8 8 V 188"/>
+<g id="vM" class="vertex root pM"><circle cx="144" cy="24" r="15"/><text x="144" y="29">b</text></g>
+<g id="vMl" class="vertex ask pMl"><circle cx="72" cy="84" r="15"/><text x="72" y="89">c</text></g>
+<g id="vMr" class="vertex ask pMr"><circle cx="216" cy="84" r="15"/><text x="216" y="89">c</text></g>
+<g id="vMll" class="vertex leaf pMll"><rect x="10" y="130" width="28" height="28" rx="4"/><text x="24" y="149">0</text></g>
+<g id="vMlr" class="vertex ask pMlr"><circle cx="100" cy="144" r="15"/><text x="100" y="149">d</text></g>
+<g id="vMrl" class="vertex ask pMrl"><circle cx="188" cy="144" r="15"/><text x="188" y="149">a</text></g>
+<g id="vMrr" class="vertex leaf pMrr"><rect x="250" y="130" width="28" height="28" rx="4"/><text x="264" y="149">1</text></g>
+<g id="vMlrl" class="vertex leaf pMlrl"><rect x="62" y="190" width="28" height="28" rx="4"/><text x="76" y="209">0</text></g>
+<g id="vMlrr" class="vertex leaf pMlrr"><rect x="110" y="190" width="28" height="28" rx="4"/><text x="124" y="209">1</text></g>
+<g id="vMrll" class="vertex leaf pMrll"><rect x="150" y="190" width="28" height="28" rx="4"/><text x="164" y="209">0</text></g>
+<g id="vMrlr" class="vertex leaf pMrlr"><rect x="198" y="190" width="28" height="28" rx="4"/><text x="212" y="209">1</text></g>
+</svg></div>
+<p class="score">Two-step score <strong>12/32</strong></p>
+<p>If b is off, both c and d must be on. If b is on, either a or c will do.</p></figure>
+<figure><figcaption><span>Endpoint first</span><strong>8 leaves</strong></figcaption>
+<div class="view">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288" role="img" aria-labelledby="tree-E-title tree-E-desc">
+<title id="tree-E-title">Endpoint first, 8 leaves</title>
+<desc id="tree-E-desc">Testing a first gives a tree with 8 possible stopping points for the adjacent pair rule.</desc>
+<rect class="zone" x="2" y="123" width="284" height="42" rx="5"/>
+<path class="arm zero pEl" d="M 138 38 v 8 q 0 8 -8 8 H 80 q -8 0 -8 8 V 68"/>
+<path class="arm one pEr" d="M 150 38 v 8 q 0 8 8 8 H 208 q 8 0 8 8 V 68"/>
+<path class="arm zero pEll" d="M 66 98 v 8 q 0 8 -8 8 H 32 q -8 0 -8 8 V 128"/>
+<path class="arm one pElr" d="M 78 98 v 8 q 0 8 8 8 H 92 q 8 0 8 8 V 128"/>
+<path class="arm zero pErl" d="M 210 98 v 8 q 0 8 -8 8 H 196 q -8 0 -8 8 V 128"/>
+<path class="arm one pErr" d="M 222 98 v 8 q 0 8 8 8 H 256 q 8 0 8 8 V 128"/>
+<path class="arm zero pElrl" d="M 94 158 v 8 q 0 8 -8 8 H 80 q -8 0 -8 8 V 188"/>
+<path class="arm one pElrr" d="M 106 158 v 8 q 0 8 8 8 H 116 q 8 0 8 8 V 188"/>
+<path class="arm zero pErll" d="M 182 158 v 8 q 0 8 -8 8 H 172 q -8 0 -8 8 V 188"/>
+<path class="arm one pErlr" d="M 194 158 v 8 q 0 8 8 8 H 208 q 8 0 8 8 V 188"/>
+<path class="arm zero pElrll" d="M 66 218 v 8 q 0 8 -8 8 H 56 q -8 0 -8 8 V 248"/>
+<path class="arm one pElrlr" d="M 78 218 v 8 q 0 8 8 8 H 88 q 8 0 8 8 V 248"/>
+<path class="arm zero pErlrl" d="M 210 218 v 8 q 0 8 -8 8 H 200 q -8 0 -8 8 V 248"/>
+<path class="arm one pErlrr" d="M 222 218 v 8 q 0 8 8 8 H 232 q 8 0 8 8 V 248"/>
+<g id="vE" class="vertex root pE"><circle cx="144" cy="24" r="15"/><text x="144" y="29">a</text></g>
+<g id="vEl" class="vertex ask pEl"><circle cx="72" cy="84" r="15"/><text x="72" y="89">c</text></g>
+<g id="vEr" class="vertex ask pEr"><circle cx="216" cy="84" r="15"/><text x="216" y="89">b</text></g>
+<g id="vEll" class="vertex leaf pEll"><rect x="10" y="130" width="28" height="28" rx="4"/><text x="24" y="149">0</text></g>
+<g id="vElr" class="vertex ask pElr"><circle cx="100" cy="144" r="15"/><text x="100" y="149">b</text></g>
+<g id="vErl" class="vertex ask pErl"><circle cx="188" cy="144" r="15"/><text x="188" y="149">c</text></g>
+<g id="vErr" class="vertex leaf pErr"><rect x="250" y="130" width="28" height="28" rx="4"/><text x="264" y="149">1</text></g>
+<g id="vElrl" class="vertex ask pElrl"><circle cx="72" cy="204" r="15"/><text x="72" y="209">d</text></g>
+<g id="vElrr" class="vertex leaf pElrr"><rect x="110" y="190" width="28" height="28" rx="4"/><text x="124" y="209">1</text></g>
+<g id="vErll" class="vertex leaf pErll"><rect x="150" y="190" width="28" height="28" rx="4"/><text x="164" y="209">0</text></g>
+<g id="vErlr" class="vertex ask pErlr"><circle cx="216" cy="204" r="15"/><text x="216" y="209">d</text></g>
+<g id="vElrll" class="vertex leaf pElrll"><rect x="34" y="250" width="28" height="28" rx="4"/><text x="48" y="269">0</text></g>
+<g id="vElrlr" class="vertex leaf pElrlr"><rect x="82" y="250" width="28" height="28" rx="4"/><text x="96" y="269">1</text></g>
+<g id="vErlrl" class="vertex leaf pErlrl"><rect x="178" y="250" width="28" height="28" rx="4"/><text x="192" y="269">0</text></g>
+<g id="vErlrr" class="vertex leaf pErlrr"><rect x="226" y="250" width="28" height="28" rx="4"/><text x="240" y="269">1</text></g>
+</svg></div>
+<p class="score">Two-step score <strong>13/32</strong></p>
+<p>When a is off, c must be on along with b or d. When a is on, b alone or the pair c and d will do.</p></figure>
+</div>
+<section>
+<h2>Why the larger tree wins the score</h2>
+<p>The shaded row shows the four possible states after two tests. For independent fair switches, each state occurs one quarter of the time. The chance of a final 1 in each state, read from left to right, is</p>
+<ul>
+<li><strong>Middle first</strong> &nbsp; 0, ½, ½, 1</li>
+<li><strong>Endpoint first</strong> &nbsp; 0, ¾, ¼, 1</li>
+</ul>
+<p>Square those four numbers and take their average. Starting at the end scores 13/32, ahead of 12/32 for the middle. The end also wins if the goal is to minimize entropy, another measure of uncertainty.</p>
+<p>Yet two branches in the larger tree may each need a fourth test. Looking ahead rewards more confident predictions. It can overlook the cost of writing every branch.</p>
+</section>
+<section>
+<h2>What changes for large trees?</h2>
+<p>There are increasing functions where even the best plan several steps ahead forces a tree larger than any fixed power of the allowed target size. This happens even at fixed error below one half when the fixed lookahead is a vanishing fraction of the target depth.</p>
+<p>The same functions can be learned exactly in polynomial time by finding which switches select the relevant data. Whether this is possible for every increasing function with a small tree remains open.</p>
+</section>
+<footer><a href="../#lookahead">Read the theorem, proof and reproducible checks</a></footer>
+</main>
+</body>
+</html>

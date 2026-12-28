@@ -28,6 +28,7 @@
           <li><a href="#edge-probes">Two graph probes</a></li>
           <li><a href="#one-missing-answer">Find the missing bit</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
+          <li><a href="#lookahead">Six leaves or eight?</a></li>
           <li><a href="#leaf-copies">Count the copies</a></li>
           <li><a href="#comparison-paths">Two comparison paths</a></li>
           <li><a href="#exact-selectors">Six states, 126 leaves</a></li>
@@ -178,6 +179,24 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/return_path.py">Replay the return</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/barrier/lean/TwinAcceptance.lean">Lean statements</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/verification.md">Checks and credit</a></li>
+        </ul>
+      </section>
+      <section id="lookahead">
+        <h2>Can looking further ahead make a tree larger?</h2>
+        <p>Put four switches in a row. Return 1 when two neighbors are on. A tree starting with a middle switch needs <strong>six leaves</strong>. A rule that plans the next two tests to make the predictions as confident as possible chooses an endpoint. It needs <strong>eight leaves</strong>, even with the best tie breaking.</p>
+        <p><a href="lookahead/">Try all 16 inputs on the two trees</a>. Each highlighted path ends at the same answer. Count the squares to compare the cost of writing the whole tree.</p>
+        <details>
+          <summary>How large can the gap get?</summary>
+          <p>Suppose an exact tree needs at most <em>D</em> tests on each path. A learner can try every plan up to a fixed horizon, take the first test of a best plan, then start again with the new information. If the horizon grows more slowly than <em>D</em>, this strategy can require more leaves than any fixed power of 2<sup><em>D</em></sup>, even at a fixed error below one half.</p>
+          <p>The theorem allows either Gini impurity or entropy. It also permits switching to high influence, frequent bits in complete lists of minimal certificates, and certain Fourier scores. Page 4 gives the exact rules and the limit on changes to the horizon. The same functions have an efficient exact learner. The unrestricted monotone question remains open.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3ed31e3f783b1ac1e656e5a7afb1c01935de7ba9/problems/23-decision-tree-learning/gate-rank/lookahead.pdf">Illustrated paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3ed31e3f783b1ac1e656e5a7afb1c01935de7ba9/problems/23-decision-tree-learning/gate-rank/lookahead.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3ed31e3f783b1ac1e656e5a7afb1c01935de7ba9/problems/23-decision-tree-learning/gate-rank/lookahead.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3ed31e3f783b1ac1e656e5a7afb1c01935de7ba9/problems/23-decision-tree-learning/gate-rank/code/README.md#checking-lookahead">Run the checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3ed31e3f783b1ac1e656e5a7afb1c01935de7ba9/problems/23-decision-tree-learning/gate-rank/lean/README.md#lookahead-and-stopping">Lean proof coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3ed31e3f783b1ac1e656e5a7afb1c01935de7ba9/problems/23-decision-tree-learning/gate-rank/verification.md">Evidence and contributions</a></li>
         </ul>
       </section>
       <section id="leaf-copies">
