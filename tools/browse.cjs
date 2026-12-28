@@ -52,6 +52,32 @@ async function run(browser) {
     assert.match(await page.locator("#exclusion-164").innerText(), /164/);
     console.log(width, "px, Golay search, article, manuscript and length-164 link passed");
     await page.goto(width === 390 ? "/research/" : "/");
+    // A triple is fixed before changing the input. Check both possible minima.
+    await query.fill("real gtz");
+    await page.locator("#real-gtz").getByRole("link", {name: "Try all twenty choices"}).click();
+    await page.waitForURL("**/research/real-gtz/");
+    await noOverflow();
+    assert.equal(await page.getByRole("radio").count(), 20);
+    assert.equal(await page.locator("#share").innerText(), "7/18");
+    const showGTZWorst = page.getByRole("button", {name: "Show worst input"});
+    await showGTZWorst.click();
+    assert.equal(await page.locator("#share").innerText(), "1/6");
+    assert.match(await page.locator("#arithmetic").innerText(), /1 [\+] 1 [\+] 5 = 7.*42/);
+    assert.equal(await page.locator("#squares .keep").count(), 3);
+    if (process.env.PAPER_SCREENS) {
+      await page.screenshot({path: process.env.PAPER_SCREENS + "/gtz-" + width + ".png", fullPage:true});
+    }
+    await page.getByRole("radio", {name:"Rows 1, 4, 5", exact:true}).check();
+    await showGTZWorst.click();
+    assert.equal(await page.locator("#share").innerText(), "0");
+    assert.equal(await page.locator("#guarantee").innerText(), "0");
+    await page.getByRole("button", {name:"Set a, b, c to 1"}).click();
+    for (const slider of await page.getByRole("slider").all()) await slider.press("ArrowLeft");
+    assert.equal(await page.locator("#share").innerText(), "—");
+    await page.locator("summary").first().click();
+    await noOverflow();
+    console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
+    await page.goto(width === 390 ? "/research/" : "/");
     // Check the ten parallel QSP entries and the fixed examples.
     await query.fill("parallel qsp factorization");
     assert.equal(await papers.count(), 10);
@@ -1309,6 +1335,9 @@ async function run(browser) {
   assert(!await plain.locator("#lab").isVisible());
   await plain.getByText(/38 starts now reach 0/).waitFor();
   await plain.getByRole("link", {name: "Paper PDF"}).waitFor();
+  await plain.goto("/research/real-gtz/");
+  assert(await plain.locator("#experiment").isHidden());
+  assert.match(await plain.locator("#explanation").innerText(), /7 out of 42/);
   await plain.goto("/research/cqc-2x3/");
   assert(!await plain.locator("#cover-reader").isVisible());
   await plain.locator("#cover").getByText(/1,753 rectangles are closed/).waitFor();
