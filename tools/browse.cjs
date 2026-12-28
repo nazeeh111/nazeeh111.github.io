@@ -1263,6 +1263,80 @@ async function run(browser) {
     await page.locator("#edge-probes summary").click();
     assert(await page.locator("#edge-probes details").evaluate(node => node.open));
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const tree = page.locator("#one-missing-answer .answer-paths svg");
+    await page.locator("#one-missing-answer summary").click();
+    assert.equal(await tree.getAttribute("role"), "img");
+    assert.equal(await tree.locator("text").count(), 13);
+    assert.equal(await tree.locator("path").count(), 5);
+    assert.match(await tree.locator("desc").textContent(), /discard bit 2/);
+    const outside = await tree.evaluate(el => {
+      const s = el.viewBox.baseVal;
+      return Array.from(el.querySelectorAll("text")).some(t => {
+        const box = t.getBBox();
+        return box.x < 0 || box.y < 0 || box.x + box.width > s.width ||
+               box.y + box.height > s.height;
+      });
+    });
+    assert.equal(outside, false);
+    const table = page.locator("#address-table");
+    const cells = table.locator("button");
+    assert.equal(await cells.count(), 16);
+    const addressPairs = ["*000", "*111", "01*0", "10*1", "001*", "110*", "0*01", "1*10"];
+    const expectedBit = word => addressPairs.findIndex(pattern =>
+      Array.from(pattern).every((bit, j) => bit === "*" || bit === word[j]));
+    let reads = 0;
+    for (let value = 0; value < 16; ++value) {
+      const word = value.toString(2).padStart(4, "0");
+      const bit = expectedBit(word);
+      const free = addressPairs[bit].indexOf("*");
+      const target = table.locator('[data-address="' + word + '"]');
+      await target.focus();
+      await page.keyboard.press(value % 2 ? "Enter" : "Space");
+      assert.equal(await target.getAttribute("aria-pressed"), "true");
+      assert.equal(await target.locator("sub").textContent(), String(bit+1));
+      assert.equal(await table.locator("button.matching").count(), 2);
+      assert.equal(await table.locator("td.remaining").count(), 4);
+      assert.equal(await page.locator("#address-label").textContent(), "Address " + word);
+      const n = free === 0 || free === 2 ? 5 : 4;
+      reads += n;
+      assert.equal(await page.locator("#address-total").textContent(),
+        n + " reads · bit " + (free+1) + " is free in the certificate");
+      const trail = await page.locator("#address-steps li").allTextContents();
+      assert.equal(trail.length, n-1);
+      assert(trail.at(-1).includes("d" + "₀₁₂₃₄₅₆₇₈"[bit+1]));
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
+    assert.equal(reads, 72);
+    const scan = page.locator("#half-example");
+    await scan.locator("summary").click();
+    const scanButtons = scan.locator("button");
+    assert.equal(await scanButtons.count(), 4);
+    const expectedScans = ["Answer 0 · 1 probe", "Answer 1 · 55 probes",
+                           "Answer 1 · 55 probes", "Answer 0 · 56 probes"];
+    for (let address = 0; address < 4; address++) {
+      const chosen = scanButtons.nth(address);
+      await chosen.focus();
+      await page.keyboard.press(address % 2 ? "Enter" : "Space");
+      assert.equal(await chosen.getAttribute("aria-pressed"), "true");
+      assert.equal(await scan.locator(".block-log b").textContent(), expectedScans[address]);
+      assert.equal(await scan.locator("thead .skipped").textContent(), String(address));
+      assert.equal(await scan.locator("[aria-pressed=true]").count(), 1);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
+    console.log(width, "px, skipped block and four probe counts passed");
+    if (process.env.PAPER_SCREENS) {
+      await scanButtons.nth(2).click();
+      await scan.locator(".block-scan").screenshot({
+        path: process.env.PAPER_SCREENS + "/blocks-" + width + ".png"
+      });
+      await page.locator("#address-demo").screenshot({
+        path: process.env.PAPER_SCREENS + "/address-" + width + ".png"
+      });
+      await page.locator(".answer-paths").screenshot({
+        path: process.env.PAPER_SCREENS + "/paths-" + width + ".png"
+      });
+    }
+    console.log(width, "px, 16 addresses, 72 reads and three terminal paths passed");
     console.log(width, "px, missing entry and all three hidden rules passed");
     await page.close();
   }
@@ -1344,6 +1418,13 @@ async function run(browser) {
   assert(await plain.locator("#erasure-example").isHidden());
   await plain.locator("#one-missing-answer summary").click();
   assert(await plain.locator("#one-missing-answer details p").isVisible());
+  assert(await plain.locator("#one-missing-answer .answer-paths svg").isVisible());
+  assert.equal(await plain.locator("#address-table td").count(), 16);
+  assert.equal(await plain.locator("#address-table button").count(), 0);
+  assert.match(await plain.locator("#address-label").textContent(), /0001/);
+  await plain.locator("#half-example summary").click();
+  assert(await plain.locator(".block-pick").isHidden());
+  assert.equal(await plain.locator(".block-log b").textContent(), "Answer 1 · 55 probes");
   await plain.goto("/research/pqsp-quadratics/");
   assert(await plain.locator("#peak-controls").isHidden());
   assert.equal(await plain.locator("#joint-readout").innerText(), "2.27%");

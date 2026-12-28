@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="rank-example.css">
   <link rel="stylesheet" href="leaf-copies.css">
   <link rel="stylesheet" href="erased-bit.css">
+  <link rel="stylesheet" href="address-table.css">
+  <script defer src="address-table.js"></script>
   <script defer src="split-lab.js"></script>
   <script defer src="depth-lab.js"></script>
   <script defer src="rank-example.js"></script>
@@ -29,6 +31,7 @@
           <li><a href="#uniform-barrier">Original problem</a></li>
           <li><a href="#edge-probes">Two graph probes</a></li>
           <li><a href="#one-missing-answer">Find the missing bit</a></li>
+          <li><a href="#subcube-partitions">Four reads or five?</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
           <li><a href="#rank-search">Try six bits</a></li>
           <li><a href="#lookahead">Six leaves or eight?</a></li>
@@ -91,12 +94,12 @@
         </details>
         <p>In the worked example, eight queries lead to a returned tree with 65,100 leaves. A 124-leaf tree computes the target exactly. The larger tree has uniform error exactly 1/16,384, meeting the required tolerance.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/probes.pdf">Edge probes paper</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/probes.tex">LaTeX</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/probes.tar.gz">Source bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/code">Replay the example</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/verification.md">Lean proofs and their scope</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/literature.md">Priority and sources</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/probes.pdf">Edge probes paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/probes.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/probes.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/code">Replay the example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/verification.md">Lean proofs and their scope</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/literature.md">Priority and sources</a></li>
         </ul>
       </section>
       <section id="one-missing-answer">
@@ -119,15 +122,149 @@
           <button type="button" id="erasure-ask">Ask 110</button>
         </div>
         <details>
-          <summary>Follow an example without the controls</summary>
+          <summary>See all three paths without the controls</summary>
           <p>Suppose 100 gives 1, 010 gives 0 and 001 gives 1. If 110 gives 0, changing just the second bit in 100 changed the answer. Bit 2 matters. Remove it. Bits 1 and 3 both give 1, so the missing answer is 1.</p>
+          <figure class="answer-paths">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 296" role="img" aria-labelledby="answer-tree-title answer-tree-description">
+              <title id="answer-tree-title">The three ways to finish the missing-bit example</title>
+              <desc id="answer-tree-description">If 110 answers zero, discard bit 2 and return one. Otherwise discard bit 1 and ask 011. A zero discards bit 2 and gives one. A one discards bit 3 and gives zero.</desc>
+              <defs>
+                <marker id="answer-tip" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M 0 0 L 8 4 L 0 8 Z" fill="var(--ink)"/>
+                </marker>
+              </defs>
+              <g fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#answer-tip)">
+                <path d="M 148 48 V 72 Q 148 80 140 80 H 76 Q 68 80 68 88 V 108"/>
+                <path d="M 180 48 V 72 Q 180 80 188 80 H 256 Q 264 80 264 88 V 108"/>
+                <path d="M 248 168 V 196 Q 248 204 240 204 H 200 Q 192 204 192 212 V 232"/>
+                <path d="M 280 168 V 196 Q 280 204 288 204 H 328 Q 336 204 336 212 V 232"/>
+              </g>
+              <g fill="var(--paper)" stroke="var(--edge)" stroke-width="1.4">
+                <rect x="104" y="4" width="120" height="44" rx="8" stroke="var(--accent)" fill="var(--panel)"/>
+                <rect x="8" y="108" width="120" height="60" rx="8"/>
+                <rect x="204" y="108" width="120" height="60" rx="8"/>
+                <rect x="132" y="232" width="120" height="60" rx="8"/>
+                <rect x="276" y="232" width="120" height="60" rx="8"/>
+              </g>
+              <g fill="var(--paper)">
+                <rect x="92" y="52" width="32" height="24"/>
+                <rect x="208" y="52" width="32" height="24"/>
+                <rect x="204" y="176" width="32" height="24"/>
+                <rect x="292" y="176" width="32" height="24"/>
+              </g>
+              <g text-anchor="middle" fill="var(--ink)" font-family="system-ui, sans-serif" font-size="17">
+                <g font-weight="650">
+                  <text x="164" y="32" fill="var(--accent)">Ask 110</text>
+                  <text x="108" y="70">0</text>
+                  <text x="224" y="70">1</text>
+                  <text x="220" y="194">0</text>
+                  <text x="308" y="194">1</text>
+                </g>
+                <text x="68" y="132">Drop bit 2</text>
+                <text x="264" y="132">Drop bit 1</text>
+                <text x="192" y="256">Drop bit 2</text>
+                <text x="336" y="256">Drop bit 3</text>
+                <g font-weight="650">
+                  <text x="68" y="156">Return 1</text>
+                  <text x="264" y="156">Ask 011</text>
+                  <text x="192" y="280">Return 1</text>
+                  <text x="336" y="280">Return 0</text>
+                </g>
+              </g>
+            </svg>
+            <figcaption>Follow the arrow labeled with each reply. A dropped bit is known to matter. It cannot be the irrelevant bit that reveals the answer at 000.</figcaption>
+          </figure>
         </details>
         <p>With at most q relevant bits among more than q inputs, 2q + 1 adaptive questions always suffice and are sometimes necessary. In the graph application, adding a clique plays the role of turning on one bit. The pair question adds two cliques at once.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/erasure.pdf">Missing value paper</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/erasure.tex">LaTeX</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/erasure.tar.gz">Source bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/erasure.md">Examples and tests</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/erasure.pdf">Missing value paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/erasure.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/erasure.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/erasure.md">Examples and tests</a></li>
+        </ul>
+      </section>
+      <section id="subcube-partitions">
+        <h2>Why does a tree need more bits than a certificate?</h2>
+        <p>A four-bit address tells us which of eight data bits to read. Each data bit has two addresses, differing in just one place. If someone points out the right pair, three address bits verify it. One more read gives the answer.</p>
+        <figure class="address-demo" id="address-demo">
+          <div class="address-grid">
+            <table id="address-table">
+              <caption>First two bits down, last two across</caption>
+              <thead><tr><th scope="col">Bits</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">00</th><td>d<sub>1</sub></td><td>d<sub>7</sub></td><td>d<sub>5</sub></td><td>d<sub>5</sub></td></tr>
+                <tr><th scope="row">01</th><td>d<sub>3</sub></td><td>d<sub>7</sub></td><td>d<sub>2</sub></td><td>d<sub>3</sub></td></tr>
+                <tr><th scope="row">11</th><td>d<sub>6</sub></td><td>d<sub>6</sub></td><td>d<sub>2</sub></td><td>d<sub>8</sub></td></tr>
+                <tr><th scope="row">10</th><td>d<sub>1</sub></td><td>d<sub>4</sub></td><td>d<sub>4</sub></td><td>d<sub>8</sub></td></tr>
+              </tbody>
+            </table>
+            <div class="address-trace">
+              <p id="address-hint" hidden>Choose an entry to follow its path. Shading marks the four choices after two reads. The outlined pair shares a data bit.</p>
+              <div aria-live="polite" aria-atomic="true">
+                <p><strong id="address-label">Address 0001</strong></p>
+                <ol id="address-steps">
+                  <li>Read bits 1 and 3. Both give 0.</li>
+                  <li>Bit 4 gives 1. Both remaining addresses point to d₇.</li>
+                  <li>Read d₇. That takes four reads in all.</li>
+                </ol>
+                <p class="address-total" id="address-total">4 reads · bit 2 is free</p>
+              </div>
+            </div>
+          </div>
+          <figcaption>There are eight fast paths and eight slow ones. For example, 0001 and 0101 both use d₇. To tell 0000 from 0100 the tree needs one more bit.</figcaption>
+        </figure>
+        <p><strong>Four bits certify the answer. Finding it takes 4½ on average.</strong> A different tree can move the extra work to other addresses. No exact tree can beat that average on independent fair bits.</p>
+        <p>Now give each of the twelve inputs a table of its own. After two levels, a certificate uses 16 bits and the best exact tree reads 20¼ on average. After <i>j</i> levels the two numbers are 4<sup>j</sup> and (9/2)<sup>j</sup>. Even allowing one error in three, the number of leaves grows faster than any fixed power of the number of cells in the partition.</p>
+        <p><strong>Why half the edges matter.</strong> Write <i>N</i> for the number of possible edges between two rows. Suppose graphs with a solution have small exact trees. One label can inspect edges one at a time, using earlier answers to choose the next edge.</p>
+        <dl class="address-limit">
+          <dt>45%</dt><dd>Small approximating trees exist on every graph at any fixed positive error.</dd>
+          <dt>50%</dt><dd>There can be at most 2<i>N</i> leaves on every graph with a solution, yet more than any fixed power of <i>N</i> are needed on the empty graph.</dd>
+          <dt>55%</dt><dd>The number of leaves required on the empty graph can grow exponentially in <i>N</i>.</dd>
+        </dl>
+        <p>The lower bounds allow one error in three on uniformly random inputs. The same distinction holds for any fixed fractions below and above half. The examples become easy as soon as one edge joins the first two rows, even if there is no solution. They leave open a hardness proof at fixed error from the same Grid Clique hypothesis.</p>
+        <details id="half-example">
+          <summary>Follow the four addresses in the proof at half</summary>
+          <p>With 12 columns, a pair of rows has 144 possible edges. Divide them into four blocks of 36. Give the positions in each block alternating colors 1 and 0. The table lists just the colors where edges are present, in order.</p>
+          <figure class="block-scan">
+            <table>
+              <caption>Four blocks, five present edges</caption>
+              <thead><tr><th scope="col">Block</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Colors</th><td>–</td><td>101</td><td>0</td><td>1</td></tr>
+                <tr><th scope="row">Changes within</th><td>0</td><td>2</td><td>0</td><td>0</td></tr>
+              </tbody>
+            </table>
+            <p>Start with the parity of the two address bits. Skip the block whose number is the address. In each other block, change the bit to the color of each hit. A position that already matches the bit costs no probe. If the number of changes in a single block exceeds the address, stop and answer zero.</p>
+            <div class="block-pick" role="group" aria-label="Choose an address" hidden>
+              <span>Address</span>
+              <button type="button" aria-pressed="false">0</button>
+              <button type="button" aria-pressed="false">1</button>
+              <button type="button" aria-pressed="true">2</button>
+              <button type="button" aria-pressed="false">3</button>
+            </div>
+            <div class="block-log" aria-live="polite" aria-atomic="true">
+              <strong>Address 2 starts at 1</strong>
+              <ol>
+                <li>Block 0 has no hits. Keep 1.</li>
+                <li>Block 1 changes the bit twice, from 1 to 0 to 1.</li>
+                <li>Skip block 2.</li>
+                <li>Block 3 ends at 1.</li>
+              </ol>
+              <b>Answer 1 · 55 probes</b>
+            </div>
+            <figcaption>The four answers are 0, 1, 1, 0. The simple test “is the address greater than 2?” predicts 0, 0, 0, 1. Three exceptions are possible even in this small example. For the count, put each hit at the earliest available position of its color.</figcaption>
+          </figure>
+        </details>
+        <p>In a separate example, one label can inspect up to seven eighths of <i>N</i> edges. On the same 17 input bits, 258 leaves suffice on every graph with a solution. The empty graph needs at least 43,691. <a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/code/grid512.json">See the exact counts.</a></p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/uniform.pdf">Subcube partitions paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/uniform.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/uniform.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/uniform.md">Proof guide</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/barrier/lean/FairAcceptance.lean">Lean on the table</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/barrier/lean/ThresholdAcceptance.lean">Lean on the graph threshold</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/code/uniform.py">Check the table</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/cefe23892a4a7772c0729adaacbfff4f226d4100/problems/23-decision-tree-learning/edge-probes/code/half.py">Check the four-block scan</a></li>
         </ul>
       </section>
       <section id="monotone-learning">
