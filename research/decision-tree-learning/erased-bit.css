@@ -1,0 +1,49 @@
+#erasure-example {
+  background: var(--panel);
+  padding: clamp(.75rem, 3vw, 1.25rem);
+  max-width: 39rem;
+  margin-block: 1rem;
+}
+#erasure-example label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .45rem .85rem;
+  align-items: center;
+}
+#erasure-example select {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: .2rem;
+  padding: .45rem;
+  font: inherit;
+}
+#erasure-cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35rem;
+  margin: .9rem 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+#erasure-cells li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+  padding: .55rem .1rem;
+  gap: .2rem;
+  background: var(--paper);
+  border-bottom: .18rem solid var(--accent);
+}
+#erasure-cells span { font-size: .85rem; }
+#erasure-cells li.removed { color: var(--muted); border-bottom-color: var(--edge); }
+#erasure-cells .removed strong { text-decoration: line-through; }
+#erasure-answer { display: block; font-variant-numeric: tabular-nums; }
+#erasure-status { margin-block: .35rem .85rem; }
+@media (max-width: 26rem) {
+  #erasure-cells { grid-template-columns: 1fr; }
+  #erasure-cells li { display: flex; justify-content: space-around; align-items: center; }
+}
+@media print { #erasure-example { display: none; } }
