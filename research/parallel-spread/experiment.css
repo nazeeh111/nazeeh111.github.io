@@ -80,3 +80,9 @@ caption { text-align: left; font-size: .9rem; color: var(--muted); padding-botto
   .totals strong { font-size: 1.03rem; }
   select { font-size: .9rem; }
 }
+#chain-proof { display: inline-block; font-weight: 650; margin-top: .45rem; }
+#fraction { scroll-margin-top: 1.4rem; }
+#formula { line-height: 1.55; overflow-wrap: anywhere; }
+#limits .totals { margin-top: 1.4rem; }
+#limits #contrast { min-height: 3.5em; }
+#limits .signal { stroke: var(--blue); }

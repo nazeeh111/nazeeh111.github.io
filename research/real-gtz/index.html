@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Choose any three of six measurements and see the worst input for your choice. Two sums of squares explain exactly why one sixth is sharp.">
+  <title>Which three rows would you keep? · A real six-row example</title>
+  <link rel="canonical" href="https://nazeeh111.github.io/research/real-gtz/">
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <a class="skip" href="#explanation">Skip to the proof</a>
+  <main>
+    <nav aria-label="Research links">
+      <a href="/papers/real-gtz-6-3/">Selecting three rows from six</a>
+      <a href="/papers/real-gtz-6-3/paper.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+    </nav>
+    <header>
+      <h1>Which three rows would you keep?</h1>
+      <p>Pick three readings <em>before</em> you know the input. How much of the sum of all six squares can you be sure of keeping?</p>
+    </header>
+
+    <p class="setup">In this example the first three readings are <i>a</i>, <i>b</i> and <i>c</i>. The last three repeat the same number
+      <span class="formula"><i>d</i> = (√5 / 3)(<i>a</i> + <i>b</i> + <i>c</i>)</span>.</p>
+    <noscript><p>The worked examples and proofs below need no JavaScript. Enable it to try the twenty choices.</p></noscript>
+    <section id="experiment" aria-label="Try all twenty choices" hidden>
+      <div class="controls">
+        <fieldset id="row-picker">
+          <legend>1. Choose your rows</legend>
+          <p id="pick-help">Each digit is a row number. For example, 124 keeps rows 1, 2 and 4.</p>
+          <div class="choices" id="choices" role="radiogroup" aria-label="Three rows" aria-describedby="pick-help"></div>
+        </fieldset>
+        <fieldset>
+          <legend>2. Change the readings</legend>
+          <div class="slider"><label for="a"><i>a</i></label><input id="a" type="range" min="-5" max="5" value="1"><output for="a" id="value-a">1</output></div>
+          <div class="slider"><label for="b"><i>b</i></label><input id="b" type="range" min="-5" max="5" value="1"><output for="b" id="value-b">1</output></div>
+          <div class="slider"><label for="c"><i>c</i></label><input id="c" type="range" min="-5" max="5" value="1"><output for="c" id="value-c">1</output></div>
+          <div class="actions">
+            <button type="button" id="worst">Show worst input</button>
+            <button type="button" id="equal">Set a, b, c to 1</button>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="reading">
+        <div id="feedback" aria-live="polite" aria-atomic="true">
+          <div class="totals">
+            <div>Fraction kept now<strong id="share"></strong></div>
+            <div>Worst case for <span id="picked"></span><strong id="guarantee"></strong></div>
+          </div>
+          <p id="why"></p>
+        </div>
+        <div id="chart">
+          <table>
+            <caption>Six readings and their squares</caption>
+            <thead><tr><th scope="col">Row</th><th scope="col">Reading</th><th scope="col" colspan="2">Square</th><th scope="col">Kept?</th></tr></thead>
+            <tbody id="squares"></tbody>
+          </table>
+          <p id="arithmetic"></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="essay">
+      <article id="explanation">
+        <h2>Why one sixth is the best possible</h2>
+        <p>In this example ten choices guarantee exactly one sixth. Each of the other ten can miss a nonzero vector entirely. You can check all twenty by counting copies of <i>d</i>.</p>
+        <p>Call the sum of all six squares <i>L</i> and the sum of the three you keep <i>K</i>. To guarantee one sixth you need <span class="formula">6<i>K</i> − <i>L</i> ≥ 0</span>. Here is how to check that for every real input, even beyond the sliders.</p>
+        <h3>Keep no copies of <i>d</i> <small>1 choice</small></h3>
+        <p>You keep <i>a</i>, <i>b</i> and <i>c</i>. Substitution gives a sum of squares.</p>
+        <p class="equation">6<i>K</i> − <i>L</i> = (5/3) [(<i>a</i> − <i>b</i>)² + (<i>b</i> − <i>c</i>)² + (<i>c</i> − <i>a</i>)²].</p>
+        <p>It can never be negative. At (1, 1, 1) it is zero. The six squares are 1, 1, 1, 5, 5, 5. You keep 3 out of 18.</p>
+
+        <h3>Keep one copy of <i>d</i> <small>9 choices</small></h3>
+        <p>Call the two other readings you keep <i>a</i> and <i>b</i>, and the one you miss <i>c</i>. Completing the square gives</p>
+        <p class="equation">6<i>K</i> − <i>L</i> = (5/2)(<i>a</i> − <i>b</i>)² + (1/6)(5<i>a</i> + 5<i>b</i> + 2<i>c</i>)².</p>
+        <p>Both squares vanish at (1, 1, −5). The six squares are 1, 1, 25, 5, 5, 5. You keep 7 out of 42, again exactly one sixth.</p>
+
+        <h3>Keep two or three copies of <i>d</i> <small>10 choices</small></h3>
+        <p>You miss at least two of <i>a</i>, <i>b</i> and <i>c</i>. Set those two to 1 and −1 and the remaining one to 0. The sum is zero, so <i>d</i> is zero too. All three readings you chose vanish, yet the full sum of squares is 2.</p>
+      </article>
+
+      <article>
+        <h2>What about other matrices?</h2>
+        <p>The example gives a limit on what any theorem can promise. The theorem says every real matrix with six rows and three orthonormal columns has a fixed triple that keeps at least that much.</p>
+        <details>
+          <summary>How does this example give orthonormal columns?</summary>
+          <p>All vectors (<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>d</i>, <i>d</i>) in the example form a three-dimensional subspace of six-dimensional space. Choose any orthonormal basis of that subspace as the columns of <i>U</i>. The outputs <i>Ux</i> then run through exactly these vectors. The sliders set the first three <em>output</em> coordinates. The squared length of the input is the sum of <em>all six</em> squares.</p>
+        </details>
+        <details>
+          <summary>Why must one triple work for every input?</summary>
+          <p>The proof starts by assuming that even the best choice has a worst case of at most one sixth. It records a determinant for each of the twenty choices. A zero determinant means that the selected readings vanish together for some nonzero input.</p>
+          <p>After scaling, all twenty determinants lie between −1 and 1. An exact computer calculation subdivides that entire range into closed boxes. It either proves a box impossible or proves that every determinant in it is large or small in one of a few specific patterns. Both sides of a cut include the boundary.</p>
+          <p>To see how the counting works, start with two triples. Two triples are neighbors when you replace one row to get from one to the other. The neighbors that 123 and 124 share are 125, 126, 134 and 234. Every two different triples that share at least one row have exactly four common neighbors. This count gives one estimate that works for all the surviving patterns.</p>
+          <p>Let <i>t</i> be the largest absolute value among the small determinants. The box gives <i>t</i> ≤ 1/400. The row-exchange argument in the paper gives <i>t</i> ≤ 280<i>t</i>². If <i>t</i> were positive, dividing by it would give 1 ≤ 280<i>t</i> ≤ 7/10. That is impossible.</p>
+          <p>So all the small determinants vanish exactly. The remaining identities give just four kinds of matrices, and each achieves one sixth. This rules out a matrix with a worse guarantee.</p>
+        </details>
+        <details>
+          <summary>Can six different row directions do better?</summary>
+          <p>Always. Every equality case has two rows on the same line. Here is one way to see how much better a different example can be.</p>
+          <p>Take a vector with three coordinates. First record its coordinates, then record them again after a reflection in the plane perpendicular to (1, 1, 1). Divide all six readings by √2. Reflection preserves length, so either group of three keeps half of the total squared length. All six directions differ.</p>
+          <p>Half is best for this example. Every row has squared length 1/2. For any fixed triple, its retained fractions on the three unit coordinate inputs average 1/2, so at least one of those inputs gives at most 1/2.</p>
+        </details>
+      </article>
+      <footer>
+        <p>From <a href="/papers/real-gtz-6-3/paper.pdf">Selecting three rows from six in a real isometry</a> by Nazeeh Abdul-Hadi. The worked example appears on page 2. The paper and its Lean proof also give all four equality classes.</p>
+        <p><a href="/papers/real-gtz-6-3/">Proof, source and verification</a> · <a href="https://arxiv.org/abs/2612.26932v1">Independent proof of the bound, Theorem 3.30</a></p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

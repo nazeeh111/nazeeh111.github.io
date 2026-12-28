@@ -52,9 +52,35 @@ async function run(browser) {
     assert.match(await page.locator("#exclusion-164").innerText(), /164/);
     console.log(width, "px, Golay search, article, manuscript and length-164 link passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the ten parallel QSP entries and the fixed examples.
+    // A triple is fixed before changing the input. Check both possible minima.
+    await query.fill("real gtz");
+    await page.locator("#real-gtz").getByRole("link", {name: "Try all twenty choices"}).click();
+    await page.waitForURL("**/research/real-gtz/");
+    await noOverflow();
+    assert.equal(await page.getByRole("radio").count(), 20);
+    assert.equal(await page.locator("#share").innerText(), "7/18");
+    const showGTZWorst = page.getByRole("button", {name: "Show worst input"});
+    await showGTZWorst.click();
+    assert.equal(await page.locator("#share").innerText(), "1/6");
+    assert.match(await page.locator("#arithmetic").innerText(), /1 [\+] 1 [\+] 5 = 7.*42/);
+    assert.equal(await page.locator("#squares .keep").count(), 3);
+    if (process.env.PAPER_SCREENS) {
+      await page.screenshot({path: process.env.PAPER_SCREENS + "/gtz-" + width + ".png", fullPage:true});
+    }
+    await page.getByRole("radio", {name:"Rows 1, 4, 5", exact:true}).check();
+    await showGTZWorst.click();
+    assert.equal(await page.locator("#share").innerText(), "0");
+    assert.equal(await page.locator("#guarantee").innerText(), "0");
+    await page.getByRole("button", {name:"Set a, b, c to 1"}).click();
+    for (const slider of await page.getByRole("slider").all()) await slider.press("ArrowLeft");
+    assert.equal(await page.locator("#share").innerText(), "—");
+    await page.locator("summary").first().click();
+    await noOverflow();
+    console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
+    await page.goto(width === 390 ? "/research/" : "/");
+    // Check the thirteen parallel QSP studies and the separate illustrated guide.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 10);
+    assert.equal(await papers.count(), 13);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -368,6 +394,26 @@ async function run(browser) {
     assert.equal(await worked.locator("#worked-second").textContent(), "0.09328");
     assert.equal(await worked.locator("#worked-gap").textContent(), "0.09544");
     console.log(width, "px, Figure 1 tables, keyboard and all three states passed");
+    const fixed = page.locator("#fixed-tables");
+    const fixedWeight = fixed.getByRole("slider", {name: "Weight of the entangled state"});
+    await fixedWeight.waitFor();
+    assert.equal(await fixed.locator("#fixed-gap").textContent(), "1.13562");
+    await fixed.getByRole("button", {name: "Product", exact: true}).click();
+    assert.equal(await fixed.locator("#fixed-rank").textContent(), "1");
+    assert.equal(await fixed.locator("#fixed-gap").textContent(), "0");
+    assert.equal(await fixed.locator("#fixed-joint").textContent(), "0");
+    await fixedWeight.press("ArrowRight");
+    assert.equal(await fixedWeight.getAttribute("aria-valuetext"), "1%");
+    assert.equal(await fixed.locator("#fixed-rank").textContent(), "2");
+    await fixed.getByRole("button", {name: "Entangled", exact: true}).click();
+    assert.equal(await fixed.locator("#fixed-rank").textContent(), "1");
+    assert.equal(await fixed.locator("#fixed-gap").textContent(), "1.96533");
+    assert.equal(await fixed.locator("#fixed-gap-point").getAttribute("cx"), "406");
+    await fixed.getByRole("button", {name: "Equal mixture"}).click();
+    assert.equal(await fixed.locator("#fixed-joint").textContent(), "1.00000");
+    assert.equal(await fixed.locator("#fixed-rank").textContent(), "2");
+    await noOverflow();
+    console.log(width, "px, fixed-table gaps and keyboard controls passed");
     const mapA = map.locator("#cover-a");
     const proofName = map.locator("#cover-title");
     const point = map.locator("#cover-dot");
@@ -1171,6 +1217,7 @@ async function run(browser) {
     await require("./check-rice.cjs")(page, width, noOverflow, labView);
     await require("./check-split.cjs")(page, width, noOverflow);
     await require("./check-depth.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-guide.cjs")(page, width, noOverflow);
     await require("./check-pqsp-quadratics.cjs")(page, width, noOverflow);
     await page.goto("/research/pqsp-tradeoffs/#experiment");
     for (const [k, ratio] of [["6","0.98118"],["8","0.89912"],["12","0.83734"],["24","0.80401"]]) {
@@ -1225,6 +1272,32 @@ async function run(browser) {
       });
     }
     console.log(width, "px, quadratic assignments and product invariance passed");
+    await page.goto("/research/hamiltonian/#walk");
+    await page.locator("#controls").waitFor();
+    await noOverflow();
+    assert.equal(await page.getByRole("img").count(), 4);
+    assert.match(await page.locator("#outcome").innerText(), /only the three-cell filling works/);
+    assert.equal(await page.locator("#three [marker-end]").count(), 2);
+    if (process.env.PAPER_SCREENS) {
+      await page.locator("#walk").screenshot({
+        path: process.env.PAPER_SCREENS + "/hamiltonian-" + width + ".png"
+      });
+    }
+    await page.locator("#exit").selectOption("pad");
+    assert.match(await page.locator("#outcome").innerText(), /only the two-cell filling works/);
+    await page.locator("#apart").check();
+    await page.locator("#swap").click();
+    assert.equal(await page.locator("#entrance").inputValue(), "pad");
+    await page.getByRole("button", {name: "Try pac to pbd"}).click();
+    assert.match(await page.locator("#outcome").innerText(), /both fillings work/);
+    assert(await page.locator("#entrance").evaluate(el => el === document.activeElement));
+    await noOverflow();
+    if (process.env.PAPER_SCREENS) {
+      await page.locator("#walk").screenshot({
+        path: process.env.PAPER_SCREENS + "/hamiltonian-apart-" + width + ".png"
+      });
+    }
+    console.log(width, "px, marked paths in both fillings passed");
     await page.close();
   }
   for (const width of [320, 390, 768, 1440]) {
@@ -1383,6 +1456,9 @@ async function run(browser) {
   assert(!await plain.locator("#lab").isVisible());
   await plain.getByText(/38 starts now reach 0/).waitFor();
   await plain.getByRole("link", {name: "Paper PDF"}).waitFor();
+  await plain.goto("/research/real-gtz/");
+  assert(await plain.locator("#experiment").isHidden());
+  assert.match(await plain.locator("#explanation").innerText(), /7 out of 42/);
   await plain.goto("/research/cqc-2x3/");
   assert(!await plain.locator("#cover-reader").isVisible());
   await plain.locator("#cover").getByText(/1,753 rectangles are closed/).waitFor();
@@ -1425,6 +1501,13 @@ async function run(browser) {
   await plain.locator("#half-example summary").click();
   assert(await plain.locator(".block-pick").isHidden());
   assert.equal(await plain.locator(".block-log b").textContent(), "Answer 1 · 55 probes");
+  for (const part of ["guide", "rates", "strip", "shifts"]) {
+    await plain.goto("/research/pqsp-" + part + "/");
+    const panel = plain.locator("[data-experiment]");
+    assert(await panel.locator("form").isHidden());
+    assert(await panel.locator("svg").isVisible());
+    assert((await panel.locator("[data-note]").innerText()).length > 30);
+  }
   await plain.goto("/research/pqsp-quadratics/");
   assert(await plain.locator("#peak-controls").isHidden());
   assert.equal(await plain.locator("#joint-readout").innerText(), "2.27%");
@@ -1433,6 +1516,11 @@ async function run(browser) {
   assert(!await plain.locator("#swap-test").isVisible());
   assert(!await plain.locator("#budget-test").isVisible());
   await plain.getByText(/719 other assignments/).waitFor();
+  await plain.goto("/research/hamiltonian/");
+  assert(await plain.locator("#controls").isHidden());
+  assert.match(await plain.locator("#outcome").innerText(), /only the three-cell filling works/);
+  assert.equal(await plain.locator("#walk svg").count(), 4);
+  assert(await plain.locator("#pairs table").isVisible());
   await plain.close();
   assert.deepEqual(faults, []);
 }

@@ -1,0 +1,53 @@
+/* Comparing singular directions in the seven-sensor example. */
+#spectrum { --spectrum-teal: #00625e; --spectrum-floor: #e6f2ef; }
+@media (prefers-color-scheme: dark) {
+  #spectrum { --spectrum-teal: #88e4d3; --spectrum-floor: #162f34; }
+}
+#spectrum fieldset { border: 0; padding: 0; margin: 1.1rem 0; min-width: 0; }
+#spectrum legend { font-weight: 650; padding: 0; }
+#spectrum input {
+  width: 1rem; height: 1rem; margin: 0; padding: 0;
+  vertical-align: middle; accent-color: var(--spectrum-teal);
+}
+#spectrum label {
+  display: inline-block; padding: .75rem .85rem .75rem .15rem;
+  cursor: pointer; font-variant-numeric: tabular-nums;
+}
+#spectrum input:checked + label { color: var(--spectrum-teal); font-weight: 650; }
+#spectrum input:focus-visible + label { outline: .12rem solid var(--accent); }
+#spectrum .modes {
+  display: none; margin: .15rem 0; padding: clamp(.65rem, 3vw, 1.25rem);
+  background: var(--spectrum-floor); border-top: .14rem solid var(--spectrum-teal);
+  font-variant-numeric: tabular-nums;
+}
+#mode-weak:checked ~ .mode-weak,
+#mode-tail:checked ~ .mode-tail,
+#mode-first:checked ~ .mode-first { display: block; }
+#spectrum figcaption { font-size: 1.04rem; margin-bottom: 1rem; }
+#spectrum figcaption strong { display: block; }
+#spectrum .scales {
+  display: grid; gap: .6rem; grid-template-columns: 1.9rem minmax(0, 1fr) 5.4rem;
+  align-items: center; font-size: .92rem;
+}
+#spectrum .scales .mode-number { text-align: right; }
+#spectrum .scales > b { color: var(--negative); }
+#spectrum .scale-track { height: .84rem; background: var(--paper); }
+#spectrum .scale-track::before {
+  content: ""; display: block; height: 100%; background: var(--spectrum-teal);
+  width: var(--length);
+}
+#spectrum .scales .scale-track:first-of-type::before { background: var(--negative); }
+#spectrum .axis { grid-column: 2; display: flex; justify-content: space-between; color: var(--muted); }
+#spectrum .axis span { padding-top: .15rem; }
+#spectrum .modes p { margin: .75rem 0 0; }
+#spectrum .modes .total { color: var(--spectrum-teal); font-weight: 650; }
+#spectrum summary { color: var(--accent); padding: .45rem 0; }
+#spectrum .protocol { font-size: .91rem; color: var(--muted); }
+@media (max-width: 32rem) {
+  #spectrum label { display: inline-block; padding: .52rem .35rem; width: calc(100% - 2.25rem); }
+  #spectrum .scales { gap: .5rem; grid-template-columns: 1.35rem minmax(0, 1fr) 4.9rem; }
+}
+@media print {
+  #spectrum .modes { display: block; break-inside: avoid; }
+  #spectrum input, #spectrum label, #spectrum legend { display: none; }
+}

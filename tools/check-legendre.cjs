@@ -3,7 +3,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const {example, check, read, cycle} = require("../research/legendre-333/verify.js");
+const {example, check, read, cycle, align} = require("../research/legendre-333/verify.js");
 const dir = process.argv[2];
 const get = name => JSON.parse(fs.readFileSync(path.join(dir, "evidence", name + ".json"), "utf8"));
 const ledger = dir ? get("lags") : null;
@@ -94,5 +94,33 @@ for (const bad of ["", "[[1],[-1]]", "[]", "null", "[", JSON.stringify([a,a.slic
   JSON.stringify([a,b]).replace("-1","0"), JSON.stringify([a,b]).replace("-1","11")]) {
   assert.throws(()=>read(bad));
 }
+// Independent cross-products in both directions for every alignment.
+const expected = {"trivial":[[[],[]],140,194,220,222,[8,324]],"id1-axes":[[[73],[73]],142,208,519,148,[12,322]],"id3-axes":[[[10,100],[10,100]],148,214,5,518,[12,322]],"id4":[[[121,322],[121,322]],146,200,159,222,[12,322]],"id5":[[[211,232],[211,232]],148,218,93,444,[12,322]],"triples":[[[],[]],138,206,5,148,[8,324]]};
+for (const [name,want] of Object.entries(expected)) {
+  const pair = example(name);
+  const d = align(pair);
+  const values = [];
+  for (const sgn of [1,-1]) for (let i=0;i<333;i++) {
+    const product = pair[0].reduce((s,v,k) => s+v*pair[1][(333+sgn*k+i)%333],0);
+    values.push((333-product)/2);
+  }
+  assert.deepEqual(d.series.flat(),values);
+  assert.deepEqual([d.multipliers,d.low,d.high,values.indexOf(d.low),values.indexOf(d.high),d.bounds],want);
+  assert.equal(d.outside,false);
+}
+const row = Array.from({length:333},(_,i) => i<167 ? 1 : -1);
+const near = row.slice();
+for (const i of [2,11,39,60,94]) [near[i],near[i+189]]=[near[i+189],near[i]];
+const diagnostic = align([row,near]);
+assert.equal(diagnostic.series[0][0],10);
+assert.equal(diagnostic.outside,true);
+assert.deepEqual(diagnostic.multipliers,[[332],[]]);
+assert.deepEqual(diagnostic.bounds,[12,322]);
+assert.equal(check([row,near]).accepted,false);
+const shift = k => row.map((_,i) => row[(i+k)%333]);
+assert.deepEqual(align([shift(29),near]).multipliers,[[332],[]]);
+assert.equal(align([row,shift(17)]).low,0);
+assert.equal(align([row,row.map(x=>-x)]).bounds,null);
+console.log("Verified every distance, both orientations and all six examples, plus a one-word symmetry rejection.");
 console.log("Six examples, all 27 motions, a positive length-five control and rejection controls passed." +
   (dir ? " All 3,996 signs, the first five lag tables and the worked figure match the research files." : ""));

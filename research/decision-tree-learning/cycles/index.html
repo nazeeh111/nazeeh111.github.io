@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A hands-on example of a learned decision tree. Explore 18 sensors on a four-vertex graph, and count every leaf and error as the depth changes.">
+<title>How many tests does it take to find a cycle?</title>
+<style>
+:root {
+ color-scheme:light dark; --paper:#f9fafc; --ink:#182e42; --muted:#496077;
+ --wash:#e4f2f0; --accent:#00635e; --secondary:#244f87; --light:#dae2eb;
+ --error:#96390e; --dash:#8496a7; --chart:#9acbc7; --field:#fff;
+ font:100%/1.52 system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark) {
+ :root {--paper:#101a27; --ink:#eff4fb; --muted:#b6c4d3; --wash:#143a3e;
+ --accent:#83e5d8; --secondary:#adccff; --light:#394f66; --error:#ffab7d;
+ --dash:#7892aa; --chart:#447d79; --field:#192638}
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--paper); color:var(--ink)}
+main {width:100%;max-width:56rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+a {color:var(--secondary);text-underline-offset:.2em}
+header {max-width:46rem}
+h1,h2 {font:600 clamp(2.1rem,5.5vw,3.35rem)/1.05 Georgia,serif;letter-spacing:-.032em;text-wrap:balance}
+h1 {margin:.52em 0 .32em}
+h2 {margin:.8em 0 .42em;font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.02em}
+p {max-width:68ch;margin:.42em 0 .76em}
+header p {font-size:1.11rem}
+button,input {font:inherit;cursor:pointer}
+button {border:1px solid var(--dash);background:var(--field);color:inherit;border-radius:.32rem;
+  font-size:.95rem;font-weight:600;padding:.48rem .8rem;min-height:2.6rem}
+button:hover {border-color:var(--ink)}
+button[aria-pressed=true] {color:var(--paper);background:var(--accent);border-color:var(--accent)}
+:focus-visible {outline:3px solid var(--secondary);outline-offset:3px}
+:disabled {opacity:.45;cursor:default}
+.buttons,.change,.stopline,.result {display:flex;align-items:center;gap:.48rem;flex-wrap:wrap}
+.buttons {margin:1.05rem 0}
+.buttons button:last-child {margin-left:auto}
+#demo {font-variant-numeric:tabular-nums}
+.diagram,.charts,.result {display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:center}
+.diagram {margin:1.2rem 0}
+figure {margin:0}
+#graph {max-width:21rem;display:block;margin:auto}
+svg {width:100%;font-family:inherit;overflow:visible;display:block}
+svg text {text-anchor:middle;fill:var(--ink)}
+#graph line {stroke:var(--accent);stroke-width:5}
+#graph .cycle {stroke:var(--error);stroke-width:6}
+#graph .absent {stroke:var(--dash);stroke-width:1.7;stroke-dasharray:5 6}
+#graph circle {fill:var(--ink)}
+#graph text {font-size:17px;font-weight:600;fill:var(--paper)}
+figcaption,.help,.charts p,#order {color:var(--muted);font-size:.92rem}
+figcaption {text-align:center;margin-top:.3rem}
+.lane {display:grid;grid-template-columns:2.3rem repeat(3,minmax(2.4rem,3.5rem)) 2.3rem;gap:.5rem;
+  align-items:center;justify-content:center;margin:.43rem 0}
+.bit {min-height:2.35rem;font-family:ui-monospace,monospace;padding:.34rem .5rem;position:relative}
+.bit.read:after {content:"";width:1rem;height:2px;background:currentColor;position:absolute;bottom:.27rem;left:calc(50% - .5rem)}
+.answer {font-size:.9rem;color:var(--muted)}
+.answer.enabled {font-weight:650;color:var(--accent)}
+.stopline {border-block:1px solid var(--light);padding:1rem 0;gap:1rem}
+.stopline label {font-weight:650;min-width:8.4rem}
+input[type=range] {accent-color:var(--accent);flex:1;min-width:9rem;height:2.35rem}
+.result {align-items:start;gap:.8rem;margin:1rem 0 .5rem}
+.result>div {padding:.5rem 0 .5rem .8rem;border-left:3px solid var(--light)}
+.result strong {display:block;font:600 clamp(1.28rem,3vw,1.6rem)/1.12 Georgia,serif}
+.result span {display:block;font-size:.82rem;letter-spacing:.025em;color:var(--muted);margin-bottom:.3rem}
+.miss {color:var(--error)}
+#order {font-family:ui-monospace,monospace;font-size:.87rem}
+.charts {margin-top:1.2rem;gap:1.8rem;align-items:start}
+.charts strong {font:600 2.15rem/1.15 Georgia,serif;color:var(--accent)}
+.charts p {margin:0 0 .35rem}
+.charts h3 {margin:0;padding:0;font:600 1rem system-ui}
+.charts text {font-size:10px;fill:var(--muted)}
+.charts .axis {stroke:var(--light);stroke-width:1}
+#bars rect {fill:var(--chart)} #bars .now {fill:var(--accent)}
+#curve {fill:none;stroke:var(--accent);stroke-width:2}
+#stop {fill:var(--ink);stroke:var(--field);stroke-width:1.3}
+#limitNote {margin:1rem 0;padding:.54rem .8rem;border-left:3px solid var(--accent);background:var(--wash)}
+footer {margin-top:1.6rem;padding:1rem 0;border-top:1px solid var(--light);font-size:.94rem}
+details {margin:.7rem 0} summary {font-weight:650;cursor:pointer}
+@media (max-width:43rem) {
+  .diagram,.charts {grid-template-columns:1fr;gap:.6rem}
+  #graph {max-width:15.25rem}
+  .charts figure {width:100%;max-width:25rem;margin:auto}
+  .buttons button {padding:.45rem .61rem;font-size:.89rem}
+  .buttons button:last-child {margin-left:0}
+  .stopline {gap:.5rem}
+  .change {width:100%}.change button {flex:1}
+  .charts {gap:1.25rem}
+}
+</style>
+<script src="cycles.js" defer></script>
+</head>
+<body>
+<main>
+<nav><a href="../#cycles">← Decision tree learning</a></nav>
+<header>
+<h1>How many tests does it take to find a cycle?</h1>
+<p>Each edge has three sensors. Two votes of 1 turn the edge on. The tree tries to find a closed loop by reading one sensor at a time. If it runs out of tests, it answers “no cycle.”</p>
+</header>
+<noscript><p>The first depth with fewer than 12.5% errors is 13. It uses 3,692 leaves. At depth 18 all answers are correct and the tree has 11,556 leaves. Enable JavaScript to try the sensors.</p></noscript>
+<section id="demo" hidden>
+<h2>Try one input</h2>
+<p>Start with the square. Give the tree one more test and watch its answer change. Then try a path or switch individual sensors.</p>
+<div class="buttons">
+ <button type="button" data-input="square">Square</button><button type="button" data-input="path">Path</button><button type="button" data-input="triangle">Triangle</button>
+ <button type="button" id="reset">Reset</button>
+</div>
+<div class="diagram">
+<figure>
+ <svg id="graph" viewBox="0 0 318 236" role="img" aria-labelledby="graphLabel">
+  <title id="graphLabel">Four vertices with one cycle</title>
+  <line id="line0" x1="44" x2="274" y1="30" y2="30"/>
+  <line id="line1" x1="44" x2="274" y1="30" y2="206"/>
+  <line id="line2" x1="44" x2="44" y1="30" y2="206"/>
+  <line id="line3" x1="274" x2="274" y1="30" y2="206"/>
+  <line id="line4" x1="274" x2="44" y1="30" y2="206"/>
+  <line id="line5" x1="274" x2="44" y1="206" y2="206"/>
+  <circle cx="44" cy="30" r="18"/><text x="44" y="36">A</text>
+  <circle cx="274" cy="30" r="18"/><text x="274" y="36">B</text>
+  <circle cx="274" cy="206" r="18"/><text x="274" y="212">C</text>
+  <circle cx="44" cy="206" r="18"/><text x="44" y="212">D</text>
+ </svg>
+ <figcaption>Solid edges are on. Dashes mean off.<br>The crossing in the middle is not a vertex.</figcaption>
+</figure>
+<div>
+ <div id="sensors"></div>
+ <p class="help" style="text-align:center">The tree read the underlined votes.</p>
+</div>
+</div>
+<div class="stopline">
+ <label for="limit">Test limit &nbsp;<output id="number" for="limit">13</output> / 18</label>
+ <input id="limit" type="range" min="0" max="18" step="1" value="13">
+ <div class="change"><button id="prev" type="button">One less</button><button id="next" type="button">One more</button></div>
+</div>
+<div aria-live="polite" aria-atomic="true">
+ <div class="result"><div><span>Full graph</span><strong id="truth"></strong></div>
+ <div><span>Tree answer</span><strong id="actual"></strong></div></div>
+ <p id="explain"></p>
+</div>
+<details><summary>Which votes did it read?</summary>
+<p id="order"></p>
+<p>For each edge, two matching votes settle the answer. A split vote requires the third sensor. For an edge still undecided at the limit, the line above shows just the votes read.</p>
+</details>
+<h2>Now count every input</h2>
+<p>There are 262,144 possible settings of the 18 sensors, all equally likely. Moving the test limit changes the size of the tree and its error across all settings. Flipping a sensor changes only the example above.</p>
+<div class="charts">
+<figure>
+  <h3>Leaves in the tree</h3><strong id="leafCount"></strong><p id="leafDesc"></p>
+  <svg viewBox="0 0 300 139" role="img" aria-label="Leaves grow from 1 to 11,556 as the test limit increases.">
+   <g class="axis"><path d="M40 11 H289 M40 60.5 H289 M40 110 H289"/></g>
+   <g id="bars"></g>
+   <text x="19" y="14">11,556</text><text x="28" y="113">0</text>
+   <text x="47" y="124">0</text><text x="164" y="124">9</text><text x="282" y="124">18</text>
+   <text x="164" y="137">Test limit</text>
+  </svg>
+</figure>
+<figure>
+  <h3>Inputs answered incorrectly</h3><strong id="errorRate"></strong><p id="errorDesc"></p>
+  <svg viewBox="0 0 300 139" role="img" aria-label="Error first falls below one eighth at 13 tests and reaches zero at 18 tests.">
+   <g class="axis"><path d="M40 11 H289 M40 110 H289"/></g>
+   <path d="M40 82.5 H289" stroke="var(--error)" stroke-dasharray="3 3"/>
+   <text x="22" y="14">45%</text><text x="19" y="85.5">12.5%</text><text x="25" y="113">0%</text>
+   <polyline id="curve"/><circle id="stop" r="4.6"/>
+   <text x="47" y="124">0</text><text x="164" y="124">9</text><text x="282" y="124">18</text>
+   <text x="164" y="137">Test limit</text>
+  </svg>
+</figure>
+</div>
+<p id="limitNote" aria-live="polite"></p>
+<details><summary>Why count leaves?</summary>
+<p>Each stopping point in the tree is a leaf. A decision made after testing several sensors can be reached in many ways. Each way needs a separate copy of what comes next. Even one path through all six edges gives 729 copies when each edge answer has three possible paths.</p>
+</details>
+</section>
+<footer>
+<p>This example illustrates a polynomial-time learner for nested matroid rules on disjoint groups of inputs. Forests are the independent sets of a graph’s matroid. A cycle is evidence of dependence. Learning every increasing target in polynomial time remains open.</p>
+<a href="../#cycles">Read the theorem, proof and code</a>
+</footer>
+</main>
+</body>
+</html>
