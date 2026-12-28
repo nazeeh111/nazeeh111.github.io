@@ -1,0 +1,59 @@
+/* The volume example and finite comparison use printed numbers as well as color. */
+#volumes, #flags {
+  --selected: #00645f;
+  --example-bg: #ecf5f2;
+}
+@media (prefers-color-scheme: dark) {
+  #volumes, #flags { --selected: #7bdfcd; --example-bg: #162e34; }
+}
+#volumes fieldset { padding: 0; border: none; margin: 1.25rem 0; min-width: 0; }
+#volumes legend { font-weight: 650; padding: 0; }
+#volumes input { accent-color: var(--selected); height: 1rem; width: 1rem; vertical-align: middle; }
+#volumes label { cursor: pointer; display: inline-block; padding: .65rem .65rem .65rem .1rem; }
+#volumes input:checked + label { color: var(--selected); font-weight: 650; }
+#volumes input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: .1rem; }
+.area-view {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) minmax(11rem, .95fr);
+  align-items: center;
+  padding: .75rem 1rem;
+  column-gap: 1.25rem;
+  background: var(--example-bg);
+  border-top: 1px solid var(--selected);
+}
+.area-view svg { display: block; width: 100%; max-width: 21rem; margin-inline: auto; }
+#area-minus:checked ~ .area-plus, #area-plus:checked ~ .area-minus { display: none; }
+.area-view p { margin-block: .4rem; }
+.area-view strong { font-family: Georgia, serif; font-size: 1.55rem; }
+.area-view .area-value { font-variant-numeric: tabular-nums; }
+.area-plus .area-value, .area-plus strong { color: var(--negative); }
+.area-minus .area-value, .area-minus strong { color: var(--selected); }
+#flags figure { margin: 1.2rem 0; }
+#flags figcaption { color: var(--muted); font-size: .94rem; margin-top: .4rem; }
+#flags .plot { width: 100%; display: block; font-variant-numeric: tabular-nums; }
+#flags .compact-plot { display: none; }
+#flags details { margin-top: .75rem; }
+#flags summary { color: var(--accent); padding: .5rem 0; }
+.exact-grid { overflow: auto; max-width: 100%; }
+.exact-grid table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: right;
+  font-size: .95rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+.exact-grid th, .exact-grid td { padding: .38rem .65rem; border-bottom: 1px solid var(--edge); }
+.exact-grid th:first-child, .exact-grid td:first-child { text-align: left; padding-left: 0; }
+.exact-grid caption { text-align: left; margin: .35rem 0 .7rem; color: var(--muted); }
+@media (max-width: 38rem) {
+  .area-view { grid-template-columns: 1fr; padding: .6rem .85rem .9rem; }
+  .area-view strong { font-size: 1.28rem; }
+  #flags .wide-plot { display: none; }
+  #flags .compact-plot { display: block; max-width: 26rem; margin-inline: auto; }
+}
+@media print {
+  .area-view, #area-minus:checked ~ .area-plus, #area-plus:checked ~ .area-minus { display: grid; }
+  #volumes label, #volumes input { display: none; }
+  #flags figure, .area-view { break-inside: avoid; }
+}
