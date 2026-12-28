@@ -12,6 +12,10 @@ const sum = list => list.reduce((a,b) => a+b, 0);
 const close = (x,y) => assert(Math.abs(x-y) < 1e-13, x + " vs " + y);
 const entropy = list => -sum(list.map(p => p === 0 ? 0 : p*Math.log2(p)));
 assert.match(html, /<script src="worked.js" defer><\/script>/);
+// Each preset must be findable by name alongside the other article controls.
+for (const name of ["Figure 1 example", "Paper example", "Pure state", "Classical record"]) {
+  assert.equal(html.split(">"+name+"</button>").length, 2, name);
+}
 const nodes = new Map();
 for (const [,tag,id] of html.matchAll(/<([^>]+?\bid="(worked[-\w]*)"[^>]*)>/g)) {
   assert(!nodes.has(id), "duplicate ID "+id);
