@@ -29,9 +29,74 @@
     showShift(s);
   }
 
+  const start = byId("start-b");
+  const orientation = byId("reverse-b");
+  let compared, alignment, backwards = false;
+
+  function drawComparison() {
+    const s = Number(start.value);
+    const step = backwards ? -1 : 1;
+    const d = alignment.series[Number(backwards)][s];
+    const paths = [[],[]];
+    for (let i=0; i<333; i++) {
+      const other = (s+step*i+333)%333;
+      const different = compared[0][i] !== compared[1][other];
+      paths[Number(different)].push("M" + (10*(i%37)) + " " + (10*Math.floor(i/37)) + "h9v9h-9Z");
+    }
+    if (paths[1].length !== d) throw new Error("Position check failed.");
+    byId("equal-cells").setAttribute("d",paths[0].join(""));
+    byId("unequal-cells").setAttribute("d",paths[1].join(""));
+    const label = "B starts at position " + s + (backwards ? " and runs backwards" : " and runs forwards");
+    const counts = d + " differences, " + (333-d) + " matches";
+    byId("distance-label").textContent = label;
+    byId("distance-total").textContent = d + " differences";
+    byId("agreement-total").textContent = (333-d) + " matches";
+    byId("distance-map").setAttribute("aria-label",label + ". " + counts + ".");
+    start.setAttribute("aria-valuetext",label + ". " + counts + ".");
+    orientation.setAttribute("aria-pressed",String(backwards));
+  }
+
+  function jumpToDistance(d) {
+    const position = alignment.series.flat().indexOf(d);
+    backwards = position >= 333;
+    start.value = position%333;
+    drawComparison();
+  }
+
+  function compare(rows, data, accepted) {
+    compared = rows;
+    alignment = data;
+    const {low,high,bounds,multipliers,outside} = data;
+    const label = picker.value === "custom" ? "Your input" : picker.selectedOptions[0].textContent.split(" · ")[0];
+    byId("distance-data").textContent = label + " gives distances from " + low + " to " + high +
+        " across all 666 alignments.";
+    let description;
+    if (!bounds) {
+      description = "The distance theorems require both sums to equal 1. Check the sums above.";
+    } else {
+      const sym = multipliers.map((v,i) => v.length ? (i ? "B" : "A") + " admits " + v.join(", ") : "").filter(Boolean);
+      const why = sym.length ? "Among the nonidentity multipliers, " + sym.join(" and ") + "." :
+        "Neither word has a nonidentity multiplier.";
+      const interval = bounds.join(" through ");
+      description = why + (outside ? " An alignment lies outside the required range of " + interval +
+        ", ruling this pair out." : " Every distance is within " + interval + ". " +
+        (accepted ? "The full shift test also passes." : "The pair still fails the full shift test."));
+    }
+    byId("distance-test").textContent = description;
+    byId("comparison").hidden = false;
+    jumpToDistance(low);
+  }
+
+  start.addEventListener("input",drawComparison);
+  orientation.addEventListener("click",() => { backwards = !backwards; drawComparison(); });
+  byId("closest").addEventListener("click",() => jumpToDistance(alignment.low));
+  byId("farthest").addEventListener("click",() => jumpToDistance(alignment.high));
+
   function display(rows) {
     const result = Legendre333.check(rows);
     stats = result;
+    result.distances = Legendre333.align(rows);
+    compare(rows,result.distances,result.accepted);
     const {accepted, sums, correlations, failed_lags: failed} = result;
     const prefix = accepted ? "All conditions pass." : "This pair fails.";
     byId("verdict").textContent = prefix + " The sums are " + sums.map(signed).join(" and ") +
@@ -74,6 +139,7 @@
   function startEdit() {
     picker.value = "custom";
     byId("report").hidden = true;
+    byId("comparison").hidden = true;
     byId("error").textContent = "";
   }
 
@@ -98,6 +164,7 @@
       display(Legendre333.read(signs.value));
     } catch (e) {
       byId("report").hidden = true;
+      byId("comparison").hidden = true;
       byId("error").textContent = e.message;
     }
   });

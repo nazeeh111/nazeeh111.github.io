@@ -144,6 +144,37 @@ const Legendre333 = (() => {
     }
     return {accepted, sums, correlations, failed_lags, a, b, ...controls};
   }
-  return {read, example, check, cycle};
+
+  // Rotate or reverse B relative to A. These distances compare DIFFERENT
+  // rows. The 332 original tests above still compare each row with itself.
+  function align(rows) {
+    validate(rows,333);
+    const [a,b] = rows, n = 333;
+    const normal = rows.every(row => sum(row) === 1);
+    function symmetries(row) {
+      const center = row.reduce((v,s,i) => v + i*s,0);
+      const units = [];
+      for (let u = 2; u < n; u++) {
+        if (!(u%3 && u%37)) continue;
+        const c = ((1-u)*center%n+n)%n;
+        if (row.every((v,i) => row[(u*i+c)%n] === v)) units.push(u);
+      }
+      return units;
+    }
+    const multipliers = normal ? rows.map(symmetries) : null;
+    const restricted = normal && multipliers.some(list => list.length);
+    const bounds = normal ? (restricted ? [12,322] : [8,324]) : null;
+    const series = [1,-1].map(step =>
+      Array.from({length:n},(_,s) => {
+        let d = 0;
+        for (let i = 0; i < n; i++) if (a[i] !== b[(s+step*i+n)%n]) d++;
+        return d;
+      }));
+    const all = series.flat();
+    const low = Math.min(...all), high = Math.max(...all);
+    return {series,low,high,multipliers,bounds,
+      outside: normal && (low < bounds[0] || high > bounds[1])};
+  }
+  return {read, example, check, cycle, align};
 })();
 if (typeof module === "object") module.exports = Legendre333;
