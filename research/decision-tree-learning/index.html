@@ -139,13 +139,13 @@
           <figcaption id="cube-caption">Solid edges are on. Start with adjacent corners and turn off AB. Both lights go out together. Opposite corners need six switches because they share no edge.</figcaption>
         </figure>
         <p>The learner can make progress without reconstructing the wiring. It tries a bit and an answer that might simplify the rule. It limits the time spent on a guess. When a guess works it keeps the whole subtree.</p>
-        <p><strong>What the theorem needs.</strong> For an increasing rule, a hidden test can be a conjunction such as “all three switches are on.” Tests may share bits. Once the tests are decided, consider any face left by fixing more bits. A bounded number of the remaining bits must suffice to force some answer on that face. The time is polynomial when the total control cost is logarithmic in the product of dimension, leaf bound and inverse error. The <a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/controls.pdf#page=3">precise statement</a> includes weighted tests. A <a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/controls.pdf#page=19">separate algorithm</a> randomly deletes bits and asks whether the answer changed. It works when short explanations are common on every face.</p>
+        <p><strong>What the theorem needs.</strong> For an increasing rule, a hidden test can be a conjunction such as “all three switches are on.” Tests may share bits. Once the tests are decided, consider any face left by fixing more bits. A bounded number of the remaining bits must suffice to force some answer on that face. The time is polynomial when the total control cost is logarithmic in the product of dimension, leaf bound and inverse error. The <a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/hidden-controls/controls.pdf#page=3">precise statement</a> includes weighted tests. A <a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/hidden-controls/controls.pdf#page=19">separate algorithm</a> randomly deletes bits and asks whether the answer changed. It works when short explanations are common on every face.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/controls.pdf">Hidden controls paper</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/controls.tex">LaTeX</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/controls.tar.gz">Source bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/code">Learners and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/hidden-controls/verification.md">Lean scope and credit</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/hidden-controls/controls.pdf">Hidden controls paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/hidden-controls/controls.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/hidden-controls/controls.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/hidden-controls/code">Learners and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/hidden-controls/verification.md">Lean verification</a></li>
         </ul>
       </section>
       <section id="partition-cost">
@@ -195,11 +195,11 @@
         </figure>
         <p>This example answers <a href="https://research.chalmers.se/publication/551459/file/551459_Fulltext.pdf#page=11">Köhler-Schindler and Steif’s Question 2.1</a>. For larger rules the ratio can grow as a power of the dimension, even allowing errors on one third of inputs. This concerns the cost of evaluating a function from its bits. The challenge of learning an arbitrary increasing target given a small tree bound remains open.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/average-cost/partitions.pdf">Average cost paper</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/average-cost/partitions.tex">LaTeX</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/average-cost/partitions.tar.gz">Source bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/barrier/lean/SixAcceptance.lean">Lean statements</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d5d9241faea04c7aa3fb0e1624d1bddfd61d4c75/problems/23-decision-tree-learning/average-cost/verification.md">Verification and credit</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/average-cost/partitions.pdf">Average cost paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/average-cost/partitions.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/average-cost/partitions.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/barrier/lean/SixAcceptance.lean">Lean statements</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/average-cost/verification.md">Verification record</a></li>
         </ul>
       </section>
       <section id="edge-probes">
@@ -354,14 +354,14 @@
           <p>The general increasing case remains open. None of these bounds guarantees a fast search for every small tree.</p>
         </details>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/pieces.pdf">Learning from estimates and partial labels</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/pieces.tex">LaTeX</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/pieces.tar.gz">arXiv source bundle</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/README.md">Run the learners</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/code/verify_figures.py">Check the figures</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/code/verify_figures.json">Exact counts</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/barrier/lean/BucketAcceptance.lean">Fixed-query proofs</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/01c46738460eda0c75cb8d5ec3827fce9a460f01/problems/23-decision-tree-learning/partial-trees/verification.md">Checks and credit</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/partial-trees/pieces.pdf">Learning from estimates and partial labels</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/partial-trees/pieces.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/partial-trees/pieces.tar.gz">arXiv source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/partial-trees/README.md">Run the learners</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/partial-trees/code/verify_figures.py">Check the figures</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/partial-trees/code/verify_figures.json">Exact counts</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/barrier/lean/BucketAcceptance.lean">Fixed-query proofs</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/b7124060b3b7b33c879497bd221ad4e5ad1692ff/problems/23-decision-tree-learning/partial-trees/verification.md">Checks and credit</a></li>
         </ul>
       </section>
       <section id="comparison-paths">
@@ -509,7 +509,7 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/two-data/code/reset_test.py">Check the restarts</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/barrier/lean/PilotAcceptance.lean">Pair bounds in Lean</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/barrier/lean/RelayAcceptance.lean">Triple bounds in Lean</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/two-data/verification.md">Verification and credit</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a7028cce572f6c3c89f057834460ff7a57fd1e47/problems/23-decision-tree-learning/two-data/verification.md">Verification record</a></li>
         </ul>
       </section>
       <section id="weighted-hits">
