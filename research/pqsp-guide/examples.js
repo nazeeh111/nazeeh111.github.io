@@ -141,7 +141,7 @@
     return {
       svg,
       price,
-      headline: `Power of q  ·  ${fmt(price, 4)}`,
+      headline: `Power of q · ${fmt(price, 4)}`,
       detail: `${r * (k - r)}/${k} is the exact exponent. ${r === 0 ? "With no exceptions, the cost stays bounded as q grows." : m < Math.floor(k / 2) ? "Allowing one more exception still raises the power." : "The power has reached its maximum within this model."}`,
       title: `At ${k} slots, ${m} exceptions give exponent ${r * (k - r)}/${k}. The curve levels off at ${Math.floor(k / 2)}.`,
     };
