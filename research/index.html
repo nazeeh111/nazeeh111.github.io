@@ -2295,6 +2295,16 @@
         </li>
       </ul>
     </section>
+    <aside id="geometry-reduction" aria-labelledby="geometry-heading">
+      <h2 id="geometry-heading">Reducing geometry failures</h2>
+      <p>Two native regression tests preserve a specific geometric error. A generated Manifold example shrinks from 38 triangles to six. A Blender union shrinks from 132 to 16 while still missing the same point.</p>
+      <p>On eight held-back inputs, spread selection retained 10.40% of the original faces on average over 48 trials. Batched quadric simplification retained 11.93%. A generator-based method won a separate comparison.</p>
+      <p class="links">
+        <a href="https://github.com/nazeeh111/Solidrift/blob/b480950a15a297fe839740974c64196995b85016/paper/paper.pdf">Geometry paper (PDF)</a>
+        <a href="https://github.com/nazeeh111/Solidrift/tree/b480950a15a297fe839740974c64196995b85016/benchmarks">Results and exclusions</a>
+        <a href="https://github.com/nazeeh111/Solidrift/blob/b480950a15a297fe839740974c64196995b85016/docs/REDUCTION.md">Replay the native tests</a>
+      </p>
+    </aside>
     <footer>
       <a href="#top">Back to top</a>
       <a href="https://github.com/nazeeh111/open-mathematics">Open Mathematics</a>
