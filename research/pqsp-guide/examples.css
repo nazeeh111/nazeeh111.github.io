@@ -1,0 +1,145 @@
+.pq {
+  --lagoon: #00655d;
+  --rust: #a23f1b;
+  margin: 2rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.pq h2 {
+  margin-block-end: 0.5rem;
+}
+.pq form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  column-gap: 2rem;
+  row-gap: 1rem;
+}
+.pq label {
+  display: block;
+  flex: 1 1 15rem;
+  min-width: 0;
+  font-weight: 600;
+}
+.pq [data-number] {
+  float: right;
+  color: var(--accent);
+}
+.pq input,
+.pq select {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  font: inherit;
+  font-weight: 400;
+}
+.pq input[type="range"] {
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+.pq select {
+  margin-block-start: 0.35rem;
+  padding: 0.48rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 0.2rem;
+}
+.pq svg {
+  display: block;
+  width: 100%;
+  max-width: 35rem;
+  height: auto;
+  margin: 1.3rem auto 0.65rem;
+}
+.pq svg text {
+  fill: var(--muted);
+  font:
+    11.5px system-ui,
+    sans-serif;
+}
+.pq svg .chosen {
+  fill: var(--rust);
+  font-weight: 700;
+}
+.pq .cold {
+  fill: var(--lagoon);
+}
+.pq .warm {
+  fill: var(--rust);
+}
+.pq .neutral {
+  fill: var(--edge);
+}
+.pq .ink {
+  fill: var(--ink);
+}
+.pq .vacancy {
+  fill: none;
+  stroke: var(--edge);
+  stroke-dasharray: 3 2;
+}
+.pq .grid,
+.pq .axis {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 0.75;
+}
+.pq .grid {
+  stroke-opacity: 0.48;
+}
+.pq .stem,
+.pq .trace {
+  fill: none;
+  stroke: var(--lagoon);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+.pq .picked,
+.pq .cut {
+  stroke: var(--rust);
+  stroke-width: 2.5;
+}
+.pq .reading {
+  padding: 0.85rem 0;
+  border-block: 1px solid var(--edge);
+  margin: 0.65rem 0;
+}
+.pq .reading strong {
+  font-size: clamp(1.35rem, 4vw, 1.68rem);
+  color: var(--lagoon);
+}
+.pq .reading p {
+  margin: 0.25rem 0 0.05rem;
+}
+.pq .explain {
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+.pq-flow {
+  padding-left: 1.25rem;
+}
+.pq-flow li {
+  margin-top: 0.9rem;
+  padding-left: 0.35rem;
+}
+.pq-flow li::marker {
+  color: var(--accent);
+  font-weight: 650;
+}
+@media (prefers-color-scheme: dark) {
+  .pq {
+    --lagoon: #75e2d5;
+    --rust: #ffac85;
+  }
+}
+@media print {
+  .pq form {
+    display: none;
+  }
+  .pq svg,
+  .pq .reading {
+    break-inside: avoid;
+  }
+}

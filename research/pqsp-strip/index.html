@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharp factorization bounds for roots in a vertical strip</title>
+  <meta name="description" content="The best parallel QSP factorization stays bounded in degree inside a vertical strip. Each of the first few exceptions changes the power of the degree.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-strip/">
+  <meta name="citation_title" content="Sharp factorization bounds for roots in a vertical strip">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/28">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-strip/strip.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-strip/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <script defer src="../pqsp-guide/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 28 December 2026</p>
+        <h1>Sharp factorization bounds for roots in a vertical strip</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Some polynomials with hundreds of different roots need only two evaluations per factor. If every root has real part between −1/√2 and 1/√2, each factor is largest at one of the two endpoints of the interval.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-strip/strip.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/3b998c60e659f7d99f6ad15b34562b4a37ec3d5a/problems/parallel-qsp/tradeoffs/strip">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/3b998c60e659f7d99f6ad15b34562b4a37ec3d5a/problems/parallel-qsp/tradeoffs/strip/arxiv/strip.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq" data-experiment="strip" aria-labelledby="example-name">
+        <h2 id="example-name">How many roots can escape?</h2>
+        <p>The horizontal axis counts permitted exceptions, including repeated roots. The vertical axis is the power of the degree limit <i>q</i> in the worst optimal amplitude cost at fixed width.</p>
+        <form hidden>
+          <label>Parallel slots<span aria-hidden="true" data-number="first">8</span><input aria-label="Parallel slots" name="first" type="range" min="2" max="12" step="1" value="8"></label>
+          <label>Exceptions allowed<span aria-hidden="true" data-number="second">2</span><input aria-label="Exceptions allowed" name="second" type="range" min="0" max="8" step="1" value="2"></label>
+        </form>
+        <svg viewBox="0 0 356 206" role="img" aria-label="At 8 slots, 2 exceptions give exponent 12/8. The curve levels off at 4.">
+          <text x="8" y="15" text-anchor="start" class="">Power of q</text><line x1="40" y1="42" x2="330" y2="42" class="grid"/><line x1="40" y1="153" x2="330" y2="153" class="axis"/><text x="30" y="157" text-anchor="end" class="">0</text><text x="30" y="46" text-anchor="end" class="">2</text><line x1="40" y1="153" x2="40" y2="153" class="stem"/><circle cx="40" cy="153" r="3" class="cold"/><text x="40" y="170" text-anchor="middle" class="">0</text><line x1="76.25" y1="153" x2="76.25" y2="104.4375" class="stem"/><circle cx="76.25" cy="104.4375" r="3" class="cold"/><text x="76.25" y="170" text-anchor="middle" class="">1</text><line x1="112.5" y1="153" x2="112.5" y2="69.75" class="picked"/><rect x="107.7" y="64.95" width="9.6" height="9.6" class="warm"/><text x="112.5" y="170" text-anchor="middle" class="chosen">2</text><line x1="148.75" y1="153" x2="148.75" y2="48.9375" class="stem"/><circle cx="148.75" cy="48.9375" r="3" class="cold"/><text x="148.75" y="170" text-anchor="middle" class="">3</text><line x1="185" y1="153" x2="185" y2="42" class="stem"/><circle cx="185" cy="42" r="3" class="cold"/><text x="185" y="170" text-anchor="middle" class="">4</text><line x1="221.25" y1="153" x2="221.25" y2="42" class="stem"/><circle cx="221.25" cy="42" r="3" class="cold"/><text x="221.25" y="170" text-anchor="middle" class="">5</text><line x1="257.5" y1="153" x2="257.5" y2="42" class="stem"/><circle cx="257.5" cy="42" r="3" class="cold"/><text x="257.5" y="170" text-anchor="middle" class="">6</text><line x1="293.75" y1="153" x2="293.75" y2="42" class="stem"/><circle cx="293.75" cy="42" r="3" class="cold"/><text x="293.75" y="170" text-anchor="middle" class="">7</text><line x1="330" y1="153" x2="330" y2="42" class="stem"/><circle cx="330" cy="42" r="3" class="cold"/><text x="330" y="170" text-anchor="middle" class="">8</text><text x="184" y="194" text-anchor="middle" class="">Allowed exceptions</text>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Power of q  ·  1.5</strong>
+          <p data-note>12/8 is the exact exponent. Allowing one more exception still raises the power.</p>
+        </div>
+        <p class="explain">If the power is two, doubling a large degree limit multiplies the leading power by four. The plot omits constant factors. It shows the proven exponent, not a fit to samples.</p>
+      </section>
+<h2>What sets the exponent?</h2>
+      <p>Let <i>r</i> be the smaller of the number of exceptions and half the slot count rounded down. The exponent is <i>r</i>(<i>k</i> − <i>r</i>)/<i>k</i>. Once half the slots can receive exceptional roots, the exponent levels off. The theorem allows a number of exceptions proportional to the slot count.</p>
+      <h2>A shortcut with exact arithmetic</h2>
+      <p>Inside the strip, compare the squared magnitudes of a factor at −1 and 1. The larger is its exact squared norm. This works for every grouping. With rational coordinates, even the comparisons can use fractions.</p>
+      <p>On the <a href="https://github.com/nazeeh111/open-physics/blob/3b998c60e659f7d99f6ad15b34562b4a37ec3d5a/problems/parallel-qsp/tradeoffs/strip/cases/mixed-24-25.json">600-root input</a>, a cyclic order gives a squared cost above 560,000. Sending each new block in reverse order of current loads gives one, the smallest possible value. In the <a href="https://github.com/nazeeh111/open-physics/blob/3b998c60e659f7d99f6ad15b34562b4a37ec3d5a/problems/parallel-qsp/tradeoffs/strip/cases/strip.csv">nine-root example</a>, even a search using improving exchanges misses the optimum. The exhaustive check finds it.</p>
+      <p>The included solver uses the endpoint test inside the strip. The estimates with exceptions rely on a separate existence proof.</p>
+      <p><a href="/research/pqsp-rates/">Compare assignments when only three locations occur.</a></p>
+    </article>
+  </main>
+</body>
+</html>

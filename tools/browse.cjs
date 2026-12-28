@@ -78,9 +78,9 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the ten parallel QSP entries and the fixed examples.
+    // Check the thirteen parallel QSP studies and the separate illustrated guide.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 10);
+    assert.equal(await papers.count(), 13);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -1197,6 +1197,7 @@ async function run(browser) {
     await require("./check-rice.cjs")(page, width, noOverflow, labView);
     await require("./check-split.cjs")(page, width, noOverflow);
     await require("./check-depth.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-guide.cjs")(page, width, noOverflow);
     await require("./check-pqsp-quadratics.cjs")(page, width, noOverflow);
     await page.goto("/research/pqsp-tradeoffs/#experiment");
     for (const [k, ratio] of [["6","0.98118"],["8","0.89912"],["12","0.83734"],["24","0.80401"]]) {
@@ -1373,6 +1374,13 @@ async function run(browser) {
   assert(await plain.locator("#erasure-example").isHidden());
   await plain.locator("#one-missing-answer summary").click();
   assert(await plain.locator("#one-missing-answer details p").isVisible());
+  for (const part of ["guide", "rates", "strip", "shifts"]) {
+    await plain.goto("/research/pqsp-" + part + "/");
+    const panel = plain.locator("[data-experiment]");
+    assert(await panel.locator("form").isHidden());
+    assert(await panel.locator("svg").isVisible());
+    assert((await panel.locator("[data-note]").innerText()).length > 30);
+  }
   await plain.goto("/research/pqsp-quadratics/");
   assert(await plain.locator("#peak-controls").isHidden());
   assert.equal(await plain.locator("#joint-readout").innerText(), "2.27%");

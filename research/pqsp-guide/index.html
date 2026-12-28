@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why grouping the roots matters in parallel quantum signal processing</title>
+  <meta name="description" content="See how the same target on four parallel circuits goes from a 73.7-fold multiplier to one by changing the degree limit.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-guide/">
+  <meta name="citation_title" content="Why grouping the roots matters in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/28">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-guide/guide.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-guide/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <script defer src="../pqsp-guide/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Illustrated guide · 28 December 2026</p>
+        <h1>Why grouping the roots matters in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Four short circuits can run at once. If their strongest signals occur at different inputs, the chance of seeing all four succeed together can be small. This seven-page guide follows one choice of roots through to a measurement budget.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-guide/guide.pdf">Read the guide (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/3b998c60e659f7d99f6ad15b34562b4a37ec3d5a/problems/parallel-qsp/tradeoffs/guide">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/3b998c60e659f7d99f6ad15b34562b4a37ec3d5a/problems/parallel-qsp/tradeoffs/guide/arxiv/guide.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq" data-experiment="guide" aria-labelledby="example-name">
+        <h2 id="example-name">How much can extra degree help?</h2>
+        <p>Keep the twelve roots and the four slots fixed. Each square marks a root at −1. Each dot marks a root at <i>a</i>. Give the slots with squares as many of the dots as the degree limit allows.</p>
+        <form hidden>
+          <label>Degree limit per slot<span aria-hidden="true" data-number="first">3</span><input aria-label="Degree limit per slot" name="first" type="range" min="3" max="6" step="1" value="3"></label>
+        </form>
+        <svg viewBox="0 0 356 206" role="img" aria-label="Degree limit 3. Slot degrees 3, 3, 3, 3. Two squares, ten ordinary roots.">
+          <text x="7" y="17" text-anchor="start" class="">Slot</text><text x="182" y="17" text-anchor="middle" class="">Assigned roots</text><text x="347" y="17" text-anchor="end" class="">Degree</text><text x="20" y="47" text-anchor="middle" class="">1</text><text x="329" y="47" text-anchor="middle" class="">3</text><rect x="70" y="36" width="14" height="14" class="warm"/><circle cx="118" cy="43" r="7" class="cold"/><circle cx="159" cy="43" r="7" class="cold"/><text x="20" y="80" text-anchor="middle" class="">2</text><text x="329" y="80" text-anchor="middle" class="">3</text><rect x="70" y="69" width="14" height="14" class="warm"/><circle cx="118" cy="76" r="7" class="cold"/><circle cx="159" cy="76" r="7" class="cold"/><text x="20" y="113" text-anchor="middle" class="">3</text><text x="329" y="113" text-anchor="middle" class="">3</text><circle cx="77" cy="109" r="7" class="cold"/><circle cx="118" cy="109" r="7" class="cold"/><circle cx="159" cy="109" r="7" class="cold"/><text x="20" y="146" text-anchor="middle" class="">4</text><text x="329" y="146" text-anchor="middle" class="">3</text><circle cx="77" cy="142" r="7" class="cold"/><circle cx="118" cy="142" r="7" class="cold"/><circle cx="159" cy="142" r="7" class="cold"/><line x1="9" y1="164" x2="347" y2="164" class="grid"/><rect x="12" y="181" width="10" height="10" class="warm"/><text x="29" y="190" text-anchor="start" class="">Root at −1</text><circle cx="141" cy="186" r="5" class="cold"/><text x="152" y="190" text-anchor="start" class="">Root at a</text><circle cx="257" cy="186" r="5" class="vacancy"/><text x="269" y="190" text-anchor="start" class="">Unused</text>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>73.72× multiplier</strong>
+          <p data-note>6 ordinary roots remain in slots without a square. Joint success at a target peak is 1.36%.</p>
+        </div>
+        <p class="explain">An empty slot represents a constant factor. The multiplier is the square of the amplitude cost. The probabilities refer to independent circuits run at a common input.</p>
+      </section>
+<h2>Why this split is optimal</h2>
+      <p>The amplitude is (1 + <i>x</i>)²(<i>x</i> − <i>a</i>)<sup>10</sup>, with <i>a</i> = (<i>B</i> − 1)/(<i>B</i> + 1) and <i>B</i> = 6<sup>1/5</sup>. Every dot in a slot without a square increases that slot’s maximum by a factor <i>B</i> relative to its value at 1. A square can keep as many as five dots from contributing this penalty.</p>
+      <p>With two squares, only two slots can protect dots. No assignment can have fewer unprotected dots than the one shown. The <a href="https://github.com/nazeeh111/open-physics/blob/3b998c60e659f7d99f6ad15b34562b4a37ec3d5a/problems/parallel-qsp/tradeoffs/START.md">calculation by hand</a> checks the peaks by differentiation.</p>
+      <h2>Which question do you need to answer?</h2>
+      <ol class="pq-flow">
+        <li><a href="/research/pqsp-rates/">How much does the order matter?</a> See the effect of restarting a cycle in two different examples.</li>
+        <li><a href="/research/pqsp-strip/">Can two endpoint checks replace a peak search?</a> Count how many roots may leave a vertical strip.</li>
+        <li><a href="/research/pqsp-shifts/">Can a change of degree keep the same shape?</a> Try replacing one root by two.</li>
+        <li><a href="/research/pqsp-quadratics/">What is the worst case with two quadratic factors?</a> Follow the peak of a degree-eight response.</li>
+        <li><a href="/research/pqsp-tradeoffs/">What does a verified plan cost?</a> Compare measurement guarantees and available walk depths.</li>
+      </ol>
+      <h2>What these numbers tell us</h2>
+      <p>For exact factorization at full capacity, the worst log cost grows in proportion to the number of slots times the logarithm of twice the local degree. A fixed small additive tolerance changes that dependence. A fixed relative tolerance preserves it. These are results about a representation and a stated way to use it. Other measurement designs have different guarantees.</p>
+      <p><a href="https://github.com/nazeeh111/open-physics/blob/3b998c60e659f7d99f6ad15b34562b4a37ec3d5a/problems/parallel-qsp/tradeoffs/PROOF.md">Read the short proof</a> · <a href="https://github.com/nazeeh111/open-physics/tree/3b998c60e659f7d99f6ad15b34562b4a37ec3d5a/problems/parallel-qsp/tradeoffs/software">Run the general factorizer</a> · <a href="https://github.com/nazeeh111/open-physics/blob/3b998c60e659f7d99f6ad15b34562b4a37ec3d5a/problems/parallel-qsp/tradeoffs/AUDIT.md">Check the scope of verification</a></p>
+    </article>
+  </main>
+</body>
+</html>
