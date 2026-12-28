@@ -31,6 +31,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang proved a conditional barrier for general targets. The increasing case remains open. Switch on a cube’s edges to see how hidden tests work, compare two ways to explain a six-bit answer, or try recovering a missing bit.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#hidden-order">Compare reading orders</a></li>
           <li><a href="#hidden-controls">Light up a cube</a></li>
           <li><a href="#partition-cost">Compare two costs</a></li>
           <li><a href="#edge-probes">Two graph probes</a></li>
@@ -87,6 +88,20 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
         </ul>
       </section>
+      <section id="hidden-order">
+        <h2>Which bits belong together?</h2>
+        <p>A device has four switches. If one fails, both its backups must work. Two failures stop the device. Imagine seeing its twelve bits one at a time. How many different situations do you need to keep track of?</p>
+        <p>Read the first backup of every switch at the start and all sixteen patterns matter. Read each switch with its two backups and four memory states suffice. A learner that could ask only whether the device worked found a third order. It used nine states and gave the right answer on all 4,096 inputs.</p>
+        <p><a href="order/"><strong>Compare the three orders and follow a path in the learned tree</strong></a>. The shorter tree misses one input in 32. Try changing a bit it never asks about.</p>
+        <p><strong>What the theorem needs.</strong> The rule is increasing and has an exact tree with at most <i>s</i> leaves. If some order needs only a fixed number of memory states, a deterministic learner runs in polynomial time. It asks at most (<i>n</i> + 1)<i>s</i> membership queries on <i>n</i> bits and writes an ordinary tree at the requested uniform accuracy. The learner receives neither an order nor the wiring. Some small trees require many states in every order.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a03075b1c5aa7452d4167d9758943ca74fe172e2/problems/23-decision-tree-learning/hidden-order/order.pdf">Hidden order paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a03075b1c5aa7452d4167d9758943ca74fe172e2/problems/23-decision-tree-learning/hidden-order/order.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a03075b1c5aa7452d4167d9758943ca74fe172e2/problems/23-decision-tree-learning/hidden-order/order.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a03075b1c5aa7452d4167d9758943ca74fe172e2/problems/23-decision-tree-learning/hidden-order/verification.md">Proof checks</a></li>
+        </ul>
+      </section>
+
       <section id="hidden-controls">
         <h2>Which switches control the answer?</h2>
         <p>A corner lights up if all three edges that touch it are on. The rule says yes if at least two corners light up. Imagine learning this rule from examples without seeing the cube. Each of the twelve switches changes the answer on exactly 686 of the 4,096 possible inputs. Their scores alone cannot tell us which switches meet.</p>

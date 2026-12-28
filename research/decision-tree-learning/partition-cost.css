@@ -93,7 +93,7 @@
   padding-top: 1rem;
   border-top: 1px solid var(--edge);
 }
-#partition-comparison input { display: block; width: 100%; padding-block: .7rem; accent-color: var(--accent); }
+#partition-comparison input { display: block; width: 100%; margin: 0; padding-block: .7rem; accent-color: var(--accent); }
 #partition-comparison dl { margin: .25rem 0 0; font-size: .96rem; }
 #partition-comparison dl div {
   display: flex; justify-content: space-between; flex-wrap: wrap;
@@ -121,4 +121,8 @@
 @media print {
   .switch-figure [data-live-controls], .switch-figure [data-switches] { display: none; }
   .switch-figure { break-inside: avoid; }
+}
+
+@media (max-width: 28rem) {
+  #partition-cost p:has(> code) { text-wrap: balance; }
 }

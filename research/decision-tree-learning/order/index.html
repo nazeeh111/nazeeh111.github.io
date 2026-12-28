@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How much must a reader remember?</title>
+  <meta name="description" content="Compare three reading orders for the same four switches and eight backup bits. Follow an actual learned tree, including one of the inputs it gets wrong.">
+  <link rel="stylesheet" href="/research/style.css">
+  <link rel="stylesheet" href="order.css">
+  <script defer src="order.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research"><a href="../#hidden-order">Decision tree learning</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">A hidden variable order</p>
+        <h1>How much must a reader remember?</h1>
+        <p class="intro">A device has four switches. Each has two backups. It works when all four switches are on, or when just one is off and both of its backups are on.</p>
+      </header>
+      <section aria-labelledby="three">
+        <h2 id="three">Three orders for the same twelve bits</h2>
+        <p>Read the bits once from left to right. A <strong>state</strong> is a possible answer rule for the bits still ahead. Two histories can share a state if every continuation gives them the same answer. The largest number of states needed at any step is the <strong>width</strong>.</p>
+        <figure class="panel">
+          <p class="hint">Each switch <i>c</i> has backups <i>a</i> and <i>b</i> with the same number. The highlighted letters have been read.</p>
+          <div class="sequence provided"><b>Backups first</b><div class="letters"><i data-letter class="seen">a1</i><i data-letter class="seen">a2</i><i data-letter class="seen">a3</i><i data-letter class="seen">a4</i><i data-letter>b1</i><i data-letter>b2</i><i data-letter>b3</i><i data-letter>b4</i><i data-letter>c1</i><i data-letter>c2</i><i data-letter>c3</i><i data-letter>c4</i></div><strong>16 states</strong></div>
+          <div class="sequence learned"><b>Learned order</b><div class="letters"><i data-letter class="seen">a1</i><i data-letter class="seen">a2</i><i data-letter class="seen">a3</i><i data-letter class="seen">b1</i><i data-letter>b2</i><i data-letter>b3</i><i data-letter>c4</i><i data-letter>c1</i><i data-letter>a4</i><i data-letter>b4</i><i data-letter>c2</i><i data-letter>c3</i></div><strong>8 states</strong></div>
+          <div class="sequence together"><b>By switch</b><div class="letters"><i data-letter class="seen">c1</i><i data-letter class="seen">a1</i><i data-letter class="seen">b1</i><i data-letter class="seen">c2</i><i data-letter>a2</i><i data-letter>b2</i><i data-letter>c3</i><i data-letter>a3</i><i data-letter>b3</i><i data-letter>c4</i><i data-letter>a4</i><i data-letter>b4</i></div><strong>4 states</strong></div>
+          <div class="slider" data-interactive hidden>
+            <label for="after">Bits read &nbsp; <b id="cut-number">4</b></label>
+            <input id="after" type="range" min="0" max="12" value="4" step="1">
+            <button id="go-cut" type="button">Back to four</button>
+          </div>
+          <div class="stateplot" role="img" aria-label="Minimum number of states after each prefix from zero to twelve bits. The bars in each group follow the three orders listed above, with peak values sixteen, nine and four.">
+            <div data-depth="0"><span class="provided" style="height:6.25%"></span><span class="learned" style="height:6.25%"></span><span class="together" style="height:6.25%"></span><small>0</small></div>
+            <div data-depth="1"><span class="provided" style="height:12.5%"></span><span class="learned" style="height:12.5%"></span><span class="together" style="height:12.5%"></span><small>1</small></div>
+            <div data-depth="2"><span class="provided" style="height:25%"></span><span class="learned" style="height:25%"></span><span class="together" style="height:18.75%"></span><small>2</small></div>
+            <div data-depth="3"><span class="provided" style="height:50%"></span><span class="learned" style="height:50%"></span><span class="together" style="height:18.75%"></span><small>3</small></div>
+            <div data-depth="4" class="chosen"><span class="provided" style="height:100%"></span><span class="learned" style="height:50%"></span><span class="together" style="height:25%"></span><small>4</small></div>
+            <div data-depth="5"><span class="provided" style="height:100%"></span><span class="learned" style="height:50%"></span><span class="together" style="height:25%"></span><small>5</small></div>
+            <div data-depth="6"><span class="provided" style="height:100%"></span><span class="learned" style="height:50%"></span><span class="together" style="height:18.75%"></span><small>6</small></div>
+            <div data-depth="7"><span class="provided" style="height:100%"></span><span class="learned" style="height:56.25%"></span><span class="together" style="height:25%"></span><small>7</small></div>
+            <div data-depth="8"><span class="provided" style="height:100%"></span><span class="learned" style="height:37.5%"></span><span class="together" style="height:25%"></span><small>8</small></div>
+            <div data-depth="9"><span class="provided" style="height:56.25%"></span><span class="learned" style="height:37.5%"></span><span class="together" style="height:18.75%"></span><small>9</small></div>
+            <div data-depth="10"><span class="provided" style="height:31.25%"></span><span class="learned" style="height:31.25%"></span><span class="together" style="height:18.75%"></span><small>10</small></div>
+            <div data-depth="11"><span class="provided" style="height:18.75%"></span><span class="learned" style="height:18.75%"></span><span class="together" style="height:18.75%"></span><small>11</small></div>
+            <div data-depth="12"><span class="provided" style="height:12.5%"></span><span class="learned" style="height:12.5%"></span><span class="together" style="height:12.5%"></span><small>12</small></div>
+          </div>
+          <p id="comparison" aria-live="polite">After 4 answers, the three readers need 16, 8 and 4 states, in the order shown.</p>
+          <figcaption>Each group of bars follows the same order as the three rows above. Across the whole sequence the peak widths are <strong>16</strong>, <strong>9</strong> and <strong>4</strong>. Every count comes from comparing all possible continuations.</figcaption>
+        </figure>
+        <p>After reading a1 through a4 first, all sixteen patterns still matter. To see why, take any two patterns that differ at a3. Turn off switch 3 alone and turn on b3. Now the device works exactly when a3 is on. The same test can single out any of the four backups.</p>
+        <p>Reading one switch together with its backups saves memory. After each complete triple there are at most three possibilities. Either all switches so far worked, a single failure was covered, or the device has already failed. A fourth state can be needed inside a triple.</p>
+        <p>The learner found the middle order using <strong>110 queries</strong> about the output of the device. It never saw the wiring. Its intermediate program gives the exact answer on all 4,096 inputs. The method seeks a small width and can miss the best order.</p>
+      </section>
+
+      <section id="board" aria-labelledby="test">
+        <h2 id="test">Follow one path in the learned tree</h2>
+        <p>The final tree can choose its next question using earlier answers. In this run the learner stopped after at most ten questions and guessed no on unfinished paths. The example starts on an input it gets wrong.</p>
+        <div class="panel">
+          <div data-interactive hidden>
+            <div class="pins" role="group" aria-label="Choose the switches and their backups">
+              <span></span><b>1</b><b>2</b><b>3</b><b>4</b>
+            <i>Switch c</i><button type="button" aria-label="Switch c1" aria-pressed="true" data-pin="8">On</button><button type="button" aria-label="Switch c2" aria-pressed="true" data-pin="9">On</button><button type="button" aria-label="Switch c3" aria-pressed="true" data-pin="10">On</button><button type="button" aria-label="Switch c4" aria-pressed="false" data-pin="11">Off</button>
+            <i>Backup a</i><button type="button" aria-label="Backup a1" aria-pressed="false" data-pin="0">Off</button><button type="button" aria-label="Backup a2" aria-pressed="false" data-pin="1">Off</button><button type="button" aria-label="Backup a3" aria-pressed="false" data-pin="2">Off</button><button type="button" aria-label="Backup a4" aria-pressed="true" data-pin="3">On</button>
+            <i>Backup b</i><button type="button" aria-label="Backup b1" aria-pressed="false" data-pin="4">Off</button><button type="button" aria-label="Backup b2" aria-pressed="false" data-pin="5">Off</button><button type="button" aria-label="Backup b3" aria-pressed="false" data-pin="6">Off</button><button type="button" aria-label="Backup b4" aria-pressed="true" data-pin="7">On</button>
+            </div>
+            <div class="presets">
+              <button type="button" data-sample="miss">Show a miss</button>
+              <button type="button" data-sample="single">One covered</button>
+              <button type="button" data-sample="double">Two off</button>
+              <button type="button" data-sample="working">All on</button>
+            </div>
+          </div>
+          <noscript>Switches 1, 2 and 3 are on. The only backups on are a4 and b4.</noscript>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="output">
+              <b>Device &nbsp;<span id="rule-outcome">Yes</span></b>
+              <b>Tree &nbsp;<span id="tree-outcome">No</span></b>
+              <strong class="gap" id="match">This is one of the 128 misses.</strong>
+            </div>
+            <p id="explain">Switch 4 is off. Both its backups work.</p>
+            <h3>Questions asked &nbsp; <span id="questions">10</span></h3>
+            <ol id="trace" aria-label="Tests in the order asked"><li>a2=0</li><li>a3=0</li><li>a1=0</li><li>b1=0</li><li>c4=0</li><li>c1=1</li><li>b2=0</li><li>c3=1</li><li>c2=1</li><li>a4=1</li></ol>
+            <p id="unread">Unread bits include b3, b4.</p>
+            <p id="leaf-mass">The 4 inputs reaching this leaf include 2 with answer yes and 2 with answer no.</p>
+          </div>
+          <p class="hint">On is 1 and off is 0. Dashed outlines mark unread bits. In the opening example, change b4 to see the device’s answer change while the tree follows the same path.</p>
+        </div>
+        <p>Each input is equally likely. This 300-leaf tree makes 128 errors in 4,096 cases, or <strong>1 in 32</strong>. The allowed rate was 1 in 16. Someone who knows the wiring can write an exact 19-leaf tree by checking switches first and reading backups only when needed.</p>
+      </section>
+
+      <section>
+        <h2>How far does this result go?</h2>
+        <p>For each fixed width bound, a single algorithm learns increasing rules of that width in polynomial time given a bound on the size of an exact decision tree. It needs no hint about the order. Arbitrary increasing rules with small trees can need much larger width in every order.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a03075b1c5aa7452d4167d9758943ca74fe172e2/problems/23-decision-tree-learning/hidden-order/order.pdf">Paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a03075b1c5aa7452d4167d9758943ca74fe172e2/problems/23-decision-tree-learning/hidden-order/order.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a03075b1c5aa7452d4167d9758943ca74fe172e2/problems/23-decision-tree-learning/hidden-order/order.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a03075b1c5aa7452d4167d9758943ca74fe172e2/problems/23-decision-tree-learning/hidden-order/code/cases.json">Recorded run</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a03075b1c5aa7452d4167d9758943ca74fe172e2/problems/23-decision-tree-learning/hidden-order/verification.md">Proof checks</a></li>
+        </ul>
+      </section>
+    </article>
+    <footer><a href="../">Decision tree learning</a><a href="/research/">All papers</a></footer>
+  </main>
+</body>
+</html>
