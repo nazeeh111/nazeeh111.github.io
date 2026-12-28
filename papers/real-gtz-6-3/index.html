@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Selecting Three Rows from Six in a Real Isometry: Unconditional Lean 4.19.0 Proof of Real GTZ (6, 3)</title>
+  <title>Selecting three rows from six in a real isometry</title>
   <meta name="description" content="Every real 6×3 isometry has three rows with least singular value at least 1/√6. The Lean 4 proof also classifies the four equality cases.">
   <link rel="canonical" href="https://nazeeh111.github.io/papers/real-gtz-6-3/">
   <meta name="citation_title" content="Selecting Three Rows from Six in a Real Isometry (real GTZ (6,3))">
@@ -71,21 +71,39 @@
 <body>
   <main class="page">
     <p><a href="/papers/">All indexed papers</a> · <a href="/">Research catalog</a></p>
-    <header class="masthead">
-      <h1>Selecting Three Rows from Six in a Real Isometry: Unconditional Lean 4.19.0 Proof of Real GTZ (6, 3)</h1>
+    <header>
+      <h1>Selecting three rows from six in a real isometry</h1>
       <p>Nazeeh Abdul-Hadi (ORCID <a href="https://orcid.org/0009-0002-8713-2577">0009-0002-8713-2577</a>) · Revised 28 December 2026</p>
     </header>
     <section>
-      <h2>What the bound means</h2>
-      <p>Imagine recording six measurements of a three-dimensional vector. Can you keep just three measurements, chosen in advance, and still capture at least one sixth of the total squared length for every vector? For matrices with orthonormal columns, the answer is yes. <a href="https://github.com/nazeeh111/open-mathematics/blob/67eb8a99ab054e77f6246178de6a7f0b0c1516f2/problems/31-real-gtz/README.md#why-one-sixth-is-best-possible">A worked example shows why one sixth is best possible.</a></p>
-      <p>The figures show <a href="paper.pdf#page=2">why one sixth is sharp</a>, <a href="paper.pdf#page=5">which determinants vanish at equality</a> and <a href="paper.pdf#page=9">how the interval proof keeps both signs</a>.</p>
+      <h2>What can three readings tell you?</h2>
+      <p>A real matrix with six rows and three orthonormal columns turns three numbers into six readings. Choose three rows before you see the input. The right choice keeps at least <strong>one sixth of the sum of squares</strong> for every input.</p>
+      <p><a href="/research/real-gtz/">Try all twenty choices</a>. Start with rows 1, 2 and 4. They keep 7/18 of the total at first. Choose “Show worst input” to see why those same rows can guarantee only 7/42, exactly one sixth.</p>
+      <h2>Inside the illustrated paper</h2>
+      <ul>
+        <li><a href="paper.pdf#page=2">Why one sixth is sharp</a> in an example you can check by hand.</li>
+        <li><a href="paper.pdf#page=4">All twenty choices</a> grouped by how many rows change.</li>
+        <li><a href="paper.pdf#page=6">The equality patterns</a> and the determinants that vanish.</li>
+        <li><a href="paper.pdf#page=9">How a whole range of matrices is excluded</a> by one calculation.</li>
+        <li><a href="paper.pdf#page=11">Why both signs survive a cut</a> in the interval proof.</li>
+      </ul>
       <h2>Result and scope</h2>
-      <p>The real (6,3) case of the Goreinov–Tyrtyshnikov–Zamarashkin conjecture asks for three rows of a 6×3 matrix with orthonormal columns. Some triple always has least singular value at least 1/√6. Equality occurs in exactly four classes up to signed row permutations and orthogonal changes of basis. In those classes every nonsingular triple is sharp. Six distinct nonzero row directions give strict inequality.</p>
-      <p>Lean 4.19.0 checks the proof, including all 18,383 integer identities for the finite cover, using only the standard axioms. <a href="https://arxiv.org/abs/2612.26932v1">Acevedo, Blekherman, Debus, Lee and Riener</a> independently proved the sharp bound in Theorem 3.30. This paper treats the unweighted real six-row case.</p>
-      <p><a href="paper.pdf">Read the illustrated PDF</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/67eb8a99ab054e77f6246178de6a7f0b0c1516f2/problems/31-real-gtz/arxiv.tar.gz">LaTeX and proof programs</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/67eb8a99ab054e77f6246178de6a7f0b0c1516f2/problems/31-real-gtz/lean/GTZ/Theorem.lean">Lean theorem</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/67eb8a99ab054e77f6246178de6a7f0b0c1516f2/problems/31-real-gtz/lean/Audit.lean">Axiom audit</a></p>
-      <p><strong>Zenodo Version DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25299746">https://doi.org/10.5281/zenodo.25299746</a></p>
+      <p>The sharp least singular value bound is 1/√6. Equality occurs in exactly four classes up to row permutations, row signs and orthogonal changes of basis. In those cases every nonsingular triple attains the bound. If the six nonzero rows point along six different lines, some triple does strictly better.</p>
+      <p>The paper treats the unweighted real (6,3) case of the Goreinov–Tyrtyshnikov–Zamarashkin conjecture. <a href="https://arxiv.org/abs/2612.26932v1">Acevedo, Blekherman, Debus, Lee and Riener</a> independently proved the bound in Theorem 3.30.</p>
+      <h2>Proof and verification</h2>
+      <p>Counting the neighbors that two triples share gives one proof of the local step for all equality patterns. The global part uses exact interval calculations. Lean 4.19.0 checks the full theorem with a separate certificate of 18,383 integer identities. It also checks both proofs of the local step.</p>
+      <ul class="links">
+        <li><a href="paper.pdf">Read the illustrated PDF</a></li>
+        <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7487b702d604a18c8d3ddf0976cd6e0a5c1e2c52/problems/31-real-gtz/arxiv.tar.gz">LaTeX and proof programs</a></li>
+        <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7487b702d604a18c8d3ddf0976cd6e0a5c1e2c52/problems/31-real-gtz/lean/GTZ/Theorem.lean">Lean theorem</a></li>
+        <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7487b702d604a18c8d3ddf0976cd6e0a5c1e2c52/problems/31-real-gtz/lean/Exchange.lean">Row-exchange proof</a></li>
+        <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7487b702d604a18c8d3ddf0976cd6e0a5c1e2c52/problems/31-real-gtz/lean/Audit.lean">Axiom audit</a></li>
+        <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7487b702d604a18c8d3ddf0976cd6e0a5c1e2c52/problems/31-real-gtz/verification.md">How to reproduce the checks</a></li>
+      </ul>
+      <h2>Versions</h2>
+      <p><strong>Archived version on Zenodo</strong> · <a href="https://doi.org/10.5281/zenodo.25299746">https://doi.org/10.5281/zenodo.25299746</a></p>
       <p>Submitted to Linear Algebra and its Applications (LAA), manuscript LAA-D-26-02509, Dec 2026.</p>
-      <p><a href="https://github.com/nazeeh111/open-mathematics/blob/67eb8a99ab054e77f6246178de6a7f0b0c1516f2/problems/31-real-gtz/paper.pdf">Repository copy of the 28 December revision</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/86b2bb37b892a42e87a9be19ee32baf1784a5a9c/problems/31-real-gtz/paper.pdf">16 December revision</a></p>
+      <p><a href="https://github.com/nazeeh111/open-mathematics/blob/7487b702d604a18c8d3ddf0976cd6e0a5c1e2c52/problems/31-real-gtz/paper.pdf">Repository copy of the 28 December revision</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/86b2bb37b892a42e87a9be19ee32baf1784a5a9c/problems/31-real-gtz/paper.pdf">16 December revision</a></p>
     </section>
   </main>
 </body>
