@@ -172,3 +172,43 @@
   #worked-controls { display: none; }
   #worked { print-color-adjust: exact; }
 }
+
+/* Two uniform tables and a changing quantum state. */
+#fixed-lab {
+  --gap-ink: #006365;
+  --joint-ink: #984313;
+}
+@media (prefers-color-scheme: dark) {
+  #fixed-lab { --gap-ink: #83d2c7; --joint-ink: #ffc394; }
+}
+#fixed-lab svg {
+  display: block;
+  margin: .5rem auto 0;
+  width: 100%;
+  max-width: 38rem;
+  overflow: visible;
+}
+#fixed-lab svg text { font-family: inherit; fill: var(--muted); font-size: 13px; }
+#fixed-lab svg :is(path, polyline, circle) { vector-effect: non-scaling-stroke; }
+#fixed-lab svg polyline { stroke-linejoin: round; fill: none; stroke-width: 2.8; }
+#fixed-presets { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .15rem .8rem; }
+#fixed-presets button { min-height: 2.75rem; border: none; font-size: .95rem; }
+#fixed-lab dl { display: grid; grid-template-columns: 1.1fr 1.15fr .45fr; gap: .5rem; margin-top: .6rem; }
+#fixed-lab dt { font-size: .925rem; line-height: 1.35; }
+#fixed-lab dd { margin-top: .3rem; }
+#fixed-lab dt::before {
+  content: "";
+  display: inline-block;
+  width: 1.25em;
+  border-bottom: 3px solid var(--gap-ink);
+  margin: 0 .4em .25em 0;
+}
+#fixed-lab dl div:nth-child(2) dt::before { border-bottom: 3px dashed var(--joint-ink); }
+#fixed-lab dl div:last-child dt::before { display: none; }
+#fixed-lab p { color: var(--muted); font-size: .96rem; margin: 1rem 0 0; }
+@media (max-width: 32rem) {
+  #fixed-lab dt { font-size: .85rem; }
+  #fixed-lab svg text { font-size: 17px; }
+  #fixed-lab dl { grid-template-columns: 1fr 1fr; }
+  #fixed-lab dl div:last-child { grid-column: 1 / -1; display: flex; align-items: baseline; gap: .5rem; }
+}
