@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="experiment.css">
   <script defer src="data.js"></script>
   <script defer src="spread.js"></script>
+  <script defer src="fraction.js"></script>
 </head>
 <body>
   <main class="page">
@@ -29,13 +30,14 @@
         <p class="result">Three filters have the same degree, yet they need one, three and thirteen markers. Counting these points helps bound the price of sharing a polynomial between two quantum circuits.</p>
         <ul class="links">
           <li><a href="/research/parallel-spread/spread.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/paper/arxiv/spread.tar.gz">LaTeX package</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers">Interval certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/lean">Lean proofs</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/1673357f028c45c6e5c921e5ea60fbc311c11068/problems/parallel-qsp/paper/arxiv/spread.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/1673357f028c45c6e5c921e5ea60fbc311c11068/problems/parallel-qsp/markers">Interval certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/1673357f028c45c6e5c921e5ea60fbc311c11068/problems/parallel-qsp/lean">Lean proofs</a></li>
         </ul>
       </header>
       <section id="markers" aria-labelledby="marker-title">
         <h2 id="marker-title">How many markers do we need?</h2>
+        <p>Already familiar with markers? <a href="#fraction">Compare two filters with the same marker fraction and different costs.</a></p>
         <p>Each input value has a neighborhood where the roots need attention. A marker can serve every neighborhood that contains it. Keeping the degree at 32, switch filters to see how the minimum changes.</p>
         <div id="demo" class="experiment" hidden>
           <div class="control">
@@ -73,7 +75,7 @@
             <select id="remove"></select>
           </div>
           <p id="why" class="explain"></p>
-          <a id="proof" href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers/cos-16-2-4.json">Open the interval proof</a>
+          <a id="proof" href="https://github.com/nazeeh111/open-physics/blob/1673357f028c45c6e5c921e5ea60fbc311c11068/problems/parallel-qsp/markers/cos-16-2-4.json">Open the interval proof</a>
         </div>
         <p>The minimum is one for the power, three for the squared cosine approximation and thirteen for the squared Chebyshev polynomial. Each dark segment encloses a required interval. Together they prove a lower bound. A separate calculation verifies that the same markers cover every input between −1 and 1.</p>
         <details>
@@ -82,9 +84,9 @@
             <caption>The last column counts the intervals visited by the verifier when it checks the whole domain.</caption>
             <thead><tr><th scope="col">Degree 32</th><th scope="col">Minimum</th><th scope="col">Checks</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers/power-16-2-0.json">Power</a></th><td>1</td><td>1</td></tr>
-              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers/cos-16-2-4.json">Cosine</a></th><td>3</td><td>39</td></tr>
-              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers/cheb-16-2-0.json">Chebyshev</a></th><td>13</td><td>465</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/1673357f028c45c6e5c921e5ea60fbc311c11068/problems/parallel-qsp/markers/power-16-2-0.json">Power</a></th><td>1</td><td>1</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/1673357f028c45c6e5c921e5ea60fbc311c11068/problems/parallel-qsp/markers/cos-16-2-4.json">Cosine</a></th><td>3</td><td>39</td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/1673357f028c45c6e5c921e5ea60fbc311c11068/problems/parallel-qsp/markers/cheb-16-2-0.json">Chebyshev</a></th><td>13</td><td>465</td></tr>
             </tbody>
           </table>
         </details>
@@ -92,12 +94,51 @@
       <section>
         <h2>How a root determines a neighborhood</h2>
         <p>At each real input, measure the squared distance to each root of the amplitude polynomial. Increase all of those squared distances by the same small amount, stopping at a limit set by the full product. The smallest adjusted distance is the radius of the interval around that input.</p>
-        <p>Each dark segment in the illustration encloses one required interval, clipped to the domain. The segments do not overlap. Each therefore forces its own marker. The <a href="https://github.com/nazeeh111/open-physics/tree/3b9a38af3a0df451342bed90c5e0f36e427a0d57/problems/parallel-qsp/markers">34 proof files</a> also certify that a proposed cover works between sample points.</p>
+        <p>Each dark segment in the illustration encloses one required interval, clipped to the domain. The segments do not overlap. Each therefore forces its own marker. The <a href="https://github.com/nazeeh111/open-physics/tree/1673357f028c45c6e5c921e5ea60fbc311c11068/problems/parallel-qsp/markers">34 proof files</a> also certify that a proposed cover works between sample points.</p>
+      </section>
+      <section id="fraction" aria-labelledby="fraction-title">
+        <h2 id="fraction-title">Can more markers mean a cheaper split?</h2>
+        <p>Yes. Squaring the response again makes the two factors identical. Each reaches its maximum at the same place, so the cost drops to one. At the same time, the intervals around the roots shrink enough to need a marker at every root.</p>
+        <div class="experiment" id="limits" hidden>
+          <div class="control">
+            <label for="family">Response</label>
+            <select id="family">
+              <option value="0">Squared</option>
+              <option value="1">Fourth power</option>
+              <option value="2">Fourth power with a floor</option>
+              <option value="3">Squared with a low floor</option>
+              <option value="4">Squared with a higher floor</option>
+            </select>
+          </div>
+          <figure>
+            <figcaption id="formula">Squared Chebyshev response</figcaption>
+            <svg viewBox="0 0 440 131" role="img" aria-labelledby="response-title response-desc">
+              <title id="response-title">An order-16 Chebyshev response</title>
+              <desc id="response-desc">The graph shows how the selected filter varies between zero and one.</desc>
+              <g class="axis">
+                <path d="M23 12H420M23 99H420M221.5 12V99"/>
+                <text x="5" y="17">1</text><text x="5" y="103">0</text>
+                <text x="23" y="119" text-anchor="middle">−1</text><text x="221.5" y="119" text-anchor="middle">0</text><text x="420" y="119" text-anchor="middle">1</text>
+              </g>
+              <path id="response-line" class="signal"/>
+            </svg>
+          </figure>
+          <div class="totals" aria-live="polite" aria-atomic="true">
+            <div><span>Limiting fraction</span><strong id="fraction-value"></strong></div>
+            <div><span>Best direct cost</span><strong id="direct-cost"></strong></div>
+          </div>
+          <p id="contrast"></p>
+          <p class="explain">The graph uses order 16. The fraction gives markers per distinct root location as the order grows. The displayed cost applies to every even order.</p>
+          <a id="chain-proof" href="https://github.com/nazeeh111/open-physics/blob/1673357f028c45c6e5c921e5ea60fbc311c11068/problems/parallel-qsp/orbits/chebyshev.json">Open the interval chains</a>
+        </div>
+        <p>For the squared filter, the exact minimum at order 16 is 13. As the order grows, the fraction tends to <strong>372/439</strong>, about 85 markers per 100 distinct root locations. The fraction is a limit, so multiplying by a small order and rounding can give a wrong answer.</p>
+        <p>The proof uses the limiting intervals in an angular coordinate. One chain moves far enough for 372 overlapping steps to cover 439 periods. Another fits 372 strictly separated steps in the same distance. Together they pin down the advance of a step that just touches the next interval. The <a href="https://github.com/nazeeh111/open-physics/tree/1673357f028c45c6e5c921e5ea60fbc311c11068/problems/parallel-qsp/orbits">independent checker and proof files</a> give eleven ranges where the fraction stays constant.</p>
       </section>
       <section>
         <h2>What the count tells us about cost</h2>
         <p>Two circuits apply one factor each. The cost is the product of their separate maximum magnitudes after normalizing the whole response to have peak one. The proof distributes changes across groups of nearby roots, which makes a useful upper bound possible for a larger range of marker counts.</p>
-        <p>Write <i>D</i> for half the degree and <i>r</i> for the marker count, with a minimum of two for the formula. If log <i>r</i> grows more slowly than log <i>D</i> divided by log log <i>D</i>, the upper exponent is 11/13. If all the roots also stay a fixed distance away from both endpoints, the upper exponent is 1/2. Both statements allow factors growing more slowly than any fixed positive power of <i>D</i>.</p>
+        <p>Write <i>D</i> for half the degree. If the number of markers grows more slowly than every fixed positive power of <i>D</i>, the upper exponent for two threads is <strong>5/6</strong>. For example, this covers a marker count that grows like the square of the logarithm of the degree.</p>
+        <p>If all roots also stay a fixed distance away from both endpoints, the upper exponent is <strong>1/2</strong>. Both statements allow a further factor that grows more slowly than every positive power of <i>D</i>. Neither gives a constant times the square root for arbitrary roots.</p>
         <p>The count alone does not identify the best factorization. See the <a href="/research/parallel-powers/#switch">four-root optimizer</a> for an example of that calculation. The sharp worst-case exponent for unrestricted roots remains open.</p>
       </section>
     </article>

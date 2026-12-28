@@ -84,6 +84,17 @@ if __name__ == "__main__":
     args = parser.parse_args()
     source = args.source.resolve()
     sys.path[:0] = [str(source / "checks" / "powers"), str(source / "software")]
+    from marker_orbit_check import check as verify_chain, read as read_chain
+    for name, expected, levels in [
+        ("one", Q(1), (Q(1648, 1000), Q(1649, 1000))),
+        ("chebyshev", Q(372, 439), (Q(27182818284, 10**10), Q(27182818285, 10**10))),
+        ("three-quarters", Q(3, 4), (Q(33, 10), Q(345, 100))),
+    ]:
+        rec = verify_chain(read_chain(source / "orbits" / (name + ".json")), name == "chebyshev")
+        if not (rec["density"] == expected and rec["lower"] <= min(levels)
+                and rec["upper"] >= max(levels)):
+            raise ValueError("the response parameter lies outside the proved interval")
+    print("All five Chebyshev parameter choices covered")
     for name, rows in [("powers", powers(source)), ("spread", markers(source))]:
         data = f"const cases = {json.dumps(rows, separators=(',', ':'))};\n"
         if args.emit:

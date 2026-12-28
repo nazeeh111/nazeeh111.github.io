@@ -95,6 +95,26 @@ async function inspect(page,width,noOverflow,name) {
     }
     await page.locator("#remove").selectOption("-1");
     assert.equal(await page.locator(".miss").count(),0);
+    const family = page.locator("#family");
+    for (const [i, [p,a,fraction,id]] of [
+      [1,Math.E,"372/439","chebyshev"], [2,Math.sqrt(Math.E),"1","one"],
+      [2,Math.E,"372/439","chebyshev"], [1,3.3,"3/4","three-quarters"],
+      [1,3.45,"3/4","three-quarters"]
+    ].entries()) {
+      await family.selectOption(String(i));
+      assert.equal(await page.locator("#fraction-value").innerText(),fraction);
+      const b = Math.max(1,a/Math.exp(1/p));
+      const cost = p===2 ? "1" : (1+2*(1+Math.sqrt(b+1))/b).toFixed(6);
+      assert.equal(await page.locator("#direct-cost").innerText(),cost);
+      const curve = await page.locator("#response-line").getAttribute("d");
+      const v = curve.slice(1).split("L").map(q=>q.split(",").map(Number));
+      assert.equal(v.length,1601);
+      const heights = v.map(q=>q[1]);
+      assert(Math.abs(Math.max(...heights)-(99-87*(1-1/(b*b))**p)) < .00051);
+      assert.equal(Math.min(...heights),12);
+      assert((await page.locator("#chain-proof").getAttribute("href")).endsWith("/"+id+".json"));
+      await noOverflow();
+    }
   }
   await page.locator("details summary").click();
   assert.equal(await page.locator("#all tbody tr:visible").count(),table.length);
