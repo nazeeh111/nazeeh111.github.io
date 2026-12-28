@@ -1199,6 +1199,45 @@ async function run(browser) {
     console.log(width, "px, quadratic assignments and product invariance passed");
     await page.close();
   }
+  for (const width of [320, 390, 768, 1440]) {
+    const page = await browser.newPage({
+      baseURL, viewport: {width, height: 900}, colorScheme: width === 390 ? "dark" : "light",
+      reducedMotion: "reduce"
+    });
+    page.on("pageerror", error => faults.push(error.message));
+    await page.goto("/research/decision-tree-learning/#one-missing-answer");
+    const button = page.locator("#erasure-ask");
+    const answer = page.locator("#erasure-answer");
+    await button.waitFor({timeout: 5000});
+    for (const [name, requests, expected] of [
+      ["Table A", ["110", "011"], 0], ["Table B", ["110", "011"], 1], ["Table C", ["110"], 1]
+    ]) {
+      await page.locator("#erasure-table").selectOption({label: name});
+      assert.equal(await answer.textContent(), "000 → ? · 3 queries");
+      await button.focus();
+      for (const query of requests) {
+        assert.equal(await button.textContent(), "Ask " + query);
+        await page.keyboard.press("Enter");
+        assert(await button.evaluate(b => b === document.activeElement));
+      }
+      assert.equal(await answer.textContent(), "000 → " + expected + " · " + (3 + requests.length) + " queries");
+      assert.equal(await page.locator("#erasure-cells .removed").count(), requests.length);
+      assert.equal(await button.textContent(), "Start again");
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (process.env.PAPER_SCREENS && name === "Table A") {
+        await page.locator("#one-missing-answer").screenshot({
+          path: process.env.PAPER_SCREENS + "/erased-bit-" + width + ".png"
+        });
+      }
+      await button.click();
+      assert.equal(await answer.textContent(), "000 → ? · 3 queries");
+    }
+    await page.locator("#edge-probes summary").click();
+    assert(await page.locator("#edge-probes details").evaluate(node => node.open));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    console.log(width, "px, missing entry and all three hidden rules passed");
+    await page.close();
+  }
   const plain = await browser.newPage({baseURL, javaScriptEnabled: false});
   await plain.goto("/research/");
   assert.equal(await plain.locator("search:visible").count(), 0);
@@ -1268,6 +1307,9 @@ async function run(browser) {
   assert(await plain.locator("#split-lab").isHidden());
   assert.match(await plain.locator("#signed-subcubes").innerText(), /264 leaves/);
   assert(await plain.locator("#depth-lab").isHidden());
+  assert(await plain.locator("#erasure-example").isHidden());
+  await plain.locator("#one-missing-answer summary").click();
+  assert(await plain.locator("#one-missing-answer details p").isVisible());
   await plain.goto("/research/pqsp-quadratics/");
   assert(await plain.locator("#peak-controls").isHidden());
   assert.equal(await plain.locator("#joint-readout").innerText(), "2.27%");

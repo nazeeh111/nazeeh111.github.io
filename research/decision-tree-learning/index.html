@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learning increasing Boolean functions near a sharp leaf bound, interactive examples of first tests, and Wang’s conditional result for general decision trees.">
+  <meta name="description" content="Wang’s conditional answer for uniform decision tree learning, graph access bounds, an interactive missing-value problem and results for increasing functions.">
   <title>Proper learning of decision trees under uniform error</title>
   <link rel="stylesheet" href="/research/style.css">
   <link rel="stylesheet" href="split-lab.css">
   <link rel="stylesheet" href="depth-lab.css">
   <link rel="stylesheet" href="leaf-copies.css">
+  <link rel="stylesheet" href="erased-bit.css">
   <script defer src="split-lab.js"></script>
   <script defer src="depth-lab.js"></script>
   <script defer src="leaf-copies.js"></script>
+  <script defer src="erased-bit.js"></script>
 </head>
 <body>
   <main class="page">
@@ -20,9 +22,11 @@
       <header class="page-heading">
         <p class="subject">Computational learning theory</p>
         <h1>Proper learning of decision trees under uniform error</h1>
-        <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang gives a conditional barrier for general targets. We study increasing functions, short rules and the cost of choosing the first test.</p>
+        <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang proved a conditional barrier for general targets. Explore how much information one answer needs, try recovering a missing bit, or see what changes for increasing functions.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#edge-probes">Two graph probes</a></li>
+          <li><a href="#one-missing-answer">Find the missing bit</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
           <li><a href="#leaf-copies">Count the copies</a></li>
           <li><a href="#comparison-paths">Two comparison paths</a></li>
@@ -61,14 +65,65 @@
       <section id="uniform-barrier">
         <h2>What is known about the original problem?</h2>
         <p><a href="https://proceedings.mlr.press/v178/open-problem-blanc22a/open-problem-blanc22a.pdf">Blanc, Lange, Qiao and Tan</a> ask for a polynomial-time algorithm that learns a Boolean decision tree with at most s leaves. It may ask for the label of any input after seeing earlier answers. It must return a tree, which may be larger, with low error on independent fair bits.</p>
-        <p><a href="https://github.com/Lixiaoyiao/learning-theory-lean/blob/cb1a551860214020d9894b7d89ecf31aeef668ca/papers/09_cost_of_returning_decision_tree.pdf">Molei Wang’s Theorem 1.1 and Appendix B</a> give a conditional negative answer. A learner succeeding with probability two thirds at error 1/s would find a clique with one vertex in each row of a k by k graph in randomized time 2<sup>o(k log k)</sup>. Every returned clique can be checked. Wang’s randomized grid-clique hypothesis rules out that running time.</p>
+        <p><a href="https://github.com/Lixiaoyiao/learning-theory-lean/blob/cb1a551860214020d9894b7d89ecf31aeef668ca/papers/09_cost_of_returning_decision_tree.pdf">Molei Wang’s Theorem 1.1 and Appendix B</a> give a conditional negative answer. A polynomial-time learner that succeeds with probability at least two thirds at error 1/s would find a clique with one vertex in each row of an h by h grid in randomized time 2<sup>O(h)</sup>. Columns may repeat. Checking the edges prevents false positives. Wang’s randomized grid-clique hypothesis rules out even time 2<sup>o(h log h)</sup>. The hypothesis is unproved.</p>
         <p>Specializing Wang’s proof to three-variable constraints already gives the SAT running time below. Our direct proof uses a different code and a random sampling argument. The width result adds worst-case depth at most log₂ n, balance and a narrow formula supplied to the learner. Unconditional hardness remains open.</p>
-        <p>The accompanying audit checks the reduction and includes a fresh replay of Wang’s Lean 4 proofs. The replay verifies finite statements, including some with graph and code hypotheses. The construction of all the required data and the asymptotic running time still require the paper argument.</p>
+        <p>The accompanying audit checks the reduction and links to an independent replay of Wang’s Lean 4 proofs. The replay verifies finite statements, including some with graph and code hypotheses. The construction of all the required data and the asymptotic running time still require the paper argument.</p>
         <ul class="links">
           <li><a href="https://github.com/Lixiaoyiao/learning-theory-lean/blob/cb1a551860214020d9894b7d89ecf31aeef668ca/papers/09_cost_of_returning_decision_tree.pdf">Wang’s preprint</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="edge-probes">
+        <h2>How many graph edges does one answer need?</h2>
+        <p>The learner asks for a label on a string of bits. Behind that label is a graph. Count how many edges the answering rule looks up. The learner can still ask more questions and use every answer to choose the next one.</p>
+        <p>Here is a rule with two lookups. The input selects two edges and gives a bit to return. Flip that bit if a specified condition on the other bits holds and both edges are absent.</p>
+        <p><strong>The leading exponent is three.</strong> Suppose the grid has at least three rows and every graph with a solution has an exact tree of at most s leaves. Then every graph has an exact tree of at most 2⌊s/2⌋<sup>3</sup> leaves for this rule. A deterministic construction comes arbitrarily close to needing the full exponent three, even for approximation at the precision in the paper.</p>
+        <details>
+          <summary>Why three, and why does the error matter?</summary>
+          <p>Make three copies of the graph. In each copy, connect every pair in a different column. Each copy has a clique. Two lookups cannot touch all three sets of added edges. Fix the returned bit to zero, combine the three decisions by OR, then restore the bit. The paper proves the general bound for q lookups and shows when the exponent q + 1 can be approached.</p>
+          <p>At a fixed positive error the picture changes. If each input specifies the edges before inspecting the graph and their number stays below h² by a fixed fraction, a polynomial size bound carries over to every graph. The missing-value argument below explains how.</p>
+        </details>
+        <p>In the worked example, eight queries lead to a returned tree with 65,100 leaves. A 124-leaf tree computes the target exactly. The larger tree has uniform error exactly 1/16,384, meeting the required tolerance.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/probes.pdf">Edge probes paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/probes.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/probes.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/code">Replay the example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/verification.md">Lean proofs and their scope</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/literature.md">Priority and sources</a></li>
+        </ul>
+      </section>
+      <section id="one-missing-answer">
+        <h2>Can you find the missing bit?</h2>
+        <p>A rule takes three bits. At most two matter, but you don’t know which. The answer at <b>000</b> is hidden. Ask first about turning on one bit at a time, reading the bits from left to right.</p>
+        <p>At least one bit is irrelevant, so its individual answer must equal the hidden value. When two answers disagree, turn both bits on together. The bit whose individual answer <strong>matches</strong> the pair must matter. Remove it from the candidates.</p>
+        <div id="erasure-example" hidden>
+          <label for="erasure-table">Choose a hidden rule
+            <select id="erasure-table">
+              <option>Table A</option>
+              <option>Table B</option>
+              <option>Table C</option>
+            </select>
+          </label>
+          <ul id="erasure-cells" aria-label="Individual answers"></ul>
+          <div aria-live="polite" aria-atomic="true">
+            <strong id="erasure-answer"></strong>
+            <p id="erasure-status"></p>
+          </div>
+          <button type="button" id="erasure-ask">Ask 110</button>
+        </div>
+        <details>
+          <summary>Follow an example without the controls</summary>
+          <p>Suppose 100 gives 1, 010 gives 0 and 001 gives 1. If 110 gives 0, changing just the second bit in 100 changed the answer. Bit 2 matters. Remove it. Bits 1 and 3 both give 1, so the missing answer is 1.</p>
+        </details>
+        <p>With at most q relevant bits among more than q inputs, 2q + 1 adaptive questions always suffice and are sometimes necessary. In the graph application, adding a clique plays the role of turning on one bit. The pair question adds two cliques at once.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/erasure.pdf">Missing value paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/erasure.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/erasure.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/fb4d9448a325d16cc35d19a4ff9b856cb61f1ca1/problems/23-decision-tree-learning/edge-probes/erasure.md">Examples and tests</a></li>
         </ul>
       </section>
       <section id="monotone-learning">
