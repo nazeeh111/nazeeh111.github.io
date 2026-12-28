@@ -591,12 +591,16 @@
         </li>
         <li class="paper" id="map-folding">
           <h3 id="map-folding-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/47576d11cd24ff189a96d3ca8fe4b839f7ae5b49/problems/09-map-folding/grid-hardness.pdf">Flat foldability of three-row maps is NP-complete</a></h3>
-          <p>Deciding static flat foldability of a fully mountain–valley-labelled 3×n square-grid map is NP-complete, in the static layer-order model of Morgan’s thesis on map folding. The statement is Lean-verified in Lean’s one-tape machine model of NP.</p>
+          <p>Can all the cells fit in a single stack that respects the crease labels without crossing? For three rows this decision is NP-complete. Lean verifies the result in a one-tape machine model.</p>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/47576d11cd24ff189a96d3ca8fe4b839f7ae5b49/problems/09-map-folding/grid-hardness.pdf" aria-label="Paper PDF for three-row map folding">Paper PDF</a>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/47576d11cd24ff189a96d3ca8fe4b839f7ae5b49/problems/09-map-folding/changing-page.pdf" aria-label="Counting paper for three-row map folding">Counting paper</a>
           <a aria-describedby="map-folding-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/map-folding-v1.0.1">Revision 1.0.1</a>
           <a href="https://doi.org/10.5281/zenodo.25297019" aria-describedby="map-folding-title">DOI</a>
           <p>Submitted to Journal of Computational Geometry, submission 7595.</p>
+          <p>For two rows, Demaine and Morgan gave a polynomial algorithm. Lean verifies the running time of our interval test and proves that every map it accepts folds. The converse for this test remains to be proved.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/66f024e93af4c0edd5b8eddf69ffb80f7eee8f14/problems/09-map-folding/two-rows.pdf" aria-describedby="map-folding-title">Two-row paper</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/66f024e93af4c0edd5b8eddf69ffb80f7eee8f14/problems/09-map-folding/two-rows.md" aria-describedby="map-folding-title">Proof guide</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/66f024e93af4c0edd5b8eddf69ffb80f7eee8f14/problems/09-map-folding/joint-replay.md" aria-describedby="map-folding-title">Joint kernel replay</a>
           <a class="permalink" href="#map-folding" aria-describedby="map-folding-title">Permalink</a>
         </li>
         <li class="paper" id="counting-three-row-folds">
@@ -616,136 +620,160 @@
           <h3 id="balan-wang-title"><a href="/research/balan-wang/">An inverse-square bound for real phase retrieval at the injectivity threshold</a></h3>
           <p>With 2m − 1 unit-bounded real measurements, the weakest set of m rows has least singular value at most C/m². The Balan–Wang exponential conjecture remains open. A separate fixed-surplus conjecture fails at three extra rows.</p>
           <a href="/research/balan-wang/paper.pdf" aria-describedby="balan-wang-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/paper-arxiv.tar.gz" aria-describedby="balan-wang-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/paper-arxiv.tar.gz" aria-describedby="balan-wang-title">LaTeX package</a>
           <a href="/research/balan-wang/#experiment" aria-describedby="balan-wang-title">Check a frame</a>
           <a class="permalink" href="#balan-wang" aria-describedby="balan-wang-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-gain">
           <h3 id="balan-wang-gain-title"><a href="/research/balan-wang/#study-gain">A power improvement in deterministic instability at the real phase retrieval threshold</a></h3>
           <p>For any real array of 2m − 1 rows of length at most one in dimension m, some m rows have least singular value at most C divided by m to the power 2.00003125. The power is 2.50003125 for the analogous bound with separate error limits on the readings. Exponential decay remains open.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/gain.pdf" aria-describedby="balan-wang-gain-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/gain-arxiv.tar.gz" aria-describedby="balan-wang-gain-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/gain" aria-describedby="balan-wang-gain-title">Exact checks</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/gain.pdf" aria-describedby="balan-wang-gain-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/gain-arxiv.tar.gz" aria-describedby="balan-wang-gain-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/gain" aria-describedby="balan-wang-gain-title">Exact checks</a>
           <a class="permalink" href="#balan-wang-gain" aria-describedby="balan-wang-gain-title">Permalink</a>
+        </li>
+        <li class="paper" id="balan-wang-lines">
+          <h3 id="balan-wang-lines-title"><a href="/research/balan-wang/#study-lines">Rank loss in real Paley measurements over nonprime fields</a></h3>
+          <p>Delete one measurement from a real Paley conference frame. The remaining sensors determine every signal up to sign exactly when the field order is prime. At order 125 the full array splits into two halves, each missing six dimensions. Even ten extra sensors cannot guarantee recovery for this array.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/lines.pdf" aria-describedby="balan-wang-lines-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/lines-arxiv.tar.gz" aria-describedby="balan-wang-lines-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/lines" aria-describedby="balan-wang-lines-title">Rank examples</a>
+          <a class="permalink" href="#balan-wang-lines" aria-describedby="balan-wang-lines-title">Permalink</a>
+        </li>
+        <li class="paper" id="balan-wang-symmetry">
+          <h3 id="balan-wang-symmetry-title"><a href="/research/balan-wang/#study-symmetry">Stability limits for symmetric real phase retrieval</a></h3>
+          <p>When an array has more projective symmetries than sensors, equally spaced groups of rows already force a loss of stability. Seven explicit designs beat every such array in their respective dimensions. The question for unrestricted sensors remains open.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/symmetry.pdf" aria-describedby="balan-wang-symmetry-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/symmetry-arxiv.tar.gz" aria-describedby="balan-wang-symmetry-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/symmetry" aria-describedby="balan-wang-symmetry-title">Use the arrays</a>
+          <a class="permalink" href="#balan-wang-symmetry" aria-describedby="balan-wang-symmetry-title">Permalink</a>
+        </li>
+        <li class="paper" id="balan-wang-orbits">
+          <h3 id="balan-wang-orbits-title"><a href="/research/balan-wang/#study-orbits">Optimizing real phase retrieval within a projective class</a></h3>
+          <p>How much can one change of coordinates improve a fixed set of sensing directions? The paper gives a unique optimal metric, checkable bounds on the best possible score and a way to protect weak signal directions. The practical comparison uses fresh simulated signals and noise.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/orbits.pdf" aria-describedby="balan-wang-orbits-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/orbits-arxiv.tar.gz" aria-describedby="balan-wang-orbits-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/orbits" aria-describedby="balan-wang-orbits-title">Design tools</a>
+          <a class="permalink" href="#balan-wang-orbits" aria-describedby="balan-wang-orbits-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-elliptic">
           <h3 id="balan-wang-elliptic-title"><a href="/research/balan-wang/#study-elliptic">Real phase retrieval on the two circles of an elliptic curve</a></h3>
           <p>Two grids of unequal sizes give an exactly tight family in every dimension. Its exponential base exceeds 0.4784266948571. This constrains any universal upper bound while still giving exponential decay.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/elliptic.pdf" aria-describedby="balan-wang-elliptic-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/elliptic-arxiv.tar.gz" aria-describedby="balan-wang-elliptic-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/elliptic" aria-describedby="balan-wang-elliptic-title">Interval certificates</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/elliptic.pdf" aria-describedby="balan-wang-elliptic-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/elliptic-arxiv.tar.gz" aria-describedby="balan-wang-elliptic-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/elliptic" aria-describedby="balan-wang-elliptic-title">Interval certificates</a>
           <a class="permalink" href="#balan-wang-elliptic" aria-describedby="balan-wang-elliptic-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-positive">
           <h3 id="balan-wang-positive-title"><a href="/research/balan-wang/#study-positive">Worst Fourier row sets and optimal stability on the positive Grassmannian</a></h3>
           <p>Consecutive rows are eventually the worst at fixed density for consecutive Fourier columns. A weighted design gives sharp asymptotics on one class of determinant signs. With two extra rows the unrestricted optimum is determined exactly.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/positive.pdf" aria-describedby="balan-wang-positive-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/positive-arxiv.tar.gz" aria-describedby="balan-wang-positive-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/design/two_extra.py" aria-describedby="balan-wang-positive-title">Formula checker</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/positive.pdf" aria-describedby="balan-wang-positive-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/positive-arxiv.tar.gz" aria-describedby="balan-wang-positive-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/design/two_extra.py" aria-describedby="balan-wang-positive-title">Formula checker</a>
           <a class="permalink" href="#balan-wang-positive" aria-describedby="balan-wang-positive-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-spectrum">
           <h3 id="balan-wang-spectrum-title"><a href="/research/balan-wang/#study-spectrum">Small singular values on the nonnegative Grassmannian and stability under changes of rank</a></h3>
           <p>One interval has a positive fraction of its singular values exponentially small. Changing the measurement matrix by a perturbation of sublinear rank preserves the sharp exponential obstruction for this class.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/spectrum.pdf" aria-describedby="balan-wang-spectrum-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/spectrum-arxiv.tar.gz" aria-describedby="balan-wang-spectrum-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/spectrum.pdf" aria-describedby="balan-wang-spectrum-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/spectrum-arxiv.tar.gz" aria-describedby="balan-wang-spectrum-title">LaTeX package</a>
           <a href="/research/balan-wang/#question" aria-describedby="balan-wang-spectrum-title">Scope</a>
           <a class="permalink" href="#balan-wang-spectrum" aria-describedby="balan-wang-spectrum-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-concentration">
           <h3 id="balan-wang-concentration-title"><a href="/research/balan-wang/#study-concentration">Exponential concentration in nonnegative subspaces</a></h3>
           <p>A subspace with nonnegative ordered maximal minors concentrates many independent directions on any prescribed small fraction of the sites. Even partial containment of such a space can force exponential instability.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/concentration.pdf" aria-describedby="balan-wang-concentration-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/concentration-arxiv.tar.gz" aria-describedby="balan-wang-concentration-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/concentration.pdf" aria-describedby="balan-wang-concentration-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/concentration-arxiv.tar.gz" aria-describedby="balan-wang-concentration-title">LaTeX package</a>
           <a href="/research/balan-wang/#question" aria-describedby="balan-wang-concentration-title">Scope</a>
           <a class="permalink" href="#balan-wang-concentration" aria-describedby="balan-wang-concentration-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-seven">
           <h3 id="balan-wang-seven-title"><a href="/research/balan-wang/#study-seven">The optimal seven real measurements for phase retrieval in dimension four</a></h3>
           <p>The optimum is between 0.18452481556396 and 0.18452481556397. The computer-assisted proof covers all eleven determinant sign classes and identifies one optimizer up to orthogonal coordinates, row signs and row permutations.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/seven.pdf" aria-describedby="balan-wang-seven-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/seven-arxiv.tar.gz" aria-describedby="balan-wang-seven-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/four" aria-describedby="balan-wang-seven-title">Exact checker</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/seven.pdf" aria-describedby="balan-wang-seven-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/seven-arxiv.tar.gz" aria-describedby="balan-wang-seven-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/four" aria-describedby="balan-wang-seven-title">Exact checker</a>
           <a class="permalink" href="#balan-wang-seven" aria-describedby="balan-wang-seven-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-exchange">
           <h3 id="balan-wang-exchange-title"><a href="/research/balan-wang/#study-exchange">Row exchanges, worst Fourier blocks and optimal positive measurement arrays</a></h3>
           <p>A sign test on neighboring blocks bounds every block spectrum. The worst square restrictions for consecutive Fourier columns are exactly the consecutive row sets. For a bound on each channel, the optimal positive design has explicit weights at every size.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/exchange.pdf" aria-describedby="balan-wang-exchange-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/exchange-arxiv.tar.gz" aria-describedby="balan-wang-exchange-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/exchange" aria-describedby="balan-wang-exchange-title">Weight calculator</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/exchange.pdf" aria-describedby="balan-wang-exchange-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/exchange-arxiv.tar.gz" aria-describedby="balan-wang-exchange-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/exchange" aria-describedby="balan-wang-exchange-title">Weight calculator</a>
           <a class="permalink" href="#balan-wang-exchange" aria-describedby="balan-wang-exchange-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-radius">
           <h3 id="balan-wang-radius-title"><a href="/research/balan-wang/#study-radius">Recovery and optimal design with bounded errors in each real phase retrieval measurement</a></h3>
           <p>If every sensor has the same error budget, the optimal seven rows change. An exact decoder achieves the sharp error multiplier through dimension four up to a linear noise threshold. In dimension five some designs require a quadratic threshold.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/radius.pdf" aria-describedby="balan-wang-radius-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/radius-arxiv.tar.gz" aria-describedby="balan-wang-radius-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/radius" aria-describedby="balan-wang-radius-title">Designs and checker</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/radius.pdf" aria-describedby="balan-wang-radius-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/radius-arxiv.tar.gz" aria-describedby="balan-wang-radius-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/radius" aria-describedby="balan-wang-radius-title">Designs and checker</a>
           <a class="permalink" href="#balan-wang-radius" aria-describedby="balan-wang-radius-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-smoothing">
           <h3 id="balan-wang-smoothing-title"><a href="/research/balan-wang/#study-smoothing">Gaussian perturbations of deterministic measurement arrays at the phase retrieval threshold</a></h3>
           <p>Start with any fixed array of bounded rows. Add independent Gaussian errors of typical row length 1/m. At the critical count the worst singular value has limiting exponential base 1/4 almost surely. The proof also counts the small restrictions.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/smoothing.pdf" aria-describedby="balan-wang-smoothing-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/smoothing-arxiv.tar.gz" aria-describedby="balan-wang-smoothing-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/calibration" aria-describedby="balan-wang-smoothing-title">Calibration study</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/smoothing.pdf" aria-describedby="balan-wang-smoothing-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/smoothing-arxiv.tar.gz" aria-describedby="balan-wang-smoothing-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/calibration" aria-describedby="balan-wang-smoothing-title">Calibration study</a>
           <a class="permalink" href="#balan-wang-smoothing" aria-describedby="balan-wang-smoothing-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-crowding">
           <h3 id="balan-wang-crowding-title"><a href="/research/balan-wang/#study-crowding">Crowding in projections of real measurement arrays</a></h3>
           <p>An earlier test for the inverse-square order uses the clustering of projected directions and inequalities between averages of reciprocal volumes. The power improvement now excludes this order. The software checks angles, row deletions and volume ratios on individual designs.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/crowding.pdf" aria-describedby="balan-wang-crowding-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/crowding-arxiv.tar.gz" aria-describedby="balan-wang-crowding-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/crowding" aria-describedby="balan-wang-crowding-title">Projection tests</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/crowding.pdf" aria-describedby="balan-wang-crowding-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/crowding-arxiv.tar.gz" aria-describedby="balan-wang-crowding-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/crowding" aria-describedby="balan-wang-crowding-title">Projection tests</a>
           <a class="permalink" href="#balan-wang-crowding" aria-describedby="balan-wang-crowding-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-volumes">
           <h3 id="balan-wang-volumes-title"><a href="/research/balan-wang/#study-volumes">Reciprocal volumes of random row sets and the effect of a sparse column shift</a></h3>
           <p>Changing a small number of entries in one Gaussian column can make a frame pass every fixed volume test while its worst-case score still has exponential base 1/4. Deleting those rows and projecting off the same number of others reveals the difference.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/volumes.pdf" aria-describedby="balan-wang-volumes-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/volumes-arxiv.tar.gz" aria-describedby="balan-wang-volumes-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/volumes" aria-describedby="balan-wang-volumes-title">Restriction search</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/volumes.pdf" aria-describedby="balan-wang-volumes-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/volumes-arxiv.tar.gz" aria-describedby="balan-wang-volumes-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/volumes" aria-describedby="balan-wang-volumes-title">Restriction search</a>
           <a class="permalink" href="#balan-wang-volumes" aria-describedby="balan-wang-volumes-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-incidence">
           <h3 id="balan-wang-incidence-title"><a href="/research/balan-wang/#study-incidence">Affine interpolation in thin slabs and a test for real measurement arrays</a></h3>
           <p>A test on projections to five dimensions improves the inverse-square estimate when the projected data satisfy distribution and volume conditions. Whether every design admits the required projections remains open.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/incidence.pdf" aria-describedby="balan-wang-incidence-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/incidence-arxiv.tar.gz" aria-describedby="balan-wang-incidence-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/incidence.tex" aria-describedby="balan-wang-incidence-title">Hypotheses</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/incidence.pdf" aria-describedby="balan-wang-incidence-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/incidence-arxiv.tar.gz" aria-describedby="balan-wang-incidence-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/incidence.tex" aria-describedby="balan-wang-incidence-title">Hypotheses</a>
           <a class="permalink" href="#balan-wang-incidence" aria-describedby="balan-wang-incidence-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-near">
           <h3 id="balan-wang-near-title"><a href="/research/balan-wang/#study-near">Erasing rows near the square threshold</a></h3>
           <p>Adding one or two measurements still gives a polynomial upper bound on stability for arbitrary real arrays. For six measurements in dimension three, the six axes of the icosahedron give the exact optimum.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/near.pdf" aria-describedby="balan-wang-near-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/near-arxiv.tar.gz" aria-describedby="balan-wang-near-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/near.pdf" aria-describedby="balan-wang-near-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/near-arxiv.tar.gz" aria-describedby="balan-wang-near-title">LaTeX package</a>
           <a href="/research/balan-wang/#question" aria-describedby="balan-wang-near-title">Scope</a>
           <a class="permalink" href="#balan-wang-near" aria-describedby="balan-wang-near-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-criteria">
           <h3 id="balan-wang-criteria-title"><a href="/research/balan-wang/#study-criteria">Optimal distortion and least-squares stability for seven real measurements</a></h3>
           <p>The smallest distortion is 7.262709215724… in dimension four. The rows that limit worst-case least-squares error differ from those that maximize the amplitude lower bound. Exact certificates cover all eleven sign classes.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/criteria.pdf" aria-describedby="balan-wang-criteria-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/criteria-arxiv.tar.gz" aria-describedby="balan-wang-criteria-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/criteria" aria-describedby="balan-wang-criteria-title">Exact checks</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/criteria.pdf" aria-describedby="balan-wang-criteria-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/criteria-arxiv.tar.gz" aria-describedby="balan-wang-criteria-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/criteria" aria-describedby="balan-wang-criteria-title">Exact checks</a>
           <a class="permalink" href="#balan-wang-criteria" aria-describedby="balan-wang-criteria-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-designs">
           <h3 id="balan-wang-designs-title"><a href="/research/balan-wang/#study-designs">Certified frame design and small-noise risk in real phase retrieval</a></h3>
           <p>Tight designs beat every cyclic column space in dimensions 4, 5, 6, 8 and 10. In a simulated amplitude-noise experiment the dimension-seven design reduced large errors while barely changing the median.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/designs.pdf" aria-describedby="balan-wang-designs-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/designs-arxiv.tar.gz" aria-describedby="balan-wang-designs-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/designs.pdf" aria-describedby="balan-wang-designs-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/designs-arxiv.tar.gz" aria-describedby="balan-wang-designs-title">LaTeX package</a>
           <a href="/research/balan-wang/#experiment" aria-describedby="balan-wang-designs-title">Test measurements</a>
           <a class="permalink" href="#balan-wang-designs" aria-describedby="balan-wang-designs-title">Permalink</a>
         </li>
         <li class="paper" id="balan-wang-recovery">
           <h3 id="balan-wang-recovery-title"><a href="/research/balan-wang/#study-recovery">Sharp error bounds for recovery up to sign with unknown noise</a></h3>
           <p>The optimal worst-case error at small relative noise is the noise radius divided by the lower stability constant. Clipped amplitude least squares has a different exact constant. In dimension three its best design differs from the minimax design.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/recovery.pdf" aria-describedby="balan-wang-recovery-title">Paper PDF</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/recovery-arxiv.tar.gz" aria-describedby="balan-wang-recovery-title">LaTeX package</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/tree/d6a1877efd38895905da4ee9be89834d7e7cba38/problems/balan-wang/decoder" aria-describedby="balan-wang-recovery-title">Rational decoder</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/recovery.pdf" aria-describedby="balan-wang-recovery-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/recovery-arxiv.tar.gz" aria-describedby="balan-wang-recovery-title">LaTeX package</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b768c1b24af245f1406a139ce7203fe51ef7aaf2/problems/balan-wang/decoder" aria-describedby="balan-wang-recovery-title">Rational decoder</a>
           <a class="permalink" href="#balan-wang-recovery" aria-describedby="balan-wang-recovery-title">Permalink</a>
         </li>
         <li class="paper" id="real-gtz">
@@ -775,6 +803,17 @@
           <a href="https://github.com/nazeeh111/open-mathematics/tree/053455a0468cb808d3845f6e3f330100eb8ae86d/problems/10-golay-pairs/descent/" aria-describedby="golay-lengths-title">Checks and Lean scope</a>
           <a href="/research/golay-lengths/#exclusion-164" aria-describedby="golay-lengths-title">Length 164 certificates</a>
           <a class="permalink" href="#golay-lengths" aria-describedby="golay-lengths-title">Permalink</a>
+        </li>
+        <li class="paper" id="legendre-333">
+          <h3 id="legendre-333-title"><a href="/research/legendre-333/">Multiplier descent and the limits of compression for Legendre pairs of length 333</a></h3>
+          <p>Can two circles of 333 signs give 332 matches and 334 mismatches at every nonzero shift? The problem remains open. Five examples pass every proper compression test and all nonzero shifts divisible by 3 or 37, but each fails elsewhere. The common multiplier group has five remaining possibilities, including the identity alone.</p>
+          <a href="/research/legendre-333/#check" aria-describedby="legendre-333-title">Check the signs</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/b5ea5ac6e06306710801464c5e37d2cdb408eb63/problems/41-legendre-333/paper.pdf" aria-describedby="legendre-333-title">Paper PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b5ea5ac6e06306710801464c5e37d2cdb408eb63/problems/41-legendre-333/paper/paper.tex" aria-describedby="legendre-333-title">LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/b5ea5ac6e06306710801464c5e37d2cdb408eb63/problems/41-legendre-333/arxiv.tar.gz" aria-describedby="legendre-333-title">Source bundle</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b5ea5ac6e06306710801464c5e37d2cdb408eb63/problems/41-legendre-333/" aria-describedby="legendre-333-title">Results and verification</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/tree/b5ea5ac6e06306710801464c5e37d2cdb408eb63/problems/41-legendre-333/lean/" aria-describedby="legendre-333-title">Lean scope</a>
+          <a class="permalink" href="#legendre-333" aria-describedby="legendre-333-title">Permalink</a>
         </li>
         <li class="paper" id="nowhere-zero">
           <h3 id="nowhere-zero-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/c15aaaf4eaebab524123ce7e9e32b1c49608166c/problems/27-alon-jaeger-tarsi/README.md">Alon–Jaeger–Tarsi and one more factor in characteristic five</a></h3>
@@ -1239,6 +1278,27 @@
     <section class="topic" aria-labelledby="topic-4">
       <h2 id="topic-4">Quantum information</h2>
       <ul class="papers">
+        <li class="paper" id="parallel-windows">
+          <h3 id="parallel-windows-title"><a href="/research/parallel-windows/">Root allocation and exact optimization in parallel quantum signal processing</a></h3>
+          <p>How much can one swap cost in a parallel QSP factorization? Explore eleven Gaussian filters. A degree-108 example has over 973 trillion possible splits, yet only 126 reach the last comparison. An interval test also improves the upper bound for many complex roots. The sharp unrestricted exponent remains open.</p>
+          <a aria-describedby="parallel-windows-title" href="/research/parallel-windows/windows.pdf">Paper PDF</a>
+          <a aria-describedby="parallel-windows-title" href="/research/parallel-windows/#swap">Swap two roots</a>
+          <a aria-describedby="parallel-windows-title" href="https://github.com/nazeeh111/open-physics/blob/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/paper/arxiv/windows.tar.gz">LaTeX source package</a>
+          <a aria-describedby="parallel-windows-title" href="https://github.com/nazeeh111/open-physics/tree/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/reflection">Certified splits</a>
+          <a aria-describedby="parallel-windows-title" href="https://github.com/nazeeh111/open-physics/tree/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/markers">Marker counts</a>
+          <a aria-describedby="parallel-windows-title" href="https://github.com/nazeeh111/open-physics/tree/c1a020b0878f55cb31e42300bf992ab9a48b4b94/problems/parallel-qsp/lean">Lean 4 proofs</a>
+          <a class="permalink" href="#parallel-windows" aria-describedby="parallel-windows-title">Permalink</a>
+        </li>
+        <li class="paper" id="parallel-stability">
+          <h3 id="parallel-stability-title"><a href="/research/parallel-stability/">Stability and concentration for optimal direct factorization in parallel quantum signal processing</a></h3>
+          <p>How accurately do we need to specify a filter? Two almost identical inputs in parallel QSP have optimal direct trial bounds a thousandfold apart. If a small change to the input is allowed, a single product has a cost bound independent of degree. The sharp exponent for exact inputs remains open.</p>
+          <a aria-describedby="parallel-stability-title" href="/research/parallel-stability/stability.pdf">Paper PDF</a>
+          <a aria-describedby="parallel-stability-title" href="/research/parallel-stability/#roots">Move the roots</a>
+          <a aria-describedby="parallel-stability-title" href="https://github.com/nazeeh111/open-physics/blob/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/paper/arxiv/stability.tar.gz">LaTeX source package</a>
+          <a aria-describedby="parallel-stability-title" href="https://github.com/nazeeh111/open-physics/tree/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/rings">Certified filters</a>
+          <a aria-describedby="parallel-stability-title" href="https://github.com/nazeeh111/open-physics/tree/cf7e3e0b3efdd46913a59830af6fca9365db976b/problems/parallel-qsp/lean">Lean 4 proofs</a>
+          <a class="permalink" href="#parallel-stability" aria-describedby="parallel-stability-title">Permalink</a>
+        </li>
         <li class="paper" id="parallel-energy">
           <h3 id="parallel-energy-title"><a href="/research/parallel-energy/">Balancing roots and certifying optimal splits in parallel quantum signal processing</a></h3>
           <p>In parallel QSP, a lower count of roots in each angular interval gives the square-root exponent as a factorization bound at scale 1/√<i>D</i>. The unrestricted exponent remains open. A separate exact formula compares the best split and the best signed sum for filters built from a Chebyshev signal.</p>
@@ -1248,6 +1308,30 @@
           <a aria-describedby="parallel-energy-title" href="https://github.com/nazeeh111/open-physics/tree/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/quartic">Certified filters</a>
           <a aria-describedby="parallel-energy-title" href="https://github.com/nazeeh111/open-physics/tree/f4c749eb9e2e0594d900d6fcb74c3d1b2c028f5b/problems/parallel-qsp/lean">Lean 4 proofs</a>
           <a class="permalink" href="#parallel-energy" aria-describedby="parallel-energy-title">Permalink</a>
+        </li>
+        <li class="paper" id="pqsp-quadratics">
+          <h3 id="pqsp-quadratics-title"><a href="/research/pqsp-quadratics/">Two quadratic amplitudes in parallel quantum signal processing</a></h3>
+          <p>Even the best direct factorization in parallel QSP can keep just 2.27% of a degree-eight target’s peak signal. The paper gives the exact worst input and shows why a different family becomes hardest when a small error is allowed.</p>
+          <a aria-describedby="pqsp-quadratics-title" href="/research/pqsp-quadratics/two.pdf">Paper PDF</a>
+          <a aria-describedby="pqsp-quadratics-title" href="/research/pqsp-quadratics/#peaks">Move the input</a>
+          <a aria-describedby="pqsp-quadratics-title" href="https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/quadratic/arxiv/two.tar.gz">LaTeX and data</a>
+          <a aria-describedby="pqsp-quadratics-title" href="https://github.com/nazeeh111/open-physics/tree/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/quadratic">Factorizer and verification</a>
+          <a aria-describedby="pqsp-quadratics-title" href="https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/quadratic/lean/Dual.lean">Lean 4 lemmas</a>
+          <a class="permalink" href="#pqsp-quadratics" aria-describedby="pqsp-quadratics-title">Permalink</a>
+        </li>
+        <li class="paper" id="pqsp-tradeoffs">
+          <h3 id="pqsp-tradeoffs-title"><a href="/research/pqsp-tradeoffs/">Polynomial factorization and measurement tradeoffs in parallel quantum signal processing</a></h3>
+          <p>How much does the choice of factors matter in parallel QSP? On one two-thread family, alternating roots costs 4<i>q</i>² and balancing the angles costs 4 at the same degree <i>q</i>. The paper gives worst-case bounds for exact splitting, additive and relative accuracy, and trace estimation under specified measurements.</p>
+          <a aria-describedby="pqsp-tradeoffs-title" href="/research/pqsp-tradeoffs/tradeoffs.pdf">Paper PDF</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/START.md">Worked example</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="/research/pqsp-tradeoffs/#experiment">Swap two roots</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="/research/pqsp-tradeoffs/#angles">Balance the angles</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="/research/pqsp-tradeoffs/#budget">Compare walk budgets</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="https://github.com/nazeeh111/open-physics/blob/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/paper/arxiv/tradeoffs.tar.gz">LaTeX source package</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="https://github.com/nazeeh111/open-physics/tree/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/software">Factorizer and benchmarks</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="https://github.com/nazeeh111/open-physics/tree/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs/bridge">Lean 4 bounds</a>
+          <a aria-describedby="pqsp-tradeoffs-title" href="https://github.com/nazeeh111/open-physics/tree/13d05752458e7f1cbd7f48e49e3b4e06a0827ea2/problems/parallel-qsp/tradeoffs">Scope and contributions</a>
+          <a class="permalink" href="#pqsp-tradeoffs" aria-describedby="pqsp-tradeoffs-title">Permalink</a>
         </li>
         <li class="paper" id="parallel-counts">
           <h3 id="parallel-counts-title"><a href="/research/parallel-counts/">Quantitative bounds for direct polynomial factorization in parallel quantum signal processing</a></h3>
@@ -1319,7 +1403,8 @@
         </li>
         <li class="paper" id="cqc-proof">
           <h3 id="cqc-proof-title"><a href="/research/cqc-2x3/">Complementary quantum correlations on a qubit and a qutrit</a></h3>
-          <p>The preprint gives a computer-assisted proof of the CQC inequality for all qubit–qutrit states and all locally mutually unbiased projective basis pairs. It characterizes equality and gives an explicit positive fraction of quantum mutual information as a lower bound on the gap when both qubit measurements are biased.</p>
+          <p>How much information can two measurement settings reveal? For a qubit and a qutrit with locally mutually unbiased bases, the sum of the measured correlations is at most the quantum mutual information. The computer-assisted proof of this complementary quantum correlations (CQC) inequality covers every state and identifies exactly when equality holds.</p>
+          <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/444d4c4bc05a1c3e87937832fb4ee0a17351ad63/problems/cqc-2x3/paper/reader.pdf">Six-page guide (PDF)</a>
           <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/paper/cover.pdf">Preprint (PDF)</a>
           <a aria-describedby="cqc-proof-title" href="/research/cqc-2x3/#cover">Explore the proof map</a>
           <a aria-describedby="cqc-proof-title" href="https://github.com/nazeeh111/open-physics/blob/8305669257763c56badcc5aea9d7044587c1ee98/problems/cqc-2x3/paper/arxiv/cover.tar.gz">LaTeX and certificates</a>
@@ -1487,8 +1572,10 @@
         </li>
         <li class="paper" id="two-copy-cloning">
           <h3 id="two-copy-cloning-title"><a href="/research/two-copy-cloning/">Bounds for the two-copy quantum cloning game</a></h3>
-          <p>The known strategy scores τ/16 ≈ 0.574815156. The unrestricted value is strictly below 0.57488973659604. This bound also holds for commuting operations on a shared space. The gap to the strategy is less than 0.0000745804. Using k distinct Schmidt coefficients in a related optimization gives an error of at most 2/(k + 2) with no bound on rank. Two classes with commuting bit readouts have the exact cubic value. Lean checks the strategy and parts of the upper proof. The exact unrestricted value remains open.</p>
+          <p>The known strategy scores τ/16 ≈ 0.574815156. The unrestricted value is strictly below 0.57488973659604. This bound also holds for commuting operations on a shared space. The gap to the strategy is less than 0.0000745804. Using k distinct Schmidt coefficients in a related optimization gives an error of at most 2/(k + 2) with no bound on rank. When all four tested bits on each side commute, the upper bound falls to 0.57482785455. One additional angle condition per mixed question gives the exact cubic value. In a related model with invariant label supports, the optimum is known for all paired question weights. Lean checks the strategy and parts of the upper proof. The exact unrestricted value remains open.</p>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/aa80bdfed11503d7cf080cfab915f1623f4a9788/problems/two-copy-cloning/paper/increments.pdf">Varying the accepted inputs (PDF)</a>
+          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/64f0d50f95f5daae24a3c029bb4f3a73b70a8232/problems/two-copy-cloning/paper/readouts.pdf">When the computational bits commute (PDF)</a>
+          <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/12d2bbf2ffc41c1ce78810c83d51d556ff0528e0/problems/two-copy-cloning/paper/supportweights.pdf">Weighted cloning with invariant supports (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/a8448fd86837002538ef020e4b225b9afb2457e2/problems/two-copy-cloning/paper/levels.pdf">Few distinct Schmidt coefficients (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/943c6a545beeb192d3a6b9591de79d6667c94034/problems/two-copy-cloning/paper/rounding.pdf">Rounding and the upper bound (PDF)</a>
           <a aria-describedby="two-copy-cloning-title" href="https://github.com/nazeeh111/open-physics/blob/5620435035a69b425f2c69ee135f2974206d73a1/problems/two-copy-cloning/paper/bellwords.pdf">Pauli words and the signed bound (PDF)</a>
@@ -1555,6 +1642,7 @@
           <p>Every cubic polyhedral graph that becomes bipartite after deleting two edges has a Hamiltonian cycle. The proof gives prescribed passages and a way to insert a piece at certain triangular or quadrilateral sections. The parity and facet hypotheses leave TOPP 29 open in general.</p>
           <p>A matching of triangle corners gives a sufficient condition for insertion at two specified end faces. On a 28-vertex example, moving one vertex across a coplanarity changes the minimum from two parallel rounds to one. Two successive flips suffice throughout. This concerns the marked cone. TOPP 29 remains open.</p>
           <p>A gluing criterion identifies which triangular faces a traversal can keep when each projected region has at most two triangles and the ends are prescribed. Retaining specified faces is NP-complete even with free ends and a supplied traversal. In an exact family, freeing both ends saves two faces. These results leave the unrestricted existence question open.</p>
+          <p>Can the tetrahedra be chosen before the coordinates are known? For some families, exponentially many candidate lists are needed to cover all placements of the same labeled vertices with the same facets. Each placement has a solution, and a linear number of orientation tests suffices to choose one. The general existence problem remains open.</p>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">Degree four (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/marked-contacts.pdf">Marked contacts (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/16-hamiltonian-tetrahedralization/four-passages.pdf">Four contacts (PDF)</a>
@@ -1611,6 +1699,9 @@
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/baa2227100d09281bf6c9486e4541a66b0ce032d/problems/16-hamiltonian-tetrahedralization/radial-interfaces.pdf">Preserving radial interfaces (PDF)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/baa2227100d09281bf6c9486e4541a66b0ce032d/problems/16-hamiltonian-tetrahedralization/radial-interfaces.tex">Radial interfaces (LaTeX)</a>
           <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/baa2227100d09281bf6c9486e4541a66b0ce032d/problems/16-hamiltonian-tetrahedralization/interfaces/README.md">Ten meshes, wall counts and Lean verification</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/d46e0be2b6a857344a9c468e43836eace595e3e0/problems/16-hamiltonian-tetrahedralization/realization-covers.pdf">Hamiltonian tetrahedralizations across realizations (PDF)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/d46e0be2b6a857344a9c468e43836eace595e3e0/problems/16-hamiltonian-tetrahedralization/realization-covers.tex">Realization covers (LaTeX)</a>
+          <a aria-describedby="tetrahedralizations-title" href="https://github.com/nazeeh111/open-mathematics/blob/d46e0be2b6a857344a9c468e43836eace595e3e0/problems/16-hamiltonian-tetrahedralization/rigidity/README.md">Exact traversals and Lean counting proof</a>
           <a class="permalink" href="#tetrahedralizations" aria-describedby="tetrahedralizations-title">Permalink</a>
         </li>
         <li class="paper" id="integer-lattice-tiles">
@@ -1644,16 +1735,17 @@
       <ul class="papers">
         <li class="paper" id="pallet-loading">
           <h3 id="pallet-loading-title"><a href="/research/pallet-loading/" id="pallet-loading-uniform"><span id="pallet-loading-uniform-title">Uniform waste bounds and short certificates for pallet loading</span></a></h3>
-          <p>Fix the shorter tile side after dividing both sides by their greatest common divisor. For each fixed value, a constant number of grids suffices for an optimum on every pallet. The <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/lean/FixedSide.lean">Lean proof</a> covers real placements and both orientations. The finite list argument gives polynomial bit time for each fixed value. TOPP 55 remains open when all five inputs vary.</p>
-          <p>Three different pallets have the same maximum of 970 tiles, even when area allows 973. The <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/staggered-grids.pdf">staggered construction</a> also handles exponentially many changes of position in both directions. The <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/lean/FoldedGrids.lean">Lean proof</a> verifies the count on a family with two unbounded period counts.</p>
-          <p>With 44 × 441 tiles on a pallet of width 34,839, the area bound is missed by one at height 94,815. At height 114,219 all 205,075 fit. The <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/paired-crossings.pdf">height threshold</a> covers a family where the number of paired moves can be exponential in the input length.</p>
-          <p>A change at row 170 lets twenty upright tiles start on one side. The pallet holds exactly 61,052 tiles. The <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/lean/AffineLayout.lean">Lean proof</a> checks six families with both pallet dimensions unbounded.</p>
-          <p>On a 646 × 1,734 pallet, the fourth horizontal tile starts 374 units farther right two rows up. Tracking ranks across the pallet proves that 48,913 tiles of size 34 × 137 cannot fit on an 8,357 × 27,263 board. In a separate family, <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/lean/FourMoves.lean">Lean verifies the 24-part construction</a> that attains the area bound.</p>
-          <p>A new strip holds 221 tiles, yet rearranging the whole pallet raises the optimum by 222. The multiples paper also gives exact decisions on squares with exponentially many periods in both directions. <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/lean/Returns.lean">Lean verifies the staircase construction</a> used in the lower bound.</p>
-          <p>A half-turn and three top rows pack 575 tiles of size 18 × 37 on a 1007 × 381 pallet. <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/lean/TwoSplit.lean">Lean</a> proves this optimum for an infinite family. The paper also decides the remainder-one case under its line conditions when both walls and both tile sizes can be exponentially large.</p>
-          <p>Four grids fit 68 tiles of size 11 × 15 on a 118 × 97 pallet. A 69th would need four groups of intervals where only three are available. <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/lean/FourArms.lean">Lean verifies this family</a>. The matched intervals paper also gives polynomial bit-time decisions for long pallets on which the number of groups can grow exponentially.</p>
-          <p>Six grids fit 423 tiles of size 9 × 31 on a 435 × 272 pallet. A hypothetical 424th tile would leave just 24 empty squares. The order of the columns rules that out. The <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/lean/OrderedColumns.lean">Lean proof</a> covers the whole family. The sample order paper decides two long-strip classes in polynomial bit time.</p>
-          <p>Eight grids fit 141 tiles on a 126 × 79 pallet. Extending the width by 70 adds exactly 79 tiles. A <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/lean/ZeroColumns.lean">Lean proof</a> covers this family. The band movements paper also gives polynomial bit-time decisions for two classes of long pallets with growing tile sides.</p>
+          <p>Fix the shorter tile side after dividing both sides by their greatest common divisor. For each fixed value, a constant number of grids suffices for an optimum on every pallet. The <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/lean/FixedSide.lean">Lean proof</a> covers real placements and both orientations. The finite list argument gives polynomial bit time for each fixed value. TOPP 55 remains open when all five inputs vary.</p>
+          <p>On a 1,012 × 874 pallet, 1,478 tiles of size 13 × 46 fit. Adding a strip holds 874 more. Repacking the whole pallet gains one extra tile. The <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/mixed-vacancies.pdf">paper on mixed vacancies</a> gives an exact height test for families with both pallet dimensions exponentially large. <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/lean/StackExamples.lean">Lean examples</a> include a packing that returns to earlier columns more than two quadrillion times.</p>
+          <p>Three different pallets have the same maximum of 970 tiles, even when area allows 973. The <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/staggered-grids.pdf">staggered construction</a> also handles exponentially many changes of position in both directions. The <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/lean/FoldedGrids.lean">Lean proof</a> verifies the count on a family with two unbounded period counts.</p>
+          <p>With 44 × 441 tiles on a pallet of width 34,839, the area bound is missed by one at height 94,815. At height 114,219 all 205,075 fit. The <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/paired-crossings.pdf">height threshold</a> covers a family where the number of paired moves can be exponential in the input length.</p>
+          <p>A change at row 170 lets twenty upright tiles start on one side. The pallet holds exactly 61,052 tiles. The <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/lean/AffineLayout.lean">Lean proof</a> checks six families with both pallet dimensions unbounded.</p>
+          <p>On a 646 × 1,734 pallet, the fourth horizontal tile starts 374 units farther right two rows up. Tracking ranks across the pallet proves that 48,913 tiles of size 34 × 137 cannot fit on an 8,357 × 27,263 board. In a separate family, <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/lean/FourMoves.lean">Lean verifies the 24-part construction</a> that attains the area bound.</p>
+          <p>A new strip holds 221 tiles, yet rearranging the whole pallet raises the optimum by 222. The multiples paper also gives exact decisions on squares with exponentially many periods in both directions. <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/lean/Returns.lean">Lean verifies the staircase construction</a> used in the lower bound.</p>
+          <p>A half-turn and three top rows pack 575 tiles of size 18 × 37 on a 1007 × 381 pallet. <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/lean/TwoSplit.lean">Lean</a> proves this optimum for an infinite family. The paper also decides the remainder-one case under its line conditions when both walls and both tile sizes can be exponentially large.</p>
+          <p>Four grids fit 68 tiles of size 11 × 15 on a 118 × 97 pallet. A 69th would need four groups of intervals where only three are available. <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/lean/FourArms.lean">Lean verifies this family</a>. The matched intervals paper also gives polynomial bit-time decisions for long pallets on which the number of groups can grow exponentially.</p>
+          <p>Six grids fit 423 tiles of size 9 × 31 on a 435 × 272 pallet. A hypothetical 424th tile would leave just 24 empty squares. The order of the columns rules that out. The <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/lean/OrderedColumns.lean">Lean proof</a> covers the whole family. The sample order paper decides two long-strip classes in polynomial bit time.</p>
+          <p>Eight grids fit 141 tiles on a 126 × 79 pallet. Extending the width by 70 adds exactly 79 tiles. A <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/lean/ZeroColumns.lean">Lean proof</a> covers this family. The band movements paper also gives polynomial bit-time decisions for two classes of long pallets with growing tile sides.</p>
           <p>Nine grids fit 157 tiles on a 164 × 115 pallet. A count in three columns rules out tile 158. Try the same construction with 2¹²⁰⁰ exchanges and look up any one grid by number.</p>
           <p>On a 50 × 31 board, 55 tiles leave ten squares empty. Read every seventh row to see how a sample can be free of gaps on one side. The resulting algorithm covers the first excess above the bar bound and every count for reduced short sides through six.</p>
           <p>A vertical tile 18 columns wide cannot meet a run of 15 columns without reaching beyond it. Two probes show why the 131 × 148 pallet can hold only 36 tiles. The circle argument also gives an effective algorithm at all compacted heights of at least ⌊3(<i>a</i> − 1)/2⌋<i>b</i>, parameterized by the shorter reduced tile side <i>a</i>.</p>
@@ -1661,63 +1753,66 @@
           <p>For coprime tile sides 4 ≤ <i>a</i> &lt; <i>b</i>, Barnes’s bound is attained once the width reaches 30<i>a</i>²<i>b</i> and the height reaches (3<i>a</i> − 4)<i>b</i> + 4. For every <i>a</i> ≥ 5 and <i>b</i> leaving remainder one modulo <i>a</i>, a height one less can cost a tile however wide the pallet gets. The certificate gives direct access to a packing without expanding it.</p>
           <p>For tiles of size 3 × <i>b</i> with <i>b</i> greater than three and coprime to three, the bar bound is exact once both walls reach 5<i>b</i>. The short-side-three paper proves that the factor five is sharp and gives an explicit algorithm for every pallet size.</p>
           <p>For reduced tile sides <i>a</i> &lt; <i>b</i>, two algorithms give effective bounds in <i>a</i>. One tests exact equality with the waste bound from <i>b</i>. The other finds the optimum whenever the shorter compacted wall is at least <i>a</i><sup>3</sup> from every multiple of <i>b</i>.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/staggered-grids.pdf" aria-label="Staggered grids and height obstructions in pallet loading PDF">Staggered grids PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/mixed-vacancies.pdf" aria-label="Mixed vacancies and modular inverses in pallet loading PDF">Mixed vacancies PDF</a>
+          <a href="/research/pallet-loading/#vacancies" aria-describedby="pallet-loading-title">Compare the gaps</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/mixed-vacancies-arxiv.tar.gz" aria-describedby="pallet-loading-title">Mixed vacancies source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/staggered-grids.pdf" aria-label="Staggered grids and height obstructions in pallet loading PDF">Staggered grids PDF</a>
           <a href="/research/pallet-loading/#staggered" aria-describedby="pallet-loading-title">Explore three 970-tile layouts</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/staggered-grids-arxiv.tar.gz" aria-describedby="pallet-loading-title">Staggered grids source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/paired-crossings.pdf" aria-label="Paired crossings in pallet loading PDF">Paired crossings PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/staggered-grids-arxiv.tar.gz" aria-describedby="pallet-loading-title">Staggered grids source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/paired-crossings.pdf" aria-label="Paired crossings in pallet loading PDF">Paired crossings PDF</a>
           <a href="/research/pallet-loading/#paired" aria-describedby="pallet-loading-title">Check the height threshold</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/paired-crossings-arxiv.tar.gz" aria-describedby="pallet-loading-title">Paired crossings source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/successive-crossings.pdf" aria-label="Successive crossings in pallet loading PDF">Successive crossings PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/paired-crossings-arxiv.tar.gz" aria-describedby="pallet-loading-title">Paired crossings source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/successive-crossings.pdf" aria-label="Successive crossings in pallet loading PDF">Successive crossings PDF</a>
           <a href="/research/pallet-loading/#transfer" aria-describedby="pallet-loading-title">How 61,052 fit</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/successive-crossings-arxiv.tar.gz" aria-describedby="pallet-loading-title">Successive crossings source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/horizontal-ranks.pdf" aria-label="Horizontal ranks in pallet loading PDF">Horizontal ranks PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/successive-crossings-arxiv.tar.gz" aria-describedby="pallet-loading-title">Successive crossings source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/horizontal-ranks.pdf" aria-label="Horizontal ranks in pallet loading PDF">Horizontal ranks PDF</a>
           <a href="/research/pallet-loading/#ranks" aria-describedby="pallet-loading-title">Follow a horizontal rank</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/horizontal-ranks-arxiv.tar.gz" aria-describedby="pallet-loading-title">Horizontal ranks source</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/long-multiples.pdf" aria-label="Pallet loading on multiples of the long side PDF">Multiples PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/horizontal-ranks-arxiv.tar.gz" aria-describedby="pallet-loading-title">Horizontal ranks source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/long-multiples.pdf" aria-label="Pallet loading on multiples of the long side PDF">Multiples PDF</a>
           <a href="/research/pallet-loading/#periods" aria-describedby="pallet-loading-title">How 222 more fit</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/long-multiples-arxiv.tar.gz" aria-describedby="pallet-loading-title">Multiples LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/one-change.pdf" aria-label="Pallet loading with one change in each line capacity PDF">Line capacities PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/long-multiples-arxiv.tar.gz" aria-describedby="pallet-loading-title">Multiples LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/one-change.pdf" aria-label="Pallet loading with one change in each line capacity PDF">Line capacities PDF</a>
           <a href="/research/pallet-loading/#half-turn" aria-describedby="pallet-loading-title">Build the 575-tile packing</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/one-change-arxiv.tar.gz" aria-describedby="pallet-loading-title">Line capacities LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/matched-intervals.pdf" aria-label="Projected columns and matched intervals in pallet loading PDF">Matched intervals PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/one-change-arxiv.tar.gz" aria-describedby="pallet-loading-title">Line capacities LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/matched-intervals.pdf" aria-label="Projected columns and matched intervals in pallet loading PDF">Matched intervals PDF</a>
           <a href="/research/pallet-loading/#arms" aria-describedby="pallet-loading-title">Why 68 fit</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/matched-intervals-arxiv.tar.gz" aria-describedby="pallet-loading-title">Matched intervals LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/sample-order.pdf" aria-label="Sample order and exact counts in pallet loading PDF">Sample order PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/matched-intervals-arxiv.tar.gz" aria-describedby="pallet-loading-title">Matched intervals LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/sample-order.pdf" aria-label="Sample order and exact counts in pallet loading PDF">Sample order PDF</a>
           <a href="/research/pallet-loading/#order" aria-describedby="pallet-loading-title">Why 423 fit</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/sample-order-arxiv.tar.gz" aria-describedby="pallet-loading-title">Sample order LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/band-moves.pdf" aria-label="Band movements and sharp bounds for pallet loading PDF">Band movements PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/sample-order-arxiv.tar.gz" aria-describedby="pallet-loading-title">Sample order LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/band-moves.pdf" aria-label="Band movements and sharp bounds for pallet loading PDF">Band movements PDF</a>
           <a href="/research/pallet-loading/#bands" aria-describedby="pallet-loading-title">Inspect a column</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/band-moves-arxiv.tar.gz" aria-describedby="pallet-loading-title">Band movements LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/intervals.pdf" aria-label="Interval selection and repeated exchanges in pallet loading PDF">Interval selection PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/band-moves-arxiv.tar.gz" aria-describedby="pallet-loading-title">Band movements LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/intervals.pdf" aria-label="Interval selection and repeated exchanges in pallet loading PDF">Interval selection PDF</a>
           <a href="/research/pallet-loading/#intervals" aria-describedby="pallet-loading-title">Look up a grid</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/intervals-arxiv.tar.gz" aria-describedby="pallet-loading-title">Interval selection LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/wall-words.pdf" aria-label="Sampled phase words and the first excess in pallet loading PDF">Sampled phase words PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/intervals-arxiv.tar.gz" aria-describedby="pallet-loading-title">Interval selection LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/wall-words.pdf" aria-label="Sampled phase words and the first excess in pallet loading PDF">Sampled phase words PDF</a>
           <a href="/research/pallet-loading/#words" aria-describedby="pallet-loading-title">Read every seventh row</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/wall-words-arxiv.tar.gz" aria-describedby="pallet-loading-title">Sampled phase words LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/turns.pdf" aria-label="Circle covers and width reductions for pallet loading PDF">Circle covers PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/wall-words-arxiv.tar.gz" aria-describedby="pallet-loading-title">Sampled phase words LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/turns.pdf" aria-label="Circle covers and width reductions for pallet loading PDF">Circle covers PDF</a>
           <a href="/research/pallet-loading/#circle" aria-describedby="pallet-loading-title">Move a tile between probes</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/turns-arxiv.tar.gz" aria-describedby="pallet-loading-title">Circle covers LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/four-heights.pdf" aria-label="Pallet loading below four long sides PDF">Below four long sides PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/turns-arxiv.tar.gz" aria-describedby="pallet-loading-title">Circle covers LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/four-heights.pdf" aria-label="Pallet loading below four long sides PDF">Below four long sides PDF</a>
           <a href="/research/pallet-loading/#two-bands" aria-describedby="pallet-loading-title">Count the 55 tiles</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/four-heights-arxiv.tar.gz" aria-describedby="pallet-loading-title">Below four long sides LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/long-strips.pdf" aria-label="A sharp height threshold for pallet loading on long strips PDF">Sharp height threshold PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/four-heights-arxiv.tar.gz" aria-describedby="pallet-loading-title">Below four long sides LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/long-strips.pdf" aria-label="A sharp height threshold for pallet loading on long strips PDF">Sharp height threshold PDF</a>
           <a href="/research/pallet-loading/#long-strips" aria-describedby="pallet-loading-title">Compare heights 124 and 125</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/long-strips-arxiv.tar.gz" aria-describedby="pallet-loading-title">Height threshold LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/bar-equality.pdf" aria-label="Effective bounds for pallet loading with a variable long side PDF">Variable long side PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/long-strips-arxiv.tar.gz" aria-describedby="pallet-loading-title">Height threshold LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/bar-equality.pdf" aria-label="Effective bounds for pallet loading with a variable long side PDF">Variable long side PDF</a>
           <a href="/research/pallet-loading/#nine-grids" aria-describedby="pallet-loading-title">Why only 59 fit</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/bar-equality-arxiv.tar.gz" aria-describedby="pallet-loading-title">Variable long side LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/short-three.pdf" aria-label="Pallet loading with tiles of short side three PDF">Short side three PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/bar-equality-arxiv.tar.gz" aria-describedby="pallet-loading-title">Variable long side LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/short-three.pdf" aria-label="Pallet loading with tiles of short side three PDF">Short side three PDF</a>
           <a href="/research/pallet-loading/#short-three" aria-describedby="pallet-loading-title">Why 97 fit and 98 cannot</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/short-three-arxiv.tar.gz" aria-describedby="pallet-loading-title">Short side three LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/fixed-side.pdf" aria-label="Pallet loading with one tile side fixed PDF">Finite basis PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/short-three-arxiv.tar.gz" aria-describedby="pallet-loading-title">Short side three LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/fixed-side.pdf" aria-label="Pallet loading with one tile side fixed PDF">Finite basis PDF</a>
           <a href="/research/pallet-loading/#fixed-side" aria-describedby="pallet-loading-title">From 45 tiles to 57</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/fixed-side-arxiv.tar.gz" aria-describedby="pallet-loading-title">Finite basis LaTeX</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/pallet.pdf" aria-label="Pallet loading paper PDF">Uniform bounds PDF</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/fixed-side-arxiv.tar.gz" aria-describedby="pallet-loading-title">Finite basis LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/pallet.pdf" aria-label="Pallet loading paper PDF">Uniform bounds PDF</a>
           <a href="/research/pallet-loading/#experiment" aria-describedby="pallet-loading-title">Find one tile</a>
           <a href="/research/pallet-loading/#grid" aria-describedby="pallet-loading-title">Check the grid bound</a>
           <a href="/research/pallet-loading/#strip" aria-describedby="pallet-loading-title">Why 24 fit and 25 do not</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/verification.md" aria-describedby="pallet-loading-title">Verification</a>
-          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/7db9561f9aa240cfb1985c5ed9ef5d2e8fdd2565/problems/14-pallet-loading/pallet-arxiv.tar.gz" aria-describedby="pallet-loading-title">Uniform bounds LaTeX</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/verification.md" aria-describedby="pallet-loading-title">Verification</a>
+          <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/059b21d2c076d80ee43d4fdd995c593a59fe0185/problems/14-pallet-loading/pallet-arxiv.tar.gz" aria-describedby="pallet-loading-title">Uniform bounds LaTeX</a>
           <a href="/research/pallet-loading/#sixty-two" aria-describedby="pallet-loading-title">How 62 tiles fit</a>
           <a href="https://doi.org/10.5281/zenodo.25298183" aria-describedby="pallet-loading-title">DOI</a>
           <a aria-describedby="pallet-loading-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/pallet-loading-v1.0.0">GitHub release</a>
@@ -1853,6 +1948,7 @@
           <a href="https://github.com/nazeeh111/open-mathematics/blob/84c844b4d4a9349fe576383e7245f2746b80c17b/problems/23-decision-tree-learning/hierarchies/substitution.pdf">Disjoint substitution</a>
           <p>When a smallest tree for an increasing function has one leaf per boundary point, a polynomial-time learner returns an accurate tree. The general monotone problem remains open here.</p>
           <a href="/research/decision-tree-learning/#monotone-learning">Monotone learning results</a>
+          <a href="/research/decision-tree-learning/#leaf-copies">Count the leaves from repeated tests</a>
           <p>A learner can also use partial lists of explanations. It runs in polynomial time for increasing targets separated by a polynomial of fixed degree, under the same small-tree promise.</p>
           <a href="/research/decision-tree-learning/#weighted-hits">Weighted hitting sets and the cost of test order</a>
           <a href="/research/decision-tree-learning/#selected-pairs">Choosing two data inputs</a>
@@ -1869,7 +1965,9 @@
           <a href="https://github.com/nazeeh111/open-mathematics/blob/ea704e7b1b304d75a584aad7a845d005f12abdb0/problems/23-decision-tree-learning/graph-gates/nested.pdf">Arbitrarily nested graph gates</a>
           <a href="/research/decision-tree-learning/#signed-subcubes">Try stopping early</a>
           <a href="/research/decision-tree-learning/#rank-prices">Which groups to test</a>
+          <a href="/research/decision-tree-learning/#exact-selectors">Exact learning and the cost of finding which inputs matter</a>
           <a href="/research/decision-tree-learning/#dense-triples">When an address selects three inputs</a>
+          <a href="/research/decision-tree-learning/#comparison-paths">When the expensive input stops mattering</a>
           <a class="permalink" href="#decision-tree-learning" aria-describedby="decision-tree-learning-title">Permalink</a>
         </li>
       </ul>

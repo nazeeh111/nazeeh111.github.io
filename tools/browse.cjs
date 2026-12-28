@@ -52,9 +52,9 @@ async function run(browser) {
     assert.match(await page.locator("#exclusion-164").innerText(), /164/);
     console.log(width, "px, Golay search, article, manuscript and length-164 link passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the four parallel QSP experiments against the paper's fixed examples.
+    // Check the eight parallel QSP entries and the fixed examples.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 4);
+    assert.equal(await papers.count(), 8);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -216,6 +216,56 @@ async function run(browser) {
       await page.locator("#explorer").screenshot({path: process.env.PAPER_SCREENS + "/quartics-" + width + ".png"});
     }
     console.log(width, "px, all quartic filters, costs, cursor, table and PDF passed");
+    await page.goBack();
+    await query.waitFor();
+    assert.equal(await query.inputValue(), "parallel qsp factorization");
+    await page.locator("#parallel-stability").getByRole("link", {name: "Move the roots"}).click();
+    await page.waitForURL("**/research/parallel-stability/#roots");
+    const stabilityPath = "/research/parallel-stability/stability.pdf";
+    assert.equal(await articlePDF.getAttribute("href"), stabilityPath);
+    assert.equal(await page.locator('meta[name="citation_pdf_url"]').getAttribute("content"),
+                 "https://nazeeh111.github.io" + stabilityPath);
+    assert.equal(await page.locator("h1").innerText(),
+                 await page.locator('meta[name="citation_title"]').getAttribute("content"));
+    await page.locator("#explore").waitFor();
+    assert.equal(await page.locator("#direct").innerText(), "75,549,672");
+    if (width === 320) {
+      const reply = await page.request.get(stabilityPath);
+      assert.equal(reply.status(), 200);
+      assert.deepEqual(await reply.body(), fs.readFileSync("." + stabilityPath));
+    }
+    const order5 = page.locator("#order");
+    for (let i=0; i<8; ++i) {
+      await order5.selectOption({index:i});
+      for (let j=0; j<3; ++j) {
+        await page.locator('input[name="radius"]').nth(j).check();
+        const row = page.locator("#records tbody tr").nth(3*i+j);
+        assert.equal(await page.locator("#direct").innerText(), await row.locator("td").nth(1).textContent());
+        assert.equal(await page.locator("#signed").innerText(), await row.locator("td").nth(2).textContent());
+        assert.equal(await page.locator("#evidence").getAttribute("href"),await row.locator("a").getAttribute("href"));
+        assert.equal(await page.locator("#dots path").count(), 2);
+      }
+    }
+    assert.equal(await page.locator("#direct").innerText(), "73,780");
+    assert.equal(await page.locator("#amplitude").innerText(), "1");
+    assert.match(await page.locator("#change").innerText(), /83,609/);
+    await page.locator("#index").press("End");
+    assert.match(await page.locator("#assignment").innerText(), /Second factor/);
+    assert.equal(await page.locator("#num").innerText(), "4,096");
+    await noOverflow();
+    await page.locator("#roots summary").click();
+    assert.equal(await page.locator("#records tbody tr:visible").count(), 24);
+    await noOverflow();
+    if (process.env.PAPER_SCREENS) {
+      await page.locator("#explore").screenshot({path: process.env.PAPER_SCREENS + "/roots-" + width + ".png"});
+    }
+    console.log(width, "px, all 24 root assignments, trial prices, slider, table and PDF passed");
+    await page.goBack();
+    await query.waitFor();
+    assert.equal(await query.inputValue(), "parallel qsp factorization");
+    await page.locator("#parallel-windows").getByRole("link", {name: "Swap two roots"}).click();
+    await page.waitForURL("**/research/parallel-windows/#swap");
+    await require("./check-windows.cjs")(page, width, noOverflow);
     await page.goBack();
     await query.waitFor();
     assert.equal(await query.inputValue(), "parallel qsp factorization");
@@ -1093,6 +1143,60 @@ async function run(browser) {
     await require("./check-rice.cjs")(page, width, noOverflow, labView);
     await require("./check-split.cjs")(page, width, noOverflow);
     await require("./check-depth.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-quadratics.cjs")(page, width, noOverflow);
+    await page.goto("/research/pqsp-tradeoffs/#experiment");
+    for (const [k, ratio] of [["6","0.98118"],["8","0.89912"],["12","0.83734"],["24","0.80401"]]) {
+      await page.getByRole("radio", {name:k, exact:true}).check();
+      assert.equal(await page.locator("#ratio").innerText(), ratio);
+      assert.equal(await page.locator("#which-swap").isVisible(), k === "24");
+      if (k === "24") await page.getByRole("radio", {name:"9 and 13"}).check();
+      await page.locator("#signal").fill("-77");
+      const atSignal = async () => (await page.locator("#fvalues").innerText()).split(" = ")[1];
+      const projected = await atSignal();
+      assert(projected);
+      await page.getByRole("radio", {name:"Opposites"}).check();
+      assert.equal(await page.locator("#ratio").innerText(), "1.00000");
+      assert.equal(await atSignal(), projected);
+      await page.getByRole("radio", {name:"Exchange", exact:true}).check();
+      assert.equal(await atSignal(), projected);
+      await noOverflow();
+    }
+    for (const q of [1, 8, 23, 24]) {
+      await page.locator("#angle-degree").fill(String(q));
+      assert.equal(await page.locator("#alternate-cost").innerText(), "K = " + (4*q*q).toLocaleString("en-US"));
+      for (const which of ["alt", "bal"]) {
+        const dots = page.locator("#" + which + "-line i");
+        assert.equal(await dots.count(), 2*q);
+        assert.equal(await page.locator("#" + which + "-line .second").count(), q-1);
+      }
+      if (q === 1) assert.match(await page.locator("#angle-ratio").innerText(), /agree/);
+      else assert((await page.locator("#angle-ratio").innerText()).includes((q**8).toLocaleString("en-US")));
+      await noOverflow();
+    }
+    const errorControl = page.locator("#budget-error");
+    await errorControl.fill("1");
+    assert.match(await page.locator("#budget-min").innerText(), /Taylor uses the fewest calls/);
+    assert.equal(await page.locator("#budget-list tr").count(), 7);
+    for (const setting of ["2", "5", "42", "50"]) {
+      await errorControl.fill(setting);
+      assert.equal(await page.locator("#budget-value").innerText(), (Number(setting)/1000).toFixed(3));
+      await noOverflow();
+    }
+    await page.locator("#budget-reset").click();
+    assert.match(await page.locator("#budget-min").innerText(), /61,820/);
+    assert.match(await page.locator("#budget-min").innerText(), /12,445/);
+    if (process.env.PAPER_SCREENS) {
+      await page.locator("#budget").screenshot({
+        path:process.env.PAPER_SCREENS + "/pqsp-budget-" + width + ".png"
+      });
+      await page.locator("#angles").screenshot({
+        path:process.env.PAPER_SCREENS + "/pqsp-angles-" + width + ".png"
+      });
+      await page.locator("#experiment").screenshot({
+        path:process.env.PAPER_SCREENS + "/pqsp-pairs-" + width + ".png"
+      });
+    }
+    console.log(width, "px, quadratic assignments and product invariance passed");
     await page.close();
   }
   const plain = await browser.newPage({baseURL, javaScriptEnabled: false});
@@ -1102,6 +1206,14 @@ async function run(browser) {
   await plain.getByText("Browse by subject").click();
   await plain.getByRole("navigation", { name: "Subjects" }).getByText("Graph theory").click();
   await plain.waitForURL("**/#topic-graph-theory");
+  await plain.goto("/research/parallel-windows/");
+  assert(!await plain.locator("#demo").isVisible());
+  await plain.locator("#swap summary").click();
+  assert.equal(await plain.locator("#all tbody tr:visible").count(), 11);
+  await plain.goto("/research/parallel-stability/");
+  assert(!await plain.locator("#explore").isVisible());
+  await plain.locator("#roots summary").click();
+  assert.equal(await plain.locator("#records tbody tr:visible").count(), 24);
   await plain.goto("/research/parallel-energy/");
   assert(!await plain.locator("#explorer").isVisible());
   await plain.locator("#comparison summary").click();
@@ -1156,6 +1268,14 @@ async function run(browser) {
   assert(await plain.locator("#split-lab").isHidden());
   assert.match(await plain.locator("#signed-subcubes").innerText(), /264 leaves/);
   assert(await plain.locator("#depth-lab").isHidden());
+  await plain.goto("/research/pqsp-quadratics/");
+  assert(await plain.locator("#peak-controls").isHidden());
+  assert.equal(await plain.locator("#joint-readout").innerText(), "2.27%");
+  assert.equal(await plain.locator("#peaks polyline[points]").count(), 3);
+  await plain.goto("/research/pqsp-tradeoffs/");
+  assert(!await plain.locator("#swap-test").isVisible());
+  assert(!await plain.locator("#budget-test").isVisible());
+  await plain.getByText(/719 other assignments/).waitFor();
   await plain.close();
   assert.deepEqual(faults, []);
 }

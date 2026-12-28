@@ -470,20 +470,30 @@ figure:has(#cut-frame:not(:checked)) .frames { display: none; }
   #arm-board { print-color-adjust: exact; }
 }
 
-#staggered-viewer { margin: 1.1rem 0; font-variant-numeric: tabular-nums; }
-#staggered-controls { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; margin-bottom: .9rem; }
-#staggered-controls button { padding: .55rem .12rem; font-size: .94rem; border-color: var(--edge); background: transparent; color: var(--accent); }
-#staggered-controls button[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
-#staggered-plot { display: block; width: 100%; background: var(--paper); outline: 1px solid var(--edge); cursor: crosshair; print-color-adjust: exact; }
-#staggered-plot path { stroke: #233d4c; stroke-width: .52; vector-effect: non-scaling-stroke; }
-#staggered-plot .horizontal { fill: #b6dded; }
-#staggered-plot .vertical { fill: #f8d390; }
+:is(#staggered-viewer, #vacancy-viewer) { margin: 1.1rem 0; font-variant-numeric: tabular-nums; }
+:is(#staggered-controls, #vacancy-controls) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; margin-bottom: .9rem; }
+:is(#staggered-controls, #vacancy-controls) button { padding: .55rem .12rem; font-size: .94rem; border-color: var(--edge); background: transparent; color: var(--accent); }
+:is(#staggered-controls, #vacancy-controls) button[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+:is(#staggered-plot, #vacancy-plot) { display: block; width: 100%; background: var(--paper); outline: 1px solid var(--edge); cursor: crosshair; print-color-adjust: exact; }
+:is(#staggered-plot, #vacancy-plot) path { stroke: #233d4c; stroke-width: .52; vector-effect: non-scaling-stroke; }
+:is(#staggered-plot, #vacancy-plot) .horizontal { fill: #b6dded; }
+:is(#staggered-plot, #vacancy-plot) .vertical { fill: #f8d390; }
 #staggered-plot .focus { fill: #d62b32; stroke: #6e0e19; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
-#staggered-id { display: block; font-weight: 650; margin-top: 1rem; }
-#staggered-number { display: block; width: 100%; min-height: 2rem; margin: 0; accent-color: var(--accent); }
-#staggered-readout { display: block; line-height: 1.5; }
-#staggered-viewer .credit { margin-top: .25rem; }
+:is(#staggered-id, #vacancy-id) { display: block; font-weight: 650; margin-top: 1rem; }
+:is(#staggered-number, #vacancy-number) { display: block; width: 100%; min-height: 2rem; margin: 0; accent-color: var(--accent); }
+:is(#staggered-readout, #vacancy-readout) { display: block; line-height: 1.5; }
+:is(#staggered-viewer, #vacancy-viewer) .credit { margin-top: .25rem; }
 @media print {
-  #staggered-viewer { break-inside: avoid; }
-  #staggered-controls, #staggered-number, #staggered-viewer .credit { display: none; }
+  :is(#staggered-viewer, #vacancy-viewer) { break-inside: avoid; }
+  :is(#staggered-controls, #vacancy-controls), :is(#staggered-number, #vacancy-number), :is(#staggered-viewer, #vacancy-viewer) .credit { display: none; }
+}
+
+#vacancy-controls { grid-template-columns: repeat(4,minmax(0,1fr)); }
+#vacancy-plot rect, #vacancy-plot path { stroke: #233d4c; stroke-width: .55; vector-effect: non-scaling-stroke; }
+#vacancy-plot .lines { fill: none; stroke-width: .38; }
+#vacancy-plot .gap { stroke: #b41f39; stroke-width: 2.2; }
+#vacancy-plot .cut { stroke: #182837; stroke-dasharray: 6 4; stroke-width: 1.6; }
+#vacancy-plot .focus { fill: #732fa7; stroke: #3f1257; stroke-width: 1.4; }
+@media (max-width: 34rem) {
+  #vacancy-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
