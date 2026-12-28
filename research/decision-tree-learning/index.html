@@ -35,6 +35,7 @@
           <li><a href="#one-missing-answer">Find the missing bit</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
           <li><a href="#rank-search">Try six bits</a></li>
+          <li><a href="#cycles">Find a cycle</a></li>
           <li><a href="#lookahead">Six leaves or eight?</a></li>
           <li><a href="#leaf-copies">Count the copies</a></li>
           <li><a href="#comparison-paths">Two comparison paths</a></li>
@@ -389,6 +390,24 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/return_path.py">Replay the return</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/barrier/lean/TwinAcceptance.lean">Lean statements</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/verification.md">Checks and credit</a></li>
+        </ul>
+      </section>
+      <section id="cycles">
+        <h2>Can a tree find a cycle from sensor readings?</h2>
+        <p>Three edges can form a path or close a triangle. Imagine a graph on four points. An edge is present if at least two of its three sensors are on. The learner can set all 18 sensors and ask whether the graph contains a cycle. It has to discover which readings belong together.</p>
+        <p><a href="cycles/">Change the sensors and follow one path</a>. The opening example misses a cycle after 13 tests. Allow one more test to see the answer change. The graphs below the example count leaves and errors over <strong>all 262,144 inputs</strong>.</p>
+        <details>
+          <summary>What does the proof cover?</summary>
+          <p>With a limit of 13 tests the learned tree has 3,692 leaves, including 1,848 places where it stops early. It misses about 10.7% of all inputs, within the requested one in eight. The exact plan would use 11,556 leaves.</p>
+          <p>Cycle detection is an example of a matroid dependence test. Theorem 1.1 gives a deterministic polynomial-time learner for any number of levels of such tests or their Boolean duals. A dual reverses every input bit and the output. Different children must use disjoint sets of bits. Section 6 allows extra switches at every level. The general monotone learning problem remains open.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d2f758616966deb174e1cc116d43e0626a917fb8/problems/23-decision-tree-learning/gate-rank/matroid.pdf">Illustrated paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d2f758616966deb174e1cc116d43e0626a917fb8/problems/23-decision-tree-learning/gate-rank/matroid.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d2f758616966deb174e1cc116d43e0626a917fb8/problems/23-decision-tree-learning/gate-rank/matroid.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d2f758616966deb174e1cc116d43e0626a917fb8/problems/23-decision-tree-learning/gate-rank/code/README.md#learning-nested-matroid-gates">Run the learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d2f758616966deb174e1cc116d43e0626a917fb8/problems/23-decision-tree-learning/gate-rank/lean/README.md#nested-matroid-gates">Lean proof coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d2f758616966deb174e1cc116d43e0626a917fb8/problems/23-decision-tree-learning/gate-rank/verification.md">Evidence and contributions</a></li>
         </ul>
       </section>
       <section id="lookahead">
