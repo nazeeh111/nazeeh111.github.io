@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimal polynomial factorization at four root locations</title>
+  <meta name="description" content="In parallel QSP factorization, eight exchanges among 300 million roots cut the cost from nearly 32 trillion to 18.02444. Compare four certified splits.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-clusters/">
+  <meta name="citation_title" content="Optimal polynomial factorization at four root locations">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/29">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-clusters/clusters.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-clusters/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-clusters/peaks.css">
+  <script defer src="../pqsp-clusters/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 29 December 2026</p>
+        <h1>Optimal polynomial factorization at four root locations</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Three slots each hold 100 million roots. Exchanging just eight pairs brings the amplitude cost from nearly 32 trillion down to 18.02444. The proof of optimality checks only 23 distinct polynomial norms.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-clusters/clusters.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/clusters">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/clusters/arxiv/clusters.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq peaks" data-experiment="clusters" data-peak-example aria-labelledby="example-name">
+        <h2 id="example-name">Which eight pairs make the difference?</h2>
+        <p id="how-to">Two interior roots near −0.707 and +0.707 account for all but three copies. Two copies sit at −1 and one at +1. Count the positive interior roots from a baseline of 50 million per slot. Each block to the left means one fewer copy, each block to the right one more.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Assignment<select name="first"><option value="0">Cyclic</option><option value="1">Trial 1 · group endpoints</option><option value="2">Trial 2 · shift counts</option><option value="3" selected>Certified optimum</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 218" role="img" aria-label="Optimum. Positive interior counts relative to 50 million are −8, +3, +3. The square marks a cost of about 18.02444. The table lists all four counts.">
+          <text x="22" y="17" text-anchor="middle" class="">Slot</text><text x="85" y="17" text-anchor="middle" class="">Ends</text><text x="241" y="17" text-anchor="middle" class="">Positive root vs 50 million</text><line x1="4" y1="28" x2="350" y2="28" class="grid"/><line x1="248" y1="28" x2="248" y2="131" class="axis"/><text x="22" y="52" text-anchor="middle" class="">1</text><text x="85" y="52" text-anchor="middle" class="">+1</text><rect x="235.75" y="41.75" width="10.5" height="10.5" class="warm"/><rect x="222.75" y="41.75" width="10.5" height="10.5" class="warm"/><rect x="209.75" y="41.75" width="10.5" height="10.5" class="warm"/><rect x="196.75" y="41.75" width="10.5" height="10.5" class="warm"/><rect x="183.75" y="41.75" width="10.5" height="10.5" class="warm"/><rect x="170.75" y="41.75" width="10.5" height="10.5" class="warm"/><rect x="157.75" y="41.75" width="10.5" height="10.5" class="warm"/><rect x="144.75" y="41.75" width="10.5" height="10.5" class="warm"/><text x="340" y="52" text-anchor="end" class="ink">−8</text><text x="22" y="85" text-anchor="middle" class="">2</text><text x="85" y="85" text-anchor="middle" class="">−1</text><rect x="249.75" y="74.75" width="10.5" height="10.5" class="cold"/><rect x="262.75" y="74.75" width="10.5" height="10.5" class="cold"/><rect x="275.75" y="74.75" width="10.5" height="10.5" class="cold"/><text x="340" y="85" text-anchor="end" class="ink">+3</text><text x="22" y="118" text-anchor="middle" class="">3</text><text x="85" y="118" text-anchor="middle" class="">−1</text><rect x="249.75" y="107.75" width="10.5" height="10.5" class="cold"/><rect x="262.75" y="107.75" width="10.5" height="10.5" class="cold"/><rect x="275.75" y="107.75" width="10.5" height="10.5" class="cold"/><text x="340" y="118" text-anchor="end" class="ink">+3</text><line x1="4" y1="131" x2="350" y2="131" class="grid"/><text x="9" y="155" text-anchor="start" class="ink">Amplitude cost K</text><text x="345" y="155" text-anchor="end" class="chosen">Optimum</text><line x1="18" y1="179" x2="333" y2="179" class="axis"/><line x1="18" y1="173" x2="18" y2="185" class="axis"/><text x="18" y="204" text-anchor="middle" class="">1</text><line x1="123" y1="173" x2="123" y2="185" class="axis"/><text x="123" y="204" text-anchor="middle" class="">10⁵</text><line x1="228" y1="173" x2="228" y2="185" class="axis"/><text x="228" y="204" text-anchor="middle" class="">10¹⁰</text><line x1="333" y1="173" x2="333" y2="185" class="axis"/><text x="333" y="204" text-anchor="middle" class="">10¹⁵</text><circle cx="301.5983356367297" cy="179" r="4" class="cold"/><circle cx="199.2086522246076" cy="179" r="4" class="cold"/><circle cx="131.4698822489175" cy="179" r="4" class="cold"/><rect x="38.37309578532159" y="173" width="12" height="12" class="warm halo"/>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>K ≈ 18.02444</strong>
+          <p data-note>Optimum. Keep the endpoint roots in their cyclic slots. Swap eight positive interior roots from slot 1 for four negative ones from each other slot.</p>
+        </div>
+        <p class="explain">On the bottom axis, the square marks the selected cost and the dots show the other three. The scale is logarithmic. Smaller is better. Each value is rounded from a bound over the whole interval [−1, 1].</p>
+        <details>
+          <summary>Root counts in the selected split</summary>
+          <table>
+            <caption><i>M</i> = 50 million. Negative and positive refer to the interior roots. The slot holding +1 is listed first.</caption>
+            <thead><tr><th scope="col">Slot</th><th scope="col">Negative</th><th scope="col">Positive</th><th scope="col">−1</th><th scope="col">+1</th></tr></thead>
+            <tbody><tr><th scope="row">1</th><td data-cell="0-0">M + 7</td><td data-cell="0-1">M − 8</td><td data-cell="0-2">0</td><td data-cell="0-3">1</td></tr><tr><th scope="row">2</th><td data-cell="1-0">M − 4</td><td data-cell="1-1">M + 3</td><td data-cell="1-2">1</td><td data-cell="1-3">0</td></tr><tr><th scope="row">3</th><td data-cell="2-0">M − 4</td><td data-cell="2-1">M + 3</td><td data-cell="2-2">1</td><td data-cell="2-3">0</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>Why a few copies matter</h2>
+      <p>Each slot gets a polynomial whose roots are its assigned copies. Its norm is the largest magnitude it reaches on [−1, 1]. Multiply the three norms and divide by the norm of the full polynomial to get <i>K</i>. If the three factors peak at the same input, <i>K</i> is one. Peaks at different inputs can make it much larger.</p>
+      <p>In parallel quantum signal processing each slot can be scaled to peak magnitude one. For independent slots at the same input, the probability of joint success at a peak of the full polynomial is 1/<i>K</i>².</p>
+      <p>In the cyclic split the roots go to the three slots in turn. The better split leaves all three endpoint copies where they are. It takes eight copies of the positive interior root out of the slot holding +1 and replaces them with eight copies of the negative one.</p>
+      <h2>How can 23 checks be enough?</h2>
+      <p>There are just four ways to distribute the three endpoint copies, ignoring the order of the slots. For each, the log norm of a slot is convex in the number of positive interior roots it receives. Once no single exchange can reduce the cost, that split is best for its endpoint assignment.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/clusters/cases/endpoint.proof.json">certificate</a> covers all four endpoint assignments. The <a href="https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/clusters/software/cluster_check.py">independent verifier</a> checks the exchanges using bounds on continuous maxima. The two trials in the chart are <a href="https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/clusters/cases/endpoint.plans.json">additional comparisons</a>.</p>
+      <h2>What holds for moving roots?</h2>
+      <p>With at most four distinct complex root locations, the worst optimal cost at fixed slot count <i>k</i> grows as a power of the degree per slot <i>q</i>. The power is ⌊<i>k</i>²/4⌋ divided by <i>k</i>, or 2/3 for three slots. The example above is one particular input.</p>
+      <p><a href="/research/pqsp-moments/">See why a fourth exchange can cost more than three</a> · <a href="/research/pqsp-pressure/">Find a common peak at four sites</a></p>
+    </article>
+  </main>
+</body>
+</html>
