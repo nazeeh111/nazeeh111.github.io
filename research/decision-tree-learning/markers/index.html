@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which switch should the tree read first?</title>
+  <meta name="description" content="See how a membership learner finds a control switch, compare the votes and trace a 13-leaf decision tree on all 64 inputs.">
+  <link rel="stylesheet" href="markers.css">
+  <script defer src="markers.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Research">
+    <a href="../#markers">← Decision tree learning</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/dd1d17f1500e00fad55bedb83e9c6d70371b8d7f/problems/23-decision-tree-learning/gate-rank/markers.pdf">Read the paper <span aria-hidden="true">↗</span> (PDF)</a>
+  </nav>
+  <header>
+    <h1>Which switch should the tree read first?</h1>
+    <p>Six switches control one light. The learner can try any settings and see whether the light comes on. The three switches with the highest scores all fail its first test. The fourth works.</p>
+  </header>
+  <noscript>With A on by itself the light follows x. B selects y, and C selects z. The learned tree starts with A and gets all 64 inputs right. Enable JavaScript to explore the calculation.</noscript>
+  <div id="study" hidden>
+    <section aria-labelledby="play">
+      <div class="subhead"><h2 id="play">Follow the light</h2>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <p class="deck">With one selector on, A picks x, B picks y and C picks z. None means off. Two or more mean on. Flip any switch to follow the highlighted path.</p>
+      <div class="board">
+        <div>
+          <div class="banks">
+            <div><h3>Selectors</h3><div class="buttons" id="selectors"></div></div>
+            <div><h3>Data</h3><div class="buttons" id="data"></div></div>
+          </div>
+          <div class="pager">
+            <button id="prev" type="button" aria-label="Previous input">←</button>
+            <span id="case"></span>
+            <button id="next" type="button" aria-label="Next input">→</button>
+          </div>
+        </div>
+        <div class="reading" role="status">
+          <strong id="lamp"></strong><p id="reason"></p>
+          <div id="path"></div>
+        </div>
+      </div>
+      <figure class="diagram">
+        <div class="diagramhead"><span><b>13</b> leaves · <b>64</b> inputs correct</span>
+          <button type="button" id="short">Try a short path</button></div>
+        <svg viewBox="0 0 728 298" id="tree" role="img" aria-label="Learned decision tree"></svg>
+        <figcaption>Circles ask a question. Follow the first branch for 0 and the second for 1. Read left to right across a pair of children, or top to bottom on a phone. A square gives the answer.</figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="compare">
+      <div class="subhead"><h2 id="compare">Where the scores come from</h2></div>
+      <p class="deck">Hold A, B and C at the values in a row. The light now follows just one data bit. Select two rows and look for switches that must be fixed to opposite values.</p>
+      <div class="columns">
+        <div>
+          <h3>Pick two rows</h3>
+          <div class="buttons" id="pairs">
+            <button type="button" data-pair="xy">x and y</button>
+            <button type="button" data-pair="xz">x and z</button>
+            <button type="button" data-pair="yz">y and z</button>
+          </div>
+          <table>
+            <caption>Settings that isolate each bit</caption>
+            <thead><tr><th scope="col">Bit</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+            <tbody id="keys"></tbody>
+          </table>
+          <p id="pin" role="status"></p>
+        </div>
+        <div>
+          <h3>All nine votes</h3>
+          <ol id="scores" aria-label="Votes and result of each attempted first test"></ol>
+          <p>Both orders of a pair count. Pairing a bit with itself gives it a whole vote. Each data bit gets one vote plus four thirds.</p>
+        </div>
+      </div>
+      <div class="finding" role="status">
+        <h3>Why the search keeps <span id="first"></span></h3>
+        <p>It tries <strong id="actual"></strong> in that order. This trial has room for two selected tests on a path, then a final table on at most two more bits. A first test works only if <em>both</em> answers lead to complete trees within that budget.</p>
+      </div>
+      <div class="orders">
+        <label for="dataOrder">Break data ties<select id="dataOrder"></select></label>
+        <label for="controlOrder">Choose conflicting pins in order<select id="controlOrder"></select></label>
+      </div>
+      <p class="deck">Changing either order rebuilds the tree above. All 36 combinations give a 13-leaf tree. The six switch settings stay as you left them.</p>
+    </section>
+    <details>
+      <summary>Could a smaller tree also work?</summary>
+      <p>Yes. Read the three selectors and ask for a data bit only when exactly one selector is on. The eight addresses give five constant leaves and three pairs of leaves, for eleven in all. Here the learner only needs to find a small correct tree.</p>
+    </details>
+    <details>
+      <summary>What happens with more switches?</summary>
+      <p>One rule can use a whole group of data bits. The paper shows how comparing small tables can find useful controls when different groups share few bits. It also gives a family where always choosing the highest score can require exponentially many leaves even if some mistakes are allowed.</p>
+      <p>The general polynomial-time question remains open. The example shows the successful search trial with all 64 answers available for the small table calculation.</p>
+    </details>
+  </div>
+  <footer><a href="../#markers">Back to the research</a><a href="../pivots/">Try a fixed order →</a></footer>
+</main>
+</body>
+</html>

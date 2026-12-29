@@ -43,6 +43,7 @@
           <li><a href="#subcube-partitions">Four reads or five?</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
           <li><a href="#rank-search">Try six bits</a></li>
+          <li><a href="#markers">Which switch comes first?</a></li>
           <li><a href="#pivots">Ten leaves or eleven?</a></li>
           <li><a href="#rows">One board, two questions</a></li>
           <li><a href="#cycles">Find a cycle</a></li>
@@ -608,6 +609,24 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/return_path.py">Replay the return</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/barrier/lean/TwinAcceptance.lean">Lean statements</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/verification.md">Checks and credit</a></li>
+        </ul>
+      </section>
+      <section id="markers">
+        <h2>Which switch comes first?</h2>
+        <p>Three switches choose the rule. Another three supply the data. If you could test only one switch first, which would you try?</p>
+        <p><a href="markers/">Flip the six switches and follow the learned tree</a>. The three highest scores all point to data. On this run the search finds a fourth choice that works for both answers. Its tree has 13 leaves and gets all 64 inputs right.</p>
+        <details>
+          <summary>Why try a group of tests?</summary>
+          <p>Two rules can require opposite settings of some switches. Those conflicts help narrow the list of controls even when groups share data. The learner tries small groups from the resulting ranking, checking both answers at every test.</p>
+          <p>The paper gives a polynomial time bound when the number of controls plus the size of each group is logarithmic and different groups have bounded overlap. It also gives examples where committing to the highest score makes the tree exponentially large. The learning question for arbitrary increasing targets remains open.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd1d17f1500e00fad55bedb83e9c6d70371b8d7f/problems/23-decision-tree-learning/gate-rank/markers.pdf">Illustrated paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd1d17f1500e00fad55bedb83e9c6d70371b8d7f/problems/23-decision-tree-learning/gate-rank/markers.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd1d17f1500e00fad55bedb83e9c6d70371b8d7f/problems/23-decision-tree-learning/gate-rank/markers.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd1d17f1500e00fad55bedb83e9c6d70371b8d7f/problems/23-decision-tree-learning/gate-rank/code/README.md#comparing-small-rules">Run the learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd1d17f1500e00fad55bedb83e9c6d70371b8d7f/problems/23-decision-tree-learning/gate-rank/lean/README.md#comparing-small-rules">Lean proof coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/dd1d17f1500e00fad55bedb83e9c6d70371b8d7f/problems/23-decision-tree-learning/gate-rank/verification.md">Evidence and contributions</a></li>
         </ul>
       </section>
       <section id="pivots">
