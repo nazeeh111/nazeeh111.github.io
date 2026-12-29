@@ -1,0 +1,60 @@
+/* Comparing intermediate slab widths at fixed k and Delta. */
+#widths { --good: #00625e; --tint: #e6f2ef; }
+@media (prefers-color-scheme: dark) {
+  #widths { --good: #88e4d3; --tint: #162f34; }
+}
+#widths fieldset { padding: 0; margin: 1.3rem 0; border: 0; min-width: 0; }
+#widths legend { padding: 0; font-weight: 650; margin-bottom: .3rem; }
+#widths input { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); }
+#widths label {
+  display: inline-block; padding: .6rem .84rem;
+  text-align: center; cursor: pointer;
+  border-bottom: .18rem solid transparent;
+}
+#widths input:checked + label {
+  color: var(--good); border-color: currentColor;
+  background: var(--tint); font-weight: 650;
+}
+#widths input:focus-visible + label { outline: .14rem solid var(--accent); }
+#widths figure {
+  display: none; margin: .3rem 0 0;
+  padding: clamp(.55rem,2.5vw,1.4rem);
+  border-top: .15rem solid var(--good);
+  font-variant-numeric: tabular-nums; background: var(--tint);
+}
+#width-one:checked ~ .plan-one,
+#width-two:checked ~ .plan-two,
+#width-three:checked ~ .plan-three { display: block; }
+#widths figcaption { margin: 0 0 1rem; font-size: 1.05rem; }
+#widths .width-grid {
+  display: grid; align-items: center;
+  grid-template-columns: minmax(7rem,10.3rem) minmax(0,1fr) 3.6rem;
+  gap: .65rem; font-size: .93rem;
+}
+#widths .width-grid > span { line-height: 1.3; }
+#widths .width-grid small { display: block; font-size: .85rem; color: var(--muted); }
+#widths .width-track { height: .92rem; background: var(--paper); }
+#widths .width-track::before {
+  content: ""; display: block; height: 100%; width: var(--power);
+  background: var(--good);
+}
+#widths .width-track.largest::before { background: var(--negative); }
+#widths .width-grid .width-value { text-align: right; }
+#widths .width-grid .largest { font-weight: 700; color: var(--negative); }
+#widths .width-scale { grid-column: 2; display: flex; justify-content: space-between; color: var(--muted); }
+#widths figure p { margin: .8rem 0 0; }
+#widths .limit { color: var(--good); font-weight: 650; }
+#widths summary { color: var(--accent); padding: .4rem 0; }
+@media (max-width: 37rem) {
+  #widths .width-grid { grid-template-columns: 6.45rem minmax(0,1fr) 3rem; font-size: .86rem; gap: .45rem; }
+  #widths .width-grid small { font-size: .8rem; }
+  #widths label { display: block; padding: .54rem .5rem; text-align: left; }
+}
+@media (forced-colors: active) {
+  #widths input:focus-visible + label { outline-color: Highlight; }
+  #widths .width-track::before { background: CanvasText; forced-color-adjust: none; }
+}
+@media print {
+  #widths figure { display: block; break-inside: avoid; }
+  #widths input, #widths label, #widths legend { display: none; }
+}
