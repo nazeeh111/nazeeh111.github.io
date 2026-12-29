@@ -41,7 +41,7 @@
 #widths .width-track.largest::before { background: var(--negative); }
 #widths .width-grid .width-value { text-align: right; }
 #widths .width-grid .largest { font-weight: 700; color: var(--negative); }
-#widths .width-scale { grid-column: 2; display: flex; justify-content: space-between; color: var(--muted); }
+#widths .width-grid .width-scale { grid-column: 2; display: flex; justify-content: space-between; }
 #widths figure p { margin: .8rem 0 0; }
 #widths .limit { color: var(--good); font-weight: 650; }
 #widths summary { color: var(--accent); padding: .4rem 0; }

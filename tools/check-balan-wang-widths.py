@@ -29,6 +29,12 @@ def check(problem):
     require(region.count('name="slab-count"') == 3 and region.count(' checked') == 1,
             'one default plan')
     require('N_2=481/17' in text and '17/481' in text, 'mathematical source')
+    # A shorter selector loses to the block rule for small text in the grid.
+    require('#widths .width-grid .width-scale {' in css and
+            'display: flex' in css.split('#widths .width-grid .width-scale {')[1].split('}')[0] and
+            'justify-content: space-between' in css and
+            region.count('<span>0</span><span>21</span><span>42</span>') == 3,
+            'separated tick labels at the ends and midpoint')
     delta = F(3*2+1, 2)/(1-F(1, 4)-F(2, 14))
     u = F(3)+F(3, 2)
     end = 2*delta+u
