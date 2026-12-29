@@ -14,6 +14,7 @@
   <script src="fixed.js" defer></script>
   <script src="near.js" defer></script>
   <script src="columns.js" defer></script>
+  <script src="detectors.js" defer></script>
   <script src="exclusion.js" defer></script>
   <script src="biases.js" defer></script>
   <script src="lift.js" defer></script>
@@ -43,9 +44,10 @@
           <li><a href="#fixed-tables">Keep both tables fixed</a></li>
           <li><a href="#near-equality">See the fourth-root example</a></li>
           <li><a href="#three-columns">Move the third score</a></li>
+          <li><a href="#qubit-detectors">Compare two detectors</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/paper/arxiv/cover.tar.gz">LaTeX and certificates</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/tree/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/checks/cover">Reproduce the checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/Cover.md">Lean 4 (partial)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/Cover.md">Lean 4 (partial)</a></li>
         </ul>
         <p>The guide works through a <a href="#worked-example">mixed state with four zero eigenvalues</a>. Both measurements reveal information. Their sum is about 0.09544 bits below the quantum mutual information. <a href="https://github.com/nazeeh111/open-physics/blob/fb5dbd3efa009bf7cc778661422e000e60d50915/problems/cqc-2x3/paper/arxiv/reader.tar.gz">Download the guide’s LaTeX and the exact calculation</a>.</p>
         <details class="earlier-links">
@@ -169,9 +171,9 @@
         </div>
         <p>The effect persists when the cells move slightly. Fix any two tables whose entries are all within 0.0001 of 1/6. Choose a rank from two to six. At that same rank and with those same tables, every gap from 0.0002 to 1.96 bits is possible. The proof constructs different states for each rank.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/paper/fiber.pdf">Read the fixed-table paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/paper/arxiv/fiber.tar.gz">LaTeX and exact checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/Fiber.md">What Lean proves</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/paper/fiber.pdf">Read the fixed-table paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/paper/arxiv/fiber.tar.gz">LaTeX and exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/Fiber.md">What Lean proves</a></li>
         </ul>
       </section>
       <section id="near-equality">
@@ -217,9 +219,9 @@
         </div>
         <p>For <em>every</em> qubit–qutrit state there is a product or a state with a classical record nearby when the gap is small. The proof bounds the distance by a constant times the fourth root of the gap. This example shows why a larger power would fail, even when all six eigenvalues are positive.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/paper/rigidity.pdf">Read the near-equality paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/paper/arxiv/rigidity.tar.gz">LaTeX and exact figure checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/Rigidity.md">Which steps Lean verifies</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/paper/rigidity.pdf">Read the near-equality paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/paper/arxiv/rigidity.tar.gz">LaTeX and exact figure checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/Rigidity.md">Which steps Lean verifies</a></li>
         </ul>
       </section>
       <section id="three-columns">
@@ -265,9 +267,49 @@
         <p>This choice lets the proof control two entries in a single matrix column. When both other scores nearly cancel the chosen one, the proof can switch columns. With four scores the first step can already fail. Put one extra score next to each end and neither end is isolated.</p>
         <p><strong>What does this say about information?</strong> If the qubit outcomes have probabilities between 40% and 60% in both settings, the gap in bits is at least 10<sup>−10</sup> times the product of the two measured mutual informations in bits. If both readouts are exactly fair, the coefficient improves to 4 × 10<sup>−7</sup>. Lean verifies both bounds for every rank. In particular, if the gap is zero, Alice’s and Bob’s outcomes are independent in at least one setting.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/paper/columns.pdf">Read the three-column paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/paper/arxiv/columns.tar.gz">LaTeX and exact checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/Columns.md">Proofs in Lean and replay instructions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/paper/columns.pdf">Read the three-column paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/paper/arxiv/columns.tar.gz">LaTeX and exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/Columns.md">Proofs in Lean and replay instructions</a></li>
+        </ul>
+      </section>
+      <section id="qubit-detectors">
+        <h2>Two detectors with the same sensitivity</h2>
+        <p>A sender encodes a bit in two orthogonal qubit states. The first detector sometimes misses a 1, but never reports a 1 by mistake. The second detector makes errors in both directions at the same rate. Both have the same sensitivity <i>d</i> at the center of the Bloch ball.</p>
+        <p>Try making 1 rarer. A signal from the first detector still identifies that message with certainty. False alarms can overwhelm the second detector. The bars show the <strong>fraction of the input information</strong> that survives, measured by mutual information divided by the entropy of the bit.</p>
+        <div class="reader" id="detector-lab">
+          <div id="detector-controls" hidden>
+            <div class="control">
+              <label for="detector-level">Sensitivity <i>d</i></label>
+              <output id="detector-value" for="detector-level">0.50</output>
+            </div>
+            <input id="detector-level" type="range" min="0" max="100" value="50" step="1" aria-describedby="detector-help">
+            <div class="control">
+              <label for="detector-exponent">Frequency of 1</label>
+              <output id="detector-prior" for="detector-exponent">1 in 32</output>
+            </div>
+            <input id="detector-exponent" type="range" min="1" max="19" value="5" step="1" aria-describedby="detector-help">
+            <div id="detector-presets">
+              <button type="button" data-step="1">Equal chances</button>
+              <button type="button" data-step="5">1 in 32</button>
+              <button type="button" data-step="19">Very rare</button>
+            </div>
+            <p id="detector-help">Move the frequency slider right to halve the probability at each step. Presets return the sensitivity to 0.50.</p>
+          </div>
+          <div class="bar-label"><label for="detector-signal">No false alarms</label> <strong id="detector-retained">58.5%</strong></div>
+          <meter id="detector-signal" min="0" max="1" value="0.5851667091791003">58.5%</meter>
+          <div class="bar-label"><label for="detector-symmetric">Symmetric errors</label> <strong id="detector-other">26.7%</strong></div>
+          <meter id="detector-symmetric" min="0" max="1" value="0.26660277710774655">26.7%</meter>
+          <div class="bar-label"><label for="detector-limit">Sharp upper bound</label> <strong id="detector-ceiling">66.7%</strong></div>
+          <meter id="detector-limit" min="0" max="1" value="0.6666666666666666">66.7%</meter>
+          <p id="detector-summary" aria-live="polite">At this frequency the first detector retains 58.5% of the input information. The second retains 26.7%.</p>
+          <p>The first detector recognizes a 1 with probability 2<i>d</i>/(1 + <i>d</i>). The second flips either bit with probability (1 − √<i>d</i>)/2, currently <span id="detector-errors">14.6%</span>.</p>
+        </div>
+        <p>The sensitivity is the largest directional second moment of the measurement’s Bloch vectors. For <em>every</em> finite qubit measurement with this value of <i>d</i>, the fraction retained is at most 2<i>d</i>/(1 + <i>d</i>). The same factor bounds relative entropy. Lean verifies both optimal uniform bounds, including zero probabilities and singular states.</p>
+        <p><strong>Back to the qutrit.</strong> Suppose that, after either result of Alice’s first measurement, Bob has the same isolated basis ray with no coherence to the other two levels in his second basis. Bob’s first measurement then sees three directions 120° apart on the remaining plane. At least one third of Bob’s information about Alice’s first result must remain in the gap. The paper proves this sharper bound analytically and gives entangled examples of ranks five and six. The isolated ray is needed for this stronger conclusion.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/paper/measurement.pdf">Read the illustrated measurement paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/paper/arxiv/measurement.tar.gz">LaTeX and exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/POVM.md">Replay the sharp bounds in Lean</a></li>
         </ul>
       </section>
       <section id="cover">
@@ -990,20 +1032,21 @@
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/pdf/2608.14806v4">Zhang and Qian</a> prove the inequality when either qubit readout is fair, even with arbitrary finite measurements for Bob. Their strict bound in Corollary VII.6 concerns one equal mixture with orthogonal records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers states classical in some basis on either subsystem. The qutrit argument builds on the covariance method of <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed the arguments, proofs and checks and prepared the manuscript. Separate Codex reviews and exact calculations are documented in the <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/README.md#contributions-and-review">project record</a>. The <a href="https://openquantumproblems.com/np/PN5">Open Quantum Problems catalogue</a> lists a claimed solution. Its reviewers reran the archived verifier and inspected an earlier Lean version. The catalogue review used AI assistance. External peer review is pending.</p>
-        <p>Lean 4 proves the inequality and classifies equality at every rank for <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/Sector.md">a fair qubit readout or the supporting-plane region</a>. It also proves both conclusions in <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/Regions.md">two closed regions</a>, where the larger absolute qubit mean is at most 1/5 or at least 1999/2000. One check uses a <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/Support.md">singular mixed state</a> with an empty measurement column.</p>
-        <p>Lean verifies <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/FixedComparisons.md">all 77 fixed qutrit comparisons</a> and <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/RectangleChecks.md">33,504 signed moment matrices</a>.</p>
-        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/SevenRegions.md">seven closed rectangles</a> include states of every rank. One contains the point (0.265, 0.28). The <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/six-regions.svg">first six regions</a> and the <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/tail-cells.svg">26 cells for the seventh</a> are shown separately. The seventh reaches a fair readout when the other mean is close to 0.93.</p>
-        <p><strong>Full verification in Lean is in progress.</strong> The <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/certificates/CQC/GlobalRelease.lean">unrestricted Lean theorem</a> assumes that <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/Table.md">a table of 1,753 rectangles</a> passes. Separate integer programs checked all 100,944 matrix controls and 3,226 disk directions. Lean has certified both tests for seven rows. The <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/certificates/CQC/SevenRows.lean">combined theorem</a> leaves 1,746 rows to check in the kernel.</p>
-        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/Rigidity.md">near-equality proofs</a> include 66 Lean declarations. They establish the six-cycle inequality even with empty outcomes. The global distance estimate and the sharp trace-exponential bound have partial formal coverage.</p>
-        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/Columns.md">three-column proof</a> adds 109 checked declarations. It proves the stronger product bound on the closed square of means with magnitudes at most 1/5. In the <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/certificates/CQC/RigidClose.lean">unrestricted product theorem</a>, only the same finite calculation as in the original inequality remains. The sharp constants for the matrix problem have a separate proof on paper.</p>
-        <p>Separate proofs give <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/paper/axis.pdf">a stability estimate when one qubit readout is fair</a> and <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/paper/trine.pdf">the sharp gap for states that are block diagonal on three orthogonal pairs</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/Trine.md">latter Lean proof</a> starts with the matrix entries and works without the large table.</p>
+        <p>Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed the arguments, proofs and checks and prepared the manuscript. Separate Codex reviews and exact calculations are documented in the <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/README.md#contributions-and-review">project record</a>. The <a href="https://openquantumproblems.com/np/PN5">Open Quantum Problems catalogue</a> lists a claimed solution. Its reviewers reran the archived verifier and inspected an earlier Lean version. The catalogue review used AI assistance. External peer review is pending.</p>
+        <p>Lean 4 proves the inequality and classifies equality at every rank for <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/Sector.md">a fair qubit readout or the supporting-plane region</a>. It also proves both conclusions in <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/Regions.md">two closed regions</a>, where the larger absolute qubit mean is at most 1/5 or at least 1999/2000. One check uses a <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/Support.md">singular mixed state</a> with an empty measurement column.</p>
+        <p>Lean verifies <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/FixedComparisons.md">all 77 fixed qutrit comparisons</a> and <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/RectangleChecks.md">33,504 signed moment matrices</a>.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/SevenRegions.md">seven closed rectangles</a> include states of every rank. One contains the point (0.265, 0.28). The <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/six-regions.svg">first six regions</a> and the <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/tail-cells.svg">26 cells for the seventh</a> are shown separately. The seventh reaches a fair readout when the other mean is close to 0.93.</p>
+        <p><strong>Full verification in Lean is in progress.</strong> The <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/certificates/CQC/GlobalRelease.lean">unrestricted Lean theorem</a> assumes that <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/Table.md">a table of 1,753 rectangles</a> passes. Separate integer programs checked all 100,944 matrix controls and 3,226 disk directions. Lean has certified both tests for seven rows. The <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/certificates/CQC/SevenRows.lean">combined theorem</a> leaves 1,746 rows to check in the kernel.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/Rigidity.md">near-equality proofs</a> include 66 Lean declarations. They establish the six-cycle inequality even with empty outcomes. The global distance estimate and the sharp trace-exponential bound have partial formal coverage.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/Columns.md">three-column proof</a> adds 109 checked declarations. It proves the stronger product bound on the closed square of means with magnitudes at most 1/5. In the <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/certificates/CQC/RigidClose.lean">unrestricted product theorem</a>, only the same finite calculation as in the original inequality remains. The sharp constants for the matrix problem have a separate proof on paper.</p>
+        <p>The separate <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/POVM.md">qubit measurement proof</a> includes 141 checked declarations. It proves two optimal information bounds for general qubit detectors. The application to conditional qutrit states in the <a href="#qubit-detectors">illustrated paper</a> uses a further analytic argument.</p>
+        <p>Separate proofs give <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/paper/axis.pdf">a stability estimate when one qubit readout is fair</a> and <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/paper/trine.pdf">the sharp gap for states that are block diagonal on three orthogonal pairs</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/Trine.md">latter Lean proof</a> starts with the matrix entries and works without the large table.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/lean/PhysicalReplay.md">What Lean proves and how to check it</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/507aad13ff1a4b707b76308c0b6b1d202ff17ef6/problems/cqc-2x3/paper/price.pdf">A test using one measured table (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/lean/PhysicalReplay.md">What Lean proves and how to check it</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/857b780d8195cdf7e851efc2903c8c57dda42cad/problems/cqc-2x3/paper/price.pdf">A test using one measured table (PDF)</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>
