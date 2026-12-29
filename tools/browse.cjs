@@ -1424,6 +1424,33 @@ async function run(browser) {
     await page.locator("#apex-proof summary").click();
     await noOverflow();
     console.log(width, "px, apex alignment and 49-cell walks passed");
+    const contactChoice = page.locator("#contact-choice");
+    const contactVerdict = page.locator("#contact-verdict");
+    assert.match(await contactVerdict.innerText(), /Ten contacts/);
+    for (const n of ["3", "4", "2", "5", "6", "1", "0"]) {
+      await contactChoice.selectOption(n);
+      const full = n === "0";
+      assert.equal(await page.locator("#contacts [data-site]:visible").count(), full ? 12 : 11);
+      assert.equal(await page.locator("#contacts .used").count(), full ? 0 : 10);
+      assert.equal(await page.locator("#contacts .endpoint:visible").count(), full ? 0 : 2);
+      if (full) {
+        assert.match(await contactVerdict.innerText(), /only nine available/);
+      } else {
+        assert.equal(await contactVerdict.innerText(), "A walk without path " + n);
+        assert(await page.locator('#contacts [data-site="' + n + '"]').isHidden());
+      }
+      if (n === "3") {
+        assert.equal(await page.locator("#contact-route").innerText(), "1 → u → w → v → 2 → V → 4 → U → 6 → W → 5");
+        if (process.env.PAPER_SCREENS) {
+          await page.locator("#contacts").screenshot({path: process.env.PAPER_SCREENS + "/contacts-" + width + ".png"});
+        }
+      }
+      await noOverflow();
+    }
+    await page.locator("#contacts-proof summary").click();
+    assert.match(await page.locator("#contacts-proof").innerText(), /any eleven/);
+    await noOverflow();
+    console.log(width, "px, exterior path choices passed");
     await page.close();
   }
   for (const width of [320, 390, 768, 1440]) {
@@ -1658,6 +1685,9 @@ async function run(browser) {
   assert(await plain.locator("#apex-after-view").isVisible());
   await plain.locator("#apex-proof summary").click();
   assert.match(await plain.locator("#apex-proof").innerText(), /342 fillings/);
+  assert(await plain.locator("#contact-control").isHidden());
+  assert.match(await plain.locator("#contact-verdict").innerText(), /Ten contacts/);
+  assert.equal(await plain.locator("#contacts [data-site]:visible").count(), 12);
   await plain.close();
   assert.deepEqual(faults, []);
 }

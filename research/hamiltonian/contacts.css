@@ -1,0 +1,40 @@
+.contact-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  margin-block: 1.1rem;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--rule);
+  max-width: none;
+}
+.contact-example svg { max-width: 22rem; }
+.contact-example figcaption { margin: 0; }
+.contact-example p { margin: .5rem 0; }
+.contact-lines line { stroke: var(--muted); stroke-width: 1.6; }
+.contact-lines .used { stroke: var(--cut); stroke-width: 5; }
+.contact-sites circle { stroke: var(--ink); fill: var(--paper); stroke-width: 1.7; }
+.contact-sites rect { stroke: var(--accent); fill: var(--facet-a); stroke-width: 1.7; }
+.contact-sites .endpoint rect { stroke: var(--cut); stroke-width: 4; }
+.contact-sites text { font-size: 21px; letter-spacing: 0; }
+.contact-sites rect + text { font-style: normal; }
+#contact-control:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: .4rem .85rem;
+  flex-wrap: wrap;
+  margin-block: 1rem;
+}
+#contact-control label { font-weight: 600; }
+#contact-choice { font: inherit; padding: .35rem .65rem; min-height: 2.8rem; }
+#contact-verdict { font-weight: 650; color: var(--cut); }
+.contact-sequence { font-family: Georgia, "Times New Roman", serif; font-size: 1.13em; }
+#contacts-proof { margin-block: 1rem; }
+@media (max-width: 43rem) {
+  .contact-example { grid-template-columns: 1fr; gap: .6rem; }
+}
+@media (forced-colors: active) {
+  .contact-lines line, .contact-sites circle, .contact-sites rect { stroke: CanvasText; }
+  .contact-sites circle, .contact-sites rect { fill: Canvas; }
+  .contact-lines .used, .contact-sites .endpoint rect { stroke: LinkText; }
+}
