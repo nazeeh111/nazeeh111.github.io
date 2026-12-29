@@ -63,9 +63,9 @@
         <p class="result">Two small quantum circuits can run side by side. Each must keep its own probability below one. If their peaks occur at opposite ends of the input range, even the best split can keep just 2.27% of the target signal.</p>
         <ul class="links">
           <li><a href="/research/pqsp-quadratics/two.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/quadratic">Factorizer and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/quadratic/arxiv/two.tar.gz">LaTeX and data</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/quadratic/lean/Dual.lean">Lean 4 lemmas</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/quadratic">Factorizer and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/quadratic/arxiv/two.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/quadratic/lean/Dual.lean">Lean 4 lemmas</a></li>
         </ul>
       </header>
       <section id="peaks" aria-labelledby="demonstration">
@@ -138,7 +138,7 @@
       <section>
         <h2>What if a small change is allowed?</h2>
         <p>A small constant lift can separate the repeated roots. For this exact degree-eight example the log cost drops on the scale of the sixth root of the error tolerance. But a nearby input can already have its roots separated in just the wrong places. After improving each possible input, the worst log cost drops only on the smaller cube-root scale.</p>
-        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/quadratic/cases/study.csv">16 test cases</a> show why the choice of change matters. The lift wins on each fixed example and makes every moving example worse. The <a href="https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/quadratic/software/solve.py">solver</a> also tries two changes from the proof and keeps the original as an option. Its <a href="https://github.com/nazeeh111/open-physics/blob/0276acdff3cd4df78dfd7c8dbcfb6e634ae40877/problems/parallel-qsp/tradeoffs/quadratic/software/check.py">checker</a> bounds the error over the entire interval and tests every pairing for the chosen response.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/quadratic/cases/study.csv">16 test cases</a> show why the choice of change matters. The lift wins on each fixed example and makes every moving example worse. The <a href="https://github.com/nazeeh111/open-physics/blob/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/quadratic/software/solve.py">solver</a> also tries two changes from the proof and keeps the original as an option. Its <a href="https://github.com/nazeeh111/open-physics/blob/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/quadratic/software/check.py">checker</a> bounds the error over the entire interval and tests every pairing for the chosen response.</p>
       </section>
       <section>
         <h2>What the result covers</h2>

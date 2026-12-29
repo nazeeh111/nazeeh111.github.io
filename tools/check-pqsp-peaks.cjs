@@ -14,7 +14,7 @@ const script = path.join(root, "pqsp-clusters/examples.js");
 const { view, magnitudes, mount } = require(script);
 const names = ["clusters", "moments", "pressure"];
 const defaults = { clusters: [3], moments: [3, 0], pressure: [3, 0] };
-const revision = "0276acdff3cd4df78dfd7c8dbcfb6e634ae40877";
+const revision = "920b297b948bc4f823695941eb424569f65c3bf1";
 const read = (file) => fs.readFileSync(file, "utf8");
 const pageText = (name) => read(path.join(root, "pqsp-" + name, "index.html"));
 const max = (a, b) => (a > b ? a : b);

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balancing polynomial factors at moving root locations</title>
+  <meta name="description" content="See how one exchange changes five equal peaks in parallel QSP factorization. The paper bounds the cost as root locations move and their multiplicities change.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-sites/">
+  <meta name="citation_title" content="Balancing polynomial factors at moving root locations">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/29">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-sites/sites.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-sites/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-triangles/choices.css">
+  <script defer src="../pqsp-triangles/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 29 December 2026</p>
+        <h1>Balancing polynomial factors at moving root locations</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">What happens when a factor has five equally high peaks? Exchanging one root can lift some and lower others. Tracking these changes helps bound the cost of splitting a polynomial even when its roots move as the degree grows.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-sites/sites.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/sites">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/sites/arxiv/sites.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq choices" data-experiment="sites" data-choice-example aria-labelledby="example-name">
+        <h2 id="example-name">How does a single root change five peaks?</h2>
+        <p id="how-to">The curve shows the magnitude of 8<i>x</i>⁴ − 8<i>x</i>² + 1 on [−1, 1]. Its four roots are A through D. Its five peaks have height one. In one factor, replace the root marked by a square with another copy of the root marked by a filled circle. In a second factor the reverse exchange preserves the full polynomial.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Change in the first factor<select name="first"><option value="0" selected>Replace B with A</option><option value="1">Replace C with B</option><option value="2">Replace D with C</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 218" role="img" aria-label="At the original five peaks, replacing B with A gives rising multipliers from 0 to 1 and 1 to 2. The other two steps fall.">
+          <text class="ink" x="178" y="16" text-anchor="middle">Replace one copy of B with A</text><line x1="27" y1="109" x2="329" y2="109" class="axis"/><line x1="27" y1="75.5" x2="329" y2="75.5" class="grid"/><line x1="27" y1="42" x2="329" y2="42" class="grid"/><line x1="27" y1="109" x2="27" y2="42" class="grid"/><text class="ink" x="27" y="34" text-anchor="middle">0</text><line x1="71.23" y1="109" x2="71.23" y2="42" class="grid"/><text class="ink" x="71.23" y="34" text-anchor="middle">1</text><line x1="178" y1="109" x2="178" y2="42" class="grid"/><text class="ink" x="178" y="34" text-anchor="middle">2</text><line x1="284.77" y1="109" x2="284.77" y2="42" class="grid"/><text class="ink" x="284.77" y="34" text-anchor="middle">3</text><line x1="329" y1="109" x2="329" y2="42" class="grid"/><text class="ink" x="329" y="34" text-anchor="middle">4</text><polyline class="trace" points="27,42 27,42 28.89,54.99 30.78,67.16 32.66,78.54 34.55,89.16 36.44,99.05 38.32,108.21 38.49,109 40.21,101.31 42.1,93.51 43.99,86.35 45.88,79.82 47.76,73.89 49.65,68.54 51.54,63.74 53.43,59.49 55.31,55.75 57.2,52.51 59.09,49.74 60.97,47.43 62.86,45.55 64.75,44.09 66.64,43.03 68.53,42.35 70.41,42.03 71.23,42 72.3,42.05 74.19,42.4 76.07,43.06 77.96,44 79.85,45.22 81.74,46.7 83.63,48.41 85.51,50.35 87.4,52.51 89.29,54.85 91.18,57.38 93.06,60.07 94.95,62.91 96.84,65.88 98.72,68.98 100.61,72.19 102.5,75.5 104.39,78.89 106.28,82.35 108.16,85.87 110.05,89.44 111.94,93.04 113.82,96.67 115.71,100.32 117.6,103.96 119.49,107.6 120.21,109 121.38,106.78 123.26,103.18 125.15,99.62 127.04,96.1 128.93,92.64 130.81,89.23 132.7,85.9 134.59,82.64 136.47,79.47 138.36,76.39 140.25,73.41 142.14,70.53 144.03,67.76 145.91,65.11 147.8,62.58 149.69,60.18 151.57,57.91 153.46,55.78 155.35,53.79 157.24,51.94 159.13,50.24 161.01,48.7 162.9,47.31 164.79,46.07 166.68,45 168.56,44.09 170.45,43.34 172.34,42.75 174.22,42.33 176.11,42.08 178,42 178,42 179.89,42.08 181.77,42.33 183.66,42.75 185.55,43.34 187.44,44.09 189.32,45 191.21,46.07 193.1,47.31 194.99,48.7 196.88,50.24 198.76,51.94 200.65,53.79 202.54,55.78 204.43,57.91 206.31,60.18 208.2,62.58 210.09,65.11 211.98,67.76 213.86,70.53 215.75,73.41 217.64,76.39 219.52,79.47 221.41,82.64 223.3,85.9 225.19,89.23 227.07,92.64 228.96,96.1 230.85,99.62 232.74,103.18 234.63,106.78 235.79,109 236.51,107.6 238.4,103.96 240.29,100.32 242.18,96.67 244.06,93.04 245.95,89.44 247.84,85.87 249.73,82.35 251.61,78.89 253.5,75.5 255.39,72.19 257.27,68.98 259.16,65.88 261.05,62.91 262.94,60.07 264.82,57.38 266.71,54.85 268.6,52.51 270.49,50.35 272.38,48.41 274.26,46.7 276.15,45.22 278.04,44 279.93,43.06 281.81,42.4 283.7,42.05 284.77,42 285.59,42.03 287.48,42.35 289.36,43.03 291.25,44.09 293.14,45.55 295.02,47.43 296.91,49.74 298.8,52.51 300.69,55.75 302.57,59.49 304.46,63.74 306.35,68.54 308.24,73.89 310.13,79.82 312.01,86.35 313.9,93.51 315.79,101.31 317.51,109 317.68,108.21 319.56,99.05 321.45,89.16 323.34,78.54 325.23,67.16 327.11,54.99 329,42 329,42"/><circle cx="27" cy="42" r="3.3" class="cold"/><circle cx="71.23" cy="42" r="3.3" class="cold"/><circle cx="178" cy="42" r="3.3" class="cold"/><circle cx="284.77" cy="42" r="3.3" class="cold"/><circle cx="329" cy="42" r="3.3" class="cold"/><circle cx="38.49" cy="109" r="4.6" class="warm"/><text class="chosen" x="38.49" y="131" text-anchor="middle">A</text><rect x="115.71" y="104.5" width="9" height="9" class="outline"/><text class="chosen" x="120.21" y="131" text-anchor="middle">B</text><circle cx="235.79" cy="109" r="4.6" class="spare"/><text class="ink" x="235.79" y="131" text-anchor="middle">C</text><circle cx="317.51" cy="109" r="4.6" class="spare"/><text class="ink" x="317.51" y="131" text-anchor="middle">D</text><text class="ink" x="178" y="154" text-anchor="middle">Multiplier from peak to peak</text><text class="" x="46" y="178" text-anchor="middle">0 → 1</text><text class="chosen" x="46" y="202" text-anchor="middle">Rises</text><text class="" x="134" y="178" text-anchor="middle">1 → 2</text><text class="chosen" x="134" y="202" text-anchor="middle">Rises</text><text class="" x="222" y="178" text-anchor="middle">2 → 3</text><text class="ink" x="222" y="202" text-anchor="middle">Falls</text><text class="" x="310" y="178" text-anchor="middle">3 → 4</text><text class="ink" x="310" y="202" text-anchor="middle">Falls</text>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Two rises around A and B</strong>
+          <p data-note>The multiplier rises from peak 0 to 1 and from peak 1 to 2. A rise compares two multipliers. Both can be below one.</p>
+        </div>
+        <p class="explain">At each original peak, divide its distance from the new root by its distance from the old root. This multiplier gives the new magnitude there. The curve shows the original polynomial. Its five peak locations need not remain maxima after the exchange.</p>
+        <details>
+          <summary>Multipliers at the five original peaks</summary>
+          <table>
+            <caption>Positions and multipliers are rounded to three decimal places. A multiplier above one increases the value at that point.</caption>
+            <thead><tr><th scope="col">Peak</th><th scope="col">Position</th><th scope="col">Multiplier</th></tr></thead>
+            <tbody><tr><th scope="row">0</th><td data-cell="0-0">−1.000</td><td data-cell="0-1">0.123</td></tr><tr><th scope="row">1</th><td data-cell="1-0">−0.707</td><td data-cell="1-1">0.668</td></tr><tr><th scope="row">2</th><td data-cell="2-0">0.000</td><td data-cell="2-1">2.414</td></tr><tr><th scope="row">3</th><td data-cell="3-0">0.707</td><td data-cell="3-1">1.497</td></tr><tr><th scope="row">4</th><td data-cell="4-0">1.000</td><td data-cell="4-1">1.391</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>Why five peaks?</h2>
+      <p>This is the fourth Chebyshev polynomial. Substituting <i>x</i> = cos <i>θ</i> gives cos(4<i>θ</i>), so all five peaks of its magnitude reach one. The roots occur between consecutive peaks. In this example each replacement gives two rises in the multiplier and two falls as we read from left to right.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/sites/six.tex">argument behind Figure 4</a> asks which changes can be controlled independently. It uses the signs at the two outer steps and sums of changes in the log multiplier. Interior signs can differ in other configurations. The <a href="https://github.com/nazeeh111/open-physics/blob/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/sites/software/verify.py">finite checks</a> include all twelve signs for this example.</p>
+      <h2>What can be guaranteed as the roots move?</h2>
+      <p>Divide <i>kq</i> roots among <i>k</i> factors of degree <i>q</i>. The cost is the product of their maximum magnitudes on [−1, 1] divided by the full polynomial’s maximum magnitude there. The goal is to minimize this ratio.</p>
+      <p>For fixed <i>k</i> and at most six locations, suppose all but a constant times <i>q</i><sup>2/3</sup> copies lie at one location. Then the optimal cost is at most a constant times <i>q</i><sup><i>h</i></sup>, where <i>h</i> = ⌊<i>k</i>²/4⌋/<i>k</i>. Two locations already force this power in the worst case. The paper gives additional bounds under other hypotheses. See the <a href="/research/pqsp-markers/">two-factor example</a> for a concrete obstruction.</p>
+    </article>
+  </main>
+</body>
+</html>

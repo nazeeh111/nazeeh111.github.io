@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polynomial factorization under a degree cap at four root locations</title>
+  <meta name="description" content="How much can a fourth root location cost in parallel QSP factorization? Vary the degree cap and compare the exact powers predicted by the three-site and four-site theorems.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-caps/">
+  <meta name="citation_title" content="Polynomial factorization under a degree cap at four root locations">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/29">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-caps/caps.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-caps/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-triangles/choices.css">
+  <script defer src="../pqsp-triangles/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 29 December 2026</p>
+        <h1>Polynomial factorization under a degree cap at four root locations</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Suppose each factor can hold 14 of every 15 roots. At three root locations the worst optimal cost grows like the degree cap to the power 1/15. Allowing one more location raises that power to 4/31, even with extra slots.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-caps/caps.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/caps">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/caps/arxiv/caps.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq choices" data-experiment="caps" data-choice-example aria-labelledby="example-name">
+        <h2 id="example-name">When does the fourth location matter?</h2>
+        <p id="how-to">Take a degree <i>n</i> divisible by <i>r</i>. A single factor can hold at most <i>q</i> = <i>n</i> − <i>n</i>/<i>r</i> roots. The base bar gives the power for up to three locations. With up to four locations, take the tallest bar, including the base.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Denominator r<span aria-hidden="true" data-number="first">15</span><input type="range" name="first" min="2" max="42" step="1" value="15" aria-label="Denominator r"></label>
+        </form>
+        <svg viewBox="0 0 356 218" role="img" aria-label="With 1/15 excluded, three sites give the power 1/15 and four give 4/31. The tallest bar is at p = 4.">
+          <text class="ink" x="8" y="17" text-anchor="start">Power of q</text><text class="ink" x="348" y="17" text-anchor="end">Degree cap q = 14n/15</text><line x1="47" y1="171" x2="350" y2="171" class="axis"/><text class="" x="39" y="175.5" text-anchor="end">0</text><line x1="47" y1="139.75" x2="350" y2="139.75" class="grid"/><text class="" x="39" y="144.25" text-anchor="end">0.04</text><line x1="47" y1="108.5" x2="350" y2="108.5" class="grid"/><text class="" x="39" y="113" text-anchor="end">0.08</text><line x1="47" y1="77.25" x2="350" y2="77.25" class="grid"/><text class="" x="39" y="81.75" text-anchor="end">0.12</text><line x1="47" y1="46" x2="350" y2="46" class="grid"/><text class="" x="39" y="50.5" text-anchor="end">0.16</text><rect x="55" y="118.92" width="26" height="52.08" class="spare"/><text class="" x="68" y="190" text-anchor="middle">Base</text><rect x="98" y="88.76" width="26" height="82.24" class="spare"/><text class="" x="111" y="190" text-anchor="middle">2</text><rect x="141" y="73.34" width="26" height="97.66" class="spare"/><text class="" x="154" y="190" text-anchor="middle">3</text><rect x="184" y="70.19" width="26" height="100.81" class="cold"/><polygon points="197,55.19 192,63.94 202,63.94" class="cold"/><text class="ink" x="197" y="190" text-anchor="middle">4</text><rect x="227" y="73.34" width="26" height="97.66" class="spare"/><text class="" x="240" y="190" text-anchor="middle">5</text><rect x="270" y="79.09" width="26" height="91.91" class="spare"/><text class="" x="283" y="190" text-anchor="middle">6</text><rect x="313" y="85.55" width="26" height="85.45" class="spare"/><text class="" x="326" y="190" text-anchor="middle">7</text><text class="ink" x="219" y="210" text-anchor="middle">Integer p</text>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Three sites give 1/15, four give 4/31</strong>
+          <p data-note>One factor can hold 14 of every 15 roots. The tallest bar is at p = 4. A fourth site raises the worst-case power.</p>
+        </div>
+        <p class="explain">Triangles mark the largest values, including ties. The vertical scale adjusts with the cap. The height is the power of <i>q</i> in the worst optimal norm ratio. The bars do not predict the numerical cost of a particular polynomial.</p>
+        <details>
+          <summary>Exact powers at this cap</summary>
+          <table>
+            <caption>The base has height 1/<i>r</i>. Each numbered bar has height <i>p</i>/(<i>r</i> + <i>p</i>²).</caption>
+            <thead><tr><th scope="col">Candidate</th><th scope="col">Power</th><th scope="col">Largest</th></tr></thead>
+            <tbody><tr><th scope="row">Base</th><td data-cell="0-0">1/15</td><td data-cell="0-1">No</td></tr><tr><th scope="row">p = 2</th><td data-cell="1-0">2/19</td><td data-cell="1-1">No</td></tr><tr><th scope="row">p = 3</th><td data-cell="2-0">1/8</td><td data-cell="2-1">No</td></tr><tr><th scope="row">p = 4</th><td data-cell="3-0">4/31</td><td data-cell="3-1">Yes</td></tr><tr><th scope="row">p = 5</th><td data-cell="4-0">1/8</td><td data-cell="4-1">No</td></tr><tr><th scope="row">p = 6</th><td data-cell="5-0">2/17</td><td data-cell="5-1">No</td></tr><tr><th scope="row">p = 7</th><td data-cell="6-0">7/64</td><td data-cell="6-1">No</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>Reading a power</h2>
+      <p>For each polynomial, minimize the product of the factor norms divided by the full norm. Here a norm is the maximum magnitude on [−1, 1]. Now take the worst case over all polynomials with at most the stated number of distinct root locations. The cap limits each degree, and unused slots are allowed.</p>
+      <p>A power <i>s</i> means that the worst optimal cost stays between constant multiples of <i>q</i><sup><i>s</i></sup> as the degree grows at this fixed fraction. The proof leaves the constants unspecified.</p>
+      <h2>Why stop at seven?</h2>
+      <p>The theorem compares the base with every integer <i>p</i> ≥ 2. The value at <i>p</i> + 1 exceeds the one at <i>p</i> exactly when <i>r</i> &gt; <i>p</i>(<i>p</i> + 1). For the 41 settings shown, every bar after seven is lower. At <i>r</i> = 15, the value for <i>p</i> = 4 is 4/31 and the value for <i>p</i> = 3 is 1/8.</p>
+      <p>The fourth location raises the power precisely when 3<i>n</i>/4 &lt; <i>q</i> &lt; <i>n</i>. The sharp example at 14<i>n</i>/15 uses a nonreal root. The <a href="https://github.com/nazeeh111/open-physics/blob/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/caps/introduction.tex">opening calculation</a> and <a href="https://github.com/nazeeh111/open-physics/blob/920b297b948bc4f823695941eb424569f65c3bf1/problems/parallel-qsp/tradeoffs/caps/software/plotdata.py">plot data generator</a> give the full formula. For equal degrees, see the <a href="/research/pqsp-sites/">moving-location study</a>.</p>
+    </article>
+  </main>
+</body>
+</html>
