@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="partition-cost.css">
   <link rel="stylesheet" href="leaf-copies.css">
   <link rel="stylesheet" href="erased-bit.css">
+  <link rel="stylesheet" href="groups.css">
+  <script defer src="groups.js"></script>
   <link rel="stylesheet" href="address-table.css">
   <script defer src="address-table.js"></script>
   <script defer src="split-lab.js"></script>
@@ -31,6 +33,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang proved a conditional barrier for general targets. The increasing case remains open. Switch on a cube’s edges to see how hidden tests work, compare two ways to explain a six-bit answer, or try recovering a missing bit.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#changing-groups">Switch rows and columns</a></li>
           <li><a href="#hidden-address">Find a hidden address</a></li>
           <li><a href="#hidden-order">Compare reading orders</a></li>
           <li><a href="#hidden-controls">Light up a cube</a></li>
@@ -91,6 +94,53 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
         </ul>
       </section>
+      <section id="changing-groups">
+        <h2>When do rows become columns?</h2>
+        <p>Two switches change what it takes for nine lights to pass a test. Neither switch on means every light must be on. The first switch selects rows and the second selects columns. With both switches on, a single light anywhere suffices.</p>
+        <p><strong>Start with the three lights shown.</strong> Each row has a light. One column is dark. Change the switches to see which rule applies, or choose a shorter tree and inspect an input it misses.</p>
+        <figure class="cg-lab" id="cg-lab" hidden>
+          <div class="cg-input">
+            <div class="cg-grid" role="group" aria-label="Nine lights"></div>
+            <div class="cg-settings">
+              <div class="cg-two" role="group" aria-label="Rule switches">
+                <button id="cg-row" type="button" aria-pressed="true">Rows</button>
+                <button id="cg-column" type="button" aria-pressed="false">Columns</button>
+              </div>
+              <p id="cg-rule">One light in every row</p>
+              <label for="cg-level">Requested error</label>
+              <select id="cg-level">
+                <option value="0">1/4 · 76 leaves</option>
+                <option value="1">1/8 · 85 leaves</option>
+                <option selected value="2">1/64 · 88 leaves</option>
+                <option value="3">1/4,096 · 100 leaves</option>
+              </select>
+            </div>
+          </div>
+          <div class="cg-actions">
+            <button id="cg-miss" type="button">Show a miss</button>
+            <button id="cg-reset" type="button">Reset lights</button>
+          </div>
+          <div role="status" aria-atomic="true" id="cg-verdict">
+            <p id="cg-answers"></p>
+            <p id="cg-totals"></p>
+          </div>
+          <details>
+            <summary>Follow the tree’s questions</summary>
+            <ol id="cg-walk"></ol>
+          </details>
+          <figcaption>Numbers run across each row from left to right. A checkmark means on. The outlines show which lights have to pass as a group. Each tree was learned from the same 377 distinct queries, with only a yes or no for each answer.</figcaption>
+        </figure>
+        <noscript><p>With lights 1, 5 and 7 on, the rows pass but the columns fail. The four learned trees miss 142, 64, 8 and 0 of the 2,048 inputs, respectively. Enable JavaScript to try other settings.</p></noscript>
+        <p>The learner can handle any number of groups, and different partitions at different settings. All groups have to accept. Within any one group, a yes must always have a short explanation using high bits. The learner runs in polynomial time for a fixed bound on that length and logarithmically many hidden switches. The leaf bound alone does not imply those conditions.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/69cb279b75a69cc8f8e7877f0556750d9fc9b516/problems/23-decision-tree-learning/changing-groups/groups.pdf">Changing groups paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/69cb279b75a69cc8f8e7877f0556750d9fc9b516/problems/23-decision-tree-learning/changing-groups/groups.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/69cb279b75a69cc8f8e7877f0556750d9fc9b516/problems/23-decision-tree-learning/changing-groups/groups.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/69cb279b75a69cc8f8e7877f0556750d9fc9b516/problems/23-decision-tree-learning/changing-groups/code/groups.py">Learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/69cb279b75a69cc8f8e7877f0556750d9fc9b516/problems/23-decision-tree-learning/changing-groups/verification.md">Proofs and checks</a></li>
+        </ul>
+      </section>
+
       <section id="hidden-address">
         <h2>Which bits choose the rule?</h2>
         <p>Three switches choose among overlapping groups of sensors. Turn on just <i>c</i>, <i>x</i><sub>6</sub> and <i>x</i><sub>7</sub> and the vote passes. If either sensor fails, <i>x</i><sub>5</sub> can replace it. If the switch fails, that same sensor is useless.</p>
