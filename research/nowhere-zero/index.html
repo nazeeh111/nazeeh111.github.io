@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two bases and one more factor in characteristic five · Nazeeh Abdul-Hadi</title>
+  <meta name="description" content="Try the Alon–Jaeger–Tarsi problem on all 25 points of a finite plane and see the sharp witness counts through dimension eight.">
+  <meta name="citation_title" content="Two bases and one more factor in characteristic five">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_publication_date" content="2026/12/27">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/nowhere-zero/paper.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/nowhere-zero/">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/nowhere-zero/">
+  <link rel="stylesheet" href="guide.css">
+  <script src="plane.js" defer></script>
+  <script src="guide.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to the experiment</a>
+  <main>
+    <nav aria-label="Project"><a href="/research/#nowhere-zero">← Research index</a><span>Open Mathematics &nbsp; / &nbsp; 27</span></nav>
+    <header>
+      <div class="eyebrow">Finite fields &nbsp; · &nbsp; Reader’s guide</div>
+      <h1>How many vectors survive one&nbsp;more line?</h1>
+      <p class="lede">An invertible matrix always sends some vector with no zero entries to another such vector over a finite field with at least four elements. Over the five-element field, you can even rule out one more affine hyperplane.</p>
+      <p class="byline"><b>Nazeeh Abdul-Hadi</b> &nbsp;·&nbsp; <cite>Two bases and one more factor in characteristic five</cite></p>
+      <div class="links"><a class="primary" href="paper.pdf">Read the paper <span>PDF</span></a><a href="graded-package.zip" download>Offline package</a><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/b38ded76cf9929c1b40be964ef5b4c6aba13d1fc/problems/27-alon-jaeger-tarsi/graded-arxiv.zip">LaTeX &amp; checks</a><a href="https://github.com/nazeeh111/open-mathematics/blob/b38ded76cf9929c1b40be964ef5b4c6aba13d1fc/problems/27-alon-jaeger-tarsi/complete/README.md">Lean proof</a><a href="#credit">Credits</a></div>
+      <div class="section-links" aria-label="Sections" role="navigation">
+        <a href="#experiment">Plane</a><a href="#counts">Counts</a><a href="#vertices">Graph</a>
+        <a href="#pairs">Two pairs</a><a href="#proof">Proof</a><a href="#fifteen">Dimension 15</a>
+      </div>
+    </header>
+    <section id="experiment" aria-labelledby="explore">
+      <div class="eyebrow">01 &nbsp; / &nbsp; The plane</div>
+      <h2 id="explore">Start with all 25 points</h2>
+      <p>Each coordinate is 0, 1, 2, 3 or 4. Do the arithmetic modulo five, so 4 + 1 is 0 and −1 is 4. In the first example the matrix sends <i>(x, y)</i> to <i>(x + y, x − y)</i>. A <strong>witness</strong> passes all the input and output tests.</p>
+      <noscript><p>With all forbidden values zero, 16 points pass the inputs. Eight pass the outputs too. The line <i>y = 2x</i> removes four. The full proof and counts below are readable with scripts disabled.</p></noscript>
+      <div class="experiment" hidden>
+        <div class="presets" aria-label="Examples" role="group">
+          <button data-preset="first" type="button" aria-pressed="true">Two diagonals</button>
+          <button data-preset="shift" type="button" aria-pressed="false">Shift the values</button>
+          <button data-preset="unit" type="button" aria-pressed="false">Identity map</button>
+        </div>
+        <div class="plotbody">
+          <figure>
+            <div class="axes">
+              <span class="yaxis" aria-hidden="true">y</span>
+              <div id="grid" aria-label="Five-element plane. Use arrow keys to move between points." role="group"></div>
+              <span class="xaxis" aria-hidden="true">x</span>
+            </div>
+            <figcaption class="legend">
+              <span><i class="mark kept"></i>Kept</span>
+              <span><i class="mark line"></i>Removed by line</span>
+              <span><i class="mark fails"></i>Already excluded</span>
+            </figcaption>
+            <p class="selection" aria-live="polite"><strong id="mapping"></strong><span id="why"></span></p>
+          </figure>
+          <div class="tune">
+            <div id="formula"></div>
+            <div class="linepick">
+              <b>Remove one line</b>
+              <div><select id="slope" aria-label="Line direction">
+                <option value="0">y</option><option value="1">y − x</option>
+                <option value="2" selected>y − 2x</option><option value="3">y + 2x</option>
+                <option value="4">y + x</option><option value="5">x</option>
+              </select> = <select id="intercept" aria-label="Line value"></select></div>
+            </div>
+            <div class="barlist" role="status" aria-live="polite">
+              <div><span>Pass the inputs</span><b id="inputs"></b><i></i></div>
+              <div><span>Also pass the outputs</span><b id="outputs"></b><i></i></div>
+              <div><span>Survive the line</span><b id="left"></b><i></i></div>
+            </div>
+            <details id="custom">
+              <summary>Edit the matrix and tests</summary>
+              <div class="matrixedit">
+                <div class="matrix" id="coefficients"></div>
+                <p id="invertible" role="status"></p>
+              </div>
+              <div class="values" id="offsets"></div>
+            </details>
+          </div>
+        </div>
+        <p class="hint">Select a point to see its image, or use the arrow keys on the grid. The squares mark witnesses on the chosen line. In a finite field they can look scattered on an ordinary grid.</p>
+      </div>
+      <aside class="reason" aria-labelledby="lower">
+        <h3 id="lower">Why eight and four are the minimum</h3>
+        <p>After the input tests, four rows and four columns remain. A line can meet this grid in at most four points. A vertical line occupies one column, and any other line has at most one point per column.</p>
+        <p>Each forbidden output removes at most one line because each matrix row is nonzero. The two output tests therefore leave at least <strong>16 − 4 − 4 = 8</strong> points. One more line leaves at least <strong>8 − 4 = 4</strong>. The first example attains both bounds.</p>
+      </aside>
+    </section>
+    <section id="counts">
+      <div class="eyebrow">02 &nbsp; / &nbsp; Sharp counts</div>
+      <h2>From one pair to eight coordinates</h2>
+      <p>The two-diagonal example works exactly when <i>x</i> is nonzero and <i>y</i> is either 2<i>x</i> or −2<i>x</i>. Each choice gives four points. Remove the first line and only the second set of four remains.</p>
+      <p>Repeat that map on disjoint pairs. Each pair multiplies the count by eight. For an odd dimension, add an identity coordinate that avoids 0 on input and 1 on output. It has three choices. In dimension one, remove 2 as the extra exclusion. With four pairs we have 8 × 8 × 8 × 8 = 4,096 ways to choose a vector. Cut the choices in the first pair to four and 2,048 remain.</p>
+      <table>
+        <caption>The two smallest possible witness counts in each setting</caption>
+        <thead>
+          <tr><th scope="col" rowspan="2"><span class="long">Dimension</span><span class="short"><i>n</i></span></th><th scope="colgroup" colspan="2">Before deletion</th><th scope="colgroup" colspan="2">After deletion</th></tr>
+          <tr><th scope="col">Least</th><th scope="col">Next</th><th scope="col">Least</th><th scope="col">Next</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>3</td><td>4</td><td>2</td><td>3</td></tr>
+          <tr><th scope="row">2</th><td>8</td><td>9</td><td>4</td><td>6</td></tr>
+          <tr><th scope="row">3</th><td>24</td><td>25</td><td>12</td><td>13</td></tr>
+          <tr><th scope="row">4</th><td>64</td><td>72</td><td>32</td><td>36</td></tr>
+          <tr><th scope="row">5</th><td>192</td><td>200</td><td>96</td><td>100</td></tr>
+          <tr><th scope="row">6</th><td>512</td><td>576</td><td>256</td><td>288</td></tr>
+          <tr><th scope="row">7</th><td>1,536</td><td>1,600</td><td>768</td><td>800</td></tr>
+          <tr><th scope="row">8</th><td>4,096</td><td>4,608</td><td>2,048</td><td>2,304</td></tr>
+        </tbody>
+      </table>
+      <p>“Next” means the smallest count strictly above the minimum. For instance, after a deletion in dimension four, exactly 32 can remain. If more than 32 remain, at least 36 do. There is no choice of invertible matrix, forbidden values or hyperplane that leaves 33, 34 or 35. In higher dimensions a single hyperplane can remove many points, so the plane argument alone no longer suffices. One key step bounds how tightly the survivors can be confined. For example, up to dimension eight, they cannot all lie in the intersection of two independent hyperplanes. The proof combines this restriction with a polynomial on the input grid and a count of short linear relations. See <a href="paper.pdf#page=7">Sections 4–8</a>. The examples extend to higher dimensions. This paper determines both minima and the next counts through eight. <a href="paper.pdf#page=39">Appendix G</a> proves the last column.</p>
+      <details class="reason">
+        <summary>Which matrices give exactly 64 in dimension four?</summary>
+        <p>Every example has the same shape. After reordering inputs and outputs, the matrix acts on two separate pairs. Each two-by-two block is invertible and has no zero entries. Applying the matrix to the forbidden input vector must give the forbidden output vector.</p>
+        <p>There are three ways to pair the inputs and three ways to pair the outputs. Match the two pairs in either order. Each block has 192 choices, since its second row must avoid the four nonzero multiples of its first. Altogether 3 × 3 × 2 × 192² = <strong>663,552 matrices</strong> can attain the minimum. <a href="paper.pdf#page=26">See Appendix D</a>.</p>
+      </details>
+    </section>
+
+    <section id="vertices" aria-labelledby="vertex-title">
+      <div class="eyebrow">03 &nbsp; / &nbsp; Three coordinates</div>
+      <h2 id="vertex-title">Why a graph can give exactly 24</h2>
+      <p>A pair and a separate coordinate give 8 × 3 = 24 witnesses. Here is a different way to reach the same minimum. Put four values at the corners of a rectangle. Fix the lower left at zero. Each edge records the difference of its two ends.</p>
+      <figure class="vertex-figure">
+        <div>
+          <svg class="vertex-plot" viewBox="0 0 270 210" role="img" aria-labelledby="vertex-picture vertex-alt">
+            <title id="vertex-picture">Four vertices joined by six edges</title>
+            <desc id="vertex-alt">Values 0, 1, 2 and 3 in clockwise order from the lower left. Every pair is distinct.</desc>
+            <g fill="none" stroke-width="3">
+              <path class="e-in" d="M38 173L38 37" id="path-0"/>
+              <path class="e-in" d="M38 37L232 37" id="path-1"/>
+              <path class="e-in" d="M232 37L232 173" id="path-2"/>
+              <path class="e-out" d="M38 173L232 37" id="path-3"/>
+              <path class="e-out" d="M38 37L232 173" id="path-4"/>
+              <path class="e-out" d="M38 173L232 173" id="path-5"/>
+            </g>
+            <g class="vertex-points">
+              <circle cx="38" cy="173" r="20"/>
+              <circle cx="38" cy="37" r="20"/>
+              <circle cx="232" cy="37" r="20"/>
+              <circle cx="232" cy="173" r="20"/>
+            </g>
+            <g text-anchor="middle" class="vertex-labels">
+              <text x="38" y="180" id="node-o">0</text>
+              <text x="38" y="44" id="node-x">1</text>
+              <text x="232" y="44" id="node-y">2</text>
+              <text x="232" y="180" id="node-z">3</text>
+            </g>
+          </svg>
+          <div class="vertex-picks" hidden>
+            <label><i>x</i><select id="value-x" aria-label="Upper left value x"></select></label>
+            <label><i>y</i><select id="value-y" aria-label="Upper right value y"></select></label>
+            <label><i>z</i><select id="value-z" aria-label="Lower right value z"></select></label>
+          </div>
+        </div>
+        <figcaption>
+          <p><b><span class="sample solid"></span>Input</b> &nbsp; <i>(x, y − x, z − y)</i><strong id="edge-input">(1, 1, 1)</strong></p>
+          <p><b><span class="sample broken"></span>Output</b> &nbsp; <i>(y, z − x, z)</i><strong id="edge-output">(2, 2, 3)</strong></p>
+          <p id="edge-verdict" role="status" aria-atomic="true">All four values are distinct. Every edge gives a nonzero entry.</p>
+        </figcaption>
+      </figure>
+      <div class="vertex-presets presets" role="group" aria-label="Vertex examples" hidden>
+        <button type="button" data-vertices="123" aria-pressed="true">All distinct</button>
+        <button type="button" data-vertices="113" aria-pressed="false">Zero in the input</button>
+        <button type="button" data-vertices="121" aria-pressed="false">Zero in the output</button>
+      </div>
+      <p>The three solid edges determine the vertex values by addition. The dashed edges also connect all four vertices, so their three differences determine the values too. This makes the map invertible. To pass all six tests, choose any of four nonzero values for <i>x</i>, then one of three remaining values for <i>y</i> and one of two for <i>z</i>. That gives <strong>4 × 3 × 2 = 24</strong>.</p>
+      <p>There is one more possibility. Start with the eight working pairs <i>(x, y)</i> and require the third coordinate to avoid both 0 and <i>x</i>. That again gives 24. <a href="paper.pdf#page=33">Appendix F</a> proves that these three forms account for all the ordinary minima in dimensions three, five and seven, after allowing additional independent pairs.</p>
+    </section>
+
+    <section id="pairs" aria-labelledby="pair-title">
+      <div class="eyebrow">04 &nbsp; / &nbsp; Equality</div>
+      <h2 id="pair-title">Three starting counts, the same 32 survivors</h2>
+      <p>Try four coordinates <i>(x, y, u, v)</i>, with zero forbidden at every input and output. The first pair still gives <i>x + y</i> and <i>x − y</i>. Now use the first pair to shift the last two outputs. The shift is a multiple of <i>2x + y</i>.</p>
+      <div id="coupling" hidden>
+        <div role="group" aria-label="Shift examples" class="presets">
+          <button type="button" data-shift="00" aria-pressed="false">Separate pairs</button>
+          <button type="button" data-shift="10" aria-pressed="true">Shift one output</button>
+          <button type="button" data-shift="12" aria-pressed="false">Shift both</button>
+        </div>
+        <div class="effects">
+          <label><i>u + v</i> + <select id="lambda" aria-label="Multiplier for the third output"></select> × <i>(2x + y)</i></label>
+          <label><i>u − v</i> + <select id="mu" aria-label="Multiplier for the fourth output"></select> × <i>(2x + y)</i></label>
+        </div>
+        <figure class="fibers">
+          <figcaption>Each small grid fixes <i>(x, y)</i> and shows the 16 choices for <i>(u, v)</i>. The colored marks pass all four output tests. Deleting <i>y = 2x</i> removes the entire first row.</figcaption>
+          <div class="fiber-row cut">
+            <div><b>Removed</b><span><i>y = 2x</i></span><strong id="cut-count"></strong></div>
+            <div id="cut-grids" class="mini-grids"></div>
+          </div>
+          <div class="fiber-row safe">
+            <div><b>Kept</b><span><i>y = −2x</i></span><strong id="kept-count"></strong></div>
+            <div id="kept-grids" class="mini-grids"></div>
+          </div>
+          <p class="hint">In each grid, <i>u</i> increases to the right and <i>v</i> increases upward, both from 1 to 4.</p>
+        </figure>
+        <p class="totals" role="status" aria-live="polite" aria-atomic="true" id="pair-total"></p>
+      </div>
+      <p>With no shift, there are 64 witnesses. Adding <i>2x + y</i> to the third output gives 72. Add twice that amount to the fourth as well and there are 76. In all three cases the deletion leaves <strong>32</strong>. Every shift vanishes on the surviving line <i>y = −2x</i>, leaving exactly eight choices of <i>(u, v)</i> for each of four choices of <i>(x, y)</i>.</p>
+      <p>These are the only three starting counts that can lead to exactly 32 survivors, even if you vary the matrix, forbidden values and hyperplane. Before deletion, the smallest two counts in dimensions 2, 4, 6 and 8 are respectively 8 and 9, 64 and 72, 512 and 576, and 4,096 and 4,608. <a href="paper.pdf#page=28">Appendix E</a> explains why the next count is always one eighth larger in these dimensions.</p>
+    </section>
+
+    <section id="proof">
+      <div class="eyebrow">05 &nbsp; / &nbsp; The proof at five</div>
+      <h2>Why a spare copy helps</h2>
+      <p>The input coordinates form a basis of linear forms. Since the matrix is invertible, its output coordinates form a second basis. Multiply all these forms and one more nonzero form. The key statement is that some monomial still has a nonzero coefficient after we discard every term with a variable raised to the fifth power or higher.</p>
+      <p>Here is how this gives a witness. Subtracting the forbidden values changes only lower-degree terms. On the five-element field, replacing the fifth power of a variable by the variable itself preserves values and lowers degree. The chosen top-degree term survives. A polynomial of degree at most four in each variable is determined by its values on the grid. At some point, then, the full product is nonzero, so every factor passes its test.</p>
+      <h3>One step inside the coefficient argument</h3>
+      <p>The proof passes to a list of relations and uses three labelled copies of each vector. At one stage we need an eight-factor product whose unused positions still span a plane. With just nine positions that is impossible. Temporarily add <i>v = X + 2Y</i>. Now two positions can stay unused.</p>
+      <div class="copybox" hidden>
+        <div class="copy-controls" role="group" aria-label="Replace the temporary copy">
+          <button data-copy="v" type="button" aria-pressed="true">Use <i>v</i></button>
+          <button data-copy="X" type="button" aria-pressed="false">Replace by <i>X</i></button>
+          <button data-copy="Y" type="button" aria-pressed="false">Replace by <i>Y</i></button>
+        </div>
+        <div class="copies" id="copies"></div>
+        <div class="formula" id="product"></div>
+        <p aria-live="polite" id="coefficient"></p>
+      </div>
+      <p>On replacing <i>v</i> by either unused original factor, the required coefficient is still nonzero. Only one position remains unused. That is enough at the last step because the proof now needs only the coefficient. In general, expanding the temporary copy as a linear combination of the unused vectors guarantees at least one replacement works. <a href="paper.pdf#page=4">Read Lemma 2.2</a>.</p>
+    </section>
+
+    <section id="fifteen" aria-labelledby="fifteen-title">
+      <div class="eyebrow">06 &nbsp; / &nbsp; The earlier search</div>
+      <h2 id="fifteen-title">Could these numbers come from a matrix?</h2>
+      <p>In dimension fifteen the earlier search left a puzzle. A table of averages passed 354 counting tests and still allowed zero witnesses. One more test shows why the table is impossible.</p>
+      <p>Split fifteen columns into two groups. A pair crosses the split when it has one column in each group. With seven on the left and eight on the right, every left column has eight partners. That gives <strong>56 crossing pairs</strong>. Try moving the dividing point.</p>
+      <div class="cut-panel" hidden>
+        <div class="cut-pick">
+          <label for="cut-size">Columns in the first group</label>
+          <div id="cut-dots" aria-hidden="true"></div>
+          <div class="cut-row">
+            <button type="button" id="cut-minus" aria-label="Move one column to the second group">−</button>
+            <input id="cut-size" type="range" min="0" max="15" step="1" value="7">
+            <button type="button" id="cut-plus" aria-label="Move one column to the first group">+</button>
+          </div>
+          <output id="cut-answer" for="cut-size" aria-live="polite"></output>
+        </div>
+        <figure aria-labelledby="cut-legend">
+          <div class="cut-graph" role="img" aria-label="Crossing pair counts rise from zero to 56 and return to zero. The reported average of 85.13 is above every bar.">
+            <span class="reported">85.13 reported</span>
+            <span class="attainable">56 maximum</span>
+            <div id="cut-bars" aria-hidden="true"></div>
+          </div>
+          <figcaption class="hint" id="cut-legend">All sixteen splits, from 0 to 15 columns in the first group.</figcaption>
+        </figure>
+      </div>
+      <p>For a group of size <i>c</i> the count is <i>c</i> × (15 − <i>c</i>). Its maximum is 56, so even an average cannot exceed 56. Now group columns by their <em>weight</em>, the number of nonzero entries. On the dual side of the table, putting weights 4, 10 and 14 together gives <strong>more than 85</strong> pairs across the split.</p>
+      <details>
+        <summary>A second contradiction uses just weight nine</summary>
+        <p>On the original side, the table gives an average of zero pairs with both weights nine. Every count is nonnegative. There can be at most one weight-nine column in any arrangement being averaged. It has at most fourteen partners, yet the table reports over 25 crossing pairs.</p>
+      </details>
+      <p>These checks rule out this table. The separate proof for one more linear form works in every rank, including the two cases that arose here, ranks 11 and 12. <a href="https://github.com/nazeeh111/open-mathematics/blob/b38ded76cf9929c1b40be964ef5b4c6aba13d1fc/problems/27-alon-jaeger-tarsi/dimension15/pair-cuts.md">Read the short proof</a> or inspect the <a href="https://github.com/nazeeh111/open-mathematics/blob/b38ded76cf9929c1b40be964ef5b4c6aba13d1fc/problems/27-alon-jaeger-tarsi/dimension15/feasible_line15.json">saved data</a>, <a href="https://github.com/nazeeh111/open-mathematics/blob/b38ded76cf9929c1b40be964ef5b4c6aba13d1fc/problems/27-alon-jaeger-tarsi/dimension15/pair_cuts.py">calculation</a> and <a href="https://github.com/nazeeh111/open-mathematics/blob/b38ded76cf9929c1b40be964ef5b4c6aba13d1fc/problems/27-alon-jaeger-tarsi/dimension15/PairCuts.lean">Lean check</a>.</p>
+    </section>
+
+    <section id="credit">
+      <div class="eyebrow">07 &nbsp; / &nbsp; Sources</div>
+      <h2>Who proved what</h2>
+      <p><strong>Guoqing Wang and Wenkai Yang</strong> proved the full Alon–Jaeger–Tarsi conjecture and the version with arbitrary input and output exclusions. Their <a href="https://hexagonmath.org/pdf/2612.08926v2#page=12">Corollary 10</a> gives the result over all finite fields of order at least four. Their revision credits Nazeeh Abdul-Hadi and Amir Jafari for the <a href="https://hexagonmath.org/pdf/2612.08926v2#page=13">interpolation bound</a> and discusses the <a href="https://hexagonmath.org/pdf/2612.08926v2#page=14">additional factor at five</a>.</p>
+      <p><strong>Amir Jafari</strong> proves the sharp interpolation theorem in <a href="https://hexagonmath.org/pdf/2612.04439v3#page=1">Theorem 1.1 of version 3</a>. His <a href="https://hexagonmath.org/pdf/2612.04439v3#page=36">Corollary 12.3</a> with <i>s</i> = 2 also gives the product statement for lists of forms in characteristic five.</p>
+      <p><strong>Jonas J. Gebendorfer</strong> also proves the <a href="https://doi.org/10.13140/RG.2.2.32306.85441">list theorem over the five-element field</a>. His Proposition 3 uses the same temporary-copy step illustrated above. His manuscript and the first version of this paper both appeared on 27 December.</p>
+      <p><strong>Nazeeh Abdul-Hadi</strong> initiated and directed this investigation, including the earlier reduction in dimension fifteen, the extra-form question and the verification work. OpenAI Codex developed the arguments, wrote the manuscript and checks, and performed separate reviews. This revision adds sharp counts and classifies equality in every dimension through eight, extending the <a href="https://github.com/nazeeh111/open-mathematics/blob/dc053c188e907d7dbf1c8ab01386c0c9856841b1/problems/27-alon-jaeger-tarsi/graded.tex">earlier proof</a>.</p>
+      <p><strong>Formal verification.</strong> The Lean development builds on <a href="https://github.com/lefttosolve2/open-math-agents/pull/389164">yhay81’s formalization</a> of Wang and Yang. It checks the original matrix theorem, arbitrary offsets, and the additional factor over the five-element field. It verifies examples for all four columns of the table, <a href="https://github.com/nazeeh111/open-mathematics/blob/b38ded76cf9929c1b40be964ef5b4c6aba13d1fc/problems/27-alon-jaeger-tarsi/complete/Sharp.lean">both minima through dimension four</a> and the numerical certificates for the character estimates. The classifications of equality, the gaps between counts and the lower bounds in dimensions five through eight have written proofs. See the <a href="https://github.com/nazeeh111/open-mathematics/blob/b38ded76cf9929c1b40be964ef5b4c6aba13d1fc/problems/27-alon-jaeger-tarsi/verification.md">audit and source versions</a>.</p>
+    </section>
+    <footer><a href="/research/#nowhere-zero">← Research index</a><a href="paper.pdf">Paper PDF</a><a href="https://github.com/nazeeh111/open-mathematics/blob/b38ded76cf9929c1b40be964ef5b4c6aba13d1fc/problems/27-alon-jaeger-tarsi/README.md">Project files</a><a href="citation.bib" download>Cite this paper</a></footer>
+  </main>
+</body>
+</html>
