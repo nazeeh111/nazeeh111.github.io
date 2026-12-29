@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which bits choose the rule?</title>
+  <meta name="description" content="Switch seven sensors on and off, compare minimal repairs and see how a learner finds two candidates for its first test.">
+  <link rel="stylesheet" href="/research/style.css">
+  <link rel="stylesheet" href="repair.css">
+  <script defer src="repair.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research"><a href="../#hidden-address">Decision tree learning</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">A hidden address</p>
+        <h1>Which bits choose the rule?</h1>
+        <p class="intro">Three switches choose between overlapping groups of sensors. You can see the wiring below. The learner can only set the twelve bits and ask whether the answer is yes.</p>
+      </header>
+
+      <section aria-labelledby="vote">
+        <h2 id="vote">Make a vote fail, then repair it</h2>
+        <p>Each switch selects three sensors. Two high sensors win the vote. Start with just <i>c</i>, <i>x</i><sub>6</sub> and <i>x</i><sub>7</sub> on. Turn off <i>x</i><sub>6</sub>, then turn on <i>x</i><sub>5</sub>.</p>
+        <noscript><p>With both original sensors high, group C votes yes. Losing either sensor changes the answer to no. Raising the fifth sensor restores the yes. The interactive controls require JavaScript.</p></noscript>
+        <figure class="board wired" hidden>
+          <div class="switch-row">
+            <fieldset><legend>Switches</legend><div class="keys" id="switches"></div></fieldset>
+            <fieldset><legend>Overrides</legend><div class="keys" id="overrides"></div></fieldset>
+            <button id="reset" type="button" class="plain">Reset vote</button>
+          </div>
+          <fieldset class="sensors"><legend>Sensors</legend><div class="seven" id="sensors"></div></fieldset>
+          <div class="windows seven" id="windows" aria-label="Three voting groups">
+            <div class="band" id="a"><strong>a</strong><span>0 of 3</span></div>
+            <div class="band" id="b"><strong>b</strong><span>0 of 3</span></div>
+            <div class="band" id="c"><strong>c</strong><span>2 of 3</span></div>
+          </div>
+          <figcaption id="answer" role="status" aria-atomic="true"></figcaption>
+        </figure>
+        <p>With no switch on the answer is no. With two or more on it is yes. When just one is on, its group decides. The override <i>s</i>′ can force yes for <i>a</i> or <i>b</i>. The override <i>r</i> can do so for <i>c</i>.</p>
+      </section>
+
+      <section aria-labelledby="test">
+        <h2 id="test">Which losses can one repair fix?</h2>
+        <p>A <strong>minimal yes</strong> is an input where losing any high bit changes the answer to no. A <strong>minimal repair</strong> turns the answer back to yes using new bits. Every added bit must be needed.</p>
+        <p>The example starts from the same three bits as the vote above. Each column removes one bit. Each row tries a way to restore the answer. The row for <i>x</i><sub>5</sub> works twice. Adding <i>a</i> and <i>b</i> together also gives yes after a sensor loss, but either one alone would do.</p>
+
+        <figure class="board study" hidden>
+          <div class="selectors">
+            <label>Start from a minimal yes<select id="prime"></select></label>
+            <label>Repairs to show<select id="mode">
+              <option value="paper">Five in Figure 2</option>
+              <option value="recorded">Recorded by the learner</option>
+              <option value="all">Every minimal repair</option>
+            </select></label>
+          </div>
+          <p id="hint" class="hint">Choose a cell to try the indicated change. The count is the number of losses the row repairs minimally.</p>
+          <table aria-describedby="hint">
+            <caption id="compare"></caption>
+            <thead id="losses"></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="key"><span><b>Fix</b> Minimal</span><span><b>Extra</b> Yes with spare bits</span><span><b>No</b> Still fails</span></div>
+          <div id="trial" role="status" aria-atomic="true"></div>
+          <button class="plain" id="load" type="button">Show this input on the wiring</button>
+          <figcaption id="choice"></figcaption>
+        </figure>
+        <details>
+          <summary>Why do the three lists differ?</summary>
+          <p>Figure 2 uses a few repairs to illustrate minimality. For each loss the learner starts with all new bits available, deletes any it can spare, records the result and takes those bits out of the pool. It repeats until the remaining bits cannot repair the loss. This can skip overlapping alternatives. For the original input it records six distinct repairs across the three losses. The last view enumerates all minimal repairs for comparison.</p>
+          <p>To show the exact search, the recorded view breaks ties in discovery order. The other views pick an illustrative row with the largest count. In the paper view the tie goes to <i>x</i><sub>5</sub>.</p>
+        </details>
+      </section>
+      <section>
+        <h2>Why this gives a choice of two</h2>
+        <p>Take a repair with the largest count. Try one bit from the losses it repairs minimally and one from the losses it misses. If it repairs every loss, take the second bit from the repair itself. If there is no repair, try any bit of the minimal yes.</p>
+        <p>On the original example the first group is <i>x</i><sub>6</sub> and <i>x</i><sub>7</sub>. The second group contains just <i>c</i>. The learner tried <i>x</i><sub>6</sub> first. It found correct subtrees for both answers, so it kept that sensor as the first test.</p>
+        <div class="scores" aria-label="Results for the original twelve-bit example">
+          <div><strong>994</strong>distinct queries</div>
+          <div><strong>192</strong>leaves</div>
+          <div><strong>0</strong>errors in 4,096</div>
+        </div>
+        <p><strong>The condition that matters.</strong> Turning on more of the five controls never changes one nonconstant vote into a different nonconstant vote. When this holds, a table test either finishes the job or the two-choice argument guarantees a real control among the proposals. A successful tree can start with a different bit.</p>
+        <p>What if raising a control changes “both” to “either” on the same sensors? Other changes can even make one repair require a sensor and a control together. The proof relies on being able to separate them. The general learning question remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/51c02ad1526bf910893dc28c361e8ddc16a3027f/problems/23-decision-tree-learning/hidden-address/address.pdf#page=4">Two-choice proof</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/51c02ad1526bf910893dc28c361e8ddc16a3027f/problems/23-decision-tree-learning/hidden-address/address.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/51c02ad1526bf910893dc28c361e8ddc16a3027f/problems/23-decision-tree-learning/hidden-address/address.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/51c02ad1526bf910893dc28c361e8ddc16a3027f/problems/23-decision-tree-learning/hidden-address/code/repair_learner.py">Run the learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/51c02ad1526bf910893dc28c361e8ddc16a3027f/problems/23-decision-tree-learning/hidden-address/verification.md">What Lean proves</a></li>
+        </ul>
+      </section>
+    </article>
+    <footer><a href="../#hidden-address">Back to decision tree learning</a><a href="/research/">All research</a></footer>
+  </main>
+</body>
+</html>

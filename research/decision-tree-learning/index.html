@@ -31,6 +31,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang proved a conditional barrier for general targets. The increasing case remains open. Switch on a cube’s edges to see how hidden tests work, compare two ways to explain a six-bit answer, or try recovering a missing bit.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#hidden-address">Find a hidden address</a></li>
           <li><a href="#hidden-order">Compare reading orders</a></li>
           <li><a href="#hidden-controls">Light up a cube</a></li>
           <li><a href="#partition-cost">Compare two costs</a></li>
@@ -89,6 +90,19 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
         </ul>
       </section>
+      <section id="hidden-address">
+        <h2>Which bits choose the rule?</h2>
+        <p>Three switches choose among overlapping groups of sensors. Turn on just <i>c</i>, <i>x</i><sub>6</sub> and <i>x</i><sub>7</sub> and the vote passes. If either sensor fails, <i>x</i><sub>5</sub> can replace it. If the switch fails, that same sensor is useless.</p>
+        <p><a href="repair/"><strong>Try the repairs and see why two possible tests suffice</strong></a>. The learner knew none of the wiring. Its first successful test was a sensor. The tree gave the right answer on all 4,096 inputs.</p>
+        <p>In the general construction, <i>k</i> hidden address bits select a rule on at most <i>w</i> other bits. The target is increasing. If turning on more address bits takes one nonconstant rule to another, they must agree everywhere. Under this condition the learner writes an exact tree of depth at most <i>k</i> + <i>w</i> in time proportional to 4<sup><i>k</i></sup>2<sup><i>w</i></sup> times a polynomial in the number of inputs. Both parameters can grow logarithmically. An arbitrary small tree need not have this structure.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/51c02ad1526bf910893dc28c361e8ddc16a3027f/problems/23-decision-tree-learning/hidden-address/address.pdf">Hidden address paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/51c02ad1526bf910893dc28c361e8ddc16a3027f/problems/23-decision-tree-learning/hidden-address/address.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/51c02ad1526bf910893dc28c361e8ddc16a3027f/problems/23-decision-tree-learning/hidden-address/address.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/51c02ad1526bf910893dc28c361e8ddc16a3027f/problems/23-decision-tree-learning/hidden-address/verification.md">Proof checks</a></li>
+        </ul>
+      </section>
+
       <section id="hidden-order">
         <h2>Which bits belong together?</h2>
         <p>A device has four switches. If one fails, both its backups must work. Two failures stop the device. Imagine seeing its twelve bits one at a time. How many different situations do you need to keep track of?</p>
