@@ -1,0 +1,66 @@
+/* Five designs evaluated on shared draws, on a fixed scale from zero to four. */
+#replacement { --choice: #00625e; --tint: #e6f2ef; }
+@media (prefers-color-scheme: dark) {
+  #replacement { --choice: #88e4d3; --tint: #162f34; }
+}
+#replacement fieldset { border: none; padding: 0; margin: 1rem 0; min-inline-size: 0; }
+#replacement legend { padding: 0; font-weight: 650; }
+#replacement input {
+  position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%);
+  margin: 0; padding: 0; accent-color: var(--choice);
+}
+#replacement label {
+  display: inline-block; padding: .64rem .44rem; min-inline-size: 4.1rem;
+  text-align: center; border-bottom: .18rem solid transparent;
+  cursor: pointer; font-variant-numeric: tabular-nums;
+}
+#replacement input:checked + label { border-color: var(--choice); background: var(--tint); color: var(--choice); font-weight: 650; }
+#replacement input:focus-visible + label { outline: .14rem solid var(--accent); }
+#replacement .sensor-trial {
+  display: none; margin: .3rem 0 0; padding: clamp(.65rem, 3vw, 1.25rem);
+  border-top: .16rem solid var(--choice); background: var(--tint);
+  font-variant-numeric: tabular-nums;
+}
+#noise-level-0:checked ~ .result-0, #noise-level-1:checked ~ .result-1,
+#noise-level-2:checked ~ .result-2, #noise-level-3:checked ~ .result-3,
+#noise-level-4:checked ~ .result-4, #noise-level-5:checked ~ .result-5,
+#noise-level-6:checked ~ .result-6, #noise-level-7:checked ~ .result-7 { display: block; }
+#replacement figcaption { font-size: 1.04rem; margin: 0 0 1.1rem; }
+#replacement figcaption strong { display: block; }
+#replacement table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .93rem; }
+#replacement caption { color: var(--muted); text-align: left; margin-bottom: .4rem; }
+#replacement th, #replacement td { padding: .35rem .2rem; text-align: right; line-height: 1.38; }
+#replacement th:first-child { width: 8.25rem; text-align: left; }
+#replacement th:last-child { width: 6.5rem; }
+#replacement th:nth-child(2) { text-align: left; }
+#replacement tbody th { font-weight: 470; }
+#replacement .error-cell { display: grid; grid-template-columns: 1fr 4.75rem; align-items: center; }
+#replacement .error-rail { background: var(--paper); height: .85rem; }
+#replacement .error-rail::before { content: ""; display: block; height: 100%; width: var(--extent); background: var(--muted); }
+#replacement tr[data-array="joint"] > * { color: var(--choice); font-weight: 650; }
+#replacement tr[data-array="joint"] .error-rail::before { background: var(--choice); }
+#replacement .group-break { border-top: 1px solid var(--edge); }
+#replacement .sensor-trial p { font-size: .94rem; margin: 1rem 0 0; }
+#replacement summary { color: var(--accent); padding: .45rem 0; }
+@media (max-width: 37rem) {
+  #replacement label { inline-size: calc(25% - .55rem); padding-inline: .12rem; min-inline-size: 0; }
+  #replacement table { font-size: .86rem; }
+  #replacement th:first-child { width: 29%; }
+  #replacement th:last-child { width: 24%; }
+  #replacement th:nth-child(2) { text-align: right; }
+  #replacement .error-cell { display: block; }
+  #replacement .error-rail { display: block; height: .47rem; }
+  #replacement .error-value { display: block; padding-top: .14rem; }
+}
+@media (max-width: 27rem) {
+  #replacement label { inline-size: calc(50% - .55rem); padding-block: .58rem; }
+}
+@media (forced-colors: active) {
+  #replacement input:checked + label { border-color: ButtonText; }
+  #replacement input:focus-visible + label { outline-color: Highlight; }
+  #replacement .error-rail::before { background: CanvasText; forced-color-adjust: none; }
+}
+@media print {
+  #replacement .sensor-trial { display: block; break-inside: avoid; }
+  #replacement input, #replacement label, #replacement legend { display: none; }
+}
