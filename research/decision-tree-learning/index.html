@@ -39,6 +39,7 @@
           <li><a href="#subcube-partitions">Four reads or five?</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
           <li><a href="#rank-search">Try six bits</a></li>
+          <li><a href="#rows">One board, two questions</a></li>
           <li><a href="#cycles">Find a cycle</a></li>
           <li><a href="#lookahead">Six leaves or eight?</a></li>
           <li><a href="#leaf-copies">Count the copies</a></li>
@@ -542,6 +543,24 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/return_path.py">Replay the return</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/barrier/lean/TwinAcceptance.lean">Lean statements</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/verification.md">Checks and credit</a></li>
+        </ul>
+      </section>
+      <section id="rows">
+        <h2>One board, two questions</h2>
+        <p>Put three marks on a diagonal. Every column has a mark, but no row is full. An extra bit chooses which question the tree should answer. The learner has to find that bit and discover the groups from the answers it gets.</p>
+        <p><a href="rows/">Change the board and follow the tests</a>. On the diagonal the tree gives the wrong answer at six tests. Let it ask one more question. The graphs count all 1,024 inputs and every copy of every branch.</p>
+        <details>
+          <summary>When can the learner find a small tree quickly?</summary>
+          <p>At six tests this tree has 44 leaves and misses exactly one input in eight. At ten it is exact with 80 leaves. Both questions are examples of matroid tests. One looks for a dependent set and the other for a spanning set.</p>
+          <p>Theorem 3.1 classifies the smallest ways that a rule on at least seven bits can fail both tests. That classification gives the learner a short list of candidates for the switch when two specific pairs of patterns are excluded. Section 10 lets each gate have its own switches. Section 12 shows why reading the bits in one fixed order can cost many states, even if some error is allowed. The case of arbitrary increasing targets is still open.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ba0990c326f5f13868805a416303aa74a22fcfcf/problems/23-decision-tree-learning/gate-rank/orientations.pdf">Illustrated paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ba0990c326f5f13868805a416303aa74a22fcfcf/problems/23-decision-tree-learning/gate-rank/orientations.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ba0990c326f5f13868805a416303aa74a22fcfcf/problems/23-decision-tree-learning/gate-rank/orientations.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ba0990c326f5f13868805a416303aa74a22fcfcf/problems/23-decision-tree-learning/gate-rank/code/README.md#one-board-and-two-questions">Run the learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ba0990c326f5f13868805a416303aa74a22fcfcf/problems/23-decision-tree-learning/gate-rank/lean/README.md#switching-between-matroid-tests">Lean proof coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ba0990c326f5f13868805a416303aa74a22fcfcf/problems/23-decision-tree-learning/gate-rank/verification.md">Evidence and contributions</a></li>
         </ul>
       </section>
       <section id="cycles">
