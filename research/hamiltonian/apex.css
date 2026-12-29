@@ -1,0 +1,141 @@
+/* The phase selector also works when scripts are off. */
+#apex-phases {
+  min-inline-size: 0;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+#apex-phases legend, #apex-walk label {
+  font-weight: 650;
+  font-size: .95rem;
+  padding: 0;
+}
+.apex-picker {
+  display: grid;
+  grid-template-columns: repeat(3, auto minmax(0, 1fr));
+  align-items: center;
+  column-gap: .4rem;
+  margin-top: .25rem;
+}
+.apex-picker input {
+  width: 1.08rem;
+  height: 1.08rem;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+.apex-picker label {
+  display: flex;
+  min-height: 2.85rem;
+  align-items: center;
+  cursor: pointer;
+}
+.apex-picker input:checked + label { color: var(--accent); font-weight: 650; }
+.apex-scene {
+  grid-column: 1 / -1;
+  display: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding-block: 1rem;
+  border-block: 1px solid var(--rule);
+}
+#apex-before:checked ~ #apex-before-view,
+#apex-aligned:checked ~ #apex-aligned-view,
+#apex-after:checked ~ #apex-after-view { display: grid; }
+.apex-scene figcaption { margin: 0; }
+.apex-scene h3 { text-align: start; }
+.apex-scene p { margin: .6rem 0 0; }
+.apex-scene .apex-count { font-weight: 600; color: var(--cut); margin-top: .25rem; }
+.apex-scene svg { max-width: 19.5rem; }
+.apex-scene text { font-size: 21px; font-style: normal; letter-spacing: 0; }
+.apex-sites { fill: var(--ink); }
+.apex-scene path { fill: none; stroke-linejoin: round; }
+.apex-scene .apex-region { fill: var(--facet-a); }
+.apex-region, .apex-rim { stroke: var(--muted); stroke-width: 2; }
+.apex-thick { stroke: var(--cut); stroke-width: 5; }
+.apex-halo { stroke: var(--paper); stroke-width: 6.5; }
+.apex-dash { stroke: var(--exit); stroke-width: 3.5; stroke-dasharray: 9 5; }
+.apex-crossing { fill: none; stroke: var(--ink); stroke-width: 2; }
+
+#apex-pair {
+  font: inherit;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+#apex-find { margin: .5rem 0; font-size: .94rem; }
+#apex-locate {
+  font-weight: 600;
+  margin-right: .25rem;
+  color: var(--accent);
+  background: var(--panel);
+  min-height: 2.85rem;
+}
+.apex-travel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: .5rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+.apex-travel button { min-height: 2.85rem; padding: .4rem .25rem; }
+.apex-travel button[aria-disabled="true"] {
+  color: var(--muted);
+  background: var(--paper);
+  border-color: var(--edge);
+  cursor: default;
+  text-decoration: none;
+  transform: none;
+}
+#apex-position { text-align: center; font-variant-numeric: tabular-nums; }
+#apex-step {
+  display: block;
+  width: 100%;
+  margin: .25rem 0;
+  height: 2.8rem;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+#apex-current {
+  padding: .75rem 1rem;
+  background: var(--panel);
+  border-left: .25rem solid var(--accent);
+  font-size: 1rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+#apex-cell { margin: 0; font-weight: 650; }
+#apex-current dl { margin: .35rem 0 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+#apex-current dt { font-weight: 450; }
+@media (max-width: 41rem) {
+  .apex-scene { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .apex-scene svg { max-width: 16rem; }
+  .apex-picker { column-gap: .25rem; }
+}
+@media (max-width: 23rem) {
+  .apex-picker label, .apex-travel button { font-size: .92rem; }
+  #apex-current { padding-inline: .65rem; }
+  #apex-current dl { column-gap: .5rem; }
+}
+@media (forced-colors: active) {
+  .apex-sites, .apex-scene text { fill: CanvasText; }
+  .apex-region, .apex-rim, .apex-thick, .apex-dash, .apex-crossing { stroke: CanvasText; }
+  .apex-scene .apex-region { fill: Canvas; }
+  .apex-halo { stroke: Canvas; }
+  .apex-travel button[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+}
+@media print {
+  #apex-phases legend, .apex-picker input, .apex-picker label, #apex-walk { display: none; }
+  .apex-picker { display: block; }
+  .apex-scene {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    max-width: none;
+    break-inside: avoid;
+    border-bottom: none;
+    gap: 1rem;
+    padding-block: .5rem;
+  }
+}

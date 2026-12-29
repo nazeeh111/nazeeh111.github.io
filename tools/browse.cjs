@@ -1320,7 +1320,7 @@ async function run(browser) {
     await page.goto("/research/hamiltonian/#walk");
     await page.locator("#controls").waitFor();
     await noOverflow();
-    assert.equal(await page.getByRole("img").count(), 4);
+    assert.equal(await page.locator("#walk").getByRole("img").count(), 4);
     assert.match(await page.locator("#outcome").innerText(), /only the three-cell filling works/);
     assert.equal(await page.locator("#three [marker-end]").count(), 2);
     if (process.env.PAPER_SCREENS) {
@@ -1343,6 +1343,55 @@ async function run(browser) {
       });
     }
     console.log(width, "px, marked paths in both fillings passed");
+    const apex = page.locator("#apex");
+    const scene = apex.locator("figure:visible");
+    assert.equal(await scene.count(), 1);
+    assert.equal(await scene.getAttribute("id"), "apex-before-view");
+    assert.match(await scene.innerText(), /342 fillings attain/);
+    await page.locator("#apex-before").focus();
+    await page.keyboard.press("ArrowRight");
+    assert(await page.locator("#apex-aligned").isChecked());
+    assert.equal(await scene.getAttribute("id"), "apex-aligned-view");
+    assert.equal(await scene.locator('[data-site="12"]').getAttribute("cy"), "90");
+    assert.match(await scene.innerText(), /zero volume/);
+    await noOverflow();
+    await page.locator("#apex-after").check();
+    assert.equal(await scene.locator(".apex-crossing").count(), 1);
+    assert.match(await scene.innerText(), /3 old cells must go/);
+    if (process.env.PAPER_SCREENS) {
+      await apex.screenshot({path: process.env.PAPER_SCREENS + "/apex-" + width + ".png"});
+    }
+    await page.locator("#apex-walk summary").click();
+    const step = page.locator("#apex-step");
+    await page.locator("#apex-pair").selectOption("2");
+    assert.match(await page.locator("#apex-cell").innerText(), /^Cell 52 \(new\)/);
+    assert.equal(await page.locator("#apex-enter").innerText(), "{p, 7, 9}");
+    await page.locator("#apex-next").click();
+    assert.equal(await page.locator("#apex-enter").innerText(), "{p, 7, 15}");
+    assert.match(await page.locator("#apex-cell").innerText(), /^Cell 51 \(new\)/);
+    await page.locator("#apex-locate").click();
+    assert.equal(await page.locator("#apex-cell").innerText(), "Cell 51 (new) · {p, 7, 12, 15}");
+    assert(await step.evaluate(el => el === document.activeElement));
+    await page.locator("#apex-prev").click();
+    assert.equal(await step.inputValue(), "1");
+    await step.press("End");
+    assert.equal(await step.inputValue(), "49");
+    assert.equal(await page.locator("#apex-to").innerText(), "Exit");
+    assert.equal(await page.locator("#apex-leave").innerText(), "{p, 9, 10}");
+    await page.locator("#apex-aligned").check();
+    assert.equal(await step.inputValue(), "49");
+    await page.locator("#apex-pair").selectOption("1");
+    assert.equal(await step.inputValue(), "1");
+    assert.match(await page.locator("#apex-cell").innerText(), /^Cell 11 \(original\)/);
+    await noOverflow();
+    if (process.env.PAPER_SCREENS) {
+      await page.locator("#apex-walk").screenshot({
+        path: process.env.PAPER_SCREENS + "/apex-walk-" + width + ".png"
+      });
+    }
+    await page.locator("#apex-proof summary").click();
+    await noOverflow();
+    console.log(width, "px, apex alignment and 49-cell walks passed");
     await page.close();
   }
   for (const width of [320, 390, 768, 1440]) {
@@ -1566,6 +1615,15 @@ async function run(browser) {
   assert.match(await plain.locator("#outcome").innerText(), /only the three-cell filling works/);
   assert.equal(await plain.locator("#walk svg").count(), 4);
   assert(await plain.locator("#pairs table").isVisible());
+  assert(await plain.locator("#apex-walk").isHidden());
+  assert(await plain.locator("#apex-before-view").isVisible());
+  await plain.locator("#apex-aligned").check();
+  assert(await plain.locator("#apex-aligned-view").isVisible());
+  await plain.locator("#apex-after").check();
+  assert.equal(await plain.locator("#apex figure:visible").count(), 1);
+  assert(await plain.locator("#apex-after-view").isVisible());
+  await plain.locator("#apex-proof summary").click();
+  assert.match(await plain.locator("#apex-proof").innerText(), /342 fillings/);
   await plain.close();
   assert.deepEqual(faults, []);
 }

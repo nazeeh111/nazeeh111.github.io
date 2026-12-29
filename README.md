@@ -17,9 +17,11 @@ Omit `--check` from the last command to rebuild the archive after updating the g
 
 ## Walk through a triangular bipyramid
 
-[Choose an entrance and an exit](https://nazeeh111.github.io/research/hamiltonian/#walk). The same five vertices support two fillings. Separate the tetrahedra and compare the two dual graphs to see which filling allows a complete walk. The [guide to 15 illustrated preprints](https://github.com/nazeeh111/open-mathematics/blob/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/guide.md) and [verification record](https://github.com/nazeeh111/open-mathematics/blob/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/verification.md) explain the results and their limits. The general question in TOPP 29 remains open.
+[Choose an entrance and an exit](https://nazeeh111.github.io/research/hamiltonian/#walk). The same five vertices support two fillings. Separate the tetrahedra and compare the two dual graphs to see which filling allows a complete walk. The [guide to 23 illustrated preprints](https://github.com/nazeeh111/open-mathematics/blob/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/guide.md) and [verification record](https://github.com/nazeeh111/open-mathematics/blob/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/verification.md) explain the results and their limits. The general question in TOPP 29 remains open.
 
-With Node 20 or later, run `node tools/check-hamiltonian.cjs` to verify the geometry, enumerate all cell orders and check all 15 pairs of outside faces in both directions.
+[Move one vertex](https://nazeeh111.github.io/research/hamiltonian/#apex) to compare the optimal fillings and step through the six 49-cell walks. The drawing exaggerates the motion while preserving all ten orientation tests.
+
+With Node 20 or later, run `node tools/check-hamiltonian.cjs` to verify the geometry, enumerate all cell orders and check all 15 pairs of outside faces in both directions. Run `node tools/check-apex.cjs` for the three apex positions, shared faces and all six walks. Pass the [companion directory](https://github.com/nazeeh111/open-mathematics/tree/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/three-turns) as an argument to compare with the source data.
 
 ## Check a real phase retrieval design
 

@@ -8,8 +8,10 @@
   <title>Can you visit every tetrahedron once?</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="walk.css">
+  <link rel="stylesheet" href="apex.css">
   <script src="bipyramid.js" defer></script>
   <script src="walk.js" defer></script>
+  <script src="apex.js" defer></script>
 </head>
 <body>
   <main class="page">
@@ -19,7 +21,7 @@
         <p class="subject">Discrete geometry · <a href="https://topp.openproblem.net/p29">TOPP 29</a> · Open problem</p>
         <h1>Can you visit every tetrahedron once?</h1>
         <p class="result">Cut a convex solid with flat faces into tetrahedra using only its own vertices. Can you walk through all of them exactly once, crossing a whole shared triangle at each step? You get to choose both the cuts and the walk.</p>
-        <p>Nazeeh Abdul-Hadi · <a href="#walk">Choose two faces</a> · <a href="#flip">Check the geometry</a> · <a href="#walls">Blocked walls</a> · <a href="#sources">Papers and code</a></p>
+        <p>Nazeeh Abdul-Hadi · <a href="#walk">Choose two faces</a> · <a href="#flip">Check the geometry</a> · <a href="#walls">Blocked walls</a> · <a href="#apex">Moving the apex</a> · <a href="#sources">Papers and code</a></p>
       </header>
 
       <section id="walk" aria-labelledby="walk-heading">
@@ -191,27 +193,162 @@
       <section id="walls">
         <h2>Which walls have to go?</h2>
         <p>Start with a larger convex solid whose faces are triangles. Pick a vertex where three edges meet and join it to every face on the far side. Neighboring tetrahedra share a triangular wall. Look from the chosen vertex at their two far faces. If the two triangles fail to form a strictly convex quadrilateral in this view, the wall is <strong>blocked</strong>. The pair cannot flip yet. Changing a neighbor can make the flip possible.</p>
-        <p>Some walks can <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/zipper-cycles.pdf">keep every blocked wall</a>. In a <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/blocked-walls.pdf#page=14">355-vertex example</a>, every filling that allows a complete walk loses at least one original blocked wall, and one loss suffices. Fix any two of the three outside faces at the chosen vertex as entrance and exit, and the minimum rises to three.</p>
+        <p>Some walks can <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/zipper-cycles.pdf">keep every blocked wall</a>. In a <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/blocked-walls.pdf#page=14">355-vertex example</a>, every filling that allows a complete walk loses at least one original blocked wall, and one loss suffices. Fix any two of the three outside faces at the chosen vertex as entrance and exit, and the minimum rises to three.</p>
         <h3>Why a second round can save a flip</h3>
-        <p>In a round of flips, no two flips can use the same input cell. For a <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/corner-intervals.pdf#page=18">different example on 86 vertices</a>, a walk with two prescribed end faces requires at least three flips if they all happen in one round. With two rounds, two flips suffice.</p>
+        <p>In a round of flips, no two flips can use the same input cell. For a <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/corner-intervals.pdf#page=18">different example on 86 vertices</a>, a walk with two prescribed end faces requires at least three flips if they all happen in one round. With two rounds, two flips suffice.</p>
         <p>The first flip creates <i>pacd</i>, just as in our five-vertex example. Here <i>pac</i> is inside the larger solid. On the other side is <i>pact</i>, where <i>t</i> is a sixth vertex. The second flip uses the new tetrahedron <i>pacd</i> together with its old neighbor <i>pact</i>. That pair did not exist at the start.</p>
+      </section>
+
+      <section id="apex" aria-labelledby="apex-heading">
+        <h2 id="apex-heading">Can moving one vertex save a cell?</h2>
+        <p>In a solid with 27 vertices, move only the apex <i>p</i>. Join <i>p</i> to each of the 47 triangular faces on the far side to make 47 original cells. This time <strong>one filling must work for all three pairs</strong> of outside faces at <i>p</i>. Each pair can use a different walk. How many original cells must we give up?</p>
+        <p>Try a flip that creates the edge 7–12. A second flip could reuse a new cell. For this to work, the proposed edge 7–15 (dashed) must cross the edge 9–12 (thick) strictly inside both segments when viewed from <i>p</i>.</p>
+        <fieldset id="apex-phases">
+          <legend>Move the apex through the alignment</legend>
+          <div class="apex-picker">
+            <input type="radio" name="apex-phase" id="apex-before" value="before" aria-describedby="apex-before-result" autocomplete="off" checked>
+            <label for="apex-before">Before</label>
+            <input type="radio" name="apex-phase" id="apex-aligned" value="aligned" aria-describedby="apex-aligned-result" autocomplete="off">
+            <label for="apex-aligned">Aligned</label>
+            <input type="radio" name="apex-phase" id="apex-after" value="after" aria-describedby="apex-after-result" autocomplete="off">
+            <label for="apex-after">After</label>
+            <figure class="apex-scene" id="apex-before-view">
+              <svg viewBox="0 0 312 272" role="img" aria-labelledby="apex-before-title apex-before-desc">
+                <title id="apex-before-title">View from the apex before alignment</title>
+                <desc id="apex-before-desc">Vertex 12 lies below the dashed line from 7 to 15. The thick edge from 9 to 12 misses it.</desc>
+                <path class="apex-region" d="M36 90L156 108L216 90L276 240Z"></path>
+                <path class="apex-rim" d="M36 90L66 30L156 108"></path>
+                <path class="apex-thick" d="M276 240L156 108"></path>
+                <path class="apex-halo" d="M36 90H216"></path>
+                <path class="apex-dash" d="M36 90H216"></path>
+                <g class="apex-sites">
+                  <circle data-site="4" cx="66" cy="30" r="4"></circle>
+                  <circle data-site="7" cx="36" cy="90" r="4"></circle>
+                  <circle data-site="9" cx="276" cy="240" r="4"></circle>
+                  <circle data-site="12" cx="156" cy="108" r="4"></circle>
+                  <circle data-site="15" cx="216" cy="90" r="4"></circle>
+                  <text x="66" y="19">4</text>
+                  <text x="18" y="97">7</text>
+                  <text x="276" y="263">9</text>
+                  <text x="137" y="130">12</text>
+                  <text x="236" y="82">15</text>
+                </g>
+              </svg>
+              <figcaption id="apex-before-result">
+                <h3>4 old cells must go</h3>
+                <p class="apex-count">342 fillings attain this minimum.</p>
+                <p>Vertex 12 lies below the dashed line. The two segments miss, so the second flip is blocked. Two flips on separate pairs of old cells achieve the minimum.</p>
+              </figcaption>
+            </figure>
+            <figure class="apex-scene" id="apex-aligned-view">
+              <svg viewBox="0 0 312 272" role="img" aria-labelledby="apex-aligned-title apex-aligned-desc">
+                <title id="apex-aligned-title">View from the apex at alignment</title>
+                <desc id="apex-aligned-desc">Vertex 12 lies on the dashed segment from 7 to 15, at the end of the thick edge from 9 to 12.</desc>
+                <path class="apex-region" d="M36 90L156 90L216 90L276 240Z"></path>
+                <path class="apex-rim" d="M36 90L66 30L156 90"></path>
+                <path class="apex-thick" d="M276 240L156 90"></path>
+                <path class="apex-halo" d="M36 90H216"></path>
+                <path class="apex-dash" d="M36 90H216"></path>
+                <g class="apex-sites">
+                  <circle data-site="4" cx="66" cy="30" r="4"></circle>
+                  <circle data-site="7" cx="36" cy="90" r="4"></circle>
+                  <circle data-site="9" cx="276" cy="240" r="4"></circle>
+                  <circle data-site="12" cx="156" cy="90" r="4"></circle>
+                  <circle data-site="15" cx="216" cy="90" r="4"></circle>
+                  <text x="66" y="19">4</text>
+                  <text x="18" y="97">7</text>
+                  <text x="276" y="263">9</text>
+                  <text x="137" y="112">12</text>
+                  <text x="236" y="82">15</text>
+                </g>
+              </svg>
+              <figcaption id="apex-aligned-result">
+                <h3>4 old cells must go</h3>
+                <p class="apex-count">342 fillings attain this minimum.</p>
+                <p>The dashed segment reaches the tip of the thick edge at 12. A flip here would make a flat tetrahedron with vertices <i>p</i>, 7, 12 and 15. It has zero volume.</p>
+              </figcaption>
+            </figure>
+            <figure class="apex-scene" id="apex-after-view">
+              <svg viewBox="0 0 312 272" role="img" aria-labelledby="apex-after-title apex-after-desc">
+                <title id="apex-after-title">View from the apex after alignment</title>
+                <desc id="apex-after-desc">The thick edge from 9 to 12 crosses the dashed segment from 7 to 15 at the circled point.</desc>
+                <path class="apex-region" d="M36 90L156 72L216 90L276 240Z"></path>
+                <path class="apex-rim" d="M36 90L66 30L156 72"></path>
+                <path class="apex-thick" d="M276 240L156 72"></path>
+                <path class="apex-halo" d="M36 90H216"></path>
+                <path class="apex-dash" d="M36 90H216"></path>
+                <circle class="apex-crossing" cx="168.857143" cy="90" r="8"></circle>
+                <g class="apex-sites">
+                  <circle data-site="4" cx="66" cy="30" r="4"></circle>
+                  <circle data-site="7" cx="36" cy="90" r="4"></circle>
+                  <circle data-site="9" cx="276" cy="240" r="4"></circle>
+                  <circle data-site="12" cx="156" cy="72" r="4"></circle>
+                  <circle data-site="15" cx="216" cy="90" r="4"></circle>
+                  <text x="66" y="19">4</text>
+                  <text x="18" y="97">7</text>
+                  <text x="276" y="263">9</text>
+                  <text x="175" y="60">12</text>
+                  <text x="236" y="82">15</text>
+                </g>
+              </svg>
+              <figcaption id="apex-after-result">
+                <h3>3 old cells must go</h3>
+                <p class="apex-count">Only one filling attains this minimum.</p>
+                <p>The circle marks a crossing inside both segments. Now 7–15 pierces the triangular wall through <i>p</i>, 9 and 12. The second flip uses one new cell and just one more old cell.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </fieldset>
+        <p class="note">The apex travels just 1/10,000 of the length of edge 7–9. The sketches exaggerate the shift. They preserve which way each triple of projected points turns, including the exact alignment.</p>
+
+        <details id="apex-walk" hidden>
+          <summary>Follow a walk through 49 cells</summary>
+          <p id="apex-example"></p>
+          <p>Choose two of the three faces at <i>p</i>. The numbers in braces label vertices. Each cell has its own separate number.</p>
+          <label for="apex-pair">Entrance and exit</label>
+          <select id="apex-pair" autocomplete="off"></select>
+          <p id="apex-find" hidden><button id="apex-locate" type="button">Find cell 51</button> At alignment, this cell would have zero volume.</p>
+          <div class="apex-travel">
+            <button id="apex-prev" type="button">Previous</button>
+            <label for="apex-step" id="apex-position">Step 1 of 49</label>
+            <button id="apex-next" type="button">Next</button>
+          </div>
+          <input id="apex-step" aria-controls="apex-current" type="range" min="1" max="49" value="1" autocomplete="off">
+          <div id="apex-current" role="status" aria-atomic="true">
+            <p id="apex-cell"></p>
+            <dl>
+              <dt id="apex-from"></dt><dd id="apex-enter"></dd>
+              <dt id="apex-to"></dt><dd id="apex-leave"></dd>
+            </dl>
+          </div>
+          <p class="note">The two triangles show how the walk enters and leaves the current cell. Each interior crossing uses the same triangle on both sides.</p>
+        </details>
+
+        <details id="apex-proof">
+          <summary>Check the scale and count the fillings</summary>
+          <p>The apex moves from (1000, 1874, 1) to (1000, 1875, 1). Edge 7–9 is 10,000 units long. After the apex travels a distance <i>t</i>, six times the signed volume of the tetrahedron ordered 7, 12, 15, <i>p</i> is 3,268,592 − 5,354,358<i>t</i>. It vanishes at <i>t</i> = 1,634,296 / 2,677,179, about 0.61045.</p>
+          <p>Before and at this point, 342 fillings lose just four old cells. Of these, 331 have 49 cells and 11 have more. Afterward, exactly one filling loses just three old cells. It has 49 cells. We count each filling once, however many walks it allows.</p>
+          <p>Both examples use two flips. To prove the minimum over <em>all</em> fillings, the paper checks every way to refill small groups of missing cells. A single cell cannot change on its own. Four missing cells must therefore form either one connected group or two separate pairs.</p>
+          <p>See <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/three-turns.pdf#page=28">One tetrahedralization for three pairs of end faces (PDF, §8)</a>, the <a href="https://github.com/nazeeh111/open-mathematics/blob/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/three-turns/example.txt">six walks</a> and their <a href="https://github.com/nazeeh111/open-mathematics/blob/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/three-turns/verify-example.py">exact geometric check</a>.</p>
+        </details>
       </section>
 
       <section id="sources">
         <h2>Where the open problem begins</h2>
         <p>A walk that visits every cell once is a <strong>Hamiltonian path</strong> in the dual graph. When we replace part of a longer walk, the new part must connect to the old one through the same entrance and exit.</p>
         <p><a href="https://topp.openproblem.net/p29">TOPP 29</a> leaves both ends free. It asks whether <em>every</em> convex three-dimensional polytope admits a tetrahedralization with such a path, using just the given vertices. A counterexample would have to rule out every legal filling of one polytope, with every choice of ends.</p>
-        <p>The <a href="https://github.com/nazeeh111/open-mathematics/blob/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/guide.md">guide to 15 illustrated preprints</a> links to each paper and its checks. The papers contain 67 figures across 272 pages. Two of them explore how to replace part of a walk.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-mathematics/blob/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/guide.md">guide to 23 illustrated preprints</a> links to each paper and its checks. The papers contain 119 figures across 476 pages. These three show how to insert a piece into a walk.</p>
         <ul class="reading">
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/blocked-triangles.pdf#page=15">Blocked triangles (PDF, p. 15)</a> shows how a flip can bring a missed tetrahedron into the walk while keeping the same entrance and exit.</li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/repair-radius.pdf">Repairing two omissions (PDF)</a> shows how fixing two missed cells together can force changes far away, even when either one alone admits a local repair.</li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/blocked-triangles.pdf#page=15">Blocked triangles (PDF, p. 15)</a> shows how a flip can bring a missed tetrahedron into the walk while keeping the same entrance and exit.</li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/three-turns.pdf#page=31">One mesh for three pairs (PDF, p. 31)</a> gives a gluing theorem for 207 triangulated spheres and their odd strip expansions. Whichever pair the old walk uses, the same new filling can accommodate it.</li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/repair-radius.pdf">Repairing two omissions (PDF)</a> shows how fixing two missed cells together can force changes far away, even when either one alone admits a local repair.</li>
         </ul>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/figures/check.py">Five-point check</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/verification.md">Verification record</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/lean/README.md">Lean proofs and limits</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/figures/check.py">Five-point check</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/verification.md">Verification record</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/lean/README.md">Lean proofs and limits</a></li>
         </ul>
-        <p>The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">maximum-degree-four theorem</a> covers every convex three-polytope with at most four edges meeting at any vertex. For that proof, Lean 4 checks a finite parity calculation. The project’s other formalized results are listed separately in the Lean index.</p>
+        <p>The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">maximum-degree-four theorem</a> covers every convex three-polytope with at most four edges meeting at any vertex. For that proof, Lean 4 checks a finite parity calculation. A separate <a href="https://github.com/nazeeh111/open-mathematics/blob/f7f51d695e16b83265fdf505f4d5413c1ea5454a/problems/16-hamiltonian-tetrahedralization/lean/geometry/MarkedFlipConstruction.lean">Lean proof</a> builds a mesh and a marked walk from a suitable cycle of triangles. Finding such a cycle in general remains a separate problem.</p>
         <p class="note">Nazeeh Abdul-Hadi directed the research. OpenAI Codex developed arguments, code and drafts and ran the internal checks. Each preprint describes the contributions in detail.</p>
       </section>
     </article>
