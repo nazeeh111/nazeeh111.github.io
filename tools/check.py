@@ -106,6 +106,8 @@ def check(root=ROOT, *, sources=None, sync=False):
                     target += 'index.html'
                 if target not in pages and not (root / target).is_file():
                     errors.append(f'{key} — missing {ref}')
+                elif target.endswith('.pdf') and re.fullmatch(r'page=[1-9][0-9]*', url.fragment):
+                    continue
                 elif url.fragment and (target not in pages or unquote(url.fragment) not in pages[target].ids):
                     errors.append(f'{key} — unresolved fragment {ref}')
             elif target := citation(url):

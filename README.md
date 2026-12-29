@@ -2,6 +2,19 @@
 
 [Find a paper](https://nazeeh111.github.io/research/) in mathematics or physics. Search for a result such as `Golay 164` or browse by subject. Each entry has a permalink. The summaries distinguish proved results, numerical evidence and questions that remain open.
 
+## How many vectors survive one more line?
+
+[Try all 25 points in the five-element plane](https://nazeeh111.github.io/research/nowhere-zero/#experiment). Vary the matrix and the forbidden entries, then delete a line. The [paper and offline guide](https://nazeeh111.github.io/research/nowhere-zero/graded-package.zip) include the exact counts through dimension eight and the Lean sources.
+
+Run `node tools/check-nowhere-zero.cjs` with Node 20 or later. It checks the 360,000 normalized two-dimensional cases, all 125 vertex assignments, the 16 splits by group size, all 25 ways to shift the second pair on 625 inputs, the three coefficient calculations and all 32 entries in the table. To compare the paper and the offline package to the corresponding mathematics checkout, run
+
+~~~sh
+node tools/check-nowhere-zero.cjs ../open-mathematics/problems/27-alon-jaeger-tarsi
+python3 -IB tools/package-nowhere-zero.py --check ../open-mathematics/problems/27-alon-jaeger-tarsi
+~~~
+
+Omit `--check` from the last command to rebuild the archive after updating the guide, the pinned references and the PDF.
+
 ## Walk through a triangular bipyramid
 
 [Choose an entrance and an exit](https://nazeeh111.github.io/research/hamiltonian/#walk). The same five vertices support two fillings. Separate the tetrahedra and compare the two dual graphs to see which filling allows a complete walk. The [guide to 15 illustrated preprints](https://github.com/nazeeh111/open-mathematics/blob/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/guide.md) and [verification record](https://github.com/nazeeh111/open-mathematics/blob/a3034ceb11ba777549a61738f2fe78e13ea7137a/problems/16-hamiltonian-tetrahedralization/verification.md) explain the results and their limits. The general question in TOPP 29 remains open.

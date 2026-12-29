@@ -29,6 +29,19 @@ class PublicationChecks(unittest.TestCase):
         check(self.root, sync=True)
         self.assertEqual(self.home.read_bytes(), self.mirror.read_bytes())
 
+    def test_pdf_page_links(self):
+        pdf = self.root / 'research' / 'example.pdf'
+        pdf.write_bytes(b'%PDF-1.7')
+        original = self.home.read_text()
+        for fragment in ('page=2', 'page=0', 'page=-3', 'page=', 'bad'):
+            link = f'<a href="/research/example.pdf#{fragment}">Read</a>'
+            self.home.write_text(original.replace('</main>', link + '</main>'))
+            if fragment == 'page=2':
+                check(self.root, sync=True)
+            else:
+                with self.assertRaisesRegex(ValueError, 'unresolved fragment'):
+                    check(self.root, sync=True)
+
     def test_nested_lab_anchor(self):
         check(self.root)
         lab = self.root / 'research/algofoundry/probes/index.html'
