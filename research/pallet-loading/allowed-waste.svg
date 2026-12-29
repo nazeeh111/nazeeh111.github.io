@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="540" viewBox="0 0 600 540" role="img" aria-labelledby="aw-title aw-desc" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#1c3546" id="allowed-waste-root">
+  <title id="aw-title">From 40,405 tiles to 125, with two unit gaps in both packings</title>
+  <desc id="aw-desc">Packing 40,405 tiles of size 100 by 101 on a 20,101 by 20,302 board is equivalent to packing 125 tiles of size 5 by 6 on a 56 by 67 board. Only the reduced board is drawn. Its four outer arrays hold 30, 28, 30 and 28 tiles. The 16 by 17 center, shown again at four times the scale, holds nine more. The two highlighted unit squares are gaps with lower left corners at (25, 30) and (30, 36), measured from the lower left of the reduced board.</desc>
+  <defs>
+    <!-- Exact reduced layout from test_waste_kernel.family(5), in units from the lower left. -->
+    <g id="allowed-waste-middle">
+      <path fill="#a3d5d0" d="M0 0h6v5H0z M5 6h6v5H5z M10 12h6v5h-6z"/>
+      <path fill="#fbe3ac" d="M0 5h5v12H0z M5 11h5v6H5z M6 0h5v6H6z M11 0h5v12h-5z"/>
+      <path fill="none" d="M0 5H6V0 M0 11H5V5 M5 6H16 M5 11H11V0 M5 11V17 M10 17V11 M10 12H16"/>
+      <path stroke="none" fill="#a12c19" d="M5 5h1v1h-1z M10 11h1v1h-1z"/>
+    </g>
+  </defs>
+  <rect width="600" height="540" fill="#fbfcfa"/>
+  <g font-size="38" font-weight="700">
+    <text x="150" y="50">40,405 tiles</text>
+    <path d="M292 36H332 M319 23L332 36 319 49" stroke="#096569" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="450" y="50" fill="#096569">125 tiles</text>
+  </g>
+  <g font-size="24">
+    <text x="150" y="84">100 × 101 each</text>
+    <text x="450" y="84">5 × 6 each</text>
+    <text x="150" y="116">Board 20,101 × 20,302</text>
+    <text x="450" y="116">Board 56 × 67</text>
+  </g>
+  <path d="M24 138H576" stroke="#b7cbc9" stroke-width="2"/>
+  <g font-size="25" font-weight="700">
+    <text x="150" y="176">Reduced board</text>
+    <text x="450" y="176">Center enlarged 4×</text>
+  </g>
+  <!-- 56 by 67. The four arrays outside the center contain 116 tiles. -->
+  <g transform="translate(38 468) scale(4 -4)" stroke="#28495a">
+    <g stroke="none">
+      <path fill="#a3d5d0" d="M0 0h36v25H0z M20 42h36v25H20z"/>
+      <path fill="#fbe3ac" d="M0 25h20v42H0z M36 0h20v42H36z"/>
+    </g>
+    <g fill="none" stroke-width=".34">
+      <path d="M6 0V25 M12 0V25 M18 0V25 M24 0V25 M30 0V25 M0 5H36 M0 10H36 M0 15H36 M0 20H36"/>
+      <path d="M5 25V67 M10 25V67 M15 25V67 M0 31H20 M0 37H20 M0 43H20 M0 49H20 M0 55H20 M0 61H20"/>
+      <path d="M26 42V67 M32 42V67 M38 42V67 M44 42V67 M50 42V67 M20 47H56 M20 52H56 M20 57H56 M20 62H56"/>
+      <path d="M41 0V42 M46 0V42 M51 0V42 M36 6H56 M36 12H56 M36 18H56 M36 24H56 M36 30H56 M36 36H56"/>
+      <path d="M0 25H36V0 M20 67V42H56"/>
+    </g>
+    <use xlink:href="#allowed-waste-middle" x="20" y="25" stroke-width=".34"/>
+    <rect x="20" y="25" width="16" height="17" fill="none" stroke="#096569" stroke-width="1"/>
+    <rect width="56" height="67" fill="none" stroke="#1c3546" stroke-width=".65"/>
+  </g>
+  <!-- The identical 16 by 17 center, enlarged fourfold. -->
+  <g transform="translate(322 470) scale(16 -16)" stroke="#28495a" stroke-width=".16">
+    <use xlink:href="#allowed-waste-middle"/>
+    <rect width="16" height="17" fill="none" stroke="#096569" stroke-width=".25"/>
+  </g>
+  <text x="300" y="514" font-size="25" font-weight="700">Both packings leave <tspan fill="#a12c19">two 1 × 1 gaps.</tspan></text>
+</svg>

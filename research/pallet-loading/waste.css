@@ -1,0 +1,66 @@
+#waste-fallback img {
+  display: block;
+  background: white;
+  width: min(100%, 35rem);
+  margin: auto;
+  height: auto;
+}
+.waste-pair {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.16fr);
+  gap: 1.3rem;
+  margin: 1.3rem 0;
+  align-items: center;
+}
+#waste-board {
+  width: 100%;
+  max-height: 24rem;
+  display: block;
+  margin: auto;
+}
+#waste-map rect { stroke: #193343; stroke-width: .19; }
+#waste-map .a { fill: #99d3cf; }
+#waste-map .b { fill: #ffe5ad; }
+#waste-map .hole { fill: #b53015; }
+#waste-map .selected { fill: #174d80; }
+.waste-reader, #waste-lift { font-variant-numeric: tabular-nums; }
+#waste-viewer label { display: block; font-weight: 650; }
+#waste-size {
+  padding: .45rem;
+  margin: .4rem 0 .7rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--edge);
+}
+#waste-step { accent-color: var(--accent); width: 100%; margin: .4rem 0; padding: 0; min-height: 2.7rem; }
+#waste-jumps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+#waste-jumps button { font-size: .93rem; padding: .45rem .15rem; min-height: 2.75rem; }
+#waste-jumps [aria-pressed="false"] { background: var(--paper); color: var(--accent); border-color: var(--edge); }
+#waste-state { margin: 1.2rem 0 .8rem; }
+#waste-state strong, #waste-lift strong, #waste-lift span { display: block; color: var(--ink); }
+#waste-lift span { margin-top: .5rem; }
+.waste-code {
+  font: 1rem/1.55 ui-monospace, monospace;
+  padding: .75rem;
+  background: var(--panel);
+  word-break: break-all;
+  letter-spacing: .04em;
+}
+.waste-code mark { color: #fff; background: #184b79; outline: .12rem solid #184b79; }
+#waste-suffix { color: var(--muted); }
+#waste-viewer details { margin: 1.4rem 0 1rem; }
+#waste-viewer summary { color: var(--accent); }
+@media(max-width: 41rem) {
+  .waste-pair { grid-template-columns: 100%; gap: 1.1rem; }
+  #waste-board { max-height: 20rem; }
+}
+@media(max-width: 24rem) {
+  #waste-jumps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  #waste-viewer { display: none; }
+  #waste-fallback[hidden] { display: block !important; break-inside: avoid; }
+  #waste-fallback img { max-width: 31rem; }
+}
+.more-layouts summary { margin: .8rem 0; color: var(--accent); }
