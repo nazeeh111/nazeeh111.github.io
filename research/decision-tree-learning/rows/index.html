@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trace a learned decision tree on a board with nine squares and one switch. Change its test limit to count every leaf and error.">
+  <title>One board, two questions</title>
+  <link rel="stylesheet" href="rows.css">
+  <script defer src="rows.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Article"><a href="../#rows">← Decision tree learning</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/ba0990c326f5f13868805a416303aa74a22fcfcf/problems/23-decision-tree-learning/gate-rank/orientations.pdf">Read the paper <span aria-hidden="true">↗</span> (PDF)</a></nav>
+  <header>
+    <h1>One board, two questions</h1>
+    <p>A switch tells the tree what to look for. A full row always puts a mark in every column. The diagonal below shows why the reverse can fail.</p>
+  </header>
+  <noscript>With six tests the learned tree has 44 leaves and misses 128 of the 1,024 inputs. At ten tests it has 80 leaves and makes no errors. Enable JavaScript to change the board.</noscript>
+  <div id="experiment" hidden>
+    <div class="controls" role="group" aria-label="Switch setting">
+      <button type="button" data-switch="0" aria-pressed="false"><b>0</b> Is any row full?</button>
+      <button type="button" data-switch="1" aria-pressed="true"><b>1</b> Is every column marked?</button>
+    </div>
+    <section class="workspace" aria-label="One input">
+      <div class="left">
+        <div id="board" role="group" aria-label="Board. Toggle a square to change its mark."></div>
+        <p class="hint">Tap a square to change it. Small numbers show the test order.</p>
+        <div class="presets">
+          <button type="button" data-board="diagonal">Diagonal</button>
+          <button type="button" data-board="row">Full row</button>
+          <button type="button" data-board="empty">Clear</button>
+        </div>
+      </div>
+      <div class="right">
+        <div class="slider">
+          <label for="depth">Test limit <output for="depth" id="number">6</output><span> / 10</span></label>
+          <div>
+            <button type="button" id="less" aria-label="One fewer test">−</button>
+            <input type="range" min="0" max="10" value="6" step="1" id="depth">
+            <button type="button" id="more" aria-label="One more test">+</button>
+          </div>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="verdict">
+            <div>Correct answer<strong id="oracle"></strong></div>
+            <div>Tree answer<strong id="guess"></strong></div>
+          </div>
+          <p id="note"></p>
+        </div>
+        <h2>The path it took</h2>
+        <ol id="path"></ol>
+        <p class="hint" id="reason"></p>
+        <button type="button" id="reset">Reset example</button>
+      </div>
+    </section>
+    <section class="totals">
+      <h2>Now count every input</h2>
+      <p>The nine squares give 512 boards. Each board has two switch settings. Moving the test limit changes both graphs. Changing a mark affects only the example above.</p>
+      <div class="plots">
+        <figure>
+          <figcaption>Leaves in the tree<strong id="leaf-count"></strong></figcaption>
+          <svg viewBox="0 0 350 155" id="leaves" role="img" aria-label="Tree size grows from one leaf to 80 as the test limit rises."></svg>
+          <p class="hint" id="unfinished"></p>
+        </figure>
+        <figure>
+          <figcaption>Wrong answers<strong id="errors"></strong></figcaption>
+          <svg viewBox="0 0 350 155" id="missed" role="img" aria-label="Errors fall from 512 to zero. Six tests suffice for at most one error in eight."></svg>
+          <p class="hint" id="tolerance"></p>
+        </figure>
+      </div>
+      <details><summary>See all eleven limits</summary>
+        <table>
+          <thead><tr><th scope="col">Limit</th><th scope="col">Leaves</th><th scope="col">Stopped early</th><th scope="col">Errors</th></tr></thead>
+          <tbody id="counts"></tbody>
+        </table>
+      </details>
+      <details><summary>How was the tree learned?</summary>
+        <p>The learner could set all ten bits and ask for the answer. It knew that some tree had at most 80 leaves. It had to discover the switch, the groups and the tests. The calculation used 324 distinct queries.</p>
+        <p>Each place where the tree stops is a leaf. If two branches use the same calculation, we count both copies. At the chosen limit an unfinished branch answers “no.” This can miss a “yes” but never turns a true “no” into a “yes.”</p>
+        <p>Here a hidden switch chooses between two kinds of tests. The paper explains when this strategy works, including examples with many levels. Learning every small increasing tree in polynomial time remains open.</p>
+      </details>
+    </section>
+  </div>
+  <footer><a href="../#rows">Proof, source and checks</a></footer>
+</main>
+</body>
+</html>
