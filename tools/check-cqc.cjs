@@ -3,6 +3,7 @@
 require("./check-cover.cjs");
 require("./check-worked.cjs");
 require("./check-fixed.cjs");
+require("./check-near.cjs");
 
 // Independent Shannon entropy and spectral checks for every slider setting.
 const assert = require("node:assert/strict");

@@ -12,6 +12,7 @@
   <script src="gap.js" defer></script>
   <script src="worked.js" defer></script>
   <script src="fixed.js" defer></script>
+  <script src="near.js" defer></script>
   <script src="exclusion.js" defer></script>
   <script src="biases.js" defer></script>
   <script src="lift.js" defer></script>
@@ -39,9 +40,10 @@
           <li><a href="https://github.com/nazeeh111/open-physics/blob/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/paper/cover.pdf">Read the preprint (PDF)</a></li>
           <li><a href="#cover">Explore the proof map</a></li>
           <li><a href="#fixed-tables">Keep both tables fixed</a></li>
+          <li><a href="#near-equality">See the fourth-root example</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/blob/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/paper/arxiv/cover.tar.gz">LaTeX and certificates</a></li>
           <li><a href="https://github.com/nazeeh111/open-physics/tree/212284f48d44a0e5f1ab84a4ec5c1e52ee8bf2fb/problems/cqc-2x3/checks/cover">Reproduce the checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/Cover.md">Lean 4 (partial)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/Cover.md">Lean 4 (partial)</a></li>
         </ul>
         <p>The guide works through a <a href="#worked-example">mixed state with four zero eigenvalues</a>. Both measurements reveal information. Their sum is about 0.09544 bits below the quantum mutual information. <a href="https://github.com/nazeeh111/open-physics/blob/fb5dbd3efa009bf7cc778661422e000e60d50915/problems/cqc-2x3/paper/arxiv/reader.tar.gz">Download the guide’s LaTeX and the exact calculation</a>.</p>
         <details class="earlier-links">
@@ -165,9 +167,57 @@
         </div>
         <p>The effect persists when the cells move slightly. Fix any two tables whose entries are all within 0.0001 of 1/6. Choose a rank from two to six. At that same rank and with those same tables, every gap from 0.0002 to 1.96 bits is possible. The proof constructs different states for each rank.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/paper/fiber.pdf">Read the fixed-table paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/paper/arxiv/fiber.tar.gz">LaTeX and exact checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/Fiber.md">What Lean proves</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/paper/fiber.pdf">Read the fixed-table paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/paper/arxiv/fiber.tar.gz">LaTeX and exact checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/Fiber.md">What Lean proves</a></li>
+        </ul>
+      </section>
+      <section id="near-equality">
+        <h2>How close is the state to equality?</h2>
+        <p>Imagine turning down a signal in both measurements at once. In this family of mixed states, halving a weak signal makes the missing information roughly <strong>sixteen times smaller</strong>. The distance to an equality state only falls by a factor of about two.</p>
+        <div id="near-lab" class="reader">
+          <div id="near-controls" hidden>
+            <div class="control">
+              <label for="near-signal">Signal strength</label>
+              <output id="near-value" for="near-signal">1/6</output>
+            </div>
+            <input id="near-signal" type="range" min="0" max="64" value="32" step="1" aria-describedby="near-help">
+            <div id="near-presets">
+              <button type="button" data-step="0">Zero</button>
+              <button type="button" data-step="16">Quarter</button>
+              <button type="button" data-step="32">Half</button>
+              <button type="button" data-step="64">Full signal</button>
+            </div>
+          </div>
+          <svg viewBox="0 0 424 217" role="img" aria-labelledby="near-title near-desc">
+            <title id="near-title">Gap and lower bound on distance, relative to full signal</title>
+            <desc id="near-desc">Both curves start at zero. At half signal the gap reaches only 5.81% of its final value, while the distance lower bound reaches 53.92%. The dashed line gives a lower bound on the minimum distance.</desc>
+            <path d="M58 26H402M58 100H402M58 174H402" fill="none" stroke="var(--edge)" opacity=".6"/>
+            <g text-anchor="end">
+              <text x="49" y="31">100%</text><text x="49" y="105">50%</text><text x="49" y="179">0%</text>
+            </g>
+            <g text-anchor="middle">
+              <text x="58" y="201">0</text><text x="230" y="201">1/6</text><text x="400" y="201">1/3</text>
+            </g>
+            <path id="near-cursor" d="M230 20V174" stroke="var(--edge)" stroke-dasharray="2 4"/>
+            <polyline stroke="var(--joint-ink)" stroke-dasharray="6 4" points="58,174 63.375,171.264103 68.75,168.546882 74.125,165.84796 79.5,163.166971 84.875,160.503562 90.25,157.857394 95.625,155.228134 101,152.615463 106.375,150.019071 111.75,147.438657 117.125,144.87393 122.5,142.324607 127.875,139.790414 133.25,137.271085 138.625,134.766361 144,132.275991 149.375,129.799731 154.75,127.337344 160.125,124.8886 165.5,122.453273 170.875,120.031147 176.25,117.622008 181.625,115.225649 187,112.841871 192.375,110.470476 197.75,108.111273 203.125,105.764077 208.5,103.428705 213.875,101.104982 219.25,98.792734 224.625,96.491793 230,94.201995 235.375,91.923179 240.75,89.655189 246.125,87.397872 251.5,85.151079 256.875,82.914664 262.25,80.688484 267.625,78.472401 273,76.266278 278.375,74.069981 283.75,71.883382 289.125,69.706352 294.5,67.538767 299.875,65.380505 305.25,63.231447 310.625,61.091476 316,58.960477 321.375,56.83834 326.75,54.724953 332.125,52.620211 337.5,50.524007 342.875,48.436238 348.25,46.356804 353.625,44.285606 359,42.222546 364.375,40.167529 369.75,38.120462 375.125,36.081253 380.5,34.049813 385.875,32.026054 391.25,30.009888 396.625,28.001231 402,26"/>
+            <polyline stroke="var(--gap-ink)" points="58,174 63.375,173.999992 68.75,173.999872 74.125,173.999351 79.5,173.997948 84.875,173.99499 90.25,173.989608 95.625,173.980743 101,173.967138 106.375,173.947341 111.75,173.919706 117.125,173.882388 122.5,173.833343 127.875,173.770328 133.25,173.690897 138.625,173.592403 144,173.471992 149.375,173.326604 154.75,173.15297 160.125,172.947611 165.5,172.706833 170.875,172.426726 176.25,172.103163 181.625,171.731792 187,171.308039 192.375,170.827103 197.75,170.283948 203.125,169.673306 208.5,168.989668 213.875,168.227285 219.25,167.380158 224.625,166.44204 230,165.406424 235.375,164.266541 240.75,163.015363 246.125,161.645586 251.5,160.149621 256.875,158.519609 262.25,156.747394 267.625,154.824526 273,152.742249 278.375,150.491495 283.75,148.062884 289.125,145.446714 294.5,142.632935 299.875,139.611158 305.25,136.370652 310.625,132.900316 316,129.188683 321.375,125.223891 326.75,120.993698 332.125,116.485459 337.5,111.686107 342.875,106.582127 348.25,101.159595 353.625,95.404102 359,89.300788 364.375,82.83431 369.75,75.988789 375.125,68.747848 380.5,61.094577 385.875,53.011518 391.25,44.480592 396.625,35.48318 402,26"/>
+            <circle id="near-low-mark" cx="230" cy="94.201995" r="5" stroke-width="2" stroke="var(--panel)" fill="var(--joint-ink)"/>
+            <circle id="near-bits-mark" cx="230" cy="165.406424" r="4" stroke-width="2" stroke="var(--panel)" fill="var(--gap-ink)"/>
+          </svg>
+          <dl>
+            <div><dt>Gap (millionths of a bit)</dt><dd id="near-gap">21.09</dd></div>
+            <div><dt>Distance lower bound</dt><dd id="near-lower">0.10092</dd></div>
+            <div><dt>Upper bound</dt><dd id="near-higher">0.12715</dd></div>
+          </dl>
+          <p id="near-result" role="status">The gap is 5.81% of its value at full signal. The distance lower bound retains 53.92% of its full value.</p>
+          <p id="near-help">Each curve reaches 100% at signal 1/3. The solid curve tracks the gap. The dashed curve tracks a lower bound on distance. The two distance bounds use the full trace norm, with zero for identical states and two for perfectly distinguishable states.</p>
+        </div>
+        <p>For <em>every</em> qubit–qutrit state there is a product or a state with a classical record nearby when the gap is small. The proof bounds the distance by a constant times the fourth root of the gap. This example shows why a larger power would fail, even when all six eigenvalues are positive.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/paper/rigidity.pdf">Read the near-equality paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/paper/arxiv/rigidity.tar.gz">LaTeX and exact figure checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/Rigidity.md">Which steps Lean verifies</a></li>
         </ul>
       </section>
       <section id="cover">
@@ -890,18 +940,19 @@
       <section>
         <h2>Earlier results and verification</h2>
         <p><a href="https://arxiv.org/pdf/2608.14806v4">Zhang and Qian</a> prove the inequality when either qubit readout is fair, even with arbitrary finite measurements for Bob. Their strict bound in Corollary VII.6 concerns one equal mixture with orthogonal records. <a href="https://github.com/mxym/math/pull/48">mxym’s proof</a> covers states classical in some basis on either subsystem. The qutrit argument builds on the covariance method of <a href="https://github.com/the-omega-institute/trureturing/pull/33850">AlyciaBHZ and contributors</a>.</p>
-        <p>Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed the arguments, proofs and checks and prepared the manuscript. Separate Codex reviews and exact calculations are documented in the <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/README.md#contributions-and-review">project record</a>. The <a href="https://openquantumproblems.com/np/PN5">Open Quantum Problems catalogue</a> lists a claimed solution. Its reviewers reran the archived verifier and inspected an earlier Lean version. The catalogue review used AI assistance. External peer review is pending.</p>
-        <p>Lean 4 proves the inequality and classifies equality at every rank for <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/Sector.md">a fair qubit readout or the supporting-plane region</a>. It also proves both conclusions in <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/Regions.md">two closed regions</a>, where the larger absolute qubit mean is at most 1/5 or at least 1999/2000. One check uses a <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/Support.md">singular mixed state</a> with an empty measurement column.</p>
-        <p>Lean verifies <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/FixedComparisons.md">all 77 fixed qutrit comparisons</a> and <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/RectangleChecks.md">33,504 signed moment matrices</a>.</p>
-        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/SixRegions.md">six closed rectangles</a> include states of every rank with both qubit readouts biased. Five lie near a fair qubit readout. A separate rectangle contains the point (0.265, 0.28). The <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/six-regions.svg">two-panel diagram</a> shows the boundaries. On three of these rectangles only product states give equality.</p>
-        <p><strong>Full verification in Lean is in progress.</strong> The <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/certificates/CQC/GlobalRelease.lean">unrestricted Lean theorem</a> assumes that <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/Table.md">a table of 1,753 rectangles</a> passes. Separate integer programs checked all 100,944 matrix controls and 3,226 disk directions. Lean has certified both tests for six rows. The <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/certificates/CQC/SixRows.lean">combined theorem</a> leaves 1,747 rows to check in the kernel.</p>
-        <p>Separate proofs give <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/paper/axis.pdf">a stability estimate when one qubit readout is fair</a> and <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/paper/trine.pdf">the sharp gap for states that are block diagonal on three orthogonal pairs</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/Trine.md">latter Lean proof</a> starts with the matrix entries and works without the large table.</p>
+        <p>Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex developed the arguments, proofs and checks and prepared the manuscript. Separate Codex reviews and exact calculations are documented in the <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/README.md#contributions-and-review">project record</a>. The <a href="https://openquantumproblems.com/np/PN5">Open Quantum Problems catalogue</a> lists a claimed solution. Its reviewers reran the archived verifier and inspected an earlier Lean version. The catalogue review used AI assistance. External peer review is pending.</p>
+        <p>Lean 4 proves the inequality and classifies equality at every rank for <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/Sector.md">a fair qubit readout or the supporting-plane region</a>. It also proves both conclusions in <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/Regions.md">two closed regions</a>, where the larger absolute qubit mean is at most 1/5 or at least 1999/2000. One check uses a <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/Support.md">singular mixed state</a> with an empty measurement column.</p>
+        <p>Lean verifies <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/FixedComparisons.md">all 77 fixed qutrit comparisons</a> and <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/RectangleChecks.md">33,504 signed moment matrices</a>.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/SevenRegions.md">seven closed rectangles</a> include states of every rank. One contains the point (0.265, 0.28). The <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/six-regions.svg">first six regions</a> and the <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/tail-cells.svg">26 cells for the seventh</a> are shown separately. The seventh reaches a fair readout when the other mean is close to 0.93.</p>
+        <p><strong>Full verification in Lean is in progress.</strong> The <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/certificates/CQC/GlobalRelease.lean">unrestricted Lean theorem</a> assumes that <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/Table.md">a table of 1,753 rectangles</a> passes. Separate integer programs checked all 100,944 matrix controls and 3,226 disk directions. Lean has certified both tests for seven rows. The <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/certificates/CQC/SevenRows.lean">combined theorem</a> leaves 1,746 rows to check in the kernel.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/Rigidity.md">near-equality proofs</a> include 66 Lean declarations. They establish the six-cycle inequality even with empty outcomes. The global distance estimate and the sharp trace-exponential bound have partial formal coverage.</p>
+        <p>Separate proofs give <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/paper/axis.pdf">a stability estimate when one qubit readout is fair</a> and <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/paper/trine.pdf">the sharp gap for states that are block diagonal on three orthogonal pairs</a>. The <a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/Trine.md">latter Lean proof</a> starts with the matrix entries and works without the large table.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/checks">Exact calculations</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/lean/PhysicalReplay.md">What Lean proves and how to check it</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/8d114d110e9b8c7dd4db33265a26536ca676ccca/problems/cqc-2x3/paper/price.pdf">A test using one measured table (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/checks">Exact calculations</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean">Lean 4 coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/PRIOR.md">Scope of prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/lean/PhysicalReplay.md">What Lean proves and how to check it</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/780f2445fdfdb9f5a44add278113d50c93660e98/problems/cqc-2x3/paper/price.pdf">A test using one measured table (PDF)</a></li>
           <li><a href="https://openquantumproblems.com/np/PN5">Problem PN5</a></li>
         </ul>
       </section>
