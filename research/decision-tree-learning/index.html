@@ -40,6 +40,7 @@
           <li><a href="#subcube-partitions">Four reads or five?</a></li>
           <li><a href="#monotone-learning">Boundary points</a></li>
           <li><a href="#rank-search">Try six bits</a></li>
+          <li><a href="#pivots">Ten leaves or eleven?</a></li>
           <li><a href="#rows">One board, two questions</a></li>
           <li><a href="#cycles">Find a cycle</a></li>
           <li><a href="#lookahead">Six leaves or eight?</a></li>
@@ -557,6 +558,24 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/code/return_path.py">Replay the return</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/barrier/lean/TwinAcceptance.lean">Lean statements</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7db1e838554bd15d6852a7d0115f64c2f5216210/problems/23-decision-tree-learning/continuations/verification.md">Checks and credit</a></li>
+        </ul>
+      </section>
+      <section id="pivots">
+        <h2>Ten leaves or eleven?</h2>
+        <p>One switch adds two edges. Can you tell whether a line joins two ones? Try lifting the unread bits in a fixed order, starting at zero. When the answer changes, ask for the actual value of that bit.</p>
+        <p><a href="pivots/">Try all 120 orders and trace the tree</a>. The best order needs eleven leaves. An unrestricted tree uses ten. Allow one wrong answer among the 32 inputs and both minima drop to eight.</p>
+        <details>
+          <summary>What does the proof say for larger trees?</summary>
+          <p>The learner looks for the small rule that a hidden address selects. In the opening example of the paper, three of seven switches choose which two other switches matter. After 56 distinct queries the learner wrote a tree with 26 leaves and zero errors.</p>
+          <p>For some larger families this search takes polynomial time, while every fixed pivot order needs more leaves than any quasipolynomial even at a fixed error below one half. The comparison allows full knowledge of the target when choosing the order. It rules out that split rule. The polynomial-time problem for arbitrary increasing targets remains open.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/da57c359c5dfab4c4ecdb8cbce5b4f1b6bacece3/problems/23-decision-tree-learning/gate-rank/pivots.pdf">Illustrated paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/da57c359c5dfab4c4ecdb8cbce5b4f1b6bacece3/problems/23-decision-tree-learning/gate-rank/pivots.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/da57c359c5dfab4c4ecdb8cbce5b4f1b6bacece3/problems/23-decision-tree-learning/gate-rank/pivots.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/da57c359c5dfab4c4ecdb8cbce5b4f1b6bacece3/problems/23-decision-tree-learning/gate-rank/code/README.md#hidden-addresses-and-pivot-orders">Run the learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/da57c359c5dfab4c4ecdb8cbce5b4f1b6bacece3/problems/23-decision-tree-learning/gate-rank/lean/README.md#hidden-addresses-and-pivot-orders">Lean proof coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/da57c359c5dfab4c4ecdb8cbce5b4f1b6bacece3/problems/23-decision-tree-learning/gate-rank/verification.md">Evidence and contributions</a></li>
         </ul>
       </section>
       <section id="rows">

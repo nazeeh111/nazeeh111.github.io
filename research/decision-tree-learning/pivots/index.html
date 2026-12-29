@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose one of 120 orders, trace a five-bit decision tree and compare the smallest trees at each error allowance.">
+  <title>Ten leaves or eleven?</title>
+  <link rel="stylesheet" href="pivots.css">
+  <script defer src="pivots.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Research"><a href="../#pivots">← Decision tree learning</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/da57c359c5dfab4c4ecdb8cbce5b4f1b6bacece3/problems/23-decision-tree-learning/gate-rank/pivots.pdf">Read the paper <span aria-hidden="true">↗</span> (PDF)</a></nav>
+  <header>
+    <h1>Ten leaves or eleven?</h1>
+    <p>A decision tree can solve this puzzle with ten leaves. A simple way of picking its next question needs at least eleven. One allowed mistake changes the comparison.</p>
+  </header>
+  <noscript>Among 120 orders, 88 give eleven leaves, 16 give twelve, eight give thirteen and eight give fourteen. Enable JavaScript to trace a path.</noscript>
+  <div id="lab" hidden>
+    <section aria-labelledby="setting">
+      <div class="subhead"><h2 id="setting">Choose an order</h2>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <div class="settings">
+        <div class="selectbox">
+          <label for="permutation">Order for raising bits</label>
+          <select id="permutation"></select>
+          <div class="row">
+            <button type="button" id="cheapest">Best order</button>
+            <button type="button" id="expensive">Worst order</button>
+          </div>
+        </div>
+        <div class="allowance">
+          <label for="budget">Allowed errors <output id="allow" for="budget"></output></label>
+          <input type="range" min="0" max="16" step="1" value="0" id="budget">
+          <div class="ends"><span>Exact</span><span>Half the inputs</span></div>
+        </div>
+      </div>
+      <div class="totals" aria-live="polite">
+        <div><b id="cost"></b>Leaves in this order</div>
+        <div><b id="minimum"></b>Best of 120 orders</div>
+        <div><b id="ordinary"></b>Unrestricted minimum</div>
+      </div>
+      <p id="mistakes"></p>
+    </section>
+    <div class="play">
+      <section aria-labelledby="target">
+        <h2 id="target">Set the five bits</h2>
+        <p>The answer is one if a line joins two ones. Turn on A to add the diagonals.</p>
+        <div class="bits" role="group" aria-label="Actual input bits">
+          <button type="button" id="bitA" aria-pressed="false" aria-label="Bit A">A<b>0</b></button>
+          <button type="button" id="bitB" aria-pressed="false" aria-label="Bit B">B<b>0</b></button>
+          <button type="button" id="bitC" aria-pressed="false" aria-label="Bit C">C<b>0</b></button>
+          <button type="button" id="bitD" aria-pressed="false" aria-label="Bit D">D<b>0</b></button>
+          <button type="button" id="bitE" aria-pressed="false" aria-label="Bit E">E<b>0</b></button>
+        </div>
+        <figure>
+          <svg viewBox="0 0 330 164" aria-hidden="true">
+            <path id="BE" d="M65 33H265"/>
+            <path id="CD" d="M65 131H265"/>
+            <path id="BD" d="M65 33L265 131"/>
+            <path id="CE" d="M65 131L265 33"/>
+            <g id="dotB" transform="translate(65 33)"><circle r="26"/><text text-anchor="middle" y="6"></text></g>
+            <g id="dotC" transform="translate(65 131)"><circle r="26"/><text text-anchor="middle" y="6"></text></g>
+            <g id="dotD" transform="translate(265 131)"><circle r="26"/><text text-anchor="middle" y="6"></text></g>
+            <g id="dotE" transform="translate(265 33)"><circle r="26"/><text text-anchor="middle" y="6"></text></g>
+          </svg>
+          <figcaption><span id="enabled"></span> <span id="pairs"></span> <b id="label"></b></figcaption>
+        </figure>
+        <button type="button" id="mistake">Show a missed input</button>
+      </section>
+      <section aria-labelledby="pivot">
+        <h2 id="pivot">Find the next question</h2>
+        <p>Keep the answers so far. Try raising the other bits in the chosen order. The first change from zero to one picks the bit to test.</p>
+        <div class="row walk">
+          <button type="button" id="back">Back</button>
+          <b id="num"></b>
+          <button type="button" id="forward">Next</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <p id="do"></p>
+          <div id="headings" class="heads"><span>Try</span><span>ABCDE</span><span>Answer</span></div>
+          <div id="chain"></div>
+          <p id="observed"></p>
+        </div>
+      </section>
+    </div>
+    <section class="results" aria-live="polite" aria-labelledby="read">
+      <h2 id="read">What the tree actually reads</h2>
+      <p id="real"></p>
+      <strong id="accuracy"></strong>
+    </section>
+    <section class="counts" aria-labelledby="distribution">
+      <div>
+        <h2 id="distribution">All 120 orders</h2>
+        <p>Each bar counts the orders with the same minimum number of leaves. The highlighted bar includes your choice.</p>
+        <p id="compare"></p>
+      </div>
+      <div>
+        <div class="ends"><span>Tree size</span><span>Orders</span></div>
+        <div id="bars"></div>
+      </div>
+    </section>
+    <details>
+      <summary>How can one order give different paths?</summary>
+      <p>The order controls the trial inputs. For A B C D E the first trial that wins is 11110. It wins as soon as D turns on, so the tree asks for D. If D is zero it next asks for E. If D is one it next asks for B. Only the actual answers determine the path in this exact tree.</p>
+    </details>
+    <details>
+      <summary>How are the minima checked?</summary>
+      <p>At any point we can stop and predict the more common answer. One such prediction costs one leaf. Otherwise split the remaining inputs and add the leaf counts of the two branches. We keep every useful combination of mistakes and leaves, including all ways to divide the error allowance.</p>
+      <p>The fixed order allows only the test at the first change. An unrestricted tree can choose any bit separately at each node. Each order is chosen for the whole tree before the actual input is seen. This calculation uses all 32 inputs. It is a small example of the rule in the paper, where the gap can grow far larger.</p>
+    </details>
+  </div>
+  <footer><a href="../#pivots">Back to the research</a><a href="../rows/">Try a different rule →</a></footer>
+</main>
+</body>
+</html>
