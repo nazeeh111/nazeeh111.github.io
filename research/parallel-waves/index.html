@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When one product beats a mixture in parallel quantum signal processing</title>
+  <meta name="description" content="Two identical quantum filters can beat every allowed mixture. Compare certified bounds at eleven frequencies and see when the tests leave the question open.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/parallel-waves/">
+  <meta name="citation_title" content="When one product beats a mixture in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/29">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/parallel-waves/waves.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/parallel-waves/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../filter-prices.css">
+  <script defer src="data.js"></script>
+  <script defer src="../filter-prices.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 29 December 2026</p>
+        <h1>When one product beats a mixture in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">At frequency 4096, the ideal sampling rule gives 73,780 trials for two identical filters. Even if competing mixtures may accept more bias, their best count under the same rule is at least 28,881,610 at the original serial degree cap.</p>
+        <ul class="links">
+          <li><a href="/research/parallel-waves/waves.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/5cd2c86106f1499ccd18ccb0d6453fef9986802a/problems/parallel-qsp/paper/arxiv/waves.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/5cd2c86106f1499ccd18ccb0d6453fef9986802a/problems/parallel-qsp/tones">Benchmarks and code</a></li>
+          <li><a href="#compare">Compare costs</a></li>
+        </ul>
+      </header>
+      <section>
+        <h2>What the experiment estimates</h2>
+        <p>Imagine sorting the eigenvalues <i>x</i> of a density matrix into alternating bright and dark bands. Each eigenvalue contributes its square, multiplied by cos<sup>4</sup>(<i>ωx</i>). Add these contributions to get the target. A larger frequency <i>ω</i> means narrower bands.</p>
+        <p>Two copies pass through the same polynomial filter. Its magnitude never exceeds one on [−1, 1]. The fourth power approximates the target weight with error below 0.000002 on the entire interval. The resulting trace bias is just as small.</p>
+      </section>
+      <section id="compare" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">How much does the serial degree matter?</h2>
+        <p>The mixture may err by 0.001 in the trace. It can combine real bounded serial polynomials with products of squared Chebyshev polynomials of any order. Coefficients can cancel and a constant costs nothing. The two comparisons put different limits on the serial degree.</p>
+        <div id="settings" hidden>
+          <label for="case"><b>Frequency</b><select id="case"></select></label>
+          <fieldset>
+            <legend><b>Quantity</b></legend>
+            <label><input type="radio" name="mode" value="main" checked>Trials</label>
+            <label><input type="radio" name="mode" value="other">Weighted cost</label>
+          </fieldset>
+        </div>
+        <noscript><p>For frequency 4096.</p></noscript>
+        <figure aria-labelledby="charge">
+          <b id="charge">Trial count at sampling error 0.01</b>
+          <ol id="measurements">
+          <li><span>Direct product</span><strong>73,780</strong>
+            <div class="track" aria-hidden="true" style="--ticks:8"><div class="bar" style="width:60.849233%"></div></div>
+          </li>
+          <li><span>Mixture up to degree <span id="standard">4,300</span></span><strong>≥ 28,881,610</strong>
+            <div class="track" aria-hidden="true" style="--ticks:8"><div class="bar" style="width:93.257767%"></div></div>
+          </li>
+          <li><span>Mixture up to degree <span id="relaxed">8,600</span></span><strong>≥ 2,972,116</strong>
+            <div class="track" aria-hidden="true" style="--ticks:8"><div class="bar" style="width:80.913322%"></div></div>
+          </li>
+          </ol>
+          <figcaption><span id="axis">Equal steps multiply by ten, from 1 to 100,000,000.</span> The ≥ sign marks a lower bound. A bound below the direct value leaves the winner undecided.</figcaption>
+        </figure>
+        <p id="outcome" role="status">Direct has a lower cost than every allowed mixture at both caps. At the first cap the bound exceeds the direct value by a factor of at least 391.45.</p>
+        <p>Each direct filter has degree <strong id="degree">4,300</strong>. A serial polynomial is charged its degree in the first comparison. The second allows twice the degree and charges half the degree rounded up. The weighted cost combines a bound on the second moment of an observation with its mean charge. Its lower bounds are rounded down to integers here.</p>
+        <p>For comparison, two explicit signed sums for this polynomial give trial counts of <b id="fold">778,799,086</b> by folding cosine terms and <b id="appendix">272,290,804,341,310</b> by the original Appendix E recurrence. These are upper bounds for particular constructions. The mixture rows above are lower bounds against every allowed construction.</p>
+        <p><a href="https://github.com/nazeeh111/open-physics/tree/5cd2c86106f1499ccd18ccb0d6453fef9986802a/problems/parallel-qsp/tones">All eleven certificates and the independent check</a> · <a href="/research/parallel-mesh/#compare">See where a mixture wins</a></p>
+      </section>
+      <section>
+        <h2>Where the advantage ends</h2>
+        <p>Let the frequency grow, keeping the ratio of serial degree to frequency close to a positive constant. For two threads, when that ratio tends to one, the critical trace bias is about 0.3840. At a ratio of two, the threshold falls to about 0.0960.</p>
+        <p>With a fixed positive bias below the threshold, the best squared outcome bound for the mixture grows in proportion to the frequency. Above it, one serial polynomial gives a bounded price. At equality the limiting ratio alone can leave the growth undecided.</p>
+        <p>For even polynomial targets and fixed thread count, the largest advantage under the hypotheses of <a href="/research/parallel-waves/waves.pdf#page=10">Theorem 4.1</a> grows linearly with total factor degree. This concerns the two comparison prices. It does not set a lower bound on arbitrary quantum algorithms.</p>
+      </section>
+      <section>
+        <h2>What a trial count means</h2>
+        <p>These are sufficient counts from a rule for independent ideal observations, with confidence at least 95%. Each failed filter attempt counts as a trial with value zero. Sampling error and approximation bias add. The numbers do not measure runtime or performance on a device.</p>
+        <p>The model comes from <a href="https://arxiv.org/abs/2409.19043">Martyn, Rossi, Cheng, Liu and Chuang</a>. The preprint includes a statement on AI assistance. It has not undergone external peer review. <a href="https://github.com/nazeeh111/open-physics/tree/5cd2c86106f1499ccd18ccb0d6453fef9986802a/problems/parallel-qsp/lean">Selected proofs in Lean</a> · <a href="https://github.com/nazeeh111/open-physics/blob/5cd2c86106f1499ccd18ccb0d6453fef9986802a/problems/parallel-qsp/AUDIT.md">Checks and limitations</a></p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

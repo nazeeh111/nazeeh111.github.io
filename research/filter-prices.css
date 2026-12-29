@@ -1,0 +1,36 @@
+:root { --warm: #a73415; --tone: #166075; }
+@media (prefers-color-scheme: dark) {
+  :root { --warm: #ffb093; --tone: #82d8ee; }
+}
+.page .result { max-width: 61ch; }
+figure { margin: 1.5rem 0 1rem; }
+figcaption, .note { font-size: .91rem; color: var(--muted); }
+figcaption { margin: .6rem 0; }
+#settings, #root-control { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.5rem; }
+#settings { border-block: 1px solid var(--edge); margin-block: 1.15rem; padding-block: .8rem; }
+#settings > label { display: grid; gap: .22rem; }
+select { font: inherit; color: var(--ink); background: var(--paper); max-width: 100%; border: 1px solid var(--edge); border-radius: .2rem; padding: .55rem .8rem; }
+fieldset { margin: 0; border: 0; padding: 0; min-width: 0; }
+fieldset label { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.8rem; margin-right: .85rem; }
+input[type=radio] { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); }
+#measurements { padding: 0; list-style: none; margin: .85rem 0; display: grid; gap: .85rem; }
+#measurements li { display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: .7rem; row-gap: .3rem; align-items: baseline; }
+#measurements li:first-child { color: var(--warm); font-weight: 600; }
+#measurements strong, #space, #bias { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.track { grid-column: 1 / 3; height: .78rem; border-inline-end: 1px solid var(--edge); background: repeating-linear-gradient(to right,var(--edge) 0 1px,transparent 1px calc(100% / var(--ticks))),var(--panel); }
+.bar { height: 100%; background: var(--tone); }
+li:first-child .bar { background: var(--warm); }
+#outcome { border-left: .2rem solid var(--accent); padding-left: .9rem; font-weight: 580; }
+#angle-plot { display: block; width: 100%; height: auto; }
+.guide { stroke: var(--edge); opacity: .35; }
+.ceiling { stroke: var(--tone); stroke-width: 2; stroke-dasharray: 8 7; }
+.chosen { fill: var(--warm); }
+.other { fill: var(--muted); }
+.drop { stroke: var(--warm); stroke-width: 1.6; }
+.edges { display: flex; justify-content: space-between; margin-inline: 2%; font-variant-numeric: lining-nums; }
+@media (max-width: 25rem) {
+  #measurements, #space { font-size: .89rem; }
+  #space { white-space: normal; }
+  .note { font-size: .875rem; }
+}
+@media print { #settings, #root-control { display: none; } figure { break-inside: avoid; } }

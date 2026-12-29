@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sparse angular meshes for polynomial factorization in parallel quantum signal processing</title>
+  <meta name="description" content="How many roots have to be well placed? See why four can be enough, then compare exact estimators for 21 Gaussian filters.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/parallel-mesh/">
+  <meta name="citation_title" content="Sparse angular meshes for polynomial factorization in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/29">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/parallel-mesh/mesh.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/parallel-mesh/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../filter-prices.css">
+  <script defer src="data.js"></script>
+  <script defer src="../filter-prices.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 29 December 2026</p>
+        <h1>Sparse angular meshes for polynomial factorization in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">To divide a polynomial among several threads, it can be enough to find a few well-placed roots. In the example below, four of the 28 representatives give the best spacing to nine decimal places.</p>
+        <ul class="links">
+          <li><a href="/research/parallel-mesh/mesh.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/5cd2c86106f1499ccd18ccb0d6453fef9986802a/problems/parallel-qsp/paper/arxiv/mesh.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/5cd2c86106f1499ccd18ccb0d6453fef9986802a/problems/parallel-qsp/combs">Benchmarks and code</a></li>
+          <li><a href="#compare">Compare costs</a></li>
+        </ul>
+      </header>
+      <section id="roots" aria-labelledby="coverage">
+        <h2 id="coverage">How few roots can cover the interval?</h2>
+        <p>A real polynomial that is nonnegative on the whole line has complex roots in conjugate pairs and real roots of even multiplicity. Take one representative from each pair, including pairs of equal real roots. In the entropy example the polynomial has degree 56, so there are 28 representatives.</p>
+        <p>Write each root as cos(<i>φ</i> + <i>ib</i>). The horizontal coordinate is its angle <i>φ</i> and the vertical coordinate its angular height |<i>b</i>|. A small height puts the root close to the interval. All angles and heights are in radians.</p>
+        <div id="root-control" hidden>
+          <label for="budget"><b>Roots to select</b></label>
+          <select id="budget"><option value="3">Three</option><option selected value="4">Four</option></select>
+        </div>
+        <figure>
+          <svg id="angle-plot" viewBox="0 0 640 164" role="img" aria-label="Four representatives selected out of 28. The outside gaps decide the optimum.">
+            <g id="geometry">
+              <line x1="20" x2="20" y1="14" y2="152" class="guide"/>
+              <line x1="170" x2="170" y1="14" y2="152" class="guide"/>
+              <line x1="320" x2="320" y1="14" y2="152" class="guide"/>
+              <line x1="470" x2="470" y1="14" y2="152" class="guide"/>
+              <line x1="620" x2="620" y1="14" y2="152" class="guide"/>
+              <line x1="20" x2="620" y1="40.900" y2="40.900" class="ceiling"/>
+              <circle cx="612.192" cy="19.683" r="3.8" class="other"/>
+              <circle cx="596.550" cy="20.216" r="3.8" class="other"/>
+              <circle cx="580.831" cy="21.289" r="3.8" class="other"/>
+              <circle cx="564.978" cy="22.916" r="3.8" class="other"/>
+              <circle cx="548.927" cy="25.123" r="3.8" class="other"/>
+              <circle cx="532.603" cy="27.943" r="3.8" class="other"/>
+              <circle cx="515.911" cy="31.426" r="3.8" class="other"/>
+              <circle cx="498.729" cy="35.638" r="3.8" class="other"/>
+              <circle cx="480.889" cy="40.675" r="3.8" class="other"/>
+              <line x1="462.147" x2="462.147" y1="46.674" y2="150" class="drop"/>
+              <rect x="456.647" y="41.174" width="11" height="11" class="chosen"/>
+              <rect x="458.147" y="146" width="8" height="8" class="chosen"/>
+              <circle cx="442.121" cy="53.843" r="3.8" class="other"/>
+              <line x1="420.148" x2="420.148" y1="62.530" y2="150" class="drop"/>
+              <rect x="414.648" y="57.030" width="11" height="11" class="chosen"/>
+              <rect x="416.148" y="146" width="8" height="8" class="chosen"/>
+              <circle cx="394.879" cy="73.398" r="3.8" class="other"/>
+              <circle cx="362.512" cy="88.193" r="3.8" class="other"/>
+              <line x1="277.488" x2="277.488" y1="88.193" y2="150" class="drop"/>
+              <rect x="271.988" y="82.693" width="11" height="11" class="chosen"/>
+              <rect x="273.488" y="146" width="8" height="8" class="chosen"/>
+              <circle cx="245.121" cy="73.398" r="3.8" class="other"/>
+              <circle cx="219.852" cy="62.530" r="3.8" class="other"/>
+              <circle cx="197.879" cy="53.843" r="3.8" class="other"/>
+              <line x1="177.853" x2="177.853" y1="46.674" y2="150" class="drop"/>
+              <rect x="172.353" y="41.174" width="11" height="11" class="chosen"/>
+              <rect x="173.853" y="146" width="8" height="8" class="chosen"/>
+              <circle cx="159.111" cy="40.675" r="3.8" class="other"/>
+              <circle cx="141.271" cy="35.638" r="3.8" class="other"/>
+              <circle cx="124.089" cy="31.426" r="3.8" class="other"/>
+              <circle cx="107.397" cy="27.943" r="3.8" class="other"/>
+              <circle cx="91.073" cy="25.123" r="3.8" class="other"/>
+              <circle cx="75.022" cy="22.916" r="3.8" class="other"/>
+              <circle cx="59.169" cy="21.289" r="3.8" class="other"/>
+              <circle cx="43.450" cy="20.216" r="3.8" class="other"/>
+              <circle cx="27.808" cy="19.683" r="3.8" class="other"/>
+            </g>
+          </svg>
+          <div class="edges" aria-hidden="true"><span>0</span><span>π/4</span><span>π/2</span><span>3π/4</span><span>π</span></div>
+          <figcaption>Squares mark selected roots and their projections onto the angle axis. Dots mark other roots. The dashed line shows the spacing limit.</figcaption>
+        </figure>
+        <p aria-live="polite">Best spacing in radians<br><strong id="space">0.8265157753 to 0.8265157754</strong></p>
+        <p>The spacing is the larger of the tallest selected height and the widest gap along the axis, counting both ends. With only three choices the minimum is about 0.93137. With four it falls to about 0.82652. Allowing all 28 changes it by less than one billionth.</p>
+        <p>A path gives the upper bound. Even if the checker allows every uncertain connection, it can rule out a cheaper path below the lower endpoint. See <a href="https://github.com/nazeeh111/open-physics/tree/5cd2c86106f1499ccd18ccb0d6453fef9986802a/problems/parallel-qsp/meshes">the 636 certified intervals</a>.</p>
+      </section>
+      <section>
+        <h2>How spacing controls the cost</h2>
+        <p>Now use <em>every</em> root. Divide the representatives among the threads, with at most the average count rounded up on any thread. The cost is the product of the largest magnitudes of the factors on [−1, 1], divided by the largest magnitude of their product. Minimize over all divisions.</p>
+        <p>If <i>D</i> is the total number of representatives and a selection has spacing <i>g</i> at most one, the two-thread cost is bounded by a constant times <i>Dg</i> times a fixed power of log(10<i>Dg</i>). The remaining roots are arbitrary. For a fixed number <i>k</i> of threads, the power of <i>Dg</i> is <i>k</i> − 1 up to logarithms.</p>
+        <p>Spacing proportional to 1/<i>D</i> gives a bounded cost. Spacing on the scale 1/√<i>D</i> gives a square-root bound up to logarithms for two threads. The unrestricted exponent remains open. The spacing certificate alone does not determine the best division.</p>
+      </section>
+      <section id="compare" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">How much can the same response cost?</h2>
+        <p>The next example weights small eigenvalues more heavily and selects alternating bands within them. The integer <i>m</i> controls the oscillations and <i>p</i> the Gaussian width. Each method estimates the same polynomial trace without bias. Only the last method can add bounded odd serial polynomials.</p>
+        <div id="settings" hidden>
+          <label for="case"><b>Gaussian filter</b><select id="case"></select></label>
+          <fieldset>
+            <legend><b>Sampling error</b></legend>
+            <label><input type="radio" name="mode" value="main" checked>Fixed at 0.01</label>
+            <label><input type="radio" name="mode" value="other">Scaled as 1/(40√p)</label>
+          </fieldset>
+        </div>
+        <noscript><p>For m = 64 and p = 256.</p></noscript>
+        <figure aria-labelledby="charge">
+          <b id="charge">Trial count at sampling error 0.01</b>
+          <ol id="measurements">
+          <li><span>Direct product</span><strong>73,780</strong>
+            <div class="track" aria-hidden="true" style="--ticks:8"><div class="bar" style="width:60.849233%"></div></div>
+          </li>
+          <li><span>Equal split of oscillating roots</span><strong>8,182,269</strong>
+            <div class="track" aria-hidden="true" style="--ticks:8"><div class="bar" style="width:86.410922%"></div></div>
+          </li>
+          <li><span>Best signed sum</span><strong>295,120</strong>
+            <div class="track" aria-hidden="true" style="--ticks:8"><div class="bar" style="width:68.374983%"></div></div>
+          </li>
+          <li><span>Original Appendix E expansion</span><strong>78,610,681</strong>
+            <div class="track" aria-hidden="true" style="--ticks:8"><div class="bar" style="width:98.693519%"></div></div>
+          </li>
+          <li><span>Best mixture</span><strong>52</strong>
+            <div class="track" aria-hidden="true" style="--ticks:8"><div class="bar" style="width:21.450042%"></div></div>
+          </li>
+          </ol>
+          <figcaption><span id="axis">Equal steps multiply by ten, from 1 to 100,000,000.</span> All counts use the same sampling error.</figcaption>
+        </figure>
+        <p id="outcome" role="status">Allowing a serial term changes the best count from 73,780 for a direct product to 52 for the mixture.</p>
+        <p>At this setting each thread has degree cap <strong id="degree">288</strong>. The additional trace bias relative to the Gaussian target is at most <strong id="bias">0.0001220704</strong>.</p>
+        <p>With the optimal split, both filters peak at zero. An equal division of the oscillating roots can put the peaks in different places. The best signed sum uses products of squared Chebyshev polynomials. Its outcome bound is exactly 2 − 4<sup>−p</sup>. The mixture uses one serial polynomial to carry most of the response.</p>
+        <p>At <i>m</i> = 64 and <i>p</i> = 1024 the signal is already below 0.01. Returning zero meets that tolerance. The four trials for the unbiased mixture describe a different requirement. Select the scaled tolerance to track the decreasing signal.</p>
+        <p><a href="https://github.com/nazeeh111/open-physics/tree/5cd2c86106f1499ccd18ccb0d6453fef9986802a/problems/parallel-qsp/combs">All 21 comparisons and continuous norm proofs</a> · <a href="/research/parallel-waves/#compare">See where direct wins against mixtures</a></p>
+      </section>
+      <section>
+        <h2>What a trial count means</h2>
+        <p>These are sufficient counts from a rule for independent ideal observations, with confidence at least 95%. Each failed filter attempt counts as a trial with value zero. Sampling error and approximation bias add. The numbers do not measure runtime or performance on a device.</p>
+        <p>The model comes from <a href="https://arxiv.org/abs/2409.19043">Martyn, Rossi, Cheng, Liu and Chuang</a>. The preprint includes a statement on AI assistance. It has not undergone external peer review. <a href="https://github.com/nazeeh111/open-physics/tree/5cd2c86106f1499ccd18ccb0d6453fef9986802a/problems/parallel-qsp/lean">Selected proofs in Lean</a> · <a href="https://github.com/nazeeh111/open-physics/blob/5cd2c86106f1499ccd18ccb0d6453fef9986802a/problems/parallel-qsp/AUDIT.md">Checks and limitations</a></p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

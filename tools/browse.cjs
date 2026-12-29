@@ -78,9 +78,9 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the 22 parallel QSP studies and the separate illustrated guide.
+    // Check the 24 parallel QSP studies and the separate illustrated guide.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 22);
+    assert.equal(await papers.count(), 24);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -309,6 +309,14 @@ async function run(browser) {
     await page.goBack();
     await query.waitFor();
     assert.equal(await query.inputValue(),"parallel qsp factorization");
+    for (const [name,action] of [["waves","Compare cosine filters"],["mesh","Compare Gaussian filters"]]) {
+      await page.locator("#parallel-"+name).getByRole("link",{name:action}).click();
+      await page.waitForURL("**/research/parallel-"+name+"/#compare");
+      await require("./check-filter-prices.cjs")(page,width,noOverflow,name);
+      await page.goBack();
+      await query.waitFor();
+      assert.equal(await query.inputValue(),"parallel qsp factorization");
+    }
     await query.fill("latin imbalance");
     assert.equal(await papers.count(), 1);
     await query.fill("zzzxq");
