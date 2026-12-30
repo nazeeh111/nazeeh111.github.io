@@ -414,6 +414,30 @@ async function run(browser) {
     assert.equal(await worked.locator("#worked-second").textContent(), "0.09328");
     assert.equal(await worked.locator("#worked-gap").textContent(), "0.09544");
     console.log(width, "px, Figure 1 tables, keyboard and all three states passed");
+    const choice = page.locator("#basis-choice");
+    const firstView = choice.locator("#tilt-rotated");
+    const secondView = choice.locator("#tilt-aligned");
+    async function checkBasis(shown, hidden, gap) {
+      assert(await shown.isVisible());
+      assert(await hidden.isHidden());
+      assert.equal(await shown.locator("dd").last().textContent(), gap);
+      assert(await choice.locator("label").first().evaluate(el => el.getBoundingClientRect().height >= 44));
+      assert(await shown.evaluate(el => [el, ...el.querySelectorAll("table, th, td, dl, dd")]
+        .every(n => n.scrollWidth <= n.clientWidth + 1)));
+      await noOverflow();
+    }
+    await checkBasis(firstView, secondView, "0.02433 bits");
+    await choice.locator('label[for="tilt-on"]').click();
+    await checkBasis(secondView, firstView, "0 bits");
+    await choice.locator("#tilt-on").press("ArrowLeft");
+    assert(await choice.locator("#tilt-off").isChecked());
+    await checkBasis(firstView, secondView, "0.02433 bits");
+    if (process.env.PAPER_SCREENS) {
+      await choice.screenshot({path: process.env.PAPER_SCREENS + "/basis-choice-" + width + ".png"});
+    }
+    await choice.locator("#tilt-off").press("ArrowRight");
+    await checkBasis(secondView, firstView, "0 bits");
+    console.log(width, "px, two bases, strict gap, equality and keyboard passed");
     const near = page.locator("#near-equality");
     const nearStrength = near.getByRole("slider", {name:"Signal strength",exact:true});
     await nearStrength.waitFor();
@@ -1655,6 +1679,9 @@ async function run(browser) {
   assert.match(await plain.locator("#explanation").innerText(), /7 out of 42/);
   await plain.goto("/research/cqc-2x3/");
   assert(!await plain.locator("#cover-reader").isVisible());
+  await plain.locator('label[for="tilt-on"]').click();
+  assert(await plain.locator("#tilt-aligned").isVisible());
+  assert(await plain.locator("#tilt-rotated").isHidden());
   await plain.locator("#cover").getByText(/1,753 rectangles are closed/).waitFor();
   assert(await plain.locator("#cover svg").isVisible());
   assert(!await plain.locator("#reader").isVisible());
