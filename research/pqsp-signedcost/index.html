@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signed sums of products of linear squares in parallel quantum signal processing</title>
+  <meta name="description" content="What changes when parallel QSP factorization allows negative weights? Inspect the cancellation at one endpoint and the exact minimum total absolute weight.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-signedcost/">
+  <meta name="citation_title" content="Signed sums of products of linear squares in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-signedcost/signedcost.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-signedcost/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-positive/mixtures.css">
+  <script defer src="../pqsp-positive/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 30 December 2026</p>
+        <h1>Signed sums of products of linear squares in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">At two slots, the target (2<i>x</i>² − 1)² costs 17 + 12√2 as a single product. Expanding it as 1 − 4<i>x</i>² + 4<i>x</i>⁴ gives a signed cost of 9. No signed sum can do better at zero error.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-signedcost/signedcost.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/signedcost">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/signedcost/arxiv/signedcost.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq mixture" data-experiment="signedcost" data-mixture-example aria-labelledby="example-name">
+        <h2 id="example-name">Why can a response of one cost nine?</h2>
+        <p id="how-to">With <i>k</i> slots, approximate the squared Chebyshev polynomial <i>T</i><sub><i>k</i></sub>² to within <i>δ</i> everywhere on [−1, 1]. Every power below equals one at <i>x</i> = 1. Opposite signs cancel there. The cost counts each weight at its absolute value.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Uniform error δ<span aria-hidden="true" data-number="first">0.00</span><input type="range" name="first" min="0" max="50" step="1" value="0" aria-label="Uniform error δ" aria-valuetext="0.00"></label>
+          <label>Slots k<select name="second"><option value="0" selected>2</option><option value="1">3</option><option value="2">4</option><option value="3">5</option><option value="4">6</option><option value="5">7</option><option value="6">8</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 262" role="img" aria-label="For k = 2 and error 0.00, 1 has weight 1. x² has weight −4. x⁴ has weight 4.">
+          <text x="8" y="17" class="ink" text-anchor="start">Signed weights</text><text x="348" y="17" class="ink" text-anchor="end">k = 2   ·   δ = 0.00</text><line x1="54" y1="200" x2="346" y2="200" class="guide"/><text x="47" y="204" class="" text-anchor="end">−4</text><line x1="54" y1="160" x2="346" y2="160" class="guide"/><text x="47" y="164" class="" text-anchor="end">−2</text><line x1="54" y1="120" x2="346" y2="120" class="level"/><text x="47" y="124" class="" text-anchor="end">0</text><line x1="54" y1="80" x2="346" y2="80" class="guide"/><text x="47" y="84" class="" text-anchor="end">2</text><line x1="54" y1="40" x2="346" y2="40" class="guide"/><text x="47" y="44" class="" text-anchor="end">4</text><rect x="79.667" y="100" width="46" height="20" class="bar"/><text x="102.667" y="221" class="ink" text-anchor="middle">1</text><rect x="177" y="120" width="46" height="80" class="loss"/><text x="200" y="221" class="ink" text-anchor="middle">x²</text><rect x="274.333" y="40" width="46" height="80" class="bar"/><text x="297.333" y="221" class="ink" text-anchor="middle">x⁴</text><text x="178" y="249" class="ink" text-anchor="middle">At x = 1,   5 − 4 = 1</text>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Minimum signed cost 9</strong>
+          <p data-note>At x = 1, the response is 1. The cost adds both magnitudes, 5 + 4 = 9.</p>
+        </div>
+        <p class="explain">Bars above zero add to the response at one. Outlined bars below zero subtract from it. The vertical scale changes with the weights. At large widths, small coefficients can disappear at this scale. The table gives the exact numbers.</p>
+        <details>
+          <summary>Add the signed weights</summary>
+          <table>
+            <caption>Each term uses an even power of x, padded with constant factors to use all the slots. Sum the last column to obtain the cost.</caption>
+            <thead><tr><th scope="col">Term</th><th scope="col">Weight</th><th scope="col">Magnitude</th></tr></thead>
+            <tbody><tr data-row="0"><th scope="row">1</th><td data-cell="0-0">1</td><td data-cell="0-1">1</td></tr><tr data-row="1"><th scope="row">x²</th><td data-cell="1-0">−4</td><td data-cell="1-1">4</td></tr><tr data-row="2"><th scope="row">x⁴</th><td data-cell="2-0">4</td><td data-cell="2-1">4</td></tr><tr data-row="3" hidden><th scope="row">x⁶</th><td data-cell="3-0">—</td><td data-cell="3-1">—</td></tr><tr data-row="4" hidden><th scope="row">x⁸</th><td data-cell="4-0">—</td><td data-cell="4-1">—</td></tr><tr data-row="5" hidden><th scope="row">x¹⁰</th><td data-cell="5-0">—</td><td data-cell="5-1">—</td></tr><tr data-row="6" hidden><th scope="row">x¹²</th><td data-cell="6-0">—</td><td data-cell="6-1">—</td></tr><tr data-row="7" hidden><th scope="row">x¹⁴</th><td data-cell="7-0">—</td><td data-cell="7-1">—</td></tr><tr data-row="8" hidden><th scope="row">x¹⁶</th><td data-cell="8-0">—</td><td data-cell="8-1">—</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>Which target is hardest?</h2>
+      <p>Each slot returns |<i>ax</i> + <i>b</i>|², normalized to have maximum one on [−1, 1]. A term multiplies <i>k</i> slots. Real weights allow terms to cancel. The target has degree 2<i>k</i>, is nonnegative on the entire real line and has maximum one on the interval. The approximating response may change sign.</p>
+      <p>For <i>k</i> ≥ 2 and error below one half, the <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/signedcost/intro.tex">unique worst target</a> is <i>T</i><sub><i>k</i></sub>², where <i>T</i><sub><i>k</i></sub>(cos <i>θ</i>) = cos(<i>kθ</i>). Its unique optimal response is <i>δ</i> + (1 − 2<i>δ</i>)<i>T</i><sub><i>k</i></sub>². At error one half, the constant 1/2 works for every target.</p>
+      <p>Why do the bars give the minimum for this response? The absolute power coefficients of each normalized slot sum to one. Multiplication can only reduce that bound through cancellation. The sum of absolute coefficients therefore bounds the cost from below. For an even polynomial each power is itself one normalized product, so the bound is attained.</p>
+      <h2>Does the same construction fit every target?</h2>
+      <p>A smaller family suffices to attain the worst-case guarantee. Each product may use just one real affine factor besides copies of <i>x</i> and constants, all squared. The unrestricted optimum for an individual target can be lower.</p>
+      <p>For example, the <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/signedcost/cases/shift-08.json">width-eight certificate</a> for <i>T</i>₈((4<i>x</i> + 1)/5)² at zero error puts the restricted minimum near 56,324.661. The full minimum lies between 55,806.317 and 56,324.661. The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/signedcost/software/verify.py">checker</a> verifies the polynomial identity and checks the two kinds of bounds separately.</p>
+      <h2>Where does the sign go in a trial?</h2>
+      <p>Suppose each product has a statistic bounded by one in magnitude. Choose the product with probability proportional to its absolute weight. Restore the sign and multiply by the total absolute weight. For the <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/signedcost/results.tex">width-eight window example</a>, signed terms cut the range bound by a factor of four compared with a single product. For independent trials, the resulting sufficient trial bound falls by a factor of sixteen before rounding. These are guarantees for that rule. They give no minimum measurement count.</p>
+      <p>Compare <a href="/research/pqsp-positive/#example">nonnegative mixtures</a> or keep signed weights and <a href="/research/pqsp-spares/#example">allow an extra slot</a>.</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -25,7 +25,7 @@
         <p class="subject">Discrete geometry · <a href="https://topp.openproblem.net/p29">TOPP 29</a> · Open problem</p>
         <h1>Can you visit every tetrahedron once?</h1>
         <p class="result">Cut a convex solid with flat faces into tetrahedra using only its own vertices. Can you walk through all of them exactly once, crossing a whole shared triangle at each step? You get to choose both the cuts and the walk.</p>
-        <p>Nazeeh Abdul-Hadi · <a href="#walk">Choose two faces</a> · <a href="#flip">Check the geometry</a> · <a href="#walls">Blocked walls</a> · <a href="#apex">Moving the apex</a> · <a href="#contacts">Six paths</a> · <a href="#rim">Lift a rim vertex</a> · <a href="#sources">Papers and code</a></p>
+        <p>Nazeeh Abdul-Hadi · <a href="#walk">Choose two faces</a> · <a href="#flip">Check the geometry</a> · <a href="#walls">Blocked walls</a> · <a href="#apex">Moving the apex</a> · <a href="#contacts">Six paths</a> · <a href="#rim">Lift a rim vertex</a> · <a href="#branches">Four branches</a> · <a href="#sources">Papers and code</a></p>
       </header>
 
       <section id="walk" aria-labelledby="walk-heading">
@@ -197,9 +197,9 @@
       <section id="walls">
         <h2>Which walls have to go?</h2>
         <p>Start with a larger convex solid whose faces are triangles. Pick a vertex where three edges meet and join it to every face on the far side. Neighboring tetrahedra share a triangular wall. Look from the chosen vertex at their two far faces. If the two triangles fail to form a strictly convex quadrilateral in this view, the wall is <strong>blocked</strong>. The pair cannot flip yet. Changing a neighbor can make the flip possible.</p>
-        <p>Some walks can <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/zipper-cycles.pdf">keep every blocked wall</a>. In a <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/blocked-walls.pdf#page=14">355-vertex example</a>, every filling that allows a complete walk loses at least one original blocked wall, and one loss suffices. Fix any two of the three outside faces at the chosen vertex as entrance and exit, and the minimum rises to three.</p>
+        <p>Some walks can <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/zipper-cycles.pdf">keep every blocked wall</a>. In a <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/blocked-walls.pdf#page=14">355-vertex example</a>, every filling that allows a complete walk loses at least one original blocked wall, and one loss suffices. Fix any two of the three outside faces at the chosen vertex as entrance and exit, and the minimum rises to three.</p>
         <h3>Why a second round can save a flip</h3>
-        <p>In a round of flips, no two flips can use the same input cell. For a <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/corner-intervals.pdf#page=18">different example on 86 vertices</a>, a walk with two prescribed end faces requires at least three flips if they all happen in one round. With two rounds, two flips suffice.</p>
+        <p>In a round of flips, no two flips can use the same input cell. For a <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/corner-intervals.pdf#page=18">different example on 86 vertices</a>, a walk with two prescribed end faces requires at least three flips if they all happen in one round. With two rounds, two flips suffice.</p>
         <p>The first flip creates <i>pacd</i>, just as in our five-vertex example. Here <i>pac</i> is inside the larger solid. On the other side is <i>pact</i>, where <i>t</i> is a sixth vertex. The second flip uses the new tetrahedron <i>pacd</i> together with its old neighbor <i>pact</i>. That pair did not exist at the start.</p>
       </section>
 
@@ -333,7 +333,7 @@
           <p>The apex moves from (1000, 1874, 1) to (1000, 1875, 1). Edge 7–9 is 10,000 units long. After the apex travels a distance <i>t</i>, six times the signed volume of the tetrahedron ordered 7, 12, 15, <i>p</i> is 3,268,592 − 5,354,358<i>t</i>. It vanishes at <i>t</i> = 1,634,296 / 2,677,179, about 0.61045.</p>
           <p>Before and at this point, 342 fillings lose just four old cells. Of these, 331 have 49 cells and 11 have more. Afterward, exactly one filling loses just three old cells. It has 49 cells. We count each filling once, however many walks it allows.</p>
           <p>Both examples use two flips. To prove the minimum over <em>all</em> fillings, the paper checks every way to refill small groups of missing cells. A single cell cannot change on its own. Four missing cells must therefore form either one connected group or two separate pairs.</p>
-          <p>See <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/three-turns.pdf#page=28">One tetrahedralization for three pairs of end faces (PDF, §8)</a>, the <a href="https://github.com/nazeeh111/open-mathematics/blob/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/three-turns/example.txt">six walks</a> and their <a href="https://github.com/nazeeh111/open-mathematics/blob/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/three-turns/verify-example.py">exact geometric check</a>.</p>
+          <p>See <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/three-turns.pdf#page=28">One tetrahedralization for three pairs of end faces (PDF, §8)</a>, the <a href="https://github.com/nazeeh111/open-mathematics/blob/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/three-turns/example.txt">six walks</a> and their <a href="https://github.com/nazeeh111/open-mathematics/blob/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/three-turns/verify-example.py">exact geometric check</a>.</p>
         </details>
       </section>
 
@@ -402,8 +402,8 @@
         <p>Leave out any one square and a walk becomes possible. For example, with 3 removed, follow <span class="contact-sequence">1, u, w, v, 2, V, 4, U, 6, W, 5</span>. Uppercase and lowercase letters label different cells.</p>
         <details id="contacts-proof">
           <summary>Could we change the filling instead?</summary>
-          <p>The picture tests just one filling. For one eight-vertex piece, <a href="https://github.com/nazeeh111/open-mathematics/blob/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/exterior-paths/lean/README.md">two formal proofs</a> give the same upper bound of nine for every filling with these six pairs. They use signed triangle counts and nine rational points, respectively.</p>
-          <p>In an example on fourteen vertices, the squares represent six paths of two tetrahedra each. We can keep any eleven of those twelve tetrahedra, but keeping all twelve is impossible. Removing a square above drops an entire requirement. The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/exterior-paths.pdf">geometric repair in the paper (PDF)</a> changes a single exterior tetrahedron and still visits the whole solid. The example therefore has a Hamiltonian path.</p>
+          <p>The picture tests just one filling. For one eight-vertex piece, <a href="https://github.com/nazeeh111/open-mathematics/blob/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/exterior-paths/lean/README.md">two formal proofs</a> give the same upper bound of nine for every filling with these six pairs. They use signed triangle counts and nine rational points, respectively.</p>
+          <p>In an example on fourteen vertices, the squares represent six paths of two tetrahedra each. We can keep any eleven of those twelve tetrahedra, but keeping all twelve is impossible. Removing a square above drops an entire requirement. The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/exterior-paths.pdf">geometric repair in the paper (PDF)</a> changes a single exterior tetrahedron and still visits the whole solid. The example therefore has a Hamiltonian path.</p>
         </details>
       </section>
 
@@ -475,9 +475,117 @@
         <details id="rim-proof">
           <summary>Why does vertex 3 cost more?</summary>
           <p>The ten cells touching the tips contribute five at A and five at B in every closed solution. A further three could suffice if the rim splits into a nonflat pentagon and a nonflat quadrilateral with the unmarked edge on the quadrilateral. The three possible cuts are 0–4, 1–5 and 2–6. Only a cut through the lifted vertex puts it in both pieces.</p>
-          <p>When 3 alone is raised, all three cuts miss it. The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/paired-cycles.pdf#page=13">plane criterion and proof (PDF)</a> also rule out every other filling with just three additional cells. Four work. If the rim is flat, no cell can use four rim vertices, and closing the walk is impossible. An open walk still works in every case.</p>
+          <p>When 3 alone is raised, all three cuts miss it. The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/paired-cycles.pdf#page=13">plane criterion and proof (PDF)</a> also rule out every other filling with just three additional cells. Four work. If the rim is flat, no cell can use four rim vertices, and closing the walk is impossible. An open walk still works in every case.</p>
           <p>In the step view, <i>A016</i> means the cell with tip A and rim vertices 0, 1 and 6. A two-digit label means the whole exterior path on that edge. The highlighted shape shows only the rim vertices. The two tips project to the same point and are omitted.</p>
-          <p>The <a href="https://github.com/nazeeh111/open-mathematics/blob/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/paired-cycles/README.md">construction and exact checks</a> work at the given coordinates. The <a href="https://github.com/nazeeh111/open-mathematics/blob/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/paired-cycles/lean/README.md">Lean proofs</a> concern fully marked rims with five or seven sites, a different case from the six marks shown here.</p>
+          <p>The <a href="https://github.com/nazeeh111/open-mathematics/blob/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/paired-cycles/README.md">construction and exact checks</a> work at the given coordinates. The <a href="https://github.com/nazeeh111/open-mathematics/blob/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/paired-cycles/lean/README.md">Lean proofs</a> concern fully marked rims with five or seven sites, a different case from the six marks shown here.</p>
+        </details>
+      </section>
+
+      <section id="branches" aria-labelledby="branches-heading">
+        <h2 id="branches-heading">Why two endpoints cannot cover four branches</h2>
+        <p>Put one tip above the center of an octagon and one below. The top drawings show the cuts at the equator. In the graphs underneath, each dot stands for one tetrahedron. A line means that two tetrahedra share a triangular face.</p>
+        <div class="fillings">
+          <figure>
+            <h3>Twelve cells, four branches</h3>
+            <svg viewBox="0 0 320 384" role="img" aria-labelledby="oct-branch-title oct-branch-desc">
+              <title id="oct-branch-title">Twelve cells, four branches</title>
+              <desc id="oct-branch-desc">Four central sectors form a diamond. Each outer triangle represents one cell above and one below. The dual below is a square with a triangle at each corner.</desc>
+              <polygon data-sector="0 2" points="160,100 160,10 250,100" fill="var(--facet-a)" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-ear="0 1 2" points="160,10 220,40 250,100" fill="var(--exit)" fill-opacity=".18" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-sector="2 4" points="160,100 250,100 160,190" fill="var(--facet-b)" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-ear="2 3 4" points="250,100 220,160 160,190" fill="var(--exit)" fill-opacity=".18" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-sector="4 6" points="160,100 160,190 70,100" fill="var(--facet-a)" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-ear="4 5 6" points="160,190 100,160 70,100" fill="var(--exit)" fill-opacity=".18" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-sector="6 0" points="160,100 70,100 160,10" fill="var(--facet-b)" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-ear="6 7 0" points="70,100 100,40 160,10" fill="var(--exit)" fill-opacity=".18" stroke="var(--ink)" stroke-width="1.8"/>
+              <circle cx="160" cy="10" data-rim-site="0" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="220" cy="40" data-rim-site="1" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="250" cy="100" data-rim-site="2" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="220" cy="160" data-rim-site="3" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="160" cy="190" data-rim-site="4" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="100" cy="160" data-rim-site="5" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="70" cy="100" data-rim-site="6" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="100" cy="40" data-rim-site="7" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="160" cy="100" data-poles="AB" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+              <line x1="199" y1="249" x2="199" y2="327" data-join="0 1" stroke="var(--ink)" stroke-width="2.5"/>
+              <line x1="199" y1="327" x2="121" y2="327" data-join="1 2" stroke="var(--ink)" stroke-width="2.5"/>
+              <line x1="121" y1="327" x2="121" y2="249" data-join="2 3" stroke="var(--ink)" stroke-width="2.5"/>
+              <line x1="121" y1="249" x2="199" y2="249" data-join="3 0" stroke="var(--ink)" stroke-width="2.5"/>
+              <line x1="199" y1="249" x2="216" y2="208" data-join="0 4" stroke="var(--exit)" stroke-width="2.5"/>
+              <line x1="216" y1="208" x2="240" y2="232" data-join="4 5" stroke="var(--exit)" stroke-width="2.5"/>
+              <line x1="240" y1="232" x2="199" y2="249" data-join="5 0" stroke="var(--exit)" stroke-width="2.5"/>
+              <line x1="199" y1="327" x2="240" y2="344" data-join="1 6" stroke="var(--exit)" stroke-width="2.5"/>
+              <line x1="240" y1="344" x2="216" y2="368" data-join="6 7" stroke="var(--exit)" stroke-width="2.5"/>
+              <line x1="216" y1="368" x2="199" y2="327" data-join="7 1" stroke="var(--exit)" stroke-width="2.5"/>
+              <line x1="121" y1="327" x2="104" y2="368" data-join="2 8" stroke="var(--exit)" stroke-width="2.5"/>
+              <line x1="104" y1="368" x2="80" y2="344" data-join="8 9" stroke="var(--exit)" stroke-width="2.5"/>
+              <line x1="80" y1="344" x2="121" y2="327" data-join="9 2" stroke="var(--exit)" stroke-width="2.5"/>
+              <line x1="121" y1="249" x2="80" y2="232" data-join="3 10" stroke="var(--exit)" stroke-width="2.5"/>
+              <line x1="80" y1="232" x2="104" y2="208" data-join="10 11" stroke="var(--exit)" stroke-width="2.5"/>
+              <line x1="104" y1="208" x2="121" y2="249" data-join="11 3" stroke="var(--exit)" stroke-width="2.5"/>
+              <circle cx="199" cy="249" data-dual-site="0" r="6.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="199" cy="327" data-dual-site="1" r="6.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="121" cy="327" data-dual-site="2" r="6.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="121" cy="249" data-dual-site="3" r="6.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="216" cy="208" data-dual-site="4" r="6.5" fill="var(--paper)" stroke="var(--exit)" stroke-width="2"/>
+              <circle cx="240" cy="232" data-dual-site="5" r="6.5" fill="var(--paper)" stroke="var(--exit)" stroke-width="2"/>
+              <circle cx="240" cy="344" data-dual-site="6" r="6.5" fill="var(--paper)" stroke="var(--exit)" stroke-width="2"/>
+              <circle cx="216" cy="368" data-dual-site="7" r="6.5" fill="var(--paper)" stroke="var(--exit)" stroke-width="2"/>
+              <circle cx="104" cy="368" data-dual-site="8" r="6.5" fill="var(--paper)" stroke="var(--exit)" stroke-width="2"/>
+              <circle cx="80" cy="344" data-dual-site="9" r="6.5" fill="var(--paper)" stroke="var(--exit)" stroke-width="2"/>
+              <circle cx="80" cy="232" data-dual-site="10" r="6.5" fill="var(--paper)" stroke="var(--exit)" stroke-width="2"/>
+              <circle cx="104" cy="208" data-dual-site="11" r="6.5" fill="var(--paper)" stroke="var(--exit)" stroke-width="2"/>
+            </svg>
+            <figcaption>Each shaded corner outside the diamond has two cells. The only way back from each pair goes through the same central cell.</figcaption>
+          </figure>
+          <figure>
+            <h3>Eight cells, one cycle</h3>
+            <svg viewBox="0 0 320 384" role="img" aria-labelledby="oct-cycle-title oct-cycle-desc">
+              <title id="oct-cycle-title">Eight cells, one cycle</title>
+              <desc id="oct-cycle-desc">Eight sectors meet the center of the octagon. The eight dual vertices below form one loop in the same order.</desc>
+              <polygon data-sector="0 1" points="160,100 160,10 220,40" fill="var(--facet-a)" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-sector="1 2" points="160,100 220,40 250,100" fill="var(--facet-b)" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-sector="2 3" points="160,100 250,100 220,160" fill="var(--facet-a)" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-sector="3 4" points="160,100 220,160 160,190" fill="var(--facet-b)" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-sector="4 5" points="160,100 160,190 100,160" fill="var(--facet-a)" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-sector="5 6" points="160,100 100,160 70,100" fill="var(--facet-b)" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-sector="6 7" points="160,100 70,100 100,40" fill="var(--facet-a)" stroke="var(--ink)" stroke-width="1.8"/>
+              <polygon data-sector="7 0" points="160,100 100,40 160,10" fill="var(--facet-b)" stroke="var(--ink)" stroke-width="1.8"/>
+              <circle cx="160" cy="10" data-rim-site="0" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="220" cy="40" data-rim-site="1" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="250" cy="100" data-rim-site="2" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="220" cy="160" data-rim-site="3" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="160" cy="190" data-rim-site="4" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="100" cy="160" data-rim-site="5" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="70" cy="100" data-rim-site="6" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="100" cy="40" data-rim-site="7" r="3" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>
+              <circle cx="160" cy="100" data-poles="AB" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+              <line x1="196" y1="213" x2="235" y2="252" data-join="0 1" stroke="var(--cut)" stroke-width="4"/>
+              <line x1="235" y1="252" x2="235" y2="324" data-join="1 2" stroke="var(--cut)" stroke-width="4"/>
+              <line x1="235" y1="324" x2="196" y2="363" data-join="2 3" stroke="var(--cut)" stroke-width="4"/>
+              <line x1="196" y1="363" x2="124" y2="363" data-join="3 4" stroke="var(--cut)" stroke-width="4"/>
+              <line x1="124" y1="363" x2="85" y2="324" data-join="4 5" stroke="var(--cut)" stroke-width="4"/>
+              <line x1="85" y1="324" x2="85" y2="252" data-join="5 6" stroke="var(--cut)" stroke-width="4"/>
+              <line x1="85" y1="252" x2="124" y2="213" data-join="6 7" stroke="var(--cut)" stroke-width="4"/>
+              <line x1="124" y1="213" x2="196" y2="213" data-join="7 0" stroke="var(--cut)" stroke-width="4"/>
+              <circle cx="196" cy="213" data-dual-site="0" r="8" fill="var(--cut)" stroke="var(--cut)" stroke-width="2"/>
+              <circle cx="235" cy="252" data-dual-site="1" r="8" fill="var(--cut)" stroke="var(--cut)" stroke-width="2"/>
+              <circle cx="235" cy="324" data-dual-site="2" r="8" fill="var(--cut)" stroke="var(--cut)" stroke-width="2"/>
+              <circle cx="196" cy="363" data-dual-site="3" r="8" fill="var(--cut)" stroke="var(--cut)" stroke-width="2"/>
+              <circle cx="124" cy="363" data-dual-site="4" r="8" fill="var(--cut)" stroke="var(--cut)" stroke-width="2"/>
+              <circle cx="85" cy="324" data-dual-site="5" r="8" fill="var(--cut)" stroke="var(--cut)" stroke-width="2"/>
+              <circle cx="85" cy="252" data-dual-site="6" r="8" fill="var(--cut)" stroke="var(--cut)" stroke-width="2"/>
+              <circle cx="124" cy="213" data-dual-site="7" r="8" fill="var(--cut)" stroke="var(--cut)" stroke-width="2"/>
+            </svg>
+            <figcaption>Each sector touches both tips. Following the sectors in order visits every cell once and returns to the first.</figcaption>
+          </figure>
+        </div>
+        <p>In the first graph, any walk visiting all the cells just once must start or finish in each of the four branches. A path has only two ends. The second filling works because joining the tips to each edge of the octagon removes all four branches.</p>
+        <p>A graph in which two different simple cycles meet at most once is called a <strong>cactus</strong>. The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/cactus-meshes.pdf">cactus theorem (PDF)</a> shows how to change the filling for every polytope with such a mesh. If the cactus contains any cycle, the new walk can close.</p>
+        <details>
+          <summary>Coordinates and the four changes of filling</summary>
+          <p>The tips are (0, 0, ±3). At height zero, start with (0, 3) and (2, 2). Rotate that pair clockwise by one, two and three quarter turns to get the other six vertices. Take the four triples of consecutive vertices that start and end on the coordinate axes. Each triple and the two tips form a triangular bipyramid.</p>
+          <p>In each bipyramid the first filling uses three cells around a diagonal of the octagon. One contains both tips and the other two have the same triangular base outside the diamond. Replace all three by two cells about the segment between the tips. Doing this four times gives the second graph. The program <code>check-branches.cjs</code> tests all sixteen choices of which changes to make.</p>
         </details>
       </section>
 
@@ -485,22 +593,24 @@
         <h2>Where the open problem begins</h2>
         <p>A walk that visits every cell once is a <strong>Hamiltonian path</strong> in the dual graph. When we replace part of a longer walk, the new part must connect to the old one through the same entrance and exit.</p>
         <p><a href="https://topp.openproblem.net/p29">TOPP 29</a> leaves both ends free. It asks whether <em>every</em> convex three-dimensional polytope admits a tetrahedralization with such a path, using just the given vertices. A counterexample would have to rule out every legal filling of one polytope, with every choice of ends.</p>
-        <p>The <a href="https://github.com/nazeeh111/open-mathematics/blob/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/guide.md">guide to 47 illustrated preprints</a> links to each paper and its checks. The papers contain 233 figures across 870 pages. These examples illustrate how the choice of end faces affects the construction.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-mathematics/blob/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/guide.md">guide to 49 illustrated preprints</a> links to each paper and its checks. The papers contain 247 figures across 909 pages. These examples illustrate how the choice of end faces affects the construction.</p>
         <ul class="reading">
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/blocked-triangles.pdf#page=15">Blocked triangles (PDF, p. 15)</a> shows how a flip can bring a missed tetrahedron into the walk while keeping the same entrance and exit.</li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/three-turns.pdf#page=31">One mesh for three pairs (PDF, p. 31)</a> gives a gluing theorem for 207 triangulated spheres and their odd strip expansions. Whichever pair the old walk uses, the same new filling can accommodate it.</li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/exterior-paths.pdf#page=17">Joining exterior paths (PDF, p. 17)</a> covers all pairings of triangular facets through seven vertices. At eight vertices only two marked boundaries require a geometric test.</li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/paired-cycles.pdf#page=22">Shortening a fan (PDF, p. 22)</a> gives a test for replacing a block by a single path while preserving its two end contacts.</li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/vertical-span.pdf#page=2">Two distant marks (PDF, p. 2)</a> show how the first and last contacts determine the number of additional cells.</li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/prescribed-exits.pdf#page=7">Adding an edge at a chosen vertex (PDF, p. 7)</a> specifies the faces needed to insert one or two missing cells.</li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/repair-radius.pdf">Repairing two omissions (PDF)</a> shows how fixing two missed cells together can force changes far away, even when either one alone admits a local repair.</li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/blocked-triangles.pdf#page=15">Blocked triangles (PDF, p. 15)</a> shows how a flip can bring a missed tetrahedron into the walk while keeping the same entrance and exit.</li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/three-turns.pdf#page=31">One mesh for three pairs (PDF, p. 31)</a> gives a gluing theorem for 207 triangulated spheres and their odd strip expansions. Whichever pair the old walk uses, the same new filling can accommodate it.</li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/exterior-paths.pdf#page=17">Joining exterior paths (PDF, p. 17)</a> covers all pairings of triangular facets through seven vertices. At eight vertices only two marked boundaries require a geometric test.</li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/paired-cycles.pdf#page=22">Shortening a fan (PDF, p. 22)</a> gives a test for replacing a block by a single path while preserving its two end contacts.</li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/vertical-span.pdf#page=2">Two distant marks (PDF, p. 2)</a> show how the first and last contacts determine the number of additional cells.</li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/prescribed-exits.pdf#page=7">Adding an edge at a chosen vertex (PDF, p. 7)</a> specifies the faces needed to insert one or two missing cells.</li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/cactus-meshes.pdf#page=8">Two ways through a branch (PDF, p. 8)</a> describes two walks according to which side takes the shared cell.</li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/fan-patches.pdf#page=10">A seven-site obstruction (PDF, p. 10)</a> shows how a strip in projection can strand four cells in space.</li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/repair-radius.pdf">Repairing two omissions (PDF)</a> shows how fixing two missed cells together can force changes far away, even when either one alone admits a local repair.</li>
         </ul>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/figures/check.py">Five-point check</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/verification.md">Verification record</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/lean/README.md">Lean proofs and limits</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/figures/check.py">Five-point check</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/verification.md">Verification record</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/lean/README.md">Lean proofs and limits</a></li>
         </ul>
-        <p>The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">maximum-degree-four theorem</a> covers every convex three-polytope with at most four edges meeting at any vertex. For that proof, Lean 4 checks a finite parity calculation. A separate <a href="https://github.com/nazeeh111/open-mathematics/blob/9bd7186d8041f5268f8d2ca0e96ba3a22859a948/problems/16-hamiltonian-tetrahedralization/lean/geometry/MarkedFlipConstruction.lean">Lean proof</a> builds a mesh and a marked walk from a suitable cycle of triangles. Finding such a cycle in general remains a separate problem.</p>
+        <p>The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/noncofacial.pdf">maximum-degree-four theorem</a> covers every convex three-polytope with at most four edges meeting at any vertex. For that proof, Lean 4 checks a finite parity calculation. A separate <a href="https://github.com/nazeeh111/open-mathematics/blob/82a31cc5c04f227f6d1f1a1d82607113d4964621/problems/16-hamiltonian-tetrahedralization/lean/geometry/MarkedFlipConstruction.lean">Lean proof</a> builds a mesh and a marked walk from a suitable cycle of triangles. Finding such a cycle in general remains a separate problem.</p>
         <p class="note">Nazeeh Abdul-Hadi directed the research. OpenAI Codex developed arguments, code and drafts and ran the internal checks. Each preprint describes the contributions in detail.</p>
       </section>
     </article>

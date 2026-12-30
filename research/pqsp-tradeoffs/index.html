@@ -27,14 +27,14 @@
         <p>By Nazeeh Abdul-Hadi</p>
         <p>Splitting a polynomial across several quantum processors can reduce circuit depth. It can also make the measured signal very small. How much of that loss is inevitable, and how much comes from the way we use the outcomes?</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/START.md">Worked example</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/PROOF.md">Short proof of the general bound</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/START.md">Worked example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/PROOF.md">Short proof of the general bound</a></li>
           <li><a href="/research/pqsp-guide/">Start with the illustrated guide</a></li>
           <li><a href="/research/pqsp-tradeoffs/tradeoffs.pdf">Read the preprint (PDF)</a></li>
           <li><a href="/research/pqsp-quadratics/">The 17-page two-circuit study</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/paper/arxiv/tradeoffs.tar.gz">LaTeX and data</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/software">Factorizer and verifier</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/bridge">Lean 4 bounds</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/paper/arxiv/tradeoffs.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/software">Factorizer and verifier</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/bridge">Lean 4 bounds</a></li>
         </ul>
       </header>
       <section>
@@ -44,8 +44,12 @@
       </section>
       <section aria-labelledby="paths-title">
         <h2 id="paths-title">From a polynomial to an experiment</h2>
-        <p>Start with <a href="/research/pqsp-guide/#example">twelve roots in four slots</a>. Follow <a href="/research/pqsp-saving/#example">the guarantee for arbitrary roots</a> or see what <a href="/research/pqsp-scales/#example">allowing an approximation</a> changes. For a supplied input, <a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/factor">run the factorizer and verifier</a>.</p>
+        <p>Start with <a href="/research/pqsp-guide/#example">twelve roots in four slots</a>. Follow <a href="/research/pqsp-saving/#example">the guarantee for arbitrary roots</a> or see what <a href="/research/pqsp-scales/#example">allowing an approximation</a> changes. For a supplied input, <a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/factor">run the factorizer and verifier</a>.</p>
         <p>To count measurements, first choose what can be observed. Compare <a href="/research/pqsp-readout/#example">four-copy trials with a signal circuit</a> and <a href="/research/pqsp-copies/#example">measurements with access to copies alone</a>. The latter example has a rigorous lower bound for arbitrary joint measurements.</p>
+      </section>
+      <section aria-labelledby="costs-title">
+        <h2 id="costs-title">Which cost are we comparing?</h2>
+        <p>For one product, <a href="/research/pqsp-twosites/#example">choose the multiplicities</a> and see how the optimum changes. With several terms, compare <a href="/research/pqsp-positive/#example">positive mixtures</a> and <a href="/research/pqsp-signedcost/#example">signed sums</a>. Work through <a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/comparison">four exact costs for the same quartic</a> or <a href="/research/pqsp-spares/#example">change the error allowance</a>.</p>
       </section>
       <section id="experiment" aria-labelledby="trial-title">
         <h2 id="trial-title">Swap two roots and watch the peaks</h2>
@@ -107,7 +111,7 @@
           </dl>
         </div>
         <p>The exchange leaves the product unchanged at every signal value. Its advantage comes from moving the individual peaks. At six threads, exchanging <i>a</i>₁ and <i>a</i>₄ beats all 719 other assignments of positive roots to negative ones. At 24 threads two exchanges reduce the product of norms by about 19.6%.</p>
-        <p class="annotation">The experiment shows monic factors. A common leading constant cancels from the ratio. The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/matching/costs.csv">verified costs</a> use rational bounds on the whole interval. The largest example comes within a factor 1 + 10<sup>−8</sup> of optimal squared cost.</p>
+        <p class="annotation">The experiment shows monic factors. A common leading constant cancels from the ratio. The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/matching/costs.csv">verified costs</a> use rational bounds on the whole interval. The largest example comes within a factor 1 + 10<sup>−8</sup> of optimal squared cost.</p>
       </section>
       <section id="angles" aria-labelledby="angle-title">
         <h2 id="angle-title">When alternating roots is expensive</h2>
@@ -123,8 +127,8 @@
           <div id="angle-ratio" role="status" aria-live="polite"></div>
           <figcaption class="annotation">Each mark represents one root. The horizontal axis is the angle from 0 to π, with <i>x</i> = cos θ. The first rule splits each double root. The second gives both copies to one thread, alternating between threads.</figcaption>
         </figure>
-        <p>The second rule orders the root angles in pairs. It gives the larger angle to the thread with the smaller total so far. Here it finds the optimum at every degree. For more general inputs, its guarantee depends on the widest group. <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/angular/marked.csv">Compare eight certified examples.</a></p>
-        <p>For unrestricted roots, the <a href="/research/parallel-bounds/">endpoint method</a> and its <a href="/research/parallel-counts/">quantitative version</a> bound the cost at each fixed width. Here the construction works uniformly as the number of threads grows. At full degree, its upper bound per additional thread is <i>q</i> times a fixed power of log(4<i>q</i>). For two threads the lower power is 1/2. The gap remains open. There are stronger bounds under <a href="/research/parallel-energy/">angular count assumptions</a>. <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/angular/sine-64/compact.json">Inspect a degree-64 certificate.</a></p>
+        <p>The second rule orders the root angles in pairs. It gives the larger angle to the thread with the smaller total so far. Here it finds the optimum at every degree. For more general inputs, its guarantee depends on the widest group. <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/angular/marked.csv">Compare eight certified examples.</a></p>
+        <p>For unrestricted roots, the <a href="/research/parallel-bounds/">endpoint method</a> and its <a href="/research/parallel-counts/">quantitative version</a> bound the cost at each fixed width. Here the construction works uniformly as the number of threads grows. At full degree, its upper bound per additional thread is <i>q</i> times a fixed power of log(4<i>q</i>). For two threads the lower power is 1/2. The gap remains open. There are stronger bounds under <a href="/research/parallel-energy/">angular count assumptions</a>. <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/angular/sine-64/compact.json">Inspect a degree-64 certificate.</a></p>
       </section>
       <section id="budget" aria-labelledby="budget-title">
         <h2 id="budget-title">Which filter costs fewer calls?</h2>
@@ -143,16 +147,16 @@
           <p class="annotation">Depth counts sequential walk calls in one shot. Total calls include both slots over all shots. Bold values mark the lowest budgets among these seven designs. A dash means that the bias bound uses up the tolerance.</p>
         </div>
         <p>At error 0.025 the quartic uses four calls on one slot, with a constant on the other. It gives the smallest total under the paper’s uniform bias and Hoeffding rule, 61,820 calls. Taylor uses 3,010 fewer shots but costs 298,680 calls. The entries labeled <i>q</i> use optimal assignments for particular degree-limited polynomials. Their depths include the effects of rounding the filters.</p>
-        <p class="annotation">The calculation subtracts the certified model and gate errors from the tolerance. It rounds 7.378 times the squared multiplier divided by the squared remaining tolerance upwards. These are sufficient budgets with independent shots in an ideal walk model. A different estimator may do better. <a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/counts">Inspect the data and gate certificates.</a></p>
+        <p class="annotation">The calculation subtracts the certified model and gate errors from the tolerance. It rounds 7.378 times the squared multiplier divided by the squared remaining tolerance upwards. These are sufficient budgets with independent shots in an ideal walk model. A different estimator may do better. <a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/counts">Inspect the data and gate certificates.</a></p>
       </section>
       <section>
         <h2>What the degree budget costs</h2>
         <p>For a polynomial <i>R</i> of degree 2<i>D</i> that is nonnegative on the real line and has maximum one on [−1, 1], a direct factorization writes <i>R</i> as a product of <i>k</i> squared polynomial magnitudes. The cost <i>K</i> multiplies the individual peak magnitudes. Each amplitude has at most degree <i>q</i>.</p>
         <p>When <i>D</i> = <i>kq</i>, the log of the worst optimized cost grows as <i>k</i> log(2<i>q</i>). With fixed small additive error it drops to order <i>k</i>. Relative error preserves the larger order because the product must keep every zero on the interval. The paper gives a limiting exponential rate at fixed <i>q</i>. The sharp exponent for all inputs at fixed <i>k</i> and growing <i>q</i> remains open.</p>
-        <p>At fixed total capacity, a higher local degree means fewer threads. For one <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/counts/peak/large.csv">degree-240 approximation</a> of exp(−<i>x</i>²/16), the best multipliers are about 1.0214 at cap two, 1.3807 at three and 1 at four. Here the three designs use 60, 40 and 30 threads, respectively.</p>
-        <p>Now keep the same polynomial and allow more triples. With 42 threads the multiplier is still above 1.06. With 43 it can be held below 1.001. The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/counts/width/study.csv">width certificates</a> prove that 43 is the fewest threads that can reach 1.01 under this cap.</p>
-        <p>Designing the filter from scratch gives a different question. For the Gaussian exp(−<i>x</i>²), <a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/counts/flat">eight cubic slots</a> can attain the lowest possible multiplier at absolute error 10<sup>−27</sup>. Eight quadratic slots cannot achieve that error at any cost.</p>
-        <p>A search can stop too early. On a <a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/cycles">six-root example</a>, swapping any pair makes the cost worse. Moving three roots in a cycle finds the unique best pairing. Other inputs can defeat every search restricted to improving one proper subset of the threads at a time.</p>
+        <p>At fixed total capacity, a higher local degree means fewer threads. For one <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/counts/peak/large.csv">degree-240 approximation</a> of exp(−<i>x</i>²/16), the best multipliers are about 1.0214 at cap two, 1.3807 at three and 1 at four. Here the three designs use 60, 40 and 30 threads, respectively.</p>
+        <p>Now keep the same polynomial and allow more triples. With 42 threads the multiplier is still above 1.06. With 43 it can be held below 1.001. The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/counts/width/study.csv">width certificates</a> prove that 43 is the fewest threads that can reach 1.01 under this cap.</p>
+        <p>Designing the filter from scratch gives a different question. For the Gaussian exp(−<i>x</i>²), <a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/counts/flat">eight cubic slots</a> can attain the lowest possible multiplier at absolute error 10<sup>−27</sup>. Eight quadratic slots cannot achieve that error at any cost.</p>
+        <p>A search can stop too early. On a <a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/cycles">six-root example</a>, swapping any pair makes the cost worse. Moving three roots in a cycle finds the unique best pairing. Other inputs can defeat every search restricted to improving one proper subset of the threads at a time.</p>
         <p>On one degree-16 endpoint example, exact splitting gives <i>K</i>² = 25.62890625. At 1% relative error, raising the per-thread cap from four to five reduces the optimum to about 5.96734. A separate additive perturbation at cap four reduces the raw output multiplier to about 1.468. Scoring all outcomes gives a bound of 1.0021 on the original input. Other examples show that perturbation can increase the cost.</p>
       </section>
       <section>
@@ -165,15 +169,15 @@
         <h2>Scope and verification</h2>
         <p>This unrefereed preprint builds on <a href="https://arxiv.org/abs/2409.19043">Martyn and coauthors</a> and the <a href="/research/parallel-qsp/">direct factorization study</a>. It credits the initial two-root and moment-rounding arguments separately. The executable checks cover identities, interval norms, approximation error and selected ideal gate sequences. The statistical examples use simulated data. Lean verifies the balanced worst-case order, the general upper bound from peak locations, the two-thread example above and selected certificate arguments. It also checks the finite rounding and interpolation estimates, cancellation across the rings at an endpoint and an obstruction to exchanging too few roots. The full growing-width estimate and the statistical rates have analytic proofs.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs">Contributions and open questions</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs">Contributions and open questions</a></li>
           <li><a href="/research/parallel-stability/">Sensitivity of the optimum</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/PRIOR.md">Prior work</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/matching">Pairing certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/results/costs.csv">Benchmark table</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/cycles/study.csv">Coordinated exchanges</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/statistics">Statistical examples</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/paper/tradeoffs.tex">LaTeX source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/paper/tradeoffs.pdf">PDF at the source revision</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/PRIOR.md">Prior work</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/matching">Pairing certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/results/costs.csv">Benchmark table</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/cycles/study.csv">Coordinated exchanges</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/statistics">Statistical examples</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/paper/tradeoffs.tex">LaTeX source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/paper/tradeoffs.pdf">PDF at the source revision</a></li>
         </ul>
       </section>
     </article>

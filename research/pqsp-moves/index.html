@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How many common roots must move in a balanced factorization?</title>
+  <meta name="description" content="How much freedom does a shared factor leave in parallel QSP factorization? Change the move budget for a construction with 255 pairs and see when its rule reaches cost one.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-moves/">
+  <meta name="citation_title" content="How many common roots must move in a balanced factorization?">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-moves/moves.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-moves/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-duality/geometry.css">
+  <script defer src="../pqsp-duality/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 30 December 2026</p>
+        <h1>How many common roots must move in a balanced factorization?</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Two factors can share a polynomial and still reach their largest values at different points. In one family with 255 pairs of other roots, a rule that reassigns 3,032 shared root occurrences brings the two maxima together.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-moves/moves.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/moves">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/moves/arxiv/moves.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq geometry" data-experiment="moves" data-geometry-example aria-labelledby="example-name">
+        <h2 id="example-name">How far does the move budget go?</h2>
+        <p id="how-to">Each factor starts with a copy of the same polynomial. Sending one of its root occurrences to the other factor costs one move. The other 255 pairs of roots can be assigned freely. A rule uses the shared roots to correct the effect of these pairs, one level of a binary tree at a time. The goal is to make both factors reach their maximum magnitude at the same point of [−1, 1].</p>
+        <form hidden aria-describedby="how-to">
+          <label>Moves available<span aria-hidden="true" data-number="first">1,000</span><input type="range" name="first" min="0" max="3060" step="1" value="1000" aria-label="Moves available"></label>
+        </form>
+        <svg viewBox="0 0 356 264" role="img" aria-labelledby="moves-title moves-desc"><title id="moves-title">How many levels the budget can correct</title><desc id="moves-desc">With a budget of 1,000, the rule corrects 5 of eight levels by using 724 moves.</desc><text x="8" y="17" text-anchor="start" class="ink">Levels corrected</text><text x="348" y="17" text-anchor="end" class="ink">Move budget</text><line x1="32" y1="164" x2="328" y2="164" class="axis"/><text x="21" y="168" text-anchor="end" class="">0</text><line x1="32" y1="132" x2="328" y2="132" class="grid"/><text x="21" y="136" text-anchor="end" class="">2</text><line x1="32" y1="100" x2="328" y2="100" class="grid"/><text x="21" y="104" text-anchor="end" class="">4</text><line x1="32" y1="68" x2="328" y2="68" class="grid"/><text x="21" y="72" text-anchor="end" class="">6</text><line x1="32" y1="36" x2="328" y2="36" class="grid"/><text x="21" y="40" text-anchor="end" class="">8</text><text x="32" y="186" text-anchor="middle" class="">0</text><text x="128.73" y="186" text-anchor="middle" class="">1,000</text><text x="225.46" y="186" text-anchor="middle" class="">2,000</text><text x="328" y="186" text-anchor="middle" class="">3,060</text><polyline class="trace" points="32,164 35.48,164 35.48,148 41.67,148 41.67,132 52.51,132 52.51,116 71.08,116 71.08,100 102.03,100 102.03,84 151.56,84 151.56,68 225.85,68 225.85,52 325.29,52 325.29,36 328,36"/><circle cx="32" cy="164" r="3.2" class="cold"/><circle cx="35.48" cy="148" r="3.2" class="cold"/><circle cx="41.67" cy="132" r="3.2" class="cold"/><circle cx="52.51" cy="116" r="3.2" class="cold"/><circle cx="71.08" cy="100" r="3.2" class="cold"/><circle cx="102.03" cy="84" r="3.2" class="cold"/><circle cx="151.56" cy="68" r="3.2" class="cold"/><circle cx="225.85" cy="52" r="3.2" class="cold"/><circle cx="325.29" cy="36" r="3.2" class="cold"/><line x1="128.73" y1="164" x2="128.73" y2="84" class="guide"/><rect x="123.23" y="78.5" width="11" height="11" class="marker"/><text x="10" y="219" text-anchor="start" class="ink">Used · 724</text><text x="346" y="219" text-anchor="end" class="ink">Unused · 276</text><rect x="10" y="232" width="336" height="17" class="other"/><rect x="10" y="232" width="243.26" height="17" class="cold"/></svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>5 of 8 levels corrected</strong>
+          <p data-note>The rule uses 724 of 1,000 moves. The next step needs 236 more moves than the current budget allows.</p>
+        </div>
+        <p class="explain">The dots mark the total moves required by this rule after each level. The square marks the selected budget. The bar shows how much of the budget the rule uses. A step gives a sufficient count. Another assignment might achieve the same cost with fewer moves.</p>
+        <details>
+          <summary>Check the budget and cost bounds</summary>
+          <table>
+            <caption>The last two rows bound one million times the natural logarithm of the minimum cost. Two zeros certify cost one. A positive upper bound by itself leaves the exact cost open.</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+            <tbody><tr><th scope="row">Available moves</th><td data-cell="0">1,000</td></tr><tr><th scope="row">Used by the rule</th><td data-cell="1">724</td></tr><tr><th scope="row">Left over</th><td data-cell="2">276</td></tr><tr><th scope="row">Next total budget</th><td data-cell="3">1,236</td></tr><tr><th scope="row">Levels left</th><td data-cell="4">3</td></tr><tr><th scope="row">Lower bound</th><td data-cell="5">0</td></tr><tr><th scope="row">Upper bound</th><td data-cell="6">1.53000000022</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>What does one move change?</h2>
+      <p>Take <i>B</i> = <i>x</i> + 3 and <i>Q</i> = (<i>x</i> + 1)(<i>x</i> − 1/2). Split <i>B</i>²<i>Q</i> into two quadratics. Each starts with one copy of <i>B</i> and takes one root of <i>Q</i>. The maximum magnitudes on [−1, 1] are 8 and 3. The full product has maximum magnitude 16. The cost of normalizing separately is 8 × 3 / 16 = 3/2.</p>
+      <p>Move one occurrence of −3 and give both roots of <i>Q</i> to the factor it left. The factors are now <i>B</i>² and <i>Q</i>. Both peak at 1, so the cost falls to one, the smallest possible ratio. This <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/moves/opening.tex">small example</a> explains the move rule.</p>
+      <h2>Why do some moves come in groups?</h2>
+      <p>In the larger example the pairs sit off the interval. Each pair is separated by at most one millionth of the first root’s distance from the interval. At each internal node of the tree, two equal-degree pieces of the shared polynomial trade places. This preserves the degrees while nearly canceling the pair’s effect on the ratio of the two factors’ magnitudes.</p>
+      <p>The first level takes 36 moves. The first five together take 724. A budget of 1,000 leaves 276 unused, because finishing level six takes 1,236 in total. Four final moves are included in the 3,032 that align the maxima. The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/moves/repair.tex">construction</a> has degree about 1.57 × 10<sup>45</sup> per factor. The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/moves/software/budget.py">budget calculation</a> obtains the <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/moves/cases/prefix.json">counts and bounds</a> without expanding that polynomial.</p>
+      <h2>How many moves are necessary?</h2>
+      <p>For <i>M</i> pairs the paper constructs one input that works for every budget. On that input the minimum number of moves to reach cost one grows in proportion to <i>M</i>. At most 12<i>M</i> suffice. The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/moves/stationary.tex">lower bound</a> counts the stationary points needed to cancel many local peaks. It leaves a wide gap in the constant of proportionality.</p>
+      <p>If the move budget <i>E</i> grows more slowly than <i>M</i>, the minimum log cost has order <i>η</i> log(<i>M</i>/(<i>E</i> + 1)), where <i>η</i> bounds the relative separation within each pair. The example above takes <i>η</i> = 10<sup>−6</sup>.</p>
+      <h2>What if more factors run in parallel?</h2>
+      <p>A <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/moves/width.tex">separate family</a> works for every number <i>k</i> of factors greater than one. Prescribing one copy of the common polynomial per factor forces a log cost of order <i>kη</i> log(2<i>M</i>). Allowing an unrestricted split gives cost one. This distinction limits what the prescribed cost can tell us about a quantum measurement.</p>
+      <p>See <a href="/research/pqsp-duality/#example">the peak comparison</a> for a different reason that the maxima may fail to coincide.</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,121 @@
+/* The guide supplies the figure width, type, forms and colors. */
+.pq.mixture [hidden] {
+  display: none !important;
+}
+.mixture input[type="range"] {
+  background: transparent;
+  border: 0;
+}
+.mixture svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.mixture svg text.ink,
+.mixture svg text.hot {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.mixture svg text.hot {
+  fill: var(--rust);
+}
+.mixture svg .level {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+.mixture svg .guide {
+  stroke: var(--edge);
+  stroke-width: 0.8;
+  stroke-opacity: 0.48;
+}
+.mixture svg .bar {
+  fill: var(--lagoon);
+}
+.mixture svg .focus {
+  fill: var(--rust);
+}
+.mixture svg .loss {
+  fill: var(--rust);
+  fill-opacity: 0.12;
+  stroke: var(--rust);
+  stroke-width: 1.45;
+}
+.mixture svg .drop {
+  fill: none;
+  stroke: var(--rust);
+  stroke-width: 2.1;
+  stroke-dasharray: 6 4;
+}
+.mixture svg .gain {
+  fill: none;
+  stroke: var(--lagoon);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.mixture svg .probe {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.mixture svg .ring {
+  stroke: var(--rust);
+  stroke-width: 1.8;
+  fill: var(--paper);
+}
+.mixture svg .pin {
+  fill: var(--lagoon);
+  stroke: var(--paper);
+  stroke-width: 1;
+}
+.mixture summary {
+  color: var(--accent);
+  padding-block: 0.65rem;
+  cursor: pointer;
+}
+.mixture table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.mixture caption {
+  padding-block: 0.35rem;
+  text-align: left;
+  color: var(--muted);
+}
+.mixture th,
+.mixture td {
+  padding: 0.45rem 0.1rem;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--edge);
+}
+.mixture th:first-child {
+  text-align: left;
+}
+@media (max-width: 28rem) {
+  .mixture svg text {
+    font-size: 14px;
+  }
+  .mixture table {
+    font-size: 0.93rem;
+  }
+}
+@media (forced-colors: active) {
+  .mixture svg * {
+    forced-color-adjust: none;
+  }
+  .pq.mixture {
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --paper: Canvas;
+    --lagoon: CanvasText;
+    --rust: LinkText;
+    --edge: CanvasText;
+  }
+}
+@media print {
+  .pq.mixture {
+    --ink: black;
+    --paper: white;
+    --lagoon: black;
+    --rust: black;
+  }
+}

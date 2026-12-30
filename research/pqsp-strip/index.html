@@ -28,8 +28,8 @@
         <p class="result">Some polynomials with hundreds of different roots need only two evaluations per factor. If every root has real part between −1/√2 and 1/√2, each factor is largest at one of the two endpoints of the interval.</p>
         <ul class="links">
           <li><a href="/research/pqsp-strip/strip.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/strip">Examples and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/strip/arxiv/strip.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/strip">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/strip/arxiv/strip.tar.gz">LaTeX and data</a></li>
         </ul>
       </header>
       <section id="example" class="pq" data-experiment="strip" aria-labelledby="example-name">
@@ -52,7 +52,7 @@
       <p>Let <i>r</i> be the smaller of the number of exceptions and half the slot count rounded down. The exponent is <i>r</i>(<i>k</i> − <i>r</i>)/<i>k</i>. Once half the slots can receive exceptional roots, the exponent levels off. The theorem allows a number of exceptions proportional to the slot count.</p>
       <h2>A shortcut with exact arithmetic</h2>
       <p>Inside the strip, compare the squared magnitudes of a factor at −1 and 1. The larger is its exact squared norm. This works for every grouping. With rational coordinates, even the comparisons can use fractions.</p>
-      <p>On the <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/strip/cases/mixed-24-25.json">600-root input</a>, a cyclic order gives a squared cost above 560,000. Sending each new block in reverse order of current loads gives one, the smallest possible value. In the <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/strip/cases/strip.csv">nine-root example</a>, even a search using improving exchanges misses the optimum. The exhaustive check finds it.</p>
+      <p>On the <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/strip/cases/mixed-24-25.json">600-root input</a>, a cyclic order gives a squared cost above 560,000. Sending each new block in reverse order of current loads gives one, the smallest possible value. In the <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/strip/cases/strip.csv">nine-root example</a>, even a search using improving exchanges misses the optimum. The exhaustive check finds it.</p>
       <p>The included solver uses the endpoint test inside the strip. The estimates with exceptions rely on a separate existence proof.</p>
       <p><a href="/research/pqsp-rates/">Compare assignments when only three locations occur.</a></p>
     </article>
