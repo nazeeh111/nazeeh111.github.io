@@ -1,0 +1,66 @@
+#rim-controls:not([hidden]), #rim-trace:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem .9rem;
+}
+#rim-controls label, #rim-trace label { font-weight: 600; }
+#rim-controls select, #rim-trace select {
+  font: inherit;
+  padding: .35rem .6rem;
+  min-height: 2.8rem;
+  letter-spacing: normal;
+  max-width: 100%;
+}
+.rim-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--rule);
+}
+.rim-example figcaption { margin: 0; }
+.rim-counts { display: flex; flex-wrap: wrap; gap: .65rem 2.2rem; margin: 0; }
+.rim-counts dt { font-size: .93rem; color: var(--muted); }
+.rim-counts dd {
+  font: 600 1.65rem/1.2 Georgia, serif;
+  margin: .15rem 0 0;
+  color: var(--cut);
+}
+#rim-step { margin: 0 0 .65rem; font-variant-numeric: tabular-nums; }
+#rim-steps { width: 100%; }
+.rim-buttons { display: flex; gap: .5rem; }
+.rim-buttons button { min-width: 5rem; min-height: 2.8rem; }
+.rim-buttons button:disabled {
+  background: var(--paper);
+  color: var(--muted);
+  border-color: var(--rule);
+  cursor: default;
+  text-decoration: none;
+}
+#rim-view { stroke-linejoin: round; max-width: 21rem; }
+#rim-view text { font-style: normal; font-size: 21px; }
+#rim-base { fill: var(--facet-a); }
+#rim-piece { fill: var(--facet-c); }
+#rim-marked { fill: none; stroke: var(--ink); stroke-width: 4; }
+#rim-dots { fill: var(--ink); }
+#rim-lift { fill: none; stroke: var(--exit); stroke-width: 3; }
+#rim-cut { stroke: var(--cut); stroke-width: 3.5; }
+#rim-alternatives { stroke: var(--muted); stroke-width: 1.9; stroke-dasharray: 4 5; }
+#rim-vacancy { stroke: var(--ink); stroke-width: 2.25; stroke-dasharray: 8 6; }
+#rim-current { stroke: var(--cut); fill: var(--cut); fill-opacity: .23; stroke-width: 4; }
+#rim-edge { stroke: var(--exit); stroke-width: 9; }
+@media (max-width: 43rem) {
+  .rim-example { grid-template-columns: 1fr; gap: 0; }
+  #rim-view { max-width: 17rem; }
+  #rim-reason { margin: .7rem 0; }
+}
+@media (forced-colors: active) {
+  #rim-base, #rim-piece { fill: Canvas; }
+  #rim-dots { fill: CanvasText; }
+  #rim-marked, #rim-vacancy, #rim-alternatives { stroke: CanvasText; }
+  #rim-lift, #rim-current, #rim-edge, #rim-cut { stroke: LinkText; }
+  #rim-current { fill: LinkText; }
+}

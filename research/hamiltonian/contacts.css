@@ -28,7 +28,7 @@
 #contact-control label { font-weight: 600; }
 #contact-choice { font: inherit; padding: .35rem .65rem; min-height: 2.8rem; }
 #contact-verdict { font-weight: 650; color: var(--cut); }
-.contact-sequence { font-family: Georgia, "Times New Roman", serif; font-size: 1.13em; }
+.contact-sequence { text-wrap: balance; font-family: Georgia, "Times New Roman", serif; font-size: 1.13em; }
 #contacts-proof { margin-block: 1rem; }
 @media (max-width: 43rem) {
   .contact-example { grid-template-columns: 1fr; gap: .6rem; }
