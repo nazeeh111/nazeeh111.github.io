@@ -7,6 +7,7 @@ const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const html=read("index.html"),records=require(path.join(root,'records.js'));
 class Element extends EventTarget{
   constructor(tag){ super(); this.tag=tag;this.children=[];this.style={setProperty:(k,v)=>this[k]=v};this.dataset={};}
+  get options(){return this.children;}
   append(...children){this.children.push(...children);}
   replaceChildren(...children){this.children=children;}
   setAttribute(k,v){this[k]=v;}
@@ -36,20 +37,78 @@ class WorkerBridge {
   terminate(){this.worker.terminate();this.finish();}
   postMessage(data){this.worker.postMessage(data);}
 }
-const document={getElementById:id=>{assert(byId[id],id);return byId[id]},createElement:t=>new Element(t)};
+const document={getElementById:id=>{assert(byId[id],id);return byId[id]},createElement:t=>new Element(t),
+  createElementNS:(ns,t)=>{assert.equal(ns,"http://www.w3.org/2000/svg");return new Element(t);}};
 const window=new Element('window');
 window.BigInt=BigInt;
 const ctx=vm.createContext({window,document,Worker:WorkerBridge});
 const get=id=>byId[id];
 const change=m=>{get("dimension").value=""+m;get("dimension").emit("change");};
-get("dimension").value=html.match(/<option value="(\d+)">/)[1];
+const values = id => {
+  const select = html.match(new RegExp('<select[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)</select>'))[1];
+  return [...select.matchAll(/<option value="([^"]+)"/g)].map(x=>x[1]);
+};
+for(const id of ["dimension","neighbor-design"]) get(id).value=values(id)[0];
 const scripts=Array.from(html.matchAll(/<script src="([^"]+)" defer/g),m=>m[1]);
-assert.deepEqual(scripts,['proof.js','records.js','reader.js']);
+assert.deepEqual(scripts,['neighbors.js','proof.js','records.js','reader.js']);
 for(const name of scripts)vm.runInContext(read(name),ctx,{filename:name});
 assert(!get('reader').hidden);
-const keys = [...html.matchAll(/<option value="([^"]+)"/g)].map(x=>x[1]);
+const keys = values("dimension");
 assert.deepEqual(keys.sort(),Object.keys(records).sort());
 const rows=()=>get('sensors').querySelectorAll('input');
+function exerciseNeighbors() {
+  const start = get("neighbor-start");
+  const design = get("neighbor-design");
+  const diagram = get("neighbor-diagram");
+  const options = values("neighbor-design");
+  assert.deepEqual(options,["free-4","random-4"]);
+  assert.equal(start.options.length,21);
+  assert(get("neighbor-static").hidden);
+  assert(!get("neighbor-live").hidden);
+  for(const name of options){
+    design.value = name;
+    design.emit("change");
+    assert.equal(get("neighbor-score").textContent,name==="free-4"?"0.1845905":"0.0039927");
+    for(let i=0;i<21;i++){
+      assert.equal(start.value,String(i));
+      const kept = start.options[i].textContent.split(" and ").map(Number);
+      const buttons = get("neighbor-list").querySelectorAll("button");
+      const tests = get("neighbor-list").children.map(row => Number(row.children[2].textContent));
+      const best = tests.indexOf(Math.min(...tests));
+      assert.equal(buttons.length,5);
+      assert.equal(buttons[best]["aria-pressed"],"true");
+      const used = new Set(kept);
+      buttons.forEach((button,index)=>{
+        button.emit("click");
+        const pair = button.textContent.split(" + ").map(Number);
+        assert.equal(button["aria-label"],"Add rows "+pair.join(" and "));
+        used.add(pair[0]);
+        const rows = kept.concat(pair).sort((a,b)=>a-b);
+        assert.equal(new Set(rows).size,4);
+        assert.equal(get("neighbor-block").textContent,rows.join(", "));
+        assert(buttons.every((b,k)=>b["aria-pressed"]===String(k===index)));
+        const score = Number(get("neighbor-score").textContent);
+        assert(0<score && score<=tests[index]);
+        const points = diagram.querySelectorAll("circle");
+        assert.equal(points.length,5);
+        assert(points.every((p,k)=>p.class===(k===index||k===(index+1)%5?"active":"idle")));
+        assert.equal(diagram.querySelectorAll("title")[0].textContent,"Cyclic order with rows "+button.textContent+" selected");
+      });
+      assert.equal(used.size,7);
+      get("neighbor-reset").emit("click");
+      assert.equal(buttons[best]["aria-pressed"],"true");
+      get("neighbor-next").emit("click");
+    }
+    assert.equal(start.value,"0");
+  }
+  start.value="19";
+  start.emit("change");
+  assert.equal(get("neighbor-start").options[19].textContent,"5 and 7");
+  assert(/5, (6, )?7/.test(get("neighbor-block").textContent));
+  console.log("Verified 42 starts, 210 selections, both designs, plotted neighbors, reset and wraparound.");
+}
+exerciseNeighbors();
+
 (async()=>{
   get("check").emit("click");
   const oldMalformed=active;

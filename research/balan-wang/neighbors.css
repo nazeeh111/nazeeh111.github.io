@@ -1,0 +1,67 @@
+#neighbors { --probe: #00675d; --probe-ink: #fff; }
+@media (prefers-color-scheme: dark) {
+  #neighbors { --probe: #79dace; --probe-ink: #0c2925; }
+}
+#neighbor-live { background: var(--panel); padding: 1rem 1.1rem; }
+#neighbor-live label { display: grid; gap: .18rem; font-weight: 600; }
+#neighbor-live .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; }
+#neighbor-live :is(select,button) {
+  font: inherit; font-weight: 550; color: var(--accent); background: var(--paper);
+  border: 1px solid var(--edge); border-radius: .22rem; min-height: 2.75rem;
+  padding: .38rem .66rem; line-height: 1.25; cursor: pointer;
+}
+#neighbor-live .controls select { color: var(--ink); width: 100%; }
+#neighbor-live :is(select,button):hover { border-color: var(--accent); }
+#neighbor-live :is(select,button):focus-visible { outline-offset: .14rem; }
+#neighbor-live .neighbor-columns { display: grid; align-items: center; grid-template-columns: 41% 1fr; gap: 1.35rem; }
+#neighbor-live figure { margin: .5rem 0; }
+#neighbor-live svg { display: block; width: 100%; max-width: 18rem; margin: auto; overflow: visible; }
+#neighbor-live figcaption { text-align: center; color: var(--muted); font-size: .875rem; line-height: 1.45; }
+#neighbor-diagram text { font: 650 18px system-ui, sans-serif; }
+#neighbor-diagram .mid-caption { fill: var(--muted); font-size: 15px; font-weight: 520; }
+#neighbor-diagram .mid-number { fill: var(--probe); font-size: 23px; }
+#neighbor-diagram .outline { fill: var(--paper); stroke: var(--edge); stroke-width: 1.6; }
+#neighbor-diagram .chord { stroke: var(--probe); stroke-width: 6; }
+#neighbor-diagram .idle { fill: var(--paper); stroke: var(--edge); stroke-width: 1.5; }
+#neighbor-diagram .idle-label { fill: var(--ink); }
+#neighbor-diagram .active { fill: var(--probe); }
+#neighbor-diagram .active-label { fill: var(--probe-ink); }
+#neighbor-live table { width: 100%; margin: .75rem 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#neighbor-live th, #neighbor-live td { text-align: right; padding: .21rem .25rem; border: none; }
+#neighbor-live th { font-weight: 600; }
+#neighbor-live th:first-child { text-align: left; }
+#neighbor-live thead { font-size: .875rem; color: var(--muted); }
+#neighbor-list button { min-width: 4.5rem; }
+#neighbor-live [aria-pressed="true"] { background: var(--probe); color: var(--probe-ink); border-color: var(--probe); }
+#neighbor-list tr:has([aria-pressed="true"]) { color: var(--probe); font-weight: 700; }
+#neighbor-live .readings { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem 1rem; padding: .8rem 1rem; background: var(--paper); }
+#neighbor-live .readings span { font-weight: 630; color: var(--probe); font-variant-numeric: tabular-nums; }
+#neighbor-live .readings p { margin: 0; padding: 0; flex-basis: 100%; font-size: .94rem; color: var(--muted); }
+#neighbors summary { color: var(--accent); cursor: pointer; padding-block: .5rem; }
+#neighbors details { margin-top: .7rem; }
+@media (max-width: 42rem) {
+  #neighbor-live .neighbor-columns { grid-template-columns: 1fr; gap: .3rem; }
+  #neighbor-live svg { max-width: 14rem; }
+  #neighbor-live .controls { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+  #neighbor-live .controls button { grid-column: 1 / -1; }
+}
+@media (max-width: 26rem) {
+  #neighbor-live { margin-inline: -.52rem; padding: .72rem; }
+  #neighbor-live .controls { grid-template-columns: 1fr; }
+  #neighbor-live table { font-size: .91rem; }
+  #neighbor-live th, #neighbor-live td { padding: .2rem .12rem; }
+  #neighbor-list button { min-width: 3.9rem; }
+}
+@media (forced-colors: active) {
+  #neighbor-diagram .outline, #neighbor-diagram .idle { fill: Canvas; stroke: CanvasText; }
+  #neighbor-diagram .chord { stroke: Highlight; }
+  #neighbor-diagram .active { fill: Highlight; }
+  #neighbor-diagram text { fill: CanvasText !important; }
+  #neighbor-diagram .active-label { fill: HighlightText !important; }
+  #neighbor-list [aria-pressed="true"] { outline: .15rem solid Highlight; }
+}
+@media print {
+  #neighbor-live .controls, #neighbor-live #neighbor-reset { display: none; }
+  #neighbor-live { break-inside: avoid; }
+  #neighbor-live .neighbor-columns { grid-template-columns: 40% 1fr; }
+}
