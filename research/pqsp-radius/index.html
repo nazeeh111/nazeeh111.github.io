@@ -29,8 +29,8 @@
         <p class="result">Four factors share eight zeros, so two each seems natural. In this example the only optimal split, up to reordering the factors, puts all eight zeros in the same factor. Forcing a more even division can multiply the cost by more than ten.</p>
         <ul class="links">
           <li><a href="/research/pqsp-radius/radius.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/radius">Examples and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/radius/arxiv/radius.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/radius">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/radius/arxiv/radius.tar.gz">LaTeX and data</a></li>
         </ul>
       </header>
       <section id="example" class="pq measure" data-experiment="radius" data-measure-example aria-labelledby="example-name">
@@ -61,7 +61,7 @@
       <p>The full polynomial and every factor containing −1 attain their maximum magnitude at +1. A factor without −1 attains its maximum at −1. For each copy of <i>a</i> in that factor, moving from +1 to −1 multiplies the magnitude by <i>B</i>. A zero contributes the same magnitude at both ends.</p>
       <p>One slot must miss −1. At <i>D</i> = 1, it can take at most three zeros and must take at least five copies of <i>a</i>. The displayed rule achieves that lower bound. At <i>D</i> = 6, eight zeros fit and all four factors share a maximum.</p>
       <h2>What does the example prove?</h2>
-      <p>In a family with three real root locations, even the best allocation can require the largest count deviation that is possible. The <a href="https://github.com/nazeeh111/open-physics/blob/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/radius/family.tex">proof for the full family</a> gives the exact cost of every feasible limit. The <a href="https://github.com/nazeeh111/open-physics/blob/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/radius/software/radius_check.py">independent reader</a> checks compressed allocations such as the <a href="https://github.com/nazeeh111/open-physics/blob/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/radius/cases/exchange.json">four-slot example at D = 1</a>. The result concerns normalization loss. A trial budget also depends on the measurement.</p>
+      <p>In a family with three real root locations, even the best allocation can require the largest count deviation that is possible. The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/radius/family.tex">proof for the full family</a> gives the exact cost of every feasible limit. The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/radius/software/radius_check.py">independent reader</a> checks compressed allocations such as the <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/radius/cases/exchange.json">four-slot example at D = 1</a>. The result concerns normalization loss. A trial budget also depends on the measurement.</p>
     </article>
   </main>
 </body>

@@ -78,9 +78,9 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the 30 parallel QSP studies and the separate illustrated guide.
+    // Check the 37 parallel QSP studies and the separate illustrated guide.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 30);
+    assert.equal(await papers.count(), 37);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -317,6 +317,12 @@ async function run(browser) {
       await query.waitFor();
       assert.equal(await query.inputValue(),"parallel qsp factorization");
     }
+    await page.locator("#parallel-packets").getByRole("link", {name: "Move one root"}).click();
+    await page.waitForURL("**/research/parallel-packets/#experiment");
+    await require("./check-root-transfer.cjs")(page, width, noOverflow);
+    await page.goBack();
+    await query.waitFor();
+    assert.equal(await query.inputValue(), "parallel qsp factorization");
     await query.fill("latin imbalance");
     assert.equal(await papers.count(), 1);
     await query.fill("zzzxq");
@@ -408,6 +414,30 @@ async function run(browser) {
     assert.equal(await worked.locator("#worked-second").textContent(), "0.09328");
     assert.equal(await worked.locator("#worked-gap").textContent(), "0.09544");
     console.log(width, "px, Figure 1 tables, keyboard and all three states passed");
+    const choice = page.locator("#basis-choice");
+    const firstView = choice.locator("#tilt-rotated");
+    const secondView = choice.locator("#tilt-aligned");
+    async function checkBasis(shown, hidden, gap) {
+      assert(await shown.isVisible());
+      assert(await hidden.isHidden());
+      assert.equal(await shown.locator("dd").last().textContent(), gap);
+      assert(await choice.locator("label").first().evaluate(el => el.getBoundingClientRect().height >= 44));
+      assert(await shown.evaluate(el => [el, ...el.querySelectorAll("table, th, td, dl, dd")]
+        .every(n => n.scrollWidth <= n.clientWidth + 1)));
+      await noOverflow();
+    }
+    await checkBasis(firstView, secondView, "0.02433 bits");
+    await choice.locator('label[for="tilt-on"]').click();
+    await checkBasis(secondView, firstView, "0 bits");
+    await choice.locator("#tilt-on").press("ArrowLeft");
+    assert(await choice.locator("#tilt-off").isChecked());
+    await checkBasis(firstView, secondView, "0.02433 bits");
+    if (process.env.PAPER_SCREENS) {
+      await choice.screenshot({path: process.env.PAPER_SCREENS + "/basis-choice-" + width + ".png"});
+    }
+    await choice.locator("#tilt-off").press("ArrowRight");
+    await checkBasis(secondView, firstView, "0 bits");
+    console.log(width, "px, two bases, strict gap, equality and keyboard passed");
     const near = page.locator("#near-equality");
     const nearStrength = near.getByRole("slider", {name:"Signal strength",exact:true});
     await nearStrength.waitFor();
@@ -426,6 +456,29 @@ async function run(browser) {
     assert.equal(await near.locator("#near-higher").textContent(), "0.12715");
     await noOverflow();
     console.log(width,"px, near-equality plot and keyboard steps passed");
+    const radiusPanel = page.locator("#biased-readout");
+    const shareInput = radiusPanel.locator("#limit-share");
+    await shareInput.waitFor();
+    assert.equal(await shareInput.getAttribute("aria-valuetext"), "25.0%");
+    assert.equal(await radiusPanel.locator("#limit-best").textContent(), "0.5487576");
+    if (process.env.PAPER_SCREENS) {
+      await radiusPanel.screenshot({path: process.env.PAPER_SCREENS + "/biased-readout-" + width + ".png"});
+    }
+    await shareInput.press("End");
+    assert.match(await radiusPanel.locator("#limit-summary").textContent(), /equal biases.*100\.0%/);
+    await radiusPanel.getByRole("button", {name:"0.9999",exact:true}).click();
+    assert(await shareInput.evaluate(el => document.activeElement === el));
+    assert.match(await radiusPanel.locator("#limit-summary").textContent(), /one fair readout/);
+    assert.equal(await radiusPanel.locator("#limit-peak").getAttribute("cx"), "8");
+    await shareInput.press("Home");
+    assert.match(await radiusPanel.locator("#limit-summary").textContent(), /100\.0%/);
+    await noOverflow();
+    await radiusPanel.getByRole("button", {name:"0.999",exact:true}).click();
+    assert.equal(await radiusPanel.locator("#limit-peak").getAttribute("cx"), "492");
+    await shareInput.press("ArrowRight");
+    assert.equal(await shareInput.getAttribute("aria-valuetext"), "0.1%");
+    await noOverflow();
+    console.log(width,"px, biased readout, endpoint switch and keyboard controls passed");
     const detectors = page.locator("#qubit-detectors");
     const rareInput = detectors.getByRole("slider", {name:"Frequency of 1",exact:true});
     const momentInput = detectors.getByRole("slider", {name:"Sensitivity d",exact:true});
@@ -1295,6 +1348,8 @@ async function run(browser) {
     await require("./check-pqsp-peaks.cjs")(page, width, noOverflow);
     await require("./check-pqsp-choices.cjs")(page, width, noOverflow);
     await require("./check-pqsp-measures.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-proofs.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-certificates.cjs")(page, width, noOverflow);
     await require("./check-pqsp-guide.cjs")(page, width, noOverflow);
     await require("./check-pqsp-quadratics.cjs")(page, width, noOverflow);
     await page.goto("/research/pqsp-tradeoffs/#experiment");
@@ -1647,6 +1702,9 @@ async function run(browser) {
   assert.match(await plain.locator("#explanation").innerText(), /7 out of 42/);
   await plain.goto("/research/cqc-2x3/");
   assert(!await plain.locator("#cover-reader").isVisible());
+  await plain.locator('label[for="tilt-on"]').click();
+  assert(await plain.locator("#tilt-aligned").isVisible());
+  assert(await plain.locator("#tilt-rotated").isHidden());
   await plain.locator("#cover").getByText(/1,753 rectangles are closed/).waitFor();
   assert(await plain.locator("#cover svg").isVisible());
   assert(!await plain.locator("#reader").isVisible());
@@ -1697,6 +1755,8 @@ async function run(browser) {
   await require("./check-pqsp-peaks.cjs").plain(plain);
   await require("./check-pqsp-choices.cjs").plain(plain);
   await require("./check-pqsp-measures.cjs").plain(plain);
+  await require("./check-pqsp-proofs.cjs").plain(plain);
+  await require("./check-pqsp-certificates.cjs").plain(plain);
   await plain.goto("/research/pqsp-quadratics/");
   assert(await plain.locator("#peak-controls").isHidden());
   assert.equal(await plain.locator("#joint-readout").innerText(), "2.27%");

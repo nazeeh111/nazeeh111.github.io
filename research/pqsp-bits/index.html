@@ -29,8 +29,8 @@
         <p class="result">Two states can give exactly the same chance of success on every trial while the quantities we want to estimate differ by more than 0.19. Reassigning the same four roots lets the success bit distinguish those states.</p>
         <ul class="links">
           <li><a href="/research/pqsp-bits/bits.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/bits">Examples and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/bits/arxiv/bits.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/bits">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/bits/arxiv/bits.tar.gz">LaTeX and data</a></li>
         </ul>
       </header>
       <section id="example" class="pq measure" data-experiment="bits" data-measure-example aria-labelledby="example-name">
@@ -60,7 +60,7 @@
       <p>The target for a density matrix <i>ρ</i> is tr(<i>ρ</i>²<i>R</i>(<i>ρ</i>)), where <i>R</i>(<i>t</i>) = 16<i>t</i>⁴(1 − <i>t</i>²)². The two factorizations use the same response. The separated tests use <i>t</i>(1 − <i>t</i>) and <i>t</i>(1 + <i>t</i>). Pairing uses <i>t</i>² and 1 − <i>t</i>². A test succeeds on an eigenvalue with probability equal to its squared magnitude divided by its maximum squared magnitude on [−1, 1].</p>
       <p>With separated endpoints, the success probability returns to 9/4096 at a point between 0.84576249 and 0.84576250. The two targets are 9/32 and a value between 0.47482 and 0.47483. Their error intervals of radius 0.09 are disjoint. Every sequence of success bits has the same probability under both states, so no estimator using only these bits can be correct to that accuracy with probability 0.95 on both.</p>
       <h2>What changes when the tests change?</h2>
-      <p>Pairing makes these particular probabilities different. This does not establish recovery for arbitrary states. The <a href="https://github.com/nazeeh111/open-physics/blob/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/bits/opening.tex">opening calculation</a> proves the two-state comparison. The full paper treats larger numbers of tests and studies both fixed and varying assignments. The <a href="https://github.com/nazeeh111/open-physics/blob/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/bits/software/plain_estimator.py">count estimator</a> is for the fixed separated assignment.</p>
+      <p>Pairing makes these particular probabilities different. This does not establish recovery for arbitrary states. The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/bits/opening.tex">opening calculation</a> proves the two-state comparison. The full paper treats larger numbers of tests and studies both fixed and varying assignments. The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/bits/software/plain_estimator.py">count estimator</a> is for the fixed separated assignment.</p>
       <p>A <a href="/research/pqsp-single/">different experiment</a> records a cycle sign as well as success. Its guarantees use the additional observation.</p>
     </article>
   </main>

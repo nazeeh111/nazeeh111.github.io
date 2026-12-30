@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exact approximation costs for linear factors in parallel quantum signal processing</title>
+  <meta name="description" content="For linear factors, what can approximation save in parallel QSP factorization? Vary the width and error to see the exact worst target and its best response.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-linear/">
+  <meta name="citation_title" content="Exact approximation costs for linear factors in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-linear/linear.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-linear/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-copies/certificates.css">
+  <script defer src="../pqsp-copies/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 30 December 2026</p>
+        <h1>Exact approximation costs for linear factors in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">When every slot holds a polynomial of degree at most one, the hardest target is the square of a Chebyshev polynomial for every allowed error below one half. Its best approximation lowers the peaks and lifts the troughs by exactly the tolerance.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-linear/linear.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/linear">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/linear/arxiv/linear.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq certificate" data-experiment="linear" data-certificate-example aria-labelledby="example-name">
+        <h2 id="example-name">How much does flattening the peaks save?</h2>
+        <p id="how-to">The target is <i>T</i><sub><i>k</i></sub>², with <i>T</i><sub><i>k</i></sub>(cos <i>θ</i>) = cos(<i>kθ</i>). The optimal response below error 1/2 is <i>δ</i> + (1 − 2<i>δ</i>)<i>T</i><sub><i>k</i></sub>². Each slot contributes the squared magnitude of a complex polynomial of degree at most one.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Slots k<select name="first"><option value="0">3</option><option value="1">4</option><option value="2" selected>5</option><option value="3">8</option><option value="4">16</option><option value="5">32</option></select></label>
+          <label>Uniform error δ<select name="second"><option value="0">0 · exact</option><option value="1" selected>1/5</option><option value="2">0.49</option><option value="3">δₖ · very near 1/2</option><option value="4">1/2 · constant</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 262" role="img" aria-label="Width 5, tolerance 1/5. The worst amplitude cost is about 121.31595. The best response raises every trough and lowers every peak by the allowed error.">
+          <line x1="10" y1="14" x2="33" y2="14" class="alternative"/><text class="ink" x="42" y="18" text-anchor="start">Target</text><line x1="155" y1="14" x2="178" y2="14" class="trace"/><text class="ink" x="186" y="18" text-anchor="start">Best response</text><line x1="43" y1="132" x2="335" y2="132" class="grid"/><text class="" x="34" y="136.5" text-anchor="end">0</text><line x1="43" y1="86.5" x2="335" y2="86.5" class="grid"/><text class="" x="34" y="91" text-anchor="end">0.5</text><line x1="43" y1="41" x2="335" y2="41" class="grid"/><text class="" x="34" y="45.5" text-anchor="end">1</text><polyline class="trace" points="43,59.2 46.65,61.28 50.3,67.2 53.95,76.05 57.6,86.5 61.25,96.95 64.9,105.8 68.55,111.72 72.2,113.8 75.85,111.72 79.5,105.8 83.15,96.95 86.8,86.5 90.45,76.05 94.1,67.2 97.75,61.28 101.4,59.2 105.05,61.28 108.7,67.2 112.35,76.05 116,86.5 119.65,96.95 123.3,105.8 126.95,111.72 130.6,113.8 134.25,111.72 137.9,105.8 141.55,96.95 145.2,86.5 148.85,76.05 152.5,67.2 156.15,61.28 159.8,59.2 163.45,61.28 167.1,67.2 170.75,76.05 174.4,86.5 178.05,96.95 181.7,105.8 185.35,111.72 189,113.8 192.65,111.72 196.3,105.8 199.95,96.95 203.6,86.5 207.25,76.05 210.9,67.2 214.55,61.28 218.2,59.2 221.85,61.28 225.5,67.2 229.15,76.05 232.8,86.5 236.45,96.95 240.1,105.8 243.75,111.72 247.4,113.8 251.05,111.72 254.7,105.8 258.35,96.95 262,86.5 265.65,76.05 269.3,67.2 272.95,61.28 276.6,59.2 280.25,61.28 283.9,67.2 287.55,76.05 291.2,86.5 294.85,96.95 298.5,105.8 302.15,111.72 305.8,113.8 309.45,111.72 313.1,105.8 316.75,96.95 320.4,86.5 324.05,76.05 327.7,67.2 331.35,61.28 335,59.2"/><polyline class="alternative" points="43,41 46.65,44.46 50.3,54.33 53.95,69.09 57.6,86.5 61.25,103.91 64.9,118.67 68.55,128.54 72.2,132 75.85,128.54 79.5,118.67 83.15,103.91 86.8,86.5 90.45,69.09 94.1,54.33 97.75,44.46 101.4,41 105.05,44.46 108.7,54.33 112.35,69.09 116,86.5 119.65,103.91 123.3,118.67 126.95,128.54 130.6,132 134.25,128.54 137.9,118.67 141.55,103.91 145.2,86.5 148.85,69.09 152.5,54.33 156.15,44.46 159.8,41 163.45,44.46 167.1,54.33 170.75,69.09 174.4,86.5 178.05,103.91 181.7,118.67 185.35,128.54 189,132 192.65,128.54 196.3,118.67 199.95,103.91 203.6,86.5 207.25,69.09 210.9,54.33 214.55,44.46 218.2,41 221.85,44.46 225.5,54.33 229.15,69.09 232.8,86.5 236.45,103.91 240.1,118.67 243.75,128.54 247.4,132 251.05,128.54 254.7,118.67 258.35,103.91 262,86.5 265.65,69.09 269.3,54.33 272.95,44.46 276.6,41 280.25,44.46 283.9,54.33 287.55,69.09 291.2,86.5 294.85,103.91 298.5,118.67 302.15,128.54 305.8,132 309.45,128.54 313.1,118.67 316.75,103.91 320.4,86.5 324.05,69.09 327.7,54.33 331.35,44.46 335,41"/><text class="" x="43" y="151" text-anchor="middle">−1</text><text class="" x="189" y="151" text-anchor="middle">0</text><text class="" x="335" y="151" text-anchor="middle">1</text><text class="ink" x="9" y="177" text-anchor="start">Cost K · log scale</text><line x1="18" y1="206" x2="336" y2="206" class="axis"/><line x1="58.41" y1="199" x2="58.41" y2="213" class="axis"/><text class="" x="58.41" y="234" text-anchor="middle">1</text><line x1="146.94" y1="199" x2="146.94" y2="213" class="axis"/><text class="" x="146.94" y="234" text-anchor="middle">10</text><line x1="235.47" y1="199" x2="235.47" y2="213" class="axis"/><text class="" x="235.47" y="234" text-anchor="middle">10²</text><line x1="324" y1="199" x2="324" y2="213" class="axis"/><text class="" x="324" y="234" text-anchor="middle">10³</text><line x1="251.96" y1="206" x2="251.96" y2="196" class="axis"/><circle cx="251.96" cy="196" r="3.8" class="spare"/><line x1="242.9" y1="206" x2="242.9" y2="216" class="axis"/><line x1="189.89" y1="206" x2="189.89" y2="206" class="axis"/><circle cx="189.89" cy="206" r="3.8" class="spare"/><line x1="92.27" y1="206" x2="92.27" y2="196" class="axis"/><circle cx="92.27" cy="196" r="3.8" class="spare"/><line x1="45.09" y1="206" x2="45.09" y2="216" class="axis"/><circle cx="45.09" cy="216" r="3.8" class="spare"/><rect x="238.4" y="211.5" width="9" height="9" class="cold"/>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Worst cost K ≈ 121.31595</strong>
+          <p data-note>With 5 slots at tolerance 1/5, the best response raises every trough and lowers every peak by the allowed error.</p>
+        </div>
+        <p class="explain">The upper plot spaces points evenly in angle, from <i>x</i> = −1 to 1. The lower scale compares all five settings at the selected width. The square marks your choice. Horizontal position gives the cost on a log scale. The vertical offsets separate nearby markers. The dots run from the largest tolerance on the left to exact factorization on the right.</p>
+        <details>
+          <summary>What changes in the approximation?</summary>
+          <table>
+            <caption>The cost K is the product of the individual factor norms. The moving tolerance is labeled δₖ. Its gap from one half is rounded separately, so a small positive gap is never displayed as zero.</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+            <tbody><tr><th scope="row">Slots</th><td data-cell="0-0">5</td></tr><tr><th scope="row">Uniform error</th><td data-cell="1-0">1/5</td></tr><tr><th scope="row">Gap below 1/2</th><td data-cell="2-0">0.3</td></tr><tr><th scope="row">Response degree</th><td data-cell="3-0">10</td></tr><tr><th scope="row">Optimal K, rounded</th><td data-cell="4-0">121.31595</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>Why one half matters</h2>
+      <p>A target has degree 2<i>k</i>, is nonnegative on the entire real line and has maximum one on [−1, 1]. The approximation may have lower degree and need not keep that maximum. For every <i>k</i> ≥ 2 and 0 ≤ <i>δ</i> &lt; 1/2, the worst target and its best response are both unique as polynomials. The individual linear factors can still be reordered and rescaled.</p>
+      <p>For 1/2 ≤ <i>δ</i> ≤ 1, every target admits the constant response 1 − <i>δ</i>. It is optimal because the approximating response must reach at least 1 − <i>δ</i> where the target reaches one. The minimum cost is √(1 − <i>δ</i>).</p>
+      <h2>How close can the curves look?</h2>
+      <p>The moving tolerance <i>δ</i><sub><i>k</i></sub> is below one half by 1/(<i>k</i><sup>2<i>k</i></sup> + <i>k</i><sup>−2<i>k</i></sup>). Near that value the response can look constant while it still has degree 2<i>k</i>. At width 16 the <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/linear/software/budget.py">inverse calculation</a> shows that a worst cost of at most one requires an error within 2.31 × 10<sup>−57</sup> of one half when approaching from below.</p>
+      <h2>How close is a rational implementation?</h2>
+      <p>At five slots and tolerance 1/5, the exact worst cost lies between 121.315952239820 and 121.315952239821. A rounded filter with rational coefficients gives a cost between 121.315952239822 and 121.315952239823, with uniform error at most 0.1999999999999887.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/linear/software/verify.py">verifier</a> checks the <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/linear/cases/k05-fifth.json">five-slot certificate</a> over the whole interval. The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/linear/cases/values.csv">cost table</a> covers the displayed widths and other examples. The cost affects a sufficient trial guarantee in a direct estimator. It gives no general lower bound on quantum measurements.</p>
+      <p>The <a href="/research/pqsp-scales/">angular-count theorem</a> studies a different approximation rule that preserves the original degree and normalization.</p>
+    </article>
+  </main>
+</body>
+</html>

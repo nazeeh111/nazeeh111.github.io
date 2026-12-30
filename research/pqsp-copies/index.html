@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How many copies suffice for a polynomial spectral window?</title>
+  <meta name="description" content="A target from parallel QSP factorization has a proven copy budget within 500 candidates. Test a proposed count against bounds that allow arbitrary joint measurements on independent copies.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-copies/">
+  <meta name="citation_title" content="How many copies suffice for a polynomial spectral window?">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-copies/copies.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-copies/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-copies/certificates.css">
+  <script defer src="../pqsp-copies/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 30 December 2026</p>
+        <h1>How many copies suffice for a polynomial spectral window?</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">For this degree-132 window, the fewest copies that suffice lie among 500 consecutive integers, from 1,692,801 through 1,693,300. A two-term prediction gives about 1,692,470, close enough to sound plausible but too low to work.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-copies/copies.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/copies">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/copies/arxiv/copies.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq certificate" data-experiment="copies" data-certificate-example aria-labelledby="example-name">
+        <h2 id="example-name">Can this many copies meet the accuracy guarantee?</h2>
+        <p id="how-to">Estimate a spectral window to absolute error 0.01 with at least 95% success on every finite-dimensional input state. You receive independent copies of the state. You may measure them together and use a biased estimate. No state-preparation oracle or signal encoding is supplied.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Available copies<span aria-hidden="true" data-number="first">1,692,470</span><input type="range" name="first" min="1692400" max="1693400" step="1" value="1692470" aria-label="Available copies"></label>
+        </form>
+        <svg viewBox="0 0 356 262" role="img" aria-label="The two-term prediction lies below the 500 possible minimum counts, 1,692,801 through 1,693,300 inclusive. At 1,692,470 copies the verdict is ruled out.">
+          <text class="ink" x="8" y="16" text-anchor="start">Predictions · millions of copies</text><line x1="27" y1="68" x2="329" y2="68" class="axis"/><line x1="27" y1="63" x2="27" y2="73" class="axis"/><text class="" x="27" y="91" text-anchor="middle">1.69</text><line x1="87.4" y1="63" x2="87.4" y2="73" class="axis"/><text class="" x="87.4" y="91" text-anchor="middle">1.70</text><line x1="147.8" y1="63" x2="147.8" y2="73" class="axis"/><text class="" x="147.8" y="91" text-anchor="middle">1.71</text><line x1="208.2" y1="63" x2="208.2" y2="73" class="axis"/><text class="" x="208.2" y="91" text-anchor="middle">1.72</text><line x1="268.6" y1="63" x2="268.6" y2="73" class="axis"/><text class="" x="268.6" y="91" text-anchor="middle">1.73</text><line x1="329" y1="63" x2="329" y2="73" class="axis"/><text class="" x="329" y="91" text-anchor="middle">1.74</text><line x1="41.92" y1="68" x2="41.92" y2="47" class="probe"/><rect x="38.12" y="64.2" width="7.6" height="7.6" class="warm"/><line x1="315.33" y1="68" x2="315.33" y2="47" class="probe"/><circle cx="315.33" cy="68" r="4.2" class="warm"/><text class="chosen" x="41.92" y="41" text-anchor="start">Two terms</text><text class="chosen" x="315.33" y="41" text-anchor="end">First term</text><text class="ink" x="8" y="121" text-anchor="start">Detail · individual copies</text><line x1="44" y1="175" x2="321" y2="175" class="axis"/><rect x="155.08" y="150" width="138.22" height="25" class="cold"/><text class="inverse" x="224.19" y="167" text-anchor="middle">500 candidates</text><line x1="44" y1="175" x2="44" y2="198" class="axis"/><text class="ink" x="44" y="216" text-anchor="middle">1,692,400</text><line x1="155.08" y1="175" x2="155.08" y2="198" class="axis"/><text class="ink" x="155.08" y="216" text-anchor="middle">1,692,801</text><line x1="293.3" y1="175" x2="293.3" y2="198" class="axis"/><text class="ink" x="293.3" y="216" text-anchor="middle">1,693,300</text><rect x="59.39" y="171" width="8" height="8" class="warm"/><polygon points="63.39,180 57.39,190.5 69.39,190.5" class="ink"/><text class="ink" x="178" y="248" text-anchor="middle">Selected budget · 1,692,470</text>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Ruled out</strong>
+          <p data-note>1,692,470 copies cannot meet the guarantee on every state. The minimum is at least 1,692,801.</p>
+        </div>
+        <p class="explain">The upper axis compares two predictions. The lower axis magnifies a span of 1,000 copies. The solid bar shows the possible minimum counts. The square marks the two-term prediction. The triangle marks your budget. The arrow keys move it by one copy.</p>
+        <details>
+          <summary>Compare the predictions with the proof</summary>
+          <table>
+            <caption>The minimum is an integer. The two predictions come from a formula for increasing accuracy and have no finite guarantee by themselves.</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Copies or status</th></tr></thead>
+            <tbody><tr><th scope="row">Your budget</th><td data-cell="0-0">1,692,470</td></tr><tr><th scope="row">Verdict</th><td data-cell="1-0">Ruled out</td></tr><tr><th scope="row">Necessary</th><td data-cell="2-0">1,692,801</td></tr><tr><th scope="row">Sufficient</th><td data-cell="3-0">1,693,300</td></tr><tr><th scope="row">First term</th><td data-cell="4-0">≈ 1,737,737</td></tr><tr><th scope="row">Two terms</th><td data-cell="5-0">≈ 1,692,470</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>Why the prediction misses</h2>
+      <p>The leading estimate is about 1,737,737 copies. The next term subtracts about 45,267. This brings the prediction much closer. Yet even 1,692,800 copies are insufficient. The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/copies/software/curvature.py">calculation of the two terms</a> gives an asymptotic approximation. Separate finite arguments prove both endpoints of the bar.</p>
+      <h2>How can any measurement be ruled out?</h2>
+      <p>For every eigenvalue <i>x</i> of the state, add the contribution <i>f</i>(<i>x</i>) = (16⁶⁴/15⁶⁰)<i>x</i>¹²⁴(1 − <i>x</i>²)⁴. This degree-132 polynomial gives a large contribution near 0.969 and then drops sharply toward zero at one.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/copies/example.tex">lower bound</a> uses 17 two-level states diagonal in the same basis. Their target values differ by just over 0.02 between neighbors. No estimate can be within 0.01 of two of them at once. Given the number of occurrences of the second basis state, the remaining information has the same law under every hypothesis. The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/copies/software/row_lower.py">overlap of the count distributions</a> forces a worst failure probability above 5% even for a randomized joint measurement on 1,692,800 copies.</p>
+      <h2>What works at the upper endpoint?</h2>
+      <p>Measure 1,693,300 copies together using weak Schur sampling, which returns a partition of the number of copies. The estimator uses only the longest row of this partition and 48 independent fair random bits. It slightly adjusts the response near its steepest part. The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/copies/software/row_upper.py">finite check</a> and <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/copies/verify.tex">interpolation argument</a> bound error between grid points as well as at them.</p>
+      <p>For example, a longest row of 1,664,000 and the two 24-bit values 0 and 16,777,215 give an estimate of about 0.500937. This is a reproducible example of the <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/copies/software/row_estimate.py">estimator</a>. The confidence guarantee requires fresh random bits and the specified measurement.</p>
+      <h2>What if a measurement can use fewer copies at once?</h2>
+      <p>For this target, a <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/copies/overview.tex">separate guarantee</a> uses 2,829 independent measurements of 1,200 copies each, or 3,394,800 copies. A <a href="/research/pqsp-readout/">four-copy cycle test</a> using signs alone suffices with 1,980,937 trials, or 7,923,748 copies. A direct test with paired roots can instead use 4,752,060 copies plus access to a signal encoding. These are sufficient budgets under different access rules. They do not compare gate counts or memory requirements.</p>
+    </article>
+  </main>
+</body>
+</html>

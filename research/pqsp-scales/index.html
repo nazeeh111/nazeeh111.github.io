@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angular root counts and uniform approximation in parallel quantum signal processing</title>
+  <meta name="description" content="How does uncertainty in root positions affect a parallel QSP factorization guarantee? Inspect a sliding angular count and compare three exact choices of scale.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-scales/">
+  <meta name="citation_title" content="Angular root counts and uniform approximation in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-scales/scales.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-scales/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-copies/certificates.css">
+  <script defer src="../pqsp-copies/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 30 December 2026</p>
+        <h1>Angular root counts and uniform approximation in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Thirty roots must be divided among three factors. A narrow angular window has to find enough roots everywhere it slides. Allowing each angle to move by just π/1,000 changes the best window width from 0.100π to 0.102π.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-scales/scales.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/scales">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/scales/arxiv/scales.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq certificate" data-experiment="scales" data-certificate-example aria-labelledby="example-name">
+        <h2 id="example-name">Does every interval contain enough roots?</h2>
+        <p id="how-to">Write each root as cos(<i>φ</i> + <i>ib</i>). The horizontal coordinate is its angle <i>φ</i> and the vertical one is its height |<i>b</i>|. An interval of width <i>g</i> counts only roots of height at most <i>g</i>. Both endpoints count. The shaded window is one of the least populated positions.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Width in units of π/1,000<span aria-hidden="true" data-number="first">100</span><input type="range" name="first" min="75" max="180" step="1" value="100" aria-label="Width in units of π/1,000"></label>
+          <label>Angle information<select name="second"><option value="0" selected>Exact angles</option><option value="1">Each may move by π/1,000</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 262" role="img" aria-label="A window with 2 guaranteed roots for the given angles. The selected scale D divided by pi is 3/2. The best scale divided by pi is 3/2.">
+          <text class="ink" x="8" y="16" text-anchor="start">Height / π</text><text class="ink" x="347" y="16" text-anchor="end">Angle / π</text><line x1="46" y1="119" x2="339" y2="119" class="axis"/><text class="" x="38" y="123.5" text-anchor="end">0</text><line x1="46" y1="75.5" x2="339" y2="75.5" class="grid"/><text class="" x="38" y="80" text-anchor="end">0.1</text><line x1="46" y1="32" x2="339" y2="32" class="grid"/><text class="" x="38" y="36.5" text-anchor="end">0.2</text><rect x="144.89" y="75.5" width="29.3" height="43.5" class="window"/><line x1="46" y1="75.5" x2="339" y2="75.5" class="alternative"/><circle cx="51.86" cy="105.95" r="3.3" class="spare"/><circle cx="62.11" cy="86.38" r="3.3" class="spare"/><line x1="66.84" y1="44.62" x2="72.04" y2="49.82" class="cross"/><line x1="66.84" y1="49.82" x2="72.04" y2="44.62" class="cross"/><circle cx="81.16" cy="105.95" r="3.3" class="spare"/><circle cx="91.41" cy="86.38" r="3.3" class="spare"/><line x1="96.14" y1="44.62" x2="101.34" y2="49.82" class="cross"/><line x1="96.14" y1="49.82" x2="101.34" y2="44.62" class="cross"/><circle cx="110.46" cy="105.95" r="3.3" class="spare"/><circle cx="120.72" cy="86.38" r="3.3" class="spare"/><line x1="125.44" y1="44.62" x2="130.64" y2="49.82" class="cross"/><line x1="125.44" y1="49.82" x2="130.64" y2="44.62" class="cross"/><circle cx="139.76" cy="105.95" r="3.3" class="spare"/><circle cx="150.01" cy="86.38" r="4.5" class="cold"/><line x1="154.74" y1="44.62" x2="159.94" y2="49.82" class="cross"/><line x1="154.74" y1="49.82" x2="159.94" y2="44.62" class="cross"/><circle cx="169.06" cy="105.95" r="4.5" class="cold"/><circle cx="179.31" cy="86.38" r="3.3" class="spare"/><line x1="184.04" y1="44.62" x2="189.24" y2="49.82" class="cross"/><line x1="184.04" y1="49.82" x2="189.24" y2="44.62" class="cross"/><circle cx="198.36" cy="105.95" r="3.3" class="spare"/><circle cx="208.62" cy="86.38" r="3.3" class="spare"/><line x1="213.34" y1="44.62" x2="218.54" y2="49.82" class="cross"/><line x1="213.34" y1="49.82" x2="218.54" y2="44.62" class="cross"/><circle cx="227.66" cy="105.95" r="3.3" class="spare"/><circle cx="237.91" cy="86.38" r="3.3" class="spare"/><line x1="242.64" y1="44.62" x2="247.84" y2="49.82" class="cross"/><line x1="242.64" y1="49.82" x2="247.84" y2="44.62" class="cross"/><circle cx="256.96" cy="105.95" r="3.3" class="spare"/><circle cx="267.22" cy="86.38" r="3.3" class="spare"/><line x1="271.94" y1="44.62" x2="277.14" y2="49.82" class="cross"/><line x1="271.94" y1="49.82" x2="277.14" y2="44.62" class="cross"/><circle cx="286.26" cy="105.95" r="3.3" class="spare"/><circle cx="296.51" cy="86.38" r="3.3" class="spare"/><line x1="301.24" y1="44.62" x2="306.44" y2="49.82" class="cross"/><line x1="301.24" y1="49.82" x2="306.44" y2="44.62" class="cross"/><circle cx="315.56" cy="105.95" r="3.3" class="spare"/><circle cx="325.81" cy="86.38" r="3.3" class="spare"/><line x1="330.54" y1="44.62" x2="335.74" y2="49.82" class="cross"/><line x1="330.54" y1="49.82" x2="335.74" y2="44.62" class="cross"/><text class="" x="46" y="139" text-anchor="middle">0</text><text class="" x="119.25" y="139" text-anchor="middle">0.25</text><text class="" x="192.5" y="139" text-anchor="middle">0.5</text><text class="" x="265.75" y="139" text-anchor="middle">0.75</text><text class="" x="339" y="139" text-anchor="middle">1</text><text class="ink" x="8" y="164" text-anchor="start">Smallest scale D/π for each count</text><text class="" x="8" y="189" text-anchor="start">m = 1</text><rect x="65" y="177.5" width="199" height="13" class="spare"/><text class="" x="345" y="188.5" text-anchor="end">9/4</text><text class="ink" x="8" y="219" text-anchor="start">m = 2</text><rect x="65" y="207.5" width="132.67" height="13" class="cold"/><text class="ink" x="345" y="218.5" text-anchor="end">3/2</text><text class="" x="8" y="249" text-anchor="start">m = 3</text><rect x="65" y="237.5" width="145.93" height="13" class="spare"/><text class="" x="345" y="248.5" text-anchor="end">33/20</text>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>2 guaranteed roots · D/π = 3/2</strong>
+          <p data-note>The shaded interval attains the minimum for the given angles. This width minimizes D.</p>
+        </div>
+        <p class="explain">Dots show the original positions. A cross is too high to qualify. A filled dot stays in the shaded window for every allowed movement. In the lower chart, shorter bars give a smaller scale in the theorem. The filled bar is best. These bars do not measure the actual factorization cost.</p>
+        <details>
+          <summary>Check the least populated window</summary>
+          <table>
+            <caption>Angles and widths here are divided by π. The required count is minimized over all positions, including those between slider steps.</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+            <tbody><tr><th scope="row">Chosen width</th><td data-cell="0-0">1/10</td></tr><tr><th scope="row">Shaded interval</th><td data-cell="1-0">27/80 to 7/16</td></tr><tr><th scope="row">Guaranteed count</th><td data-cell="2-0">2</td></tr><tr><th scope="row">Current D/π</th><td data-cell="3-0">3/2</td></tr><tr><th scope="row">Best width</th><td data-cell="4-0">1/10</td></tr><tr><th scope="row">Best D/π</th><td data-cell="5-0">3/2</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>What changes when angles can move?</h2>
+      <p>At width 0.100π, two low roots per window are guaranteed if the angles are exact. When angles can move independently, one root can leave the worst window. Increasing the width to 0.102π guarantees two again. The best scale divided by π rises from 1.50 to 1.53.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/scales/software/mesh.py">mesh search</a> reads <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/scales/cases/example.json">point locations</a> or <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/scales/cases/boxes.json">angle intervals</a>. It uses all positions where the guaranteed count can change. An uncertain root counts only if its entire angle interval fits in the window and the height limit holds. The uncertainty is smaller than a dot in the drawing.</p>
+      <h2>From the scale to an upper bound</h2>
+      <p>Let <i>n</i> count the roots with multiplicity and let <i>k</i> be the number of factors. Choose a width <i>g</i> between 1/<i>n</i> and 1. If every interval of this width guarantees at least <i>m</i> ≥ 1 eligible roots, put <i>D</i> = <i>ng</i>/min(<i>k</i>, <i>m</i>). Here <i>n</i> = 30 and <i>k</i> = 3, so counts above three do not improve the denominator.</p>
+      <p>Split the polynomial into <i>k</i> factors of degree at most ⌈<i>n</i>/<i>k</i>⌉. For some split, the product of their maximum magnitudes on [−1, 1] divided by the full polynomial’s maximum is at most (<i>C</i> <i>D</i><sup>1−<i>a</i></sup>)<sup><i>k</i>−1</sup>. The positive constants <i>C</i> and <i>a</i> are universal. The proof gives no practical numerical cutoff.</p>
+      <p>Equal scales can hide very different costs. For two factors the Chebyshev polynomial <i>T</i>₁₂ and its square both have best <i>D</i>/π = 1. Their optimal costs are 3 + 2√2 and 1 respectively. The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/scales/checks.tex">worked cases</a> explain the distinction.</p>
+      <h2>What approximation buys</h2>
+      <p>For a globally nonnegative response of degree 2<i>n</i> and maximum one, allow uniform error 0 &lt; <i>δ</i> ≤ 1. A single approximating response can keep the same exact degree, global nonnegativity and normalization. It can also preserve evenness. Its direct factorization cost has the same form of upper bound with <i>D</i> replaced by 1 + (1 + log(1/<i>δ</i>))/<i>k</i>.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/scales/precision.tex">lower examples</a> leave the sharp exponent open. The guarantee concerns a single product. Signed sums can behave differently. See the <a href="/research/pqsp-linear/">degree-one result</a> for an exact answer when lower degrees and a change in normalization are allowed.</p>
+    </article>
+  </main>
+</body>
+</html>
