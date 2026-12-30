@@ -456,6 +456,29 @@ async function run(browser) {
     assert.equal(await near.locator("#near-higher").textContent(), "0.12715");
     await noOverflow();
     console.log(width,"px, near-equality plot and keyboard steps passed");
+    const radiusPanel = page.locator("#biased-readout");
+    const shareInput = radiusPanel.locator("#limit-share");
+    await shareInput.waitFor();
+    assert.equal(await shareInput.getAttribute("aria-valuetext"), "25.0%");
+    assert.equal(await radiusPanel.locator("#limit-best").textContent(), "0.5487576");
+    if (process.env.PAPER_SCREENS) {
+      await radiusPanel.screenshot({path: process.env.PAPER_SCREENS + "/biased-readout-" + width + ".png"});
+    }
+    await shareInput.press("End");
+    assert.match(await radiusPanel.locator("#limit-summary").textContent(), /equal biases.*100\.0%/);
+    await radiusPanel.getByRole("button", {name:"0.9999",exact:true}).click();
+    assert(await shareInput.evaluate(el => document.activeElement === el));
+    assert.match(await radiusPanel.locator("#limit-summary").textContent(), /one fair readout/);
+    assert.equal(await radiusPanel.locator("#limit-peak").getAttribute("cx"), "8");
+    await shareInput.press("Home");
+    assert.match(await radiusPanel.locator("#limit-summary").textContent(), /100\.0%/);
+    await noOverflow();
+    await radiusPanel.getByRole("button", {name:"0.999",exact:true}).click();
+    assert.equal(await radiusPanel.locator("#limit-peak").getAttribute("cx"), "492");
+    await shareInput.press("ArrowRight");
+    assert.equal(await shareInput.getAttribute("aria-valuetext"), "0.1%");
+    await noOverflow();
+    console.log(width,"px, biased readout, endpoint switch and keyboard controls passed");
     const detectors = page.locator("#qubit-detectors");
     const rareInput = detectors.getByRole("slider", {name:"Frequency of 1",exact:true});
     const momentInput = detectors.getByRole("slider", {name:"Sensitivity d",exact:true});

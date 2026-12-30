@@ -174,43 +174,43 @@
 }
 
 /* The diagrams share text sizes and interactive controls. */
-:is(#fixed-lab, #near-lab, #column-lab, #detector-lab) {
+:is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) {
   --gap-ink: #006365;
   --joint-ink: #984313;
 }
 @media (prefers-color-scheme: dark) {
-  :is(#fixed-lab, #near-lab, #column-lab, #detector-lab) { --gap-ink: #83d2c7; --joint-ink: #ffc394; }
+  :is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) { --gap-ink: #83d2c7; --joint-ink: #ffc394; }
 }
-:is(#fixed-lab, #near-lab, #column-lab, #detector-lab) svg {
+:is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) svg {
   display: block;
   margin: .5rem auto 0;
   width: 100%;
   max-width: 38rem;
   overflow: visible;
 }
-:is(#fixed-lab, #near-lab, #column-lab, #detector-lab) svg text { font-family: inherit; fill: var(--muted); font-size: 13px; }
-:is(#fixed-lab, #near-lab, #column-lab, #detector-lab) svg :is(path, polyline, circle) { vector-effect: non-scaling-stroke; }
-:is(#fixed-lab, #near-lab, #column-lab, #detector-lab) svg polyline { stroke-linejoin: round; fill: none; stroke-width: 2.8; }
-:is(#fixed-presets, #near-presets, #column-presets, #detector-presets) { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .15rem .8rem; }
-:is(#fixed-presets, #near-presets, #column-presets, #detector-presets) button { min-height: 2.75rem; border: none; font-size: .95rem; }
-:is(#fixed-lab, #near-lab, #column-lab, #detector-lab) dl { display: grid; grid-template-columns: 1.1fr 1.15fr .45fr; gap: .5rem; margin-top: .6rem; }
-:is(#fixed-lab, #near-lab, #column-lab, #detector-lab) dt { font-size: .925rem; line-height: 1.35; }
-:is(#fixed-lab, #near-lab, #column-lab, #detector-lab) dd { margin-top: .3rem; }
-:is(#fixed-lab, #near-lab, #column-lab, #detector-lab) dt::before {
+:is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) svg text { font-family: inherit; fill: var(--muted); font-size: 13px; }
+:is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) svg :is(path, polyline, circle) { vector-effect: non-scaling-stroke; }
+:is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) svg polyline { stroke-linejoin: round; fill: none; stroke-width: 2.8; }
+:is(#fixed-presets, #near-presets, #column-presets, #detector-presets, #limit-presets) { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .15rem .8rem; }
+:is(#fixed-presets, #near-presets, #column-presets, #detector-presets, #limit-presets) button { min-height: 2.75rem; border: none; font-size: .95rem; }
+:is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) dl { display: grid; grid-template-columns: 1.1fr 1.15fr .45fr; gap: .5rem; margin-top: .6rem; }
+:is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) dt { font-size: .925rem; line-height: 1.35; }
+:is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) dd { margin-top: .3rem; }
+:is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) dt::before {
   content: "";
   display: inline-block;
   width: 1.25em;
   border-bottom: 3px solid var(--gap-ink);
   margin: 0 .4em .25em 0;
 }
-:is(#fixed-lab, #near-lab, #column-lab, #detector-lab) dl div:nth-child(2) dt::before { border-bottom: 3px dashed var(--joint-ink); }
-:is(#fixed-lab, #near-lab, #column-lab, #detector-lab) dl div:last-child dt::before { display: none; }
-:is(#fixed-lab, #near-lab, #column-lab, #detector-lab) p { color: var(--muted); font-size: .96rem; margin: 1rem 0 0; }
+:is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) dl div:nth-child(2) dt::before { border-bottom: 3px dashed var(--joint-ink); }
+:is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) dl div:last-child dt::before { display: none; }
+:is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) p { color: var(--muted); font-size: .96rem; margin: 1rem 0 0; }
 @media (max-width: 32rem) {
-  :is(#fixed-lab, #near-lab, #column-lab, #detector-lab) dt { font-size: .85rem; }
-  :is(#fixed-lab, #near-lab, #column-lab, #detector-lab) svg text { font-size: 17px; }
-  :is(#fixed-lab, #near-lab, #column-lab, #detector-lab) dl { grid-template-columns: 1fr 1fr; }
-  :is(#fixed-lab, #near-lab, #column-lab, #detector-lab) dl div:last-child { grid-column: 1 / -1; display: flex; align-items: baseline; gap: .5rem; }
+  :is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) dt { font-size: .85rem; }
+  :is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) svg text { font-size: 17px; }
+  :is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) dl { grid-template-columns: 1fr 1fr; }
+  :is(#fixed-lab, #near-lab, #column-lab, #detector-lab, #limit-lab) dl div:last-child { grid-column: 1 / -1; display: flex; align-items: baseline; gap: .5rem; }
 }
 #near-lab dl { grid-template-columns: 1.1fr 1.05fr .75fr; }
 @media (max-width: 38rem) {
@@ -218,7 +218,7 @@
   #near-lab dl div:last-child { grid-column: 1 / -1; display: flex; align-items: baseline; gap: .5rem; }
 }
 @media print {
-  #near-controls, #fixed-controls, #column-controls, #detector-controls { display: none; }
+  #near-controls, #fixed-controls, #column-controls, #detector-controls, #limit-controls { display: none; }
 }
 
 #column-lab svg { max-width: 32rem; }
@@ -290,4 +290,21 @@
   #tilt .tilt-view::before { display: block; font-weight: 650; }
   #tilt-rotated::before { content: "Slightly tilted"; }
   #tilt-aligned::before { content: "Aligned"; }
+}
+
+#limit-lab .control { align-items: baseline; flex-wrap: wrap; gap: .25rem .65rem; }
+#limit-lab #limit-summary { color: inherit; }
+#limit-lab .limit-caption { margin: 1rem 0 .55rem; font-size: 1rem; }
+#limit-lab .limit-caption:first-child { margin-top: 0; }
+#limit-lab .limit-chart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .12rem .52rem; margin: 0 auto 1.6rem; font-size: .92rem; }
+#limit-lab .limit-scale { display: flex; flex-direction: column; justify-content: space-between; align-items: end; line-height: 1; padding-block: .12rem; }
+#limit-lab svg { width: 100%; height: auto; display: block; overflow: visible; }
+#limit-lab .limit-ends { grid-column: 2; display: flex; justify-content: space-between; gap: .35rem; }
+#limit-lab .limit-ends span:last-child { text-align: end; }
+#limit-lab output, #limit-lab strong, #limit-x, #limit-z { font-variant-numeric: tabular-nums; }
+#limit-presets button[aria-pressed="true"] { font-weight: 700; box-shadow: inset 0 -3px var(--gap-ink); }
+@media (max-width: 32rem) {
+  #limit-lab .limit-chart { font-size: .8rem; gap: .2rem .3rem; }
+  #limit-presets button { padding-inline: .64rem; }
+  #limit-lab .control { font-size: .95rem; }
 }
