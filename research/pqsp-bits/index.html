@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What the success bit reveals in parallel quantum signal processing</title>
+  <meta name="description" content="What can one success bit reveal in parallel QSP factorization? Switch the assignment of four roots and compare two states that one assignment cannot distinguish.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-bits/">
+  <meta name="citation_title" content="What the success bit reveals in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/29">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-bits/bits.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-bits/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-near/measure.css">
+  <script defer src="../pqsp-near/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 29 December 2026</p>
+        <h1>What the success bit reveals in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Two states can give exactly the same chance of success on every trial while the quantities we want to estimate differ by more than 0.19. Reassigning the same four roots lets the success bit distinguish those states.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-bits/bits.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/bits">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/bits/arxiv/bits.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq measure" data-experiment="bits" data-measure-example aria-labelledby="example-name">
+        <h2 id="example-name">Can repeated successes tell two states apart?</h2>
+        <p id="how-to">Each state has two eigenvalues, <i>x</i> and 1 − <i>x</i>. The circle marks <i>x</i> = 1/2. The square marks <i>x</i>₁ ≈ 0.84576, chosen to match the circle’s success probability when the endpoints are separate. Each trial uses two fresh copies. We record only whether both polynomial tests succeed.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Which roots share a test?<select name="first"><option value="0" selected>Separate the endpoints</option><option value="1">Pair the endpoints</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 218" role="img" aria-label="Exactly equal success probabilities at two marked states with different targets.">
+          <text class="ink" x="8" y="17" text-anchor="start">Joint success probability</text><line x1="60" y1="163" x2="336" y2="163" class="axis"/><text class="" x="52" y="167.5" text-anchor="end">0%</text><line x1="60" y1="101" x2="336" y2="101" class="grid"/><text class="" x="52" y="105.5" text-anchor="end">0.15%</text><line x1="60" y1="39" x2="336" y2="39" class="grid"/><text class="" x="52" y="43.5" text-anchor="end">0.3%</text><line x1="60" y1="163" x2="60" y2="169" class="axis"/><text class="ink" x="60" y="186" text-anchor="middle">0.5</text><line x1="142.8" y1="163" x2="142.8" y2="169" class="axis"/><text class="ink" x="142.8" y="186" text-anchor="middle">0.65</text><line x1="250.86" y1="163" x2="250.86" y2="169" class="axis"/><text class="ink" x="250.86" y="186" text-anchor="middle">x₁</text><line x1="336" y1="163" x2="336" y2="169" class="axis"/><text class="ink" x="336" y="186" text-anchor="middle">1</text><text class="ink" x="194" y="210" text-anchor="middle">Larger eigenvalue x</text><polyline class="trace" points="60,72.18 61.73,72.17 63.45,72.14 65.18,72.08 66.9,72 68.63,71.9 70.35,71.78 72.07,71.64 73.8,71.48 75.52,71.29 77.25,71.09 78.98,70.86 80.7,70.61 82.43,70.35 84.15,70.06 85.88,69.75 87.6,69.43 89.32,69.08 91.05,68.72 92.77,68.34 94.5,67.95 96.23,67.53 97.95,67.1 99.68,66.66 101.4,66.2 103.13,65.72 104.85,65.23 106.57,64.73 108.3,64.22 110.02,63.69 111.75,63.16 113.48,62.61 115.2,62.05 116.93,61.49 118.65,60.92 120.38,60.34 122.1,59.75 123.82,59.16 125.55,58.57 127.27,57.97 129,57.37 130.73,56.76 132.45,56.16 134.18,55.56 135.9,54.96 137.63,54.36 139.35,53.76 141.07,53.17 142.8,52.59 144.52,52.01 146.25,51.44 147.98,50.87 149.7,50.32 151.43,49.78 153.15,49.25 154.88,48.73 156.6,48.23 158.32,47.75 160.05,47.28 161.77,46.82 163.5,46.39 165.23,45.98 166.95,45.59 168.68,45.22 170.4,44.87 172.13,44.55 173.85,44.25 175.57,43.99 177.3,43.74 179.02,43.53 180.75,43.35 182.48,43.2 184.2,43.09 185.93,43 187.65,42.95 189.38,42.94 191.1,42.96 192.82,43.02 194.55,43.12 196.27,43.26 198,43.44 199.73,43.67 201.45,43.93 203.18,44.24 204.9,44.59 206.63,44.99 208.35,45.43 210.07,45.92 211.8,46.46 213.52,47.04 215.25,47.68 216.98,48.36 218.7,49.09 220.43,49.88 222.15,50.71 223.88,51.59 225.6,52.53 227.32,53.52 229.05,54.56 230.77,55.65 232.5,56.8 234.23,57.99 235.95,59.24 237.68,60.54 239.4,61.9 241.13,63.3 242.85,64.76 244.57,66.26 246.3,67.82 248.02,69.43 249.75,71.09 250.86,72.18 251.48,72.79 253.2,74.55 254.93,76.34 256.65,78.19 258.38,80.08 260.1,82.01 261.82,83.98 263.55,86 265.27,88.05 267,90.14 268.73,92.26 270.45,94.42 272.18,96.6 273.9,98.82 275.63,101.06 277.35,103.32 279.07,105.61 280.8,107.91 282.52,110.22 284.25,112.55 285.98,114.88 287.7,117.22 289.43,119.56 291.15,121.89 292.88,124.22 294.6,126.53 296.32,128.83 298.05,131.1 299.77,133.35 301.5,135.56 303.23,137.74 304.95,139.88 306.68,141.97 308.4,144 310.13,145.97 311.85,147.87 313.57,149.7 315.3,151.44 317.02,153.1 318.75,154.66 320.48,156.11 322.2,157.45 323.93,158.67 325.65,159.76 327.38,160.7 329.1,161.5 330.82,162.14 332.55,162.61 334.27,162.9 336,163"/><line x1="60" y1="72.18" x2="250.86" y2="72.18" class="alternative"/><circle cx="60" cy="72.18" r="5.1" class="warm"/><rect x="246.36" y="67.68" width="9" height="9" class="warm"/>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Same bit probability, different targets</strong>
+          <p data-note>At both marks the bit is one with probability 9/4096. The target is 0.28125 at the circle and about 0.47482 at the square.</p>
+        </div>
+        <p class="explain">The graph shows the probability of joint success. The vertical scale changes with the assignment. The two marked inputs and their target values stay fixed. The equality for separated endpoints holds at the exact solution, before rounding.</p>
+        <details>
+          <summary>Compare the two states</summary>
+          <table>
+            <caption>The Success column gives a probability. The target is the trace to be estimated.</caption>
+            <thead><tr><th scope="col">Mark</th><th scope="col">x</th><th scope="col">Success</th><th scope="col">Target</th></tr></thead>
+            <tbody><tr><th scope="row">Circle</th><td data-cell="0-0">0.5</td><td data-cell="0-1">9/4096</td><td data-cell="0-2">0.28125</td></tr><tr><th scope="row">Square</th><td data-cell="1-0">≈ 0.84576</td><td data-cell="1-1">9/4096</td><td data-cell="1-2">≈ 0.47482</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>Why can more trials fail to help?</h2>
+      <p>The target for a density matrix <i>ρ</i> is tr(<i>ρ</i>²<i>R</i>(<i>ρ</i>)), where <i>R</i>(<i>t</i>) = 16<i>t</i>⁴(1 − <i>t</i>²)². The two factorizations use the same response. The separated tests use <i>t</i>(1 − <i>t</i>) and <i>t</i>(1 + <i>t</i>). Pairing uses <i>t</i>² and 1 − <i>t</i>². A test succeeds on an eigenvalue with probability equal to its squared magnitude divided by its maximum squared magnitude on [−1, 1].</p>
+      <p>With separated endpoints, the success probability returns to 9/4096 at a point between 0.84576249 and 0.84576250. The two targets are 9/32 and a value between 0.47482 and 0.47483. Their error intervals of radius 0.09 are disjoint. Every sequence of success bits has the same probability under both states, so no estimator using only these bits can be correct to that accuracy with probability 0.95 on both.</p>
+      <h2>What changes when the tests change?</h2>
+      <p>Pairing makes these particular probabilities different. This does not establish recovery for arbitrary states. The <a href="https://github.com/nazeeh111/open-physics/blob/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/bits/opening.tex">opening calculation</a> proves the two-state comparison. The full paper treats larger numbers of tests and studies both fixed and varying assignments. The <a href="https://github.com/nazeeh111/open-physics/blob/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/bits/software/plain_estimator.py">count estimator</a> is for the fixed separated assignment.</p>
+      <p>A <a href="/research/pqsp-single/">different experiment</a> records a cycle sign as well as success. Its guarantees use the additional observation.</p>
+    </article>
+  </main>
+</body>
+</html>
