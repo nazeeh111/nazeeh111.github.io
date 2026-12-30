@@ -175,6 +175,19 @@ const Legendre333 = (() => {
     return {series,low,high,multipliers,bounds,
       outside: normal && (low < bounds[0] || high > bounds[1])};
   }
-  return {read, example, check, cycle, align};
+  // Figure 1 from the eight-disagreement paper. Only the marked positions
+  // are specified. A zero is an agreement, with its common sign unknown.
+  function eight(placement) {
+    if (![0,1,2].includes(placement)) throw RangeError("Choose placement 0, 1 or 2.");
+    const marks = Array(333).fill(0);
+    const triple = [0,111,222].map(x => x+37*placement);
+    for (const i of [...triple,1]) marks[i] = 1;
+    for (const i of [128,129,130,131]) marks[i] = -1;
+    const count = d => marks.reduce((v,t,i) => v+t*marks[(i+d)%333],0);
+    const first = count(1), second = count(297);
+    return {marks,triple,first,second,residue:((second-first)%3+3)%3};
+  }
+
+  return {read, example, check, cycle, align, eight};
 })();
 if (typeof module === "object") module.exports = Legendre333;
