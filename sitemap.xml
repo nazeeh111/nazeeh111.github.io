@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nazeeh111.github.io/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://nazeeh111.github.io/research/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://nazeeh111.github.io/papers/</loc>
@@ -225,6 +225,102 @@
     <lastmod>2026-12-29</lastmod>
   </url>
   <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-saving/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-saving/saving.pdf</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-scales/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-scales/scales.pdf</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-linear/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-linear/linear.pdf</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-weight/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-weight/weight.pdf</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-blocks/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-blocks/blocks.pdf</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-copies/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-copies/copies.pdf</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-near/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-near/near.pdf</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-radius/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-radius/radius.pdf</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-prices/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-prices/prices.pdf</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-readout/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-readout/readout.pdf</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-bits/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-bits/bits.pdf</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-single/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/research/pqsp-single/single.pdf</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
     <loc>https://nazeeh111.github.io/research/pqsp-rates/</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
@@ -334,7 +430,7 @@
   </url>
   <url>
     <loc>https://nazeeh111.github.io/research/hamiltonian/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://nazeeh111.github.io/research/integer-lattice-tiles/</loc>

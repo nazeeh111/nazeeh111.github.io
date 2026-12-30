@@ -248,4 +248,41 @@
   updateCycle(initial.positions);
   byId("triple-demo").hidden = false;
 
+
+  // A separate synthetic example. It never changes the sign checker.
+  const placementButtons = [...document.querySelectorAll("[data-eight]")];
+  function drawEight(k) {
+    const {marks, triple, first, second, residue} = Legendre333.eight(k);
+    const surface = byId("eight-grid");
+    const svg = (tag, attrs, value = "") => {
+      const elem = document.createElementNS("http://www.w3.org/2000/svg",tag);
+      for (const [key,val] of Object.entries(attrs)) elem.setAttribute(key,val);
+      elem.textContent = value;
+      return elem;
+    };
+    const layers = [svg("rect",{x:18,y:0,width:15,height:135,class:"moving"})];
+    let faint = "", plus = "", minus = "";
+    marks.forEach((v,i) => {
+      const x = 25.5+15*(i%37), y = 7.5+15*(i%9);
+      if (!v) faint += "M"+x+" "+y+"h.1";
+      else if (v === 1) plus += "M"+(x-5)+" "+y+"h10M"+x+" "+(y-5)+"v10";
+      else minus += "M"+(x-5)+" "+y+"h10";
+    });
+    layers.push(svg("path",{d:faint,class:"agreement"}),
+                svg("path",{d:plus,class:"plus"}),
+                svg("path",{d:minus,class:"minus"}));
+    for (let r=0;r<9;r++) layers.push(svg("text",{x:6,y:12+15*r},r));
+    for (const j of [0,6,12,18,24,30,36])
+      layers.push(svg("text",{x:25.5+15*j,y:154},j));
+    surface.replaceChildren(...layers);
+    placementButtons.forEach(button=>button.setAttribute("aria-pressed",String(+button.dataset.eight===k)));
+    byId("eight-sites").textContent = "Plus signs at "+[...triple,1].sort((a,b)=>a-b).join(", ")+
+      ". Minus signs at 128, 129, 130, 131.";
+    byId("eight-value").textContent = "Shift 297 gives "+signed(second)+". Shift 1 gives "+signed(first)+
+      ". The difference leaves remainder "+residue+" modulo 3.";
+  }
+  placementButtons.forEach(button=>button.addEventListener("click",()=>drawEight(+button.dataset.eight)));
+  drawEight(0);
+  byId("eight-demo").hidden = false;
+
 })();

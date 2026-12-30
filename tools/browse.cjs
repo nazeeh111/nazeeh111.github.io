@@ -78,9 +78,9 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the 24 parallel QSP studies and the separate illustrated guide.
+    // Check the 36 parallel QSP studies and the separate illustrated guide.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 24);
+    assert.equal(await papers.count(), 36);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -1318,6 +1318,9 @@ async function run(browser) {
     await require("./check-depth.cjs")(page, width, noOverflow);
     await require("./check-pqsp-peaks.cjs")(page, width, noOverflow);
     await require("./check-pqsp-choices.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-measures.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-proofs.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-certificates.cjs")(page, width, noOverflow);
     await require("./check-pqsp-guide.cjs")(page, width, noOverflow);
     await require("./check-pqsp-quadratics.cjs")(page, width, noOverflow);
     await page.goto("/research/pqsp-tradeoffs/#experiment");
@@ -1475,6 +1478,38 @@ async function run(browser) {
     assert.match(await page.locator("#contacts-proof").innerText(), /any eleven/);
     await noOverflow();
     console.log(width, "px, exterior path choices passed");
+    {
+      const rim = page.locator("#rim-choice"), mode = page.locator("#rim-mode");
+      const total = page.locator("#rim-total"), step = page.locator("#rim-step");
+      const forward = page.locator("#rim-next");
+      assert.equal(await total.innerText(),"13 cells");
+      for (const n of [0,1,4,5,6,3,7,2]) {
+        await rim.selectOption(String(n));
+        assert.equal(await total.innerText(),n===7 ? "No cycle" : n===3 ? "14 cells" : "13 cells");
+        assert.equal(await page.locator("#rim-lift").isVisible(),n!==7);
+        assert.equal(await page.locator("#rim-cut").isVisible(),n!==3 && n!==7);
+        assert.equal(await page.locator("#rim-alternatives").isVisible(),n===3);
+        await noOverflow();
+      }
+      await mode.selectOption("cycle");
+      assert.match(await step.innerText(),/1 of 19 .*A016/);
+      await page.locator("#rim-prev").click();
+      assert.match(await step.innerText(),/19 of 19 .*01/);
+      assert(await page.locator("#rim-edge").isVisible());
+      await forward.click();
+      assert(await page.locator("#rim-current").isVisible());
+      await rim.selectOption("3");
+      assert.match(await step.innerText(),/1 of 20 .*A014/);
+      await rim.selectOption("7");
+      assert.equal(await mode.inputValue(),"path");
+      assert(await page.locator("#rim-prev").isDisabled());
+      assert.match(await step.innerText(),/1 of 16 .*01/);
+      await forward.click();
+      assert.match(await step.innerText(),/2 of 16 .*A012/);
+      await page.locator("#rim-proof summary").click();
+      await noOverflow();
+      console.log(width, "px, rim cuts, lift and traversal steps passed");
+    }
     await page.close();
   }
   for (const width of [320, 390, 768, 1440]) {
@@ -1690,6 +1725,9 @@ async function run(browser) {
   }
   await require("./check-pqsp-peaks.cjs").plain(plain);
   await require("./check-pqsp-choices.cjs").plain(plain);
+  await require("./check-pqsp-measures.cjs").plain(plain);
+  await require("./check-pqsp-proofs.cjs").plain(plain);
+  await require("./check-pqsp-certificates.cjs").plain(plain);
   await plain.goto("/research/pqsp-quadratics/");
   assert(await plain.locator("#peak-controls").isHidden());
   assert.equal(await plain.locator("#joint-readout").innerText(), "2.27%");
@@ -1713,6 +1751,10 @@ async function run(browser) {
   await plain.locator("#apex-proof summary").click();
   assert.match(await plain.locator("#apex-proof").innerText(), /342 fillings/);
   assert(await plain.locator("#contact-control").isHidden());
+  assert(await plain.locator("#rim-controls").isHidden());
+  assert(await plain.locator("#rim-trace").isHidden());
+  assert.equal(await plain.locator("#rim-total").innerText(), "13 cells");
+  assert(await plain.locator("#rim-cut").isVisible());
   assert.match(await plain.locator("#contact-verdict").innerText(), /Ten contacts/);
   assert.equal(await plain.locator("#contacts [data-site]:visible").count(), 12);
   await plain.close();

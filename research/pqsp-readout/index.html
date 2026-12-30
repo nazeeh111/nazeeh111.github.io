@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How many trials does parallel quantum signal processing need for a spectral window?</title>
+  <meta name="description" content="Which outcomes should a parallel QSP factorization experiment keep? Compare necessary and sufficient trial counts for five ways to allocate roots and record a cycle sign.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-readout/">
+  <meta name="citation_title" content="How many trials does parallel quantum signal processing need for a spectral window?">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/29">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-readout/readout.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-readout/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-near/measure.css">
+  <script defer src="../pqsp-near/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 29 December 2026</p>
+        <h1>How many trials does parallel quantum signal processing need for a spectral window?</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">A failed filter can still leave a useful sign. With one endpoint root per slot, hiding the sign on failures can cost over 4.6 million times as many trials as keeping the signs alone. This comparison uses the same target, accuracy and confidence.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-readout/readout.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/readout">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/readout/arxiv/readout.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq measure" data-experiment="readout" data-measure-example aria-labelledby="example-name">
+        <h2 id="example-name">What does the experiment record?</h2>
+        <p id="how-to">Four polynomial tests act on four fresh copies of a state. A cycle measurement produces a plus or minus sign. Erased records joint success and reveals the sign only on success. Full keeps joint success and every sign. Sign alone ignores success.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Observation and root placement<select name="first"><option value="0" selected>Erased · separate</option><option value="1">Erased · free</option><option value="2">Full · separate</option><option value="3">Full · free</option><option value="4">Sign alone · either</option></select></label>
+          <label>Count<select name="second"><option value="0" selected>Trials</option><option value="1">Input copies</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 218" role="img" aria-label="Erased, separate placement. The trials range from a lower bound of 9,147,605,078,190 to a fixed budget of 52,383,689,825,805.">
+          <circle cx="11" cy="12" r="4.4" class="cold"/><text class="ink" x="22" y="17" text-anchor="start">Necessary</text><rect x="116" y="7" width="10" height="10" class="outline"/><text class="ink" x="134" y="17" text-anchor="start">Sufficient</text><text class="ink" x="346" y="17" text-anchor="end">Trials</text><text class="ink" x="33" y="42" text-anchor="middle">Data</text><text class="ink" x="101" y="42" text-anchor="middle">Roots</text><line x1="148" y1="36" x2="148" y2="181" class="grid"/><text class="" x="148" y="201" text-anchor="middle">10⁴</text><line x1="185" y1="36" x2="185" y2="181" class="grid"/><text class="" x="185" y="201" text-anchor="middle">10⁶</text><line x1="222" y1="36" x2="222" y2="181" class="grid"/><text class="" x="222" y="201" text-anchor="middle">10⁸</text><line x1="259" y1="36" x2="259" y2="181" class="grid"/><text class="" x="259" y="201" text-anchor="middle">10¹⁰</text><line x1="296" y1="36" x2="296" y2="181" class="grid"/><text class="" x="296" y="201" text-anchor="middle">10¹²</text><line x1="333" y1="36" x2="333" y2="181" class="grid"/><text class="" x="333" y="201" text-anchor="middle">10¹⁴</text><rect x="2" y="48" width="352" height="24" class="selected-band"/><text class="ink" x="33" y="64.5" text-anchor="middle">Erased</text><text class="ink" x="101" y="64.5" text-anchor="middle">Separate</text><line x1="313.78" y1="60" x2="327.81" y2="60" class="original"/><circle cx="313.78" cy="60" r="4.8" class="cold"/><rect x="323.51" y="55.7" width="8.6" height="8.6" class="outline"/><text class="" x="33" y="92.5" text-anchor="middle">Erased</text><text class="" x="101" y="92.5" text-anchor="middle">Free</text><line x1="171.98" y1="88" x2="186.38" y2="88" class="axis"/><circle cx="171.98" cy="88" r="3.8" class="cold"/><rect x="182.08" y="83.7" width="8.6" height="8.6" class="outline"/><text class="" x="33" y="120.5" text-anchor="middle">Full</text><text class="" x="101" y="120.5" text-anchor="middle">Separate</text><line x1="175.73" y1="116" x2="190.49" y2="116" class="axis"/><circle cx="175.73" cy="116" r="3.8" class="cold"/><rect x="186.19" y="111.7" width="8.6" height="8.6" class="outline"/><text class="" x="33" y="148.5" text-anchor="middle">Full</text><text class="" x="101" y="148.5" text-anchor="middle">Free</text><line x1="166.18" y1="144" x2="186.38" y2="144" class="axis"/><circle cx="166.18" cy="144" r="3.8" class="cold"/><rect x="182.08" y="139.7" width="8.6" height="8.6" class="outline"/><text class="" x="33" y="176.5" text-anchor="middle">Sign</text><text class="" x="101" y="176.5" text-anchor="middle">Either</text><line x1="175.73" y1="172" x2="190.49" y2="172" class="axis"/><circle cx="175.73" cy="172" r="3.8" class="cold"/><rect x="186.19" y="167.7" width="8.6" height="8.6" class="outline"/>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>52,383,689,825,805 trials suffice</strong>
+          <p data-note>At least 9,147,605,078,190 trials are necessary in worst-case expectation. The sign disappears on failures and each slot must take one endpoint root.</p>
+        </div>
+        <p class="explain">Separate puts one endpoint root in each slot. Free allows every exact placement. The sign alone has the same law either way. Each tick increases the count by a factor of 100. A dot is a necessary lower bound on worst-case expected use. A square is a sufficient fixed budget. The bounds leave a gap between them.</p>
+        <details>
+          <summary>All five pairs of bounds</summary>
+          <table>
+            <caption>The first number in each row is necessary in worst-case expectation. The second is sufficient with a fixed sample size. Four input copies are used per trial.</caption>
+            <thead><tr><th scope="col">Experiment</th><th scope="col">Lower to upper bound</th></tr></thead>
+            <tbody><tr><th scope="row">Erased · separate</th><td data-cell="0-0">9,147,605,078,190 to 52,383,689,825,805</td></tr><tr><th scope="row">Erased · free</th><td data-cell="1-0">197,731 to 1,188,015</td></tr><tr><th scope="row">Full · separate</th><td data-cell="2-0">315,394 to 1,980,937</td></tr><tr><th scope="row">Full · free</th><td data-cell="3-0">96,089 to 1,188,015</td></tr><tr><th scope="row">Sign alone</th><td data-cell="4-0">315,394 to 1,980,937</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>What is being estimated?</h2>
+      <p>Start with <i>Q</i>(<i>x</i>) = <i>x</i>⁶⁰(1 − <i>x</i>²)². Its roots are sixty copies of zero and two at each endpoint. Divide its squared magnitude by the maximum squared magnitude on [−1, 1] to obtain <i>R</i>. The target is the trace tr(<i>ρ</i>⁴<i>R</i>(<i>ρ</i>)) of an unknown density matrix <i>ρ</i>. Every row of the chart asks for absolute error at most 0.01 with probability at least 0.95.</p>
+      <p>Each of four factors has degree sixteen. The <a href="/research/pqsp-prices/">nine possible allocations</a> change the local success probabilities. Recording the cycle sign on every trial gives access to a different quantity, its mean tr(<i>ρ</i>⁴).</p>
+      <h2>How can we prove a gap?</h2>
+      <p>With separate roots and erased signs, the worst-case expected trial count is at least 9,147,605,078,190. Keeping signs alone permits 1,980,937 fixed trials. Dividing the lower bound by that upper bound gives the factor above 4.6 million. Keeping erasure but freeing the placement permits 1,188,015 fixed trials, a gain of more than 7.6 million over forced separation. Overlapping bounds cannot establish a strict ranking.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/readout/finite.tex">finite proof</a> uses pairs of states whose targets differ by more than twice the error tolerance. Their observed probabilities are so close that distinguishing them takes many trials. The lower bounds allow randomization, choices based on earlier observations and early stopping. They cover the stated cycle measurements for rank bounds of at least two, including unrestricted finite rank. They do not constrain general quantum measurements.</p>
+      <h2>Try a sign count</h2>
+      <p>The sign-only method can omit the local filters. For example, suppose exactly 118,000 signs are negative in 1,980,937 independent trials. The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/readout/software/finite.py">sign estimator</a> returns about 0.880335. This rounds the value computed from a hypothetical tally. The 0.01 guarantee concerns the distance from the unknown target over repeated experiments.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/readout/README.md">reproduction guide</a> gives the formula and commands. The other upper bounds use <a href="/research/pqsp-single/">signed successes and a second moment bound</a>. The counts exclude preparation and synthesis, including any extra signal encoding used by local filters.</p>
+    </article>
+  </main>
+</body>
+</html>

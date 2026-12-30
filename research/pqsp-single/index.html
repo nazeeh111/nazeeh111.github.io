@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimal factorization and unbiased scores for a spectral window in parallel quantum signal processing</title>
+  <meta name="description" content="For a spectral window in parallel QSP factorization, compare four certified trial budgets. See how root pairing and the method for averaging signed outcomes each affect the guarantee.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-single/">
+  <meta name="citation_title" content="Optimal factorization and unbiased scores for a spectral window in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/29">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-single/single.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-single/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-near/measure.css">
+  <script defer src="../pqsp-near/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 29 December 2026</p>
+        <h1>Optimal factorization and unbiased scores for a spectral window in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">In a signed four-copy measurement, pairing opposite roots lowers the size of a successful payoff. Using a bound on its second moment can reduce the sufficient trial count again, from 24,663,927 to 1,188,015 for the paired split.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-single/single.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/single">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/single/arxiv/single.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq measure" data-experiment="single" data-measure-example aria-labelledby="example-name">
+        <h2 id="example-name">What changes the number of trials we can guarantee?</h2>
+        <p id="how-to">Take four factors of degree 16 with sixty roots at 0, two at −1 and two at +1. Apart places one endpoint root in each slot. Paired puts each opposite pair in its own slot, with the other two slots filled by zeros. All four rows below use the same target and accuracy.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Endpoint roots<select name="first"><option value="0">Separate</option><option value="1" selected>Paired</option></select></label>
+          <label>Trial guarantee<select name="second"><option value="0">Payoff range</option><option value="1" selected>Second moment</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 218" role="img" aria-label="Paired endpoint roots. Moment bound. 1,188,015 trials suffice, using 4,752,060 copies.">
+          <text class="ink" x="8" y="17" text-anchor="start">Rule</text><text class="ink" x="99" y="17" text-anchor="middle">Roots</text><text class="ink" x="347" y="17" text-anchor="end">Sufficient trials</text><line x1="136" y1="30" x2="136" y2="174" class="axis"/><text class="" x="136" y="195" text-anchor="middle">1</text><line x1="184.72" y1="30" x2="184.72" y2="174" class="grid"/><text class="" x="184.72" y="195" text-anchor="middle">10⁶</text><line x1="233.44" y1="30" x2="233.44" y2="174" class="grid"/><text class="" x="233.44" y="195" text-anchor="middle">10¹²</text><line x1="282.16" y1="30" x2="282.16" y2="174" class="grid"/><text class="" x="282.16" y="195" text-anchor="middle">10¹⁸</text><line x1="330.88" y1="30" x2="330.88" y2="174" class="grid"/><text class="" x="330.88" y="195" text-anchor="middle">10²⁴</text><text class="" x="9" y="46.5" text-anchor="start">Range</text><text class="" x="99" y="46.5" text-anchor="middle">Apart</text><line x1="136" y1="42" x2="320.17" y2="42" class="axis"/><circle cx="320.17" cy="42" r="4.5" class="spare"/><text class="" x="9" y="80.5" text-anchor="start">Moment</text><text class="" x="99" y="80.5" text-anchor="middle">Apart</text><line x1="136" y1="76" x2="247.4" y2="76" class="axis"/><circle cx="247.4" cy="76" r="4.5" class="spare"/><text class="" x="9" y="114.5" text-anchor="start">Range</text><text class="" x="99" y="114.5" text-anchor="middle">Paired</text><line x1="136" y1="110" x2="196.02" y2="110" class="axis"/><circle cx="196.02" cy="110" r="4.5" class="spare"/><text class="ink" x="9" y="148.5" text-anchor="start">Moment</text><text class="ink" x="99" y="148.5" text-anchor="middle">Paired</text><line x1="136" y1="144" x2="185.33" y2="144" class="original"/><rect x="180.33" y="139" width="10" height="10" class="cold"/><line x1="8" y1="93" x2="348" y2="93" class="grid"/><text class="ink" x="229" y="211" text-anchor="middle">Log scale</text>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>1,188,015 trials suffice</strong>
+          <p data-note>4,752,060 input copies at four per trial. This guarantee uses a transformed average and a bound on the second moment.</p>
+        </div>
+        <p class="explain">The square marks the selected guarantee. Each tick multiplies the trial count by one million. All counts are sufficient for absolute error 0.01 and failure probability at most 0.05 under independent ideal sampling. They exclude the cost of the signal encoding.</p>
+        <details>
+          <summary>Budget and input copies</summary>
+          <table>
+            <caption>A is the magnitude of the payoff on success. V bounds the expected squared payoff over all input states. Both are rounded here. The trial and copy counts use the certified bounds before rounding.</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+            <tbody><tr><th scope="row">Placement</th><td data-cell="0-0">Paired</td></tr><tr><th scope="row">Bound</th><td data-cell="1-0">Moment</td></tr><tr><th scope="row">A</th><td data-cell="2-0">18.284</td></tr><tr><th scope="row">V</th><td data-cell="3-0">16.103</td></tr><tr><th scope="row">Trials</th><td data-cell="4-0">1,188,015</td></tr><tr><th scope="row">Input copies</th><td data-cell="5-0">4,752,060</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>Why does pairing help?</h2>
+      <p>The target is tr(<i>ρ</i>⁴<i>R</i>(<i>ρ</i>)) for a density matrix <i>ρ</i>. The response <i>R</i> is the squared magnitude of <i>x</i>⁶⁰(1 − <i>x</i>²)² divided by its maximum. It favors eigenvalues near √(15/16). Pairing minimizes the product of factor norms, as in the <a href="/research/pqsp-prices/">nine-plan example</a>.</p>
+      <p>Each round gives a joint success bit and the sign of a cycle measurement. The direct score <i>X</i> is zero on failure and ±<i>A</i> on success. Its expectation is the target, and <i>A</i> is the square of the amplitude cost. The rule must be unbiased on every finite-dimensional input, and the actual rank is hidden. In this model the paired score minimizes both the worst variance and the worst second moment, even when the allocation can be randomized.</p>
+      <h2>Two ways to use repeated trials</h2>
+      <p>The range guarantee uses the ordinary sample mean. The second moment guarantee uses an upper bound <i>V</i> on the expected square of <i>X</i>. Set <i>t</i> = 0.01/<i>V</i> and average 6<i>X</i>/(6 + (<i>tX</i>)²). This transformed average can be biased. Its error guarantee is a separate result from optimality of the unbiased single-round score.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/single/cases/k04-q016.json">numerical certificate</a> and <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/single/software/beta_check.py">independent checker</a> establish both ceilings. They give no general lower bound on quantum trials. The <a href="/research/pqsp-bits/">success-only experiment</a> drops the sign and poses a different estimation problem.</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -97,3 +97,16 @@ tbody tr:nth-child(odd) { background: var(--panel); }
   #unequal-cells { fill: #111; }
   .distance-panel .actions, #start-b { display: none; }
 }
+
+#eight { scroll-margin-top: 1rem; margin-block: 2rem; }
+#eight-demo { margin-block: 1rem; padding-block: 1rem .4rem; border-block: 1px solid var(--edge); }
+#eight-grid { display: block; width: 100%; height: auto; margin: 1rem 0; }
+#eight-grid .moving { fill: var(--panel); }
+#eight-grid .agreement { stroke: var(--muted); stroke-width: 2.7; opacity: .38; stroke-linecap: round; }
+#eight-grid .plus, #eight-grid .minus { stroke: var(--accent); stroke-width: 3.5; }
+#eight-grid .minus { stroke: var(--ink); }
+#eight-grid text { font: 13px system-ui, sans-serif; fill: var(--muted); text-anchor: middle; }
+#eight-demo .actions button[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+#eight-sites, .eight-value { font-variant-numeric: tabular-nums; line-height: 1.45; margin-block: .55rem; }
+.eight-value { font-weight: 650; }
+@media print { #eight-demo button { display: none; } }
