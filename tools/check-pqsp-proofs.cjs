@@ -597,7 +597,7 @@ async function browser(page, width, noOverflow) {
         [11, 1],
       ]) {
         await first.fill(String(a));
-        await second.selectOption(String(b));
+        await second.selectOption({ value: String(b) });
         await compare(a, b);
       }
       await first.press("ArrowLeft");
@@ -622,8 +622,8 @@ async function browser(page, width, noOverflow) {
       await compare(example);
     } else {
       for (const [a, b] of settings[name]) {
-        await first.selectOption(String(a));
-        if (b !== undefined) await second.selectOption(String(b));
+        await first.selectOption({ value: String(a) });
+        if (b !== undefined) await second.selectOption({ value: String(b) });
         await compare(a, b);
       }
     }
