@@ -29,8 +29,8 @@
         <p class="result">In a signed four-copy measurement, pairing opposite roots lowers the size of a successful payoff. Using a bound on its second moment can reduce the sufficient trial count again, from 24,663,927 to 1,188,015 for the paired split.</p>
         <ul class="links">
           <li><a href="/research/pqsp-single/single.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/single">Examples and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/single/arxiv/single.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/single">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/single/arxiv/single.tar.gz">LaTeX and data</a></li>
         </ul>
       </header>
       <section id="example" class="pq measure" data-experiment="single" data-measure-example aria-labelledby="example-name">
@@ -62,7 +62,7 @@
       <p>Each round gives a joint success bit and the sign of a cycle measurement. The direct score <i>X</i> is zero on failure and ±<i>A</i> on success. Its expectation is the target, and <i>A</i> is the square of the amplitude cost. The rule must be unbiased on every finite-dimensional input, and the actual rank is hidden. In this model the paired score minimizes both the worst variance and the worst second moment, even when the allocation can be randomized.</p>
       <h2>Two ways to use repeated trials</h2>
       <p>The range guarantee uses the ordinary sample mean. The second moment guarantee uses an upper bound <i>V</i> on the expected square of <i>X</i>. Set <i>t</i> = 0.01/<i>V</i> and average 6<i>X</i>/(6 + (<i>tX</i>)²). This transformed average can be biased. Its error guarantee is a separate result from optimality of the unbiased single-round score.</p>
-      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/single/cases/k04-q016.json">numerical certificate</a> and <a href="https://github.com/nazeeh111/open-physics/blob/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/single/software/beta_check.py">independent checker</a> establish both ceilings. They give no general lower bound on quantum trials. The <a href="/research/pqsp-bits/">success-only experiment</a> drops the sign and poses a different estimation problem.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/single/cases/k04-q016.json">numerical certificate</a> and <a href="https://github.com/nazeeh111/open-physics/blob/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/single/software/beta_check.py">independent checker</a> establish both ceilings. They give no general lower bound on quantum trials. The <a href="/research/pqsp-bits/">success-only experiment</a> drops the sign and poses a different estimation problem.</p>
     </article>
   </main>
 </body>

@@ -51,6 +51,12 @@ With Node 20 or later, run `node tools/check-balan-wang.cjs` to check all 125,49
 
 Run `node tools/check-pqsp-guide.cjs` to compare the four demonstrations with independent calculations. With a neighboring source checkout, `node tools/check-pqsp-guide.cjs ../open-physics/problems/parallel-qsp/tradeoffs` also checks the rate and divisor values against the research tables. The drawing uses rounded values. The linked research packages contain the continuous norm proofs.
 
+## What higher degree and different measurements buy
+
+[Follow the balanced splits](https://nazeeh111.github.io/research/pqsp-saving/#example), [shift the root angles](https://nazeeh111.github.io/research/pqsp-scales/#example), [vary the error at degree one](https://nazeeh111.github.io/research/pqsp-linear/#example) or [prescribe a common factor](https://nazeeh111.github.io/research/pqsp-weight/#example). The general power of the degree is still open.
+
+For one degree-132 window, [compare block sizes](https://nazeeh111.github.io/research/pqsp-blocks/#example) and [test a copy budget](https://nazeeh111.github.io/research/pqsp-copies/#example). The latter allows every joint measurement on independent copies. The two checkers `node tools/check-pqsp-proofs.cjs` and `node tools/check-pqsp-certificates.cjs` test 1,830 settings.
+
 ## Choose a split and compare trial counts
 
 [Run the allocation example](https://nazeeh111.github.io/research/pqsp-prices/#example), [adjust the degree cap](https://nazeeh111.github.io/research/pqsp-near/#example) or [relax a count constraint](https://nazeeh111.github.io/research/pqsp-radius/#example). Each page links the proof and software.
@@ -71,9 +77,9 @@ Run `node tools/check-pqsp-peaks.cjs` to test all 68 control settings. Add a sou
 
 ## See how a root assignment changes the cost
 
-[Compare the peaks of two circuits](https://nazeeh111.github.io/research/pqsp-quadratics/#peaks) on the worst degree-six and degree-eight inputs. [Read the short paper](https://nazeeh111.github.io/research/pqsp-quadratics/two.pdf) or [run the three-pairing check](https://github.com/nazeeh111/open-physics/tree/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs/quadratic). The interactive figure illustrates the formula. The companion Python programs certify the bounds.
+[Compare the peaks of two circuits](https://nazeeh111.github.io/research/pqsp-quadratics/#peaks) on the worst degree-six and degree-eight inputs. [Read the short paper](https://nazeeh111.github.io/research/pqsp-quadratics/two.pdf) or [run the three-pairing check](https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs/quadratic). The interactive figure illustrates the formula. The companion Python programs certify the bounds.
 
-[Exchange two roots](https://nazeeh111.github.io/research/pqsp-tradeoffs/#experiment) to compare the two peak magnitudes. Then [balance the angles](https://nazeeh111.github.io/research/pqsp-tradeoffs/#angles) to see how the same polynomial can produce very different measurement scales. [Set an error tolerance](https://nazeeh111.github.io/research/pqsp-tradeoffs/#budget) to compare seven walk budgets. The [tradeoffs paper and software](https://github.com/nazeeh111/open-physics/tree/3d806cbd80dd223f910f787575725165b0c220ed/problems/parallel-qsp/tradeoffs) give the approximation and statistical assumptions.
+[Exchange two roots](https://nazeeh111.github.io/research/pqsp-tradeoffs/#experiment) to compare the two peak magnitudes. Then [balance the angles](https://nazeeh111.github.io/research/pqsp-tradeoffs/#angles) to see how the same polynomial can produce very different measurement scales. [Set an error tolerance](https://nazeeh111.github.io/research/pqsp-tradeoffs/#budget) to compare seven walk budgets. The [tradeoffs paper and software](https://github.com/nazeeh111/open-physics/tree/85c68fbc2eeebde7daf4cd489acc358084612381/problems/parallel-qsp/tradeoffs) give the approximation and statistical assumptions.
 
 Run `node tools/check-pqsp-quadratics.cjs` for the two-circuit figure. Run `node tools/check-pqsp-tradeoffs.cjs` to check the quadratic examples and both angle assignments through degree 24 and all 350 budget entries. Append `../open-physics/problems/parallel-qsp/tradeoffs/matching` to compare every displayed quadratic assignment with its checked partition and cost interval.
 
