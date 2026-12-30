@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When is the next question a waste?</title>
+  <meta name="description" content="Try an exact decision tree calculation on five rows of switches. See why a greedy score can favor a useless question and how checking certificates fixes this example.">
+  <link rel="stylesheet" href="transcripts.css">
+  <script src="transcripts.js" defer></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Research">
+    <a href="../#transcripts">← Decision tree learning</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/65295e468b4ef9b20ed167553c1c6568aebbc977/problems/23-decision-tree-learning/gate-rank/transcripts.pdf">Paper (PDF) <span aria-hidden="true">↗</span></a>
+  </nav>
+  <header>
+    <h1>When is the next question a waste?</h1>
+    <p>A light turns on if any row has three ones. You already know the first two switches in row A. Should a decision tree ask about the third one?</p>
+  </header>
+  <noscript>After a one and a zero, row A cannot light up. Counting all old records still favors A3. Checking what each record proves now shifts the choice to row B. Enable JavaScript to change the switches and the count.</noscript>
+  <div id="lab" hidden>
+    <section aria-labelledby="board-title">
+      <div class="heading">
+        <h2 id="board-title">Try the first two answers</h2>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <div class="study">
+        <div class="left">
+          <div id="board" class="board" role="group" aria-label="Five rows, each with three switches"></div>
+          <p class="hint">Flip A1 or A2. A question mark means the switch is still hidden.</p>
+        </div>
+        <div class="reason" role="status" aria-atomic="true">
+          <span class="kicker">What the score picks</span>
+          <h3 id="choice"></h3>
+          <p id="explain"></p>
+          <p id="truth"></p>
+        </div>
+      </div>
+      <div class="modes" role="group" aria-label="Choose which records count">
+        <button type="button" aria-pressed="true" id="keep">Keep every record</button>
+        <button type="button" aria-pressed="false" id="prune">Check each record</button>
+      </div>
+      <p class="note" id="why"></p>
+    </section>
+    <section aria-labelledby="scores">
+      <h2 id="scores">Which answer would remove more?</h2>
+      <p>A record is a pair of ways to prove opposite answers. One switch belongs to both proofs. The score counts how much evidence survives a test. <strong>The smallest single number wins.</strong></p>
+      <div class="bars" id="bars"></div>
+      <p id="compared" class="hint"></p>
+      <div class="order">
+        <label for="group">Records per group <output id="order" for="group">1</output></label>
+        <input id="group" type="range" min="1" max="12" step="1" value="1">
+        <div class="ticks" aria-hidden="true"><span>1</span><span>12</span></div>
+      </div>
+      <p class="note" id="count"></p>
+      <details>
+        <summary>Where do the numbers come from?</summary>
+        <p>A proof that the light is on must show three ones in one row. A proof that it is off must show one zero in every row. Before we know any settings that gives 5 possible on proofs and 3 × 3 × 3 × 3 × 3 = 243 off proofs. Each pair meets at one switch.</p>
+        <p>With A1 on and A2 off, there are four possible on proofs. An off proof can still name either A2 or A3 and one switch in each of the other four rows. Keeping all 4 × 2 × 81 = 648 pairs rewards a question about A3. An answer of one removes half of them, even though the light cannot depend on A3.</p>
+        <p>Checking each record removes off proofs that still demand a zero at A3. The known zero at A2 already rules out the whole row. The 324 remaining pairs make the next question useful.</p>
+      </details>
+      <details>
+        <summary>What does a larger group change?</summary>
+        <p>Group size one counts individual records. With a larger group we only count selections in which every pair meets at a different switch. This prevents one switch from dominating the count. The bars show the exact numbers after each possible answer, before further checks. The checks run again at the next step.</p>
+        <p>This display starts at the indicated two observations with all compatible original records. It illustrates a local choice. Earlier questions need not lead to this position under every setting of the controls.</p>
+      </details>
+    </section>
+    <section class="closing" aria-labelledby="result">
+      <h2 id="result">What does one wasted question cost?</h2>
+      <div class="compare">
+        <div><strong>202</strong><span>leaves keeping all records</span></div>
+        <div><strong>63</strong><span>leaves after checking each one</span></div>
+      </div>
+      <p>These are exact counts on a second board with five rows of <strong>two</strong> switches. Both trees answer all 1,024 inputs correctly. They begin with all proofs and use groups of size one. Each unnecessary test can duplicate the rest of a tree.</p>
+      <p>For larger boards the unfiltered rule can need exponentially many leaves even if it is allowed some mistakes. The repair handles this family. The paper also gives a learner for hidden polynomial tests. Learning every increasing target with a small tree in polynomial time remains open.</p>
+    </section>
+  </div>
+  <footer><a href="../#transcripts">Back to the research</a><a href="../markers/">Try six switches →</a></footer>
+</main>
+</body>
+</html>
