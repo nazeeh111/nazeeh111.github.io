@@ -552,6 +552,16 @@ async function run(browser) {
     if (process.env.PAPER_SCREENS) {
       await map.screenshot({path: process.env.PAPER_SCREENS + "/cover-" + width + ".png"});
     }
+    await map.locator("#cover-corner").click();
+    const rowsAtPoint = map.locator("#cover-verified");
+    assert(await rowsAtPoint.isVisible());
+    assert.match(await rowsAtPoint.textContent(), /rows 1280, 1281, 1297 here/);
+    await noOverflow();
+    await mapA.press("ArrowRight");
+    assert.match(await rowsAtPoint.textContent(), /row 1297 here/);
+    await map.locator("#cover-b").press("ArrowLeft");
+    assert(!await rowsAtPoint.isVisible());
+    console.log(width, "px, three certified rows, shared edge and keyboard steps passed");
     await map.locator("#cover-pure").click();
     assert.match(await proofName.textContent(), /Pure qubit/);
     assert(await mapA.evaluate(el => el === document.activeElement));

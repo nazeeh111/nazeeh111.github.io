@@ -47,6 +47,29 @@
     return plane;
   }
 
+  // Zero-based addresses in StripAtlas. The file names determine the order.
+  // Include every certified rectangle at a seam, even if locate picked another one.
+  const selected = [72, 1023, 1272, 1273, 1274, 1275, 1276, 1277, 1278, 1279, 1280,
+                    1281, 1282, 1288, 1289, 1290, 1291, 1297, 1298, 1306, 1331];
+  const catalogue = Object.keys(groups).sort().flatMap(name => groups[name]);
+  const proved = Array.from({ length: units + 1 }, () => []);
+  for (const row of selected) {
+    const [left, right, lo, hi] = catalogue[row];
+    for (let z = Math.ceil(lo / step); z * step <= hi; z++) {
+      proved[z].push({ row, left, right });
+    }
+  }
+
+  function provedRows(a, b) {
+    const z = Math.max(a, b), x = Math.min(a, b) * step;
+    if (!Number.isInteger(a) || !Number.isInteger(b) || x < 0 || z > units) {
+      throw new RangeError("Means must be integers from 0 through 2000 in slider units.");
+    }
+    const rows = [];
+    for (const t of proved[z]) if (t.left <= x && x <= t.right) rows.push(t.row);
+    return rows;
+  }
+
   function fraction(a, b) {
     const where = locate(a, b);
     if (where === outside || where === product) return null;
@@ -61,7 +84,7 @@
   }
 
   if (local) {
-    module.exports = { locate, fraction };
+    module.exports = { locate, fraction, provedRows };
     return;
   }
 
@@ -106,12 +129,17 @@
         " and " + fixedPoint(lo) + " ≤ z ≤ " + fixedPoint(hi) + ".";
     }
     get("certificate").textContent = description;
+    const rows = provedRows(p, q);
+    get("verified").hidden = !rows.length;
+    get("verified").textContent = rows.length ?
+      "Lean verifies " + (rows.length === 1 ? "row " : "rows ") + rows.join(", ") +
+      " here. The gap is at least the product of the measured informations divided by 6,400,000,000." : "";
     const rate = fraction(p, q);
     get("rate").textContent = rate && rate.mantissa ?
       "For a nonproduct, the gap is at least " + (rate.mantissa / 100).toFixed(2) +
       " × 10" + power(rate.exponent) + " times the quantum mutual information." : "";
   }
-  const presets = { fair: [0, 1200], middle: [940, 1420], tail: [200, 1900],
+  const presets = { corner: [80, 700], fair: [0, 1200], middle: [940, 1420], tail: [200, 1900],
                     tangent: [1200, 1540], pure: [1200, 1600] };
   for (const [name, pair] of Object.entries(presets)) {
     get(name).addEventListener("click", () => {

@@ -6,7 +6,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const dir = path.resolve(__dirname, "../research/cqc-2x3");
 const data = require(path.join(dir, "cover-data.js"));
-const { locate, fraction } = require(path.join(dir, "cover.js"));
+const { locate, fraction, provedRows } = require(path.join(dir, "cover.js"));
 const html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
 
 assert.match(html, /<script src="cover-data\.js" defer><\/script>\s*<script src="cover\.js" defer>/);
@@ -18,6 +18,7 @@ assert.equal(Object.values(data).flat().length, 1753);
 for (const bad of [NaN, Infinity, -1, 0.1, 2001, "100", null]) {
   assert.throws(() => locate(bad, 10), RangeError);
   assert.throws(() => fraction(10, bad), RangeError);
+  assert.throws(() => provedRows(bad, 10), RangeError);
 }
 
 // Independent rasterization in the other direction. The slider lattice is
@@ -43,6 +44,14 @@ let minSecant = Infinity;
 let pairs = 0;
 for (let z = 0; z <= n; z++) {
   for (let x = 0; x <= z; x++) {
+    // Compare all lattice points with the independently joined physical bands.
+    const checked = (x <= 320 && 500 <= z && z <= 525) ||
+      (x <= 80 && 500 <= z && z <= 800) || (x <= 160 && 700 <= z && z <= 800) ||
+      (26218159 <= x*scale && x*scale <= 26615565 && 27666666 <= z*scale && z*scale <= 28333333) ||
+      (x*scale <= 3642342 && 92810368 <= z*scale && z*scale <= 93184229);
+    const hits = provedRows(x, z);
+    assert.equal(hits.length > 0, checked);
+    assert.equal(provedRows(z, x).length, hits.length);
     const rr = x ** 2 + z ** 2;
     const expected = rr > n*n ? "outside" : rr === n*n ? "product" :
       !x ? "axis" : z <= 400 ? "small" : z >= 1999 ? "cap" : letters[mask[x][z]];
@@ -101,6 +110,7 @@ for (const name of ["cover-data.js", "cover.js"]) {
 }
 assert.equal(node("reader").hidden, false);
 assert.equal(node("selection").visibility, "visible");
+assert.equal(node("verified").hidden, true);
 assert.match(node("certificate").textContent, /B05, rectangle 100/);
 assert.match(node("rate").textContent, /1\.09 × 10⁻¹⁵/);
 for (const [key, expected] of Object.entries({
@@ -122,4 +132,20 @@ assert.match(node("title").textContent, /Nearly certain/);
 node("b").value = 400;
 node("b").handlers.input();
 assert.match(node("title").textContent, /Small means/);
+node("corner").handlers.click();
+assert.deepEqual(provedRows(80, 700), [1280, 1281, 1297]);
+assert.deepEqual(provedRows(700, 80), [1280, 1281, 1297]);
+assert.deepEqual(provedRows(530, 560), [72]);
+assert.deepEqual(provedRows(40, 1860), [1023]);
+assert.deepEqual(provedRows(0, 500), [1273]);
+assert.equal(node("verified").hidden, false);
+assert.match(node("verified").textContent, /rows 1280, 1281, 1297 here/);
+node("b").value = 699;
+node("b").handlers.input();
+assert.match(node("verified").textContent, /row 1280 here/);
+node("a").value = 81;
+node("a").handlers.input();
+assert.equal(node("verified").hidden, true);
+assert.equal(node("verified").textContent, "");
+console.log("Shared corner and the five closed sets matched throughout the slider lattice.");
 console.log("Proof map controls, boundaries and displayed fraction passed");
