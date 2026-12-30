@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which sensors can the tree skip?</title>
+  <meta name="description" content="Follow a learned decision tree through nine bits. Change the input, inspect its questions and discover two hidden switches by varying prices.">
+  <link rel="stylesheet" href="moves.css">
+  <script defer src="moves.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Research navigation">
+    <a href="../#prime-moves">← Decision tree learning</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/7b0ee06f6dc2f81185dc8040e8e295d3b9b9d23e/problems/23-decision-tree-learning/prime-moves/moves.pdf">Read the paper (PDF)</a>
+  </nav>
+  <header>
+    <h1>Which sensors can the tree skip?</h1>
+    <p>Five switches can change which of four sensors matter. A learner was allowed to set all nine bits and ask one question. Is the device on?</p>
+    <p>After 104 queries it wrote a tree with 49 leaves. The tree gives the right answer on all 512 inputs. Try an input below to see which bits it actually reads.</p>
+  </header>
+
+  <section aria-labelledby="test">
+    <h2 id="test">A light in the wrong place</h2>
+    <p>Start with sensor 2 on, but only line 1 selected. Turn on <strong>line 2</strong> to let the high reading through. Then try the side sensor.</p>
+    <noscript>Enable JavaScript to change the bits and prices. The paper explains both examples without it.</noscript>
+    <figure id="device" hidden>
+      <div class="experiment">
+        <div class="panel">
+          <div class="label">Main switches</div>
+          <div class="pair" role="group" aria-label="Main switches">
+            <button type="button" data-bit="1" aria-label="Main switch U"><b>U</b><span></span></button>
+            <button type="button" data-bit="0" aria-label="Main switch V"><b>V</b><span></span></button>
+          </div>
+          <div class="lines">
+            <div class="label">Selectors</div><div></div><div class="label">Sensors</div>
+            <button type="button" data-bit="2" aria-label="Line 1"><b>Line 1</b><span></span></button>
+            <i aria-hidden="true"></i>
+            <button type="button" data-bit="5" aria-label="Sensor 1"><b>1</b><span></span></button>
+            <button type="button" data-bit="3" aria-label="Line 2"><b>Line 2</b><span></span></button>
+            <i aria-hidden="true"></i>
+            <button type="button" data-bit="6" aria-label="Sensor 2"><b>2</b><span></span></button>
+            <button type="button" data-bit="4" aria-label="Line 3"><b>Line 3</b><span></span></button>
+            <i aria-hidden="true"></i>
+            <button type="button" data-bit="7" aria-label="Sensor 3"><b>3</b><span></span></button>
+          </div>
+          <button type="button" data-bit="8" aria-label="Side sensor Y"><b>Side sensor Y</b><span></span></button>
+        </div>
+        <div class="outcome" aria-live="polite" aria-atomic="true">
+          <div class="label">Answer</div>
+          <div id="answer"></div>
+          <p id="why"></p>
+          <div class="label" id="trace-title">Questions asked</div>
+          <ol id="trace" aria-labelledby="trace-title"></ol>
+          <p id="skip"></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="side">Use the side sensor</button>
+        <button type="button" id="long">Try seven reads</button>
+        <button type="button" id="reset">Reset bits</button>
+      </div>
+      <figcaption>The numbered steps show the order of tests. This particular tree reads the five switches even on some paths where it could stop sooner.</figcaption>
+    </figure>
+    <details>
+      <summary>The four rules behind the device</summary>
+      <ul>
+        <li>Both switches off gives no.</li>
+        <li>U alone follows the side sensor Y, whatever the line settings.</li>
+        <li>V alone needs one high reading on a selected line. Selecting all three lines gives yes automatically. Selecting none gives no.</li>
+        <li>Both switches on gives yes.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section aria-labelledby="prices">
+    <h2 id="prices">Finding the hidden switches</h2>
+    <p>Now take a second device. After the common bits are fixed, there are three minimal ways to get a yes. Use four bits on the left, four on the right, or just the two switches A and B. Without labels, how could the learner pick out that pair?</p>
+    <p>Give each bit on the right a price of 25. Change the price on the left. The cheapest explanation can change twice.</p>
+    <figure id="sweep" hidden>
+      <div class="slide">
+        <label for="price">Price per left bit</label>
+        <output id="amount" for="price"></output>
+        <input type="range" min="5" max="125" step="1" value="25" id="price">
+      </div>
+      <svg viewBox="0 0 340 148" role="img" aria-label="Cost against the left price. Four left bits are cheapest through 8, then the pair through 74. Four right bits tie the pair at 75 and win thereafter.">
+        <path class="axis" d="M26 8V123H329"/>
+        <path class="guide" d="M26 31H329"/>
+        <g class="axis-label"><text x="2" y="34">100</text><text x="14" y="126">0</text>
+          <text x="35" y="139">5</text><text x="79" y="139">25</text>
+          <text x="140" y="139">50</text><text x="200" y="139">75</text>
+          <text x="256" y="139">100</text><text x="315" y="139">125</text></g>
+        <path class="ghost" d="M38 104.6L101 8M38 95.4L266 8M38 31H326"/>
+        <path class="winner" d="M38 104.6L46 92.333L206 31H326"/>
+        <line id="cursor" y1="8" y2="123"/>
+        <circle id="point" r="4.4"/>
+        <g class="plot-label"><text x="78" y="60">4 left</text>
+          <text x="129" y="83">A + B</text><text x="258" y="49">4 right</text></g>
+      </svg>
+      <div class="prices" aria-live="polite" aria-atomic="true">
+        <div><span>4 left</span><strong id="left"></strong></div>
+        <div><span>A + B</span><strong id="both"></strong></div>
+        <div><span>4 right</span><strong id="right"></strong></div>
+      </div>
+      <p id="price-story"></p>
+      <div class="actions">
+        <button type="button" data-price="5">Low price</button>
+        <button type="button" data-price="25">Equal prices</button>
+        <button type="button" data-price="75">Find the tie</button>
+        <button type="button" data-price="100">High price</button>
+      </div>
+      <figcaption>The thick line follows the lowest cost. The learner checks all 121 integer prices. It never needs the exact point where two lines cross.</figcaption>
+    </figure>
+    <p>In the middle range, the winning input contains just A on the left and B on the right. This gives two one-bit guesses. In the general proof, the guesses can be larger. Combining them before discarding unlikely ones keeps the search small.</p>
+    <p>The method requires additional structure in how settings change their rules. Efficient learning for every increasing function with a small decision tree remains open.</p>
+  </section>
+  <footer>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/7b0ee06f6dc2f81185dc8040e8e295d3b9b9d23e/problems/23-decision-tree-learning/prime-moves/moves.pdf#page=9">Price comparison</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/7b0ee06f6dc2f81185dc8040e8e295d3b9b9d23e/problems/23-decision-tree-learning/prime-moves/moves.tex">LaTeX</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/7b0ee06f6dc2f81185dc8040e8e295d3b9b9d23e/problems/23-decision-tree-learning/prime-moves/moves.tar.gz">Source bundle</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/7b0ee06f6dc2f81185dc8040e8e295d3b9b9d23e/problems/23-decision-tree-learning/prime-moves/code/moves.py">Learner</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/7b0ee06f6dc2f81185dc8040e8e295d3b9b9d23e/problems/23-decision-tree-learning/prime-moves/verification.md">Reproduce the checks</a>
+  </footer>
+</main>
+</body>
+</html>

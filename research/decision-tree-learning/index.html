@@ -33,6 +33,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang proved a conditional barrier for general targets. The increasing case remains open. Switch on a cube’s edges to see how hidden tests work, compare two ways to explain a six-bit answer, or try recovering a missing bit.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#prime-moves">Which sensors can the tree skip?</a></li>
           <li><a href="#changing-groups">Switch rows and columns</a></li>
           <li><a href="#hidden-address">Find a hidden address</a></li>
           <li><a href="#hidden-order">Compare reading orders</a></li>
@@ -93,6 +94,19 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="prime-moves">
+        <h2>Which sensors can the tree skip?</h2>
+        <p>Five switches select a rule on four sensors. In one setting, any of three lines can matter. In another, the device follows a single sensor no matter how the lines are set.</p>
+        <p><a href="moves/">Change the nine bits and follow the learned tree</a>. The learner made 104 membership queries and wrote a 49-leaf tree that is correct on all 512 inputs. A second experiment shows how changing the cost of a bit reveals a hidden pair of switches.</p>
+        <p>The proof allows each nonconstant setting to meet a different condition. Either only a few sensors occur across nearby settings, or a few more switches suffice to end the search among any large enough set of available switches. With logarithmic total cost this gives an exact polynomial-time learner. A general small tree need not have this structure.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7b0ee06f6dc2f81185dc8040e8e295d3b9b9d23e/problems/23-decision-tree-learning/prime-moves/moves.pdf">Illustrated paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7b0ee06f6dc2f81185dc8040e8e295d3b9b9d23e/problems/23-decision-tree-learning/prime-moves/moves.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7b0ee06f6dc2f81185dc8040e8e295d3b9b9d23e/problems/23-decision-tree-learning/prime-moves/moves.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7b0ee06f6dc2f81185dc8040e8e295d3b9b9d23e/problems/23-decision-tree-learning/prime-moves/code/moves.py">Run the learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/7b0ee06f6dc2f81185dc8040e8e295d3b9b9d23e/problems/23-decision-tree-learning/prime-moves/verification.md">Proofs and checks</a></li>
         </ul>
       </section>
       <section id="changing-groups">
