@@ -247,3 +247,47 @@
   #detector-lab .control, #detector-lab .bar-label { font-size: .93rem; }
   #detector-lab .control output { font-size: .98rem; }
 }
+
+/* The two measurements of the same rank-two state work without scripts. */
+#tilt fieldset { border: 0; min-inline-size: 0; margin: 0; padding: 0; }
+#tilt legend { padding: 0; margin-bottom: .55rem; font-weight: 650; }
+#tilt input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#tilt label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 .82rem;
+  margin: 0 .25rem .25rem 0;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+#tilt input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 3px; }
+#tilt input:checked + label { background: var(--accent); color: var(--paper); }
+#tilt-off:checked ~ #tilt-aligned, #tilt-on:checked ~ #tilt-rotated { display: none; }
+#tilt table { margin-block: .75rem; text-align: center; table-layout: fixed; }
+#tilt caption { font-size: .94rem; }
+#tilt th { color: var(--muted); font-size: .92rem; }
+#tilt td { background: var(--paper); border-inline: 2px solid var(--panel); }
+#tilt .tilt-match { background: var(--accent); color: var(--paper); }
+#tilt .tilt-error { color: #913a10; background: #fff0de; font-weight: 700; }
+#tilt dl { margin-top: .6rem; gap: .4rem 1rem; justify-content: space-between; }
+#tilt dd { margin: 0; font-size: 1.1rem; }
+#tilt .tilt-view p { margin-block: .8rem; }
+@media (max-width: 36rem) {
+  #tilt label { font-size: .92rem; padding-inline: .55rem; }
+  #tilt dl { display: block; }
+  #tilt dl div { display: flex; justify-content: space-between; flex-wrap: wrap; }
+  #tilt dd { font-size: 1rem; }
+}
+@media (forced-colors: active) {
+  #tilt input:checked + label { border: 3px solid Highlight; text-decoration: underline; }
+}
+@media print {
+  #tilt label, #tilt input { display: none; }
+  #tilt .tilt-view { display: block !important; break-inside: avoid; }
+  #tilt .tilt-view::before { display: block; font-weight: 650; }
+  #tilt-rotated::before { content: "Slightly tilted"; }
+  #tilt-aligned::before { content: "Aligned"; }
+}
