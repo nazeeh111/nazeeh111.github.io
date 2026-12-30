@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharp costs and short optimality certificates for parallel quantum signal processing</title>
+  <meta name="description" content="Moving one root between two factors takes the cost from 3,373 to 2.436. Explore a certified optimum and the sharp worst case for a strip of complex roots.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/parallel-packets/">
+  <meta name="citation_title" content="Sharp costs and short optimality certificates for parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/parallel-packets/packets.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/parallel-packets/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="window.css">
+  <script type="application/json" id="trials">[{"center":"original","first":508,"a":"left","b":"right","low":"170763632100.9501241562","high":"170763632100.9501241563","trials":"62736485400585503168717790267891922955101339149878"},{"center":"original","first":509,"a":"left","b":"right","low":"41331313.5240412683","high":"41331313.5240412684","trials":"215305676973972390998999925957259630"},{"center":"original","first":510,"a":"left","b":"right","low":"10023.4372810183","high":"10023.4372810184","trials":"744741165075131972372"},{"center":"original","first":511,"a":"left","b":"right","low":"2.4356008652","high":"2.4356008653","trials":"2596350"},{"center":"original","first":512,"a":"right","b":"left","low":"3372.7506206560","high":"3372.7506206561","trials":"9547190193416533047"},{"center":"original","first":513,"a":"right","b":"left","low":"13853007.4504449186","high":"13853007.4504449187","trials":"2717158182229844155843063527595300"},{"center":"original","first":514,"a":"right","b":"left","low":"57010416125.7838473123","high":"57010416125.7838473124","trials":"779391194430801800642650015150081703158547866138"},{"center":"original","first":515,"a":"right","b":"left","low":"235080349057550.6772753232","high":"235080349057550.6772753233","trials":"225322187316277230286724736258742229425139042203653348517184175"},{"center":"original","first":516,"a":"right","b":"left","low":"971252363298920341.7908163817","high":"971252363298920341.7908163818","trials":"65654878975926310997982716453629251569189851412516065370188757970431435607734"},{"center":"shifted","first":508,"a":"left","b":"right","low":"3130619314.3495831032","high":"3130619314.3495831033","trials":"7086955276311714400493299810494310686399146"},{"center":"shifted","first":509,"a":"left","b":"right","low":"757730.7543336122","high":"757730.7543336123","trials":"24321945382351351673847660585"},{"center":"shifted","first":510,"a":"left","b":"right","low":"183.7609445190","high":"183.7609445191","trials":"84130120050987"},{"center":"shifted","first":511,"a":"right","b":"right","low":"2.0000014330","high":"2.0000014331","trials":"1180484"},{"center":"shifted","first":512,"a":"right","b":"left","low":"61.8334182179","high":"61.8334182180","trials":"1078528616303"},{"center":"shifted","first":513,"a":"right","b":"left","low":"253969.9082707107","high":"253969.9082707108","trials":"306950043540550928529112299"},{"center":"shifted","first":514,"a":"right","b":"left","low":"1045181165.6446543393","high":"1045181165.6446543394","trials":"88045051359527961567722952575781802958045"},{"center":"shifted","first":515,"a":"right","b":"left","low":"4309757764287.4790310051","high":"4309757764287.4790310052","trials":"25453651512564835128449265481625212927310903159875506791"},{"center":"shifted","first":516,"a":"right","b":"left","low":"17806058347826641.0456628232","high":"17806058347826641.0456628233","trials":"7416684750728289000423527147241129289539678041916987236388851238474777"}]</script>
+  <script defer src="window.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 30 December 2026</p>
+        <h1>Sharp costs and short optimality certificates for parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Two parallel filters share 1,024 roots at −1. Splitting them 512–512 costs about 3,373. A single swap gives 511–513 and drops the cost to 2.436. Three independent checks prove this is the best split of the fixed polynomial.</p>
+        <ul class="links">
+          <li><a href="/research/parallel-packets/packets.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/b75ee40d07c31398f0411dad350fea7e50984f0f/problems/parallel-qsp/paper/arxiv/packets.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/b75ee40d07c31398f0411dad350fea7e50984f0f/problems/parallel-qsp/packets">Software and certificates</a></li>
+        </ul>
+      </header>
+      <section>
+        <h2>Why can moving a root matter?</h2>
+        <p>Each filter must be scaled so its magnitude stays at most one on the interval [−1, 1]. The cost <i>K</i> measures how much we lose by scaling each factor at its own highest peak. When the peaks occur far apart, the price can be large. A different assignment can change which end controls each filter.</p>
+      </section>
+      <section id="experiment" aria-labelledby="choose">
+        <h2 id="choose">Move one root</h2>
+        <p>Filter B always gets the single root at +1. Move a root at −1 from A to B, and a background root moves in the opposite direction. Both factors keep degree 1,048,576.</p>
+        <div id="panel">
+          <div id="settings" hidden>
+            <fieldset>
+              <legend>Background root</legend>
+              <label><input type="radio" name="center" id="original" checked> Original</label>
+              <label><input type="radio" name="center" id="shifted"> Shifted</label>
+            </fieldset>
+            <div class="actions">
+              <button type="button" class="preset" id="equal">Split evenly</button>
+              <button type="button" class="preset" id="winner">Show optimum</button>
+            </div>
+          </div>
+          <p id="counts"><label for="first-roots">Roots at −1</label> · A gets <span id="count-a">512</span> and B gets <span id="count-b">512</span></p>
+          <div id="steps" hidden>
+            <button id="less" type="button" aria-label="Move one left root from A to B">−</button>
+            <input id="first-roots" type="range" min="508" max="516" value="512" step="1" aria-label="Number of roots at minus one in factor A">
+            <button id="more" type="button" aria-label="Move one left root from B to A">+</button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <dl id="results">
+              <div><dt>Normalization cost, rounded</dt><dd id="price"><span id="cost">3,372.8</span></dd></div>
+              <div><dt>Sufficient independent trials</dt><dd id="budget">9.547… × 10<sup>18</sup></dd></div>
+            </dl>
+            <p id="outcome">Move one root from A to B and swap one background root back to reach the optimum.</p>
+          </div>
+          <figure id="chart" hidden>
+            <p id="legend">Original center · normalization cost</p>
+            <svg id="graph" viewBox="0 0 480 257" role="img" aria-label="The lowest cost occurs at 511 roots in A."></svg>
+            <figcaption>Number of roots at −1 in A. The vertical scale is logarithmic. Each step up between grid lines multiplies the cost by 1,000. The dots are individually certified choices. Lines guide the eye.</figcaption>
+          </figure>
+          <details id="check-data">
+            <summary>Exact counts and certified bounds</summary>
+            <table id="proof">
+              <caption>How each peak changes with the assignment</caption>
+              <thead><tr><th scope="col">Filter</th><th scope="col">Background roots</th><th scope="col">Larger peak</th></tr></thead>
+              <tbody><tr><th scope="row">A</th><td id="background-a">1,048,064</td><td id="which-a">right</td></tr>
+              <tr><th scope="row">B</th><td id="background-b">1,048,063</td><td id="which-b">left</td></tr></tbody>
+            </table>
+            <p>The continuous cost is in the interval <span id="range">3372.7506206560 to 3372.7506206561</span>.</p>
+            <p>Taking <span id="upper">9,547,190,193,416,533,047</span> trials suffices under the stated rule.</p>
+            <p><a href="https://github.com/nazeeh111/open-physics/blob/b75ee40d07c31398f0411dad350fea7e50984f0f/problems/parallel-qsp/packets/transfer.csv">All 18 enclosures (CSV)</a> · <a href="https://github.com/nazeeh111/open-physics/blob/b75ee40d07c31398f0411dad350fea7e50984f0f/problems/parallel-qsp/software/packet_transfer.py">Recompute the bounds</a></p>
+          </details>
+        </div>
+        <p>The shifted option changes the polynomial slightly. It approximates the same spectral window, which peaks at an eigenvalue just below one. The best trial prescription then falls from 2,596,350 to 1,180,484. With the freedom to approximate, a shorter serial polynomial gives 73,780. All three have trace bias below 0.00002.</p>
+        <p>These counts use independent ideal observations with sampling error 0.01 and confidence at least 95%. The direct prescription rounds up 73,780 times the fourth power of the cost. Neither its size nor the difference between rows measures hardware runtime. For a target where the direct product beats the allowed mixtures, see the <a href="/research/parallel-waves/#compare">cosine comparison</a>.</p>
+      </section>
+      <section>
+        <h2>How bad can the best split be?</h2>
+        <p>Consider a real response of degree 2<i>D</i>, nonnegative everywhere and scaled to one on the interval. Pair conjugate roots and count each real root at half its multiplicity. This leaves <i>D</i> roots to split.</p>
+        <p>If at most five lie outside the vertical strip |Re <i>z</i>| ≤ 1/√2, the largest possible minimum is asymptotic to <strong>3.68343057… √<i>D</i></strong>. Roots inside the strip can all be different. The exact exponent for unrestricted roots remains open.</p>
+        <p>In a separate result, at most four pairs of evaluation points can suffice to rule out all cheaper assignments. The <a href="https://github.com/nazeeh111/open-physics/blob/b75ee40d07c31398f0411dad350fea7e50984f0f/problems/parallel-qsp/packets/lines/certified.csv">61 verified examples</a> include one with 2,048 distinct complex roots. The test can also be inconclusive.</p>
+        <p>The parallel model comes from <a href="https://arxiv.org/abs/2409.19043">Martyn, Rossi, Cheng, Liu and Chuang</a>. This unrefereed preprint includes an AI assistance statement. <a href="https://github.com/nazeeh111/open-physics/tree/b75ee40d07c31398f0411dad350fea7e50984f0f/problems/parallel-qsp/lean">Selected proofs in Lean</a> · <a href="https://github.com/nazeeh111/open-physics/blob/b75ee40d07c31398f0411dad350fea7e50984f0f/problems/parallel-qsp/AUDIT.md">Checks and limitations</a></p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

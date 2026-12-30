@@ -78,9 +78,9 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the 30 parallel QSP studies and the separate illustrated guide.
+    // Check the 31 parallel QSP studies and the separate illustrated guide.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 30);
+    assert.equal(await papers.count(), 31);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -317,6 +317,12 @@ async function run(browser) {
       await query.waitFor();
       assert.equal(await query.inputValue(),"parallel qsp factorization");
     }
+    await page.locator("#parallel-packets").getByRole("link", {name: "Move one root"}).click();
+    await page.waitForURL("**/research/parallel-packets/#experiment");
+    await require("./check-root-transfer.cjs")(page, width, noOverflow);
+    await page.goBack();
+    await query.waitFor();
+    assert.equal(await query.inputValue(), "parallel qsp factorization");
     await query.fill("latin imbalance");
     assert.equal(await papers.count(), 1);
     await query.fill("zzzxq");
