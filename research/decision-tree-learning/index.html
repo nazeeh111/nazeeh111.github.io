@@ -33,6 +33,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang proved a conditional barrier for general targets. The increasing case remains open. Switch on a cube’s edges to see how hidden tests work, compare two ways to explain a six-bit answer, or try recovering a missing bit.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#test-lists">Can two changes hide each other?</a></li>
           <li><a href="#transcripts">When is the next question a waste?</a></li>
           <li><a href="#prime-moves">Which sensors can the tree skip?</a></li>
           <li><a href="#changing-groups">Switch rows and columns</a></li>
@@ -95,6 +96,19 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="test-lists">
+        <h2>Can two changes hide each other?</h2>
+        <p>Two scores start positive. Flip a pair of bits and both scores become negative. Their product stays positive. A test of that product misses the change.</p>
+        <p><a href="test-lists/">Try all eight inputs and set a price on each bit</a>. A total price of one protects the product sign. Protecting both signs takes one and a half. A second example lets you trace a learned tree through eight switches.</p>
+        <p>The paper bounds the price of protecting any fixed list of polynomial signs. For an increasing rule, the learner can set different groups of exceptions aside as it builds the tree. The running time is polynomial when the groups are inexpensive and some bit occurs frequently among the remaining explanations. A short tree can miss this condition. The general increasing case remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/561e1f957cbb3bbf27cab3a56f2f77275a9c9ca8/problems/23-decision-tree-learning/test-lists/lists.pdf">Illustrated paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/561e1f957cbb3bbf27cab3a56f2f77275a9c9ca8/problems/23-decision-tree-learning/test-lists/lists.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/561e1f957cbb3bbf27cab3a56f2f77275a9c9ca8/problems/23-decision-tree-learning/test-lists/lists.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/561e1f957cbb3bbf27cab3a56f2f77275a9c9ca8/problems/23-decision-tree-learning/test-lists/code/API.md">Run the learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/561e1f957cbb3bbf27cab3a56f2f77275a9c9ca8/problems/23-decision-tree-learning/test-lists/verification.md">Proofs and checks</a></li>
         </ul>
       </section>
       <section id="transcripts">

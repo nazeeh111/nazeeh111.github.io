@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can two changes hide each other?</title>
+  <meta name="description" content="Flip three bits, put a price on protecting two signs and follow a learned decision tree through eight switches.">
+  <link rel="stylesheet" href="lists.css">
+  <script defer src="lists.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Research navigation">
+    <a href="../#test-lists">← Decision tree learning</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/561e1f957cbb3bbf27cab3a56f2f77275a9c9ca8/problems/23-decision-tree-learning/test-lists/lists.pdf">Read the paper (PDF)</a>
+  </nav>
+  <header>
+    <h1>Can two changes<br>hide each other?</h1>
+    <p>Two scores start at +4. A single flip keeps both positive. Two flips can reverse both signs while their product stays positive.</p>
+  </header>
+  <noscript><p>Turn on JavaScript to experiment. The explanations below and the paper work without it.</p></noscript>
+  <section aria-labelledby="flips">
+    <h2 id="flips">Which sign changed?</h2>
+    <p>The reference input is 000. Each edge joins a pair of bits you can flip. The two signs on an edge give the results for that pair, in order.</p>
+    <figure>
+      <div class="experiment">
+        <svg viewBox="0 0 330 244" role="img" aria-labelledby="triTitle triDesc">
+          <title id="triTitle">Flipping pairs of bits</title>
+          <desc id="triDesc">Flipping a and b reverses the first sign. Flipping a and c reverses the second. The dashed edge b and c reverses both.</desc>
+          <g class="triangle">
+            <path id="edge-ab" d="M165 37 L54 203"/>
+            <path id="edge-ac" d="M165 37 L276 203"/>
+            <path id="edge-bc" class="dashed" d="M54 203 H276"/>
+          </g>
+          <g class="signs">
+            <text x="72" y="115">−, +</text>
+            <text x="258" y="115">+, −</text>
+            <text x="165" y="232">−, −</text>
+          </g>
+          <g class="points">
+            <g id="dot-a" transform="translate(165 37)"><circle r="29"/><text y="8">a</text></g>
+            <g id="dot-b" transform="translate(54 203)"><circle r="29"/><text y="8">b</text></g>
+            <g id="dot-c" transform="translate(276 203)"><circle r="29"/><text y="8">c</text></g>
+          </g>
+          <text class="word" id="word" x="165" y="165">011</text>
+        </svg>
+        <div class="controls" id="flips-panel" hidden>
+          <div class="switches" role="group" aria-label="Three input bits">
+            <button type="button" id="flip-a" aria-label="Flip a">a <span>0</span></button>
+            <button type="button" id="flip-b" aria-label="Flip b">b <span>0</span></button>
+            <button type="button" id="flip-c" aria-label="Flip c">c <span>0</span></button>
+          </div>
+          <div class="press">
+            <button type="button" id="zero">Reset to 000</button>
+            <button type="button" id="double">Flip b and c from 000</button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <table>
+              <thead><tr><th scope="col">Score</th><th scope="col">At 000</th><th id="now" scope="col">At 011</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><i>p</i></th><td>+4</td><td id="p">−1</td></tr>
+                <tr><th scope="row"><i>q</i></th><td>+4</td><td id="q">−1</td></tr>
+                <tr><th scope="row">Product</th><td>+16</td><td id="pq">+1</td></tr>
+              </tbody>
+            </table>
+            <p class="note" id="change">Both signs reversed. The product is still positive.</p>
+          </div>
+        </div>
+      </div>
+      <figcaption>The dashed edge is the important one. At 011 the scores are −1 and −1. Their product is +1.</figcaption>
+    </figure>
+    <details>
+      <summary>How are the scores calculated?</summary>
+      <p>Each bit is zero or one. The first score is</p>
+      <p class="formula"><i>p</i> = 4 − 3(<i>a</i> + <i>b</i> + <i>c</i>) − 3<i>ab</i> + 5<i>ac</i> + <i>bc</i>.</p>
+      <p>To get <i>q</i>, exchange <i>b</i> and <i>c</i>. Neither score is zero at any of the eight inputs.</p>
+    </details>
+  </section>
+  <section aria-labelledby="cost">
+    <h2 id="cost">Put a price on each flip</h2>
+    <p>Pay the price of every bit you flip from 000. You protect an answer if every way to change it costs at least one. Can you protect both signs for a total price below 1½?</p>
+    <figure id="cost-panel" hidden>
+      <div class="experiment">
+        <div>
+          <div class="price">
+            <label for="price-a">Price of a</label>
+            <input type="range" id="price-a" min="0" max="2" step="1" value="1">
+            <output id="weight-a" for="price-a">½</output>
+          </div>
+          <div class="price">
+            <label for="price-b">Price of b</label>
+            <input type="range" id="price-b" min="0" max="2" step="1" value="1">
+            <output id="weight-b" for="price-b">½</output>
+          </div>
+          <div class="price">
+            <label for="price-c">Price of c</label>
+            <input type="range" id="price-c" min="0" max="2" step="1" value="1">
+            <output id="weight-c" for="price-c">½</output>
+          </div>
+          <div class="press">
+            <button type="button" id="single">Put 1 on a</button>
+            <button type="button" id="equal">Put ½ on each</button>
+          </div>
+        </div>
+        <div class="report" aria-live="polite" aria-atomic="true">
+          <div class="sum">Total price <strong id="total">1½</strong></div>
+          <p id="all"></p>
+          <p id="product"></p>
+        </div>
+      </div>
+      <figcaption>The check covers all eight inputs each time, independently of the bits you chose above.</figcaption>
+    </figure>
+    <details open>
+      <summary>Why 1½ is best</summary>
+      <p>Every pair changes a sign, so each of the three pairs must cost at least one. Add those requirements. You get at least three, but you have counted each bit twice. Half a unit on each bit attains the lower bound.</p>
+      <p>For the product alone, only the pairs <i>ab</i> and <i>ac</i> matter. Putting one on <i>a</i> covers them both.</p>
+    </details>
+  </section>
+  <section aria-labelledby="core">
+    <h2 id="core">Which switches are essential?</h2>
+    <p>A different rule has four pairs of switches. To light the lamp, turn on <strong>one complete pair and any third switch</strong>. The learner could try inputs and ask whether the lamp was on. It had to write out a tree of questions that works on new inputs.</p>
+    <figure id="lamp-panel" hidden>
+      <div class="experiment">
+        <div>
+          <div class="pairs" role="group" aria-label="Four pairs of switches">
+            <div class="pair"><button id="lamp-a" type="button" aria-label="Switch a">a <span>off</span></button><button id="lamp-b" type="button" aria-label="Switch b">b <span>off</span></button></div>
+            <div class="pair"><button id="lamp-c" type="button" aria-label="Switch c">c <span>off</span></button><button id="lamp-d" type="button" aria-label="Switch d">d <span>off</span></button></div>
+            <div class="pair"><button id="lamp-e" type="button" aria-label="Switch e">e <span>off</span></button><button id="lamp-f" type="button" aria-label="Switch f">f <span>off</span></button></div>
+            <div class="pair"><button id="lamp-g" type="button" aria-label="Switch g">g <span>off</span></button><button id="lamp-h" type="button" aria-label="Switch h">h <span>off</span></button></div>
+          </div>
+          <div class="press">
+            <button id="abc" type="button">Use abc</button>
+            <button id="abe" type="button">Use abe</button>
+            <button id="abg" type="button">Use abg</button>
+          </div>
+        </div>
+        <div class="report" aria-live="polite" aria-atomic="true">
+          <p id="result"></p>
+          <p class="label">The tree’s questions in order</p>
+          <ol id="trace"></ol>
+          <p id="skip"></p>
+        </div>
+      </div>
+      <figcaption>The 66-leaf tree here is the actual output of the learner. It used 234 calls to the lamp and gets all 256 settings right. The smallest exact tree has 49 leaves.</figcaption>
+    </figure>
+    <p>Keep <i>d</i>, <i>f</i> and <i>h</i> off. Now only the first pair can be complete. Try <i>abc</i>, <i>abe</i> and <i>abg</i>. Each lights the lamp, and turning off <i>a</i> always turns it back off.</p>
+    <p>The three explanations share <i>a</i> and <i>b</i>. The learner can group them by these compulsory bits, even though those two bits alone cannot light the lamp. The tree may ask about other bits along the way.</p>
+  </section>
+  <section>
+    <h2>What the examples leave open</h2>
+    <p>The first proof bounds the cost of protecting a whole list of signs. For fixed degree, that cost grows at most polynomially with the length of the list at a suitable input on any face of the cube.</p>
+    <p>The second proof gives a polynomial-time learner when exceptional groups are inexpensive and a frequently occurring bit can be found outside them. <a href="https://github.com/nazeeh111/open-mathematics/blob/561e1f957cbb3bbf27cab3a56f2f77275a9c9ca8/problems/23-decision-tree-learning/test-lists/lists.pdf#page=23">A short tree selecting among majorities</a> can escape this guarantee. Finding a fast learner for every increasing rule with a small tree remains open.</p>
+  </section>
+  <footer>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/561e1f957cbb3bbf27cab3a56f2f77275a9c9ca8/problems/23-decision-tree-learning/test-lists/lists.pdf">Paper</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/561e1f957cbb3bbf27cab3a56f2f77275a9c9ca8/problems/23-decision-tree-learning/test-lists/lists.tex">LaTeX</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/561e1f957cbb3bbf27cab3a56f2f77275a9c9ca8/problems/23-decision-tree-learning/test-lists/lists.tar.gz">Source bundle</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/561e1f957cbb3bbf27cab3a56f2f77275a9c9ca8/problems/23-decision-tree-learning/test-lists/code/API.md">Run the learner</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/561e1f957cbb3bbf27cab3a56f2f77275a9c9ca8/problems/23-decision-tree-learning/test-lists/verification.md">Proofs and checks</a>
+  </footer>
+</main>
+</body>
+</html>
