@@ -110,3 +110,15 @@ tbody tr:nth-child(odd) { background: var(--panel); }
 #eight-sites, .eight-value { font-variant-numeric: tabular-nums; line-height: 1.45; margin-block: .55rem; }
 .eight-value { font-weight: 650; }
 @media print { #eight-demo button { display: none; } }
+
+#skew { scroll-margin-top: 1rem; margin-block: 2rem; }
+#skew-demo { margin-block: 1rem; padding-block: .25rem 1rem; border-block: 1px solid var(--edge); }
+#skew-demo .actions button[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+.skew-maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+.skew-maps figure { margin: 0; }
+.skew-maps figcaption { font-weight: 650; margin-bottom: .35rem; }
+.skew-maps svg { display: block; width: 100%; height: auto; }
+.skew-maps .same { fill: var(--muted); }
+.skew-maps .changed { fill: var(--accent); }
+#skew-verdict, .skew-maps { font-variant-numeric: tabular-nums; }
+@media print { #skew-demo button { display: none; } }
