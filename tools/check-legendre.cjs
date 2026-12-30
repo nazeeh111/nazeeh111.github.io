@@ -124,3 +124,33 @@ assert.equal(align([row,row.map(x=>-x)]).bounds,null);
 console.log("Verified every distance, both orientations and all six examples, plus a one-word symmetry rejection.");
 console.log("Six examples, all 27 motions, a positive length-five control and rejection controls passed." +
   (dir ? " All 3,996 signs, the first five lag tables and the worked figure match the research files." : ""));
+
+const {eight} = require("../research/legendre-333/verify.js");
+const signatures = new Set();
+for (let k=0;k<3;k++) {
+  const {marks,first,second,residue,triple} = eight(k);
+  assert.equal(marks.length,333);
+  assert.equal(marks.filter(t=>t!==0).length,8);
+  const c = Array(333).fill(0);
+  const cells = new Set();
+  for (let i=0;i<333;i++) {
+    cells.add([i%9,i%37].join(","));
+    for (let j=0;j<333;j++) c[(333+j-i)%333]+=marks[i]*marks[j];
+  }
+  assert.equal(cells.size,333);
+  assert.deepEqual([first,second,residue],[c[1],c[297],2-k]);
+  assert.deepEqual(triple,[37*k,111+37*k,222+37*k]);
+  const columns = sign => marks.flatMap((x,i)=>x===sign?[i%37]:[]).sort((a,b)=>a-b);
+  assert.deepEqual(columns(1),[0,0,0,1]);
+  assert.deepEqual(columns(-1),[17,18,19,20]);
+  if (dir) {
+    const row = JSON.parse(fs.readFileSync(path.join(dir,"eight","anc","pairs.json"),"utf8"))[0][0];
+    assert.deepEqual([...columns(1),...columns(-1)],row);
+  }
+  // Reduce by 1+x^3+x^6 in the row coordinate, leaving all columns.
+  const at=(r,j)=>c[(37*r+297*j)%333];
+  signatures.add(Array.from({length:6*37},(_,i)=>at(i%6,Math.floor(i/6))-at(6+i%3,Math.floor(i/6))).join(","));
+}
+assert.equal(signatures.size,1);
+assert.throws(()=>eight(-1));
+console.log("All three placements have the same primitive power and three distinct extra residues.");
