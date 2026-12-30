@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="spectrum.css">
   <link rel="stylesheet" href="replacement.css">
   <link rel="stylesheet" href="widths.css">
+  <link rel="stylesheet" href="weights.css">
   <script src="proof.js" defer></script>
   <script src="records.js" defer></script>
   <script src="reader.js" defer></script>
@@ -34,10 +35,11 @@
         <p class="result">Seven measurements can determine a four-dimensional signal up to sign. For a bound on total Euclidean noise, the deciding number is the smallest singular value among all 35 ways to keep four of the seven rows.</p>
         <ul class="links">
           <li><a href="/research/balan-wang/paper.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/paper-arxiv.tar.gz">LaTeX package</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/lean">Lean proofs</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/paper-arxiv.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/lean">Lean proofs</a></li>
           <li><a href="#study-gain">Improved bound</a></li>
           <li><a href="#widths">Why several widths?</a></li>
+          <li><a href="#weights">Change sensor weights</a></li>
           <li><a href="#replacement">Move one sensor</a></li>
           <li><a href="#spectrum">Four directions</a></li>
           <li><a href="#volumes">A missing sign</a></li>
@@ -106,8 +108,8 @@
               <ul>
                 <li><a id="download-selected" download>Selected design and bounds (JSON)</a></li>
                 <li><a id="download-alternative" download>Alternative design and bounds (JSON)</a></li>
-                <li><a id="alternative" href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/radius/unit-direction.json">Alternative directions</a></li>
-                <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/radius">Thresholds, algorithms and a checker that skips the sign reduction</a></li>
+                <li><a id="alternative" href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/radius/unit-direction.json">Alternative directions</a></li>
+                <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/radius">Thresholds, algorithms and a checker that skips the sign reduction</a></li>
               </ul>
               <p>For a separate check, save the two JSON files in the study directory. Use the same files in both commands.</p>
               <p><code id="replay-channel"></code><br><code id="replay-omega"></code></p>
@@ -117,11 +119,11 @@
               <p>It uses integer determinants to test whether the squared block singular values exceed each trial threshold squared. Bisection gives the selected interval. The full check verifies the lower endpoint for every block and the upper endpoint on the indicated witness. Row numbers here start at one. The data use zero-based indices.</p>
               <p>For <i>K</i>, a separate integer calculation forms the inverse Gram matrix, checks the upper bound on every block and tests the lower endpoint on its own witness. The computation rounds only in a direction that certifies the inequality. If needed it repeats the upper test exactly. The cyclic and global optimality proofs are separate.</p>
               <ul>
-                <li><a id="frame-data" data-prefix="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/certificates" href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/certificates/frames/m4.json">Integer directions</a></li>
-                <li><a id="cycle-data" href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/certificates/cyclic/cyclic-4.json">Cyclic optimization certificate</a></li>
-                <li><a id="ls-data" href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/certificates/amplification/m4.json">Least-squares certificate</a></li>
-                <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/design/independent.py">Independent Python checker for ω</a></li>
-                <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/decoder/check_amplify.py">Independent Python checker for K</a></li>
+                <li><a id="frame-data" data-prefix="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/certificates" href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/certificates/frames/m4.json">Integer directions</a></li>
+                <li><a id="cycle-data" href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/certificates/cyclic/cyclic-4.json">Cyclic optimization certificate</a></li>
+                <li><a id="ls-data" href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/certificates/amplification/m4.json">Least-squares certificate</a></li>
+                <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/design/independent.py">Independent Python checker for ω</a></li>
+                <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/decoder/check_amplify.py">Independent Python checker for K</a></li>
               </ul>
             </details>
           </div>
@@ -432,9 +434,83 @@
         </details>
         <ul class="links">
           <li><a href="#study-completion">Read the proof</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/completion">Optimize a replacement</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/completion/noise.csv">Simulation summaries (CSV)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/completion/Gap.lean">Geometric equivalence in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/completion">Optimize a replacement</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/completion/noise.csv">Simulation summaries (CSV)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/completion/Gap.lean">Geometric equivalence in Lean</a></li>
+        </ul>
+      </section>
+      <section id="weights" aria-labelledby="weights-title">
+        <h2 id="weights-title">What if one sensor takes the whole error?</h2>
+        <p>Keep the same seven sensor directions in four dimensions. Change the row weights, orthonormalize the columns, then set the longest row to length one. A higher score means a better guarantee.</p>
+        <fieldset>
+          <legend>Choose a set of starting directions</legend>
+          <input type="radio" name="weight-case" id="case-free" checked><label for="case-free">Optimized</label>
+          <input type="radio" name="weight-case" id="case-random"><label for="case-random">Random</label>
+          <input type="radio" name="weight-case" id="case-fourier"><label for="case-fourier">Fourier</label>
+          <figure class="design-free">
+            <figcaption><strong>Optimized directions</strong> · Both scales run from 0 to 0.30</figcaption>
+            <div class="weights-axis" data-score="capped_sum">
+              <p>Sum of absolute errors</p>
+              <span>Start</span><span class="weight-bar" aria-hidden="true" style="--w: 81.58621%"></span><b>0.244759</b>
+              <span>Euclidean weights</span><span class="weight-bar" aria-hidden="true" style="--w: 76.89547%"></span><b>0.230686</b>
+              <span>Sum weights</span><span class="weight-bar" aria-hidden="true" style="--w: 89.45035%"></span><b>0.268351</b>
+            </div>
+            <div class="weights-axis" data-score="capped_euclidean">
+              <p>Euclidean error</p>
+              <span>Start</span><span class="weight-bar" aria-hidden="true" style="--w: 53.76050%"></span><b>0.161282</b>
+              <span>Euclidean weights</span><span class="weight-bar" aria-hidden="true" style="--w: 54.80684%"></span><b>0.164421</b>
+              <span>Sum weights</span><span class="weight-bar" aria-hidden="true" style="--w: 50.87868%"></span><b>0.152636</b>
+            </div>
+            <p>The sum guarantee improves, but the Euclidean score falls. For sufficiently small errors the worst error from one bad reading drops by 8.8% relative to the start.</p>
+          </figure>
+          <figure class="design-random">
+            <figcaption><strong>Random directions</strong> · Both scales run from 0 to 0.04</figcaption>
+            <div class="weights-axis" data-score="capped_sum">
+              <p>Sum of absolute errors</p>
+              <span>Start</span><span class="weight-bar" aria-hidden="true" style="--w: 21.56499%"></span><b>0.008626</b>
+              <span>Euclidean weights</span><span class="weight-bar" aria-hidden="true" style="--w: 61.75566%"></span><b>0.024702</b>
+              <span>Sum weights</span><span class="weight-bar" aria-hidden="true" style="--w: 84.14396%"></span><b>0.033658</b>
+            </div>
+            <div class="weights-axis" data-score="capped_euclidean">
+              <p>Euclidean error</p>
+              <span>Start</span><span class="weight-bar" aria-hidden="true" style="--w: 13.16831%"></span><b>0.005267</b>
+              <span>Euclidean weights</span><span class="weight-bar" aria-hidden="true" style="--w: 46.66739%"></span><b>0.018667</b>
+              <span>Sum weights</span><span class="weight-bar" aria-hidden="true" style="--w: 42.08559%"></span><b>0.016834</b>
+            </div>
+            <p>Both scores improve with the sum weights. The Euclidean weights give the highest Euclidean score among these three choices. This example uses one fixed random draw.</p>
+          </figure>
+          <figure class="design-fourier">
+            <figcaption><strong>Fourier directions</strong> · Both scales run from 0 to 0.30</figcaption>
+            <div class="weights-axis" data-score="capped_sum">
+              <p>Sum of absolute errors</p>
+              <span>Start</span><span class="weight-bar" aria-hidden="true" style="--w: 80.11669%"></span><b>0.240350</b>
+              <span>Euclidean weights</span><span class="weight-bar" aria-hidden="true" style="--w: 80.11669%"></span><b>0.240350</b>
+              <span>Sum weights</span><span class="weight-bar" aria-hidden="true" style="--w: 80.11669%"></span><b>0.240350</b>
+            </div>
+            <div class="weights-axis" data-score="capped_euclidean">
+              <p>Euclidean error</p>
+              <span>Start</span><span class="weight-bar" aria-hidden="true" style="--w: 49.35085%"></span><b>0.148053</b>
+              <span>Euclidean weights</span><span class="weight-bar" aria-hidden="true" style="--w: 49.35085%"></span><b>0.148053</b>
+              <span>Sum weights</span><span class="weight-bar" aria-hidden="true" style="--w: 49.35085%"></span><b>0.148053</b>
+            </div>
+            <p>The three choices agree to six decimals in this rounded Fourier example. The different weights give no visible improvement at this precision.</p>
+          </figure>
+        </fieldset>
+        <details>
+          <summary>What do the weights optimize?</summary>
+          <p>The starting choice makes all rows the same length before column orthonormalization. The other choices optimize either Euclidean separation or separation under a sum budget at the orthonormal-column stage. The last rescaling changes the objective. The bars compare the resulting designs under one row limit.</p>
+          <p>Under a sum budget, the error can be spread across readings or concentrated in one. At small noise the hardest case can already occur on one reading. This guarantee concerns every signal of at least a specified size.</p>
+        </details>
+        <details>
+          <summary>What changed in a simulation?</summary>
+          <p>On the optimized directions with starting weights, one sensor received an extra 0.25 on top of background errors with total magnitude 0.002. Over 8,192 paired unit signals, a fit ignoring one residual gave a median error of 0.000743. Least squares gave 0.161983. Without the outlier least squares had the smaller median. The medians are square roots of median squared errors up to sign.</p>
+          <p>These are synthetic measurements. Exact correction of an arbitrary outlier holds for almost every signal in this example when there is no background error. Some exceptional signals remain ambiguous.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain.pdf#page=24">Proof and experiments</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain">Design and verify weights</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain/weights.csv">Score bounds (CSV)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain/noise.csv">Paired trials (CSV)</a></li>
         </ul>
       </section>
       <section id="spectrum" aria-labelledby="spectrum-title">
@@ -488,13 +564,13 @@
         <p>The shortest bar controls each block’s worst case. The <strong>tail sum</strong> measures how close the three other directions come to the frame’s worst case. A higher sum means those other directions matter more.</p>
         <details>
           <summary>How is the tail sum checked?</summary>
-          <p>Keep ω fixed at the smallest singular value across all 35 blocks. For each of the three longer bars, with length σ, add ω²/(σ² − ω²). An extra measurement forces the sum to be at most one. Proposition 10.3 in the <a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/gain.pdf">paper</a> gives the sharper limit using the length of that row.</p>
-          <p>The <a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/gain">two checkers</a> use integer determinants and root counts. They bound the maximum between 0.168809 and 0.168810 and identify its unique block. Values above are rounded to six decimals.</p>
+          <p>Keep ω fixed at the smallest singular value across all 35 blocks. For each of the three longer bars, with length σ, add ω²/(σ² − ω²). An extra measurement forces the sum to be at most one. Proposition 10.3 in the <a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain.pdf">paper</a> gives the sharper limit using the length of that row.</p>
+          <p>The <a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain">two checkers</a> use integer determinants and root counts. They bound the maximum between 0.168809 and 0.168810 and identify its unique block. Values above are rounded to six decimals.</p>
         </details>
         <p class="protocol">This comparison always uses the same seven sensors. Rows here start at 1, as in the selector above. The paper and data files start at 0.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/gain/spectra.csv">All 35 spectra (CSV)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/gain/audit_tail.py">Independent check</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain/spectra.csv">All 35 spectra (CSV)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain/audit_tail.py">Independent check</a></li>
           <li><a href="#question">What remains open</a></li>
         </ul>
       </section>
@@ -542,8 +618,8 @@
         <p><strong>The result works with rounded volumes too.</strong> A small enough error in every test lets us recover a real measurement space with a certified separation bound. An open question remains. As dimension grows, can one table pass every test while keeping all ratios under a one-row change subexponential?</p>
         <ul class="links">
           <li><a href="#study-unsigned">Read the proof</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/unsigned">Reconstruct a seven-sensor example</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/unsigned/tables/block4.json">Rounded volume table (JSON)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/unsigned">Reconstruct a seven-sensor example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/unsigned/tables/block4.json">Rounded volume table (JSON)</a></li>
         </ul>
       </section>
       <section id="seven-choices" aria-labelledby="seven-choices-title">
@@ -564,8 +640,8 @@
         <p>Take a uniform random unit signal. Add independent Gaussian noise of standard deviation σ/2 to each magnitude, replace negative readings with zero, and find a global least-squares fit. The expected squared error up to sign starts at <i>J</i>σ² to leading order.</p>
         <p><strong>For 0 &lt; σ ≤ 0.0006</strong>, the harmonic design beats the best-separation design on average, which in turn beats the best-volume-ratio design. Both differences exceed 0.001σ². This is a theorem for that model. Larger-noise simulations do not establish the same ordering.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/unsigned/harmonic.py">Check the harmonic comparison</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/unsigned/comparison.csv">Paired experiment (CSV)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/unsigned/harmonic.py">Check the harmonic comparison</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/unsigned/comparison.csv">Paired experiment (CSV)</a></li>
         </ul>
       </section>
       <section id="flags" aria-labelledby="flags-title">
@@ -706,9 +782,9 @@
           </div>
         </details>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/unsigned/flags">All eight designs</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/unsigned/forge.py">Search algorithm</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/unsigned/audit.py">Independent checker</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/unsigned/flags">All eight designs</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/unsigned/forge.py">Search algorithm</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/unsigned/audit.py">Independent checker</a></li>
         </ul>
       </section>
       <section id="symmetry" aria-labelledby="symmetry-title">
@@ -719,8 +795,8 @@
         <p>These are mathematical comparisons. They leave open how stable an unrestricted design can be as dimension grows.</p>
         <ul class="links">
           <li><a href="#study-symmetry">Proof and source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/symmetry/arrays/m14.json">27 directions (JSON)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/symmetry">Seven arrays and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/symmetry/arrays/m14.json">27 directions (JSON)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/symmetry">Seven arrays and checks</a></li>
         </ul>
       </section>
       <section id="noise-study" aria-labelledby="noise-study-title">
@@ -730,18 +806,18 @@
         <p>These are 32,768 paired simulations with Gaussian noise of standard deviation 0.05/√7 per amplitude, then clipping at zero. The numerically balanced design gave an error of 0.0417. The constrained design had about 2.65 times its worst-case score. The simulation describes this array and noise model only.</p>
         <ul class="links">
           <li><a href="#study-orbits">Design and proof</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/orbits/comparison.csv">Paired results (CSV)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/orbits">Optimize a design</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/orbits/comparison.csv">Paired results (CSV)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/orbits">Optimize a design</a></li>
         </ul>
       </section>
       <section id="question" aria-labelledby="open">
         <h2 id="open">The open question</h2>
         <p>When we use the minimum of 2<i>m</i> − 1 sensors, how well can any design in dimension <i>m</i> keep two signals apart? Assume every row has length at most one. The <a href="#study-gain">deterministic bound</a> gives</p>
-        <p class="formula">ω ≤ <i>C</i> / <i>m</i><sup>2 + 1/29</sup> &nbsp; for Euclidean error<br>τ ≤ <i>C</i> / <i>m</i><sup>5/2 + 1/72</sup> &nbsp; for an error limit on each reading</p>
-        <p>Here <i>C</i> is independent of the design and the dimension. The paper gives slightly larger exponents with logarithmic factors. The argument compares the number of projected rows responding strongly in bands of several widths.</p>
-        <p>Balan and Wang ask whether every design obeys an exponential upper bound <i>Cβ</i><sup><i>m</i></sup> for some fixed 0 &lt; <i>β</i> &lt; 1. This remains open. For <a href="https://arxiv.org/abs/2609.28198">Gaussian arrays</a>, the <i>m</i>th root of the score tends to 1/4 in probability. A <a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/elliptic.pdf">deterministic construction</a> forces any universal base above 0.4784266948571.</p>
+        <p class="formula">τ<sub>1</sub> ≤ <i>C</i> / <i>m</i><sup>3/2 + 2/43</sup> &nbsp; for the sum of absolute errors<br>ω ≤ <i>C</i> / <i>m</i><sup>2 + 2/55</sup> &nbsp; for Euclidean error<br>τ<sub>∞</sub> ≤ <i>C</i> / <i>m</i><sup>5/2 + 2/79</sup> &nbsp; for an error limit on each reading</p>
+        <p>The constant <i>C</i> is independent of the design and dimension. The proof averages small powers of determinants to control nearly dependent rows. It then compares how many projected rows respond strongly in bands of different widths.</p>
+        <p>Balan and Wang ask whether every design obeys an exponential upper bound <i>Cβ</i><sup><i>m</i></sup> for some fixed 0 &lt; <i>β</i> &lt; 1. This remains open. For <a href="https://arxiv.org/abs/2609.28198">Gaussian arrays</a>, the <i>m</i>th root of the score tends to 1/4 in probability. A <a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/elliptic.pdf">deterministic construction</a> forces any universal base above 0.4784266948571.</p>
         <p>An earlier approach studied the geometry that reaching the inverse-square order would require. For arrays with orthonormal columns, one example is to project away <i>m</i> − 3 rows, choosing each set with probability proportional to the reciprocal of its volume. Under that hypothesis the <a href="#study-crowding">crowding theorem</a> says that the fraction of the remaining lines one can keep mutually separated at scale 1/√<i>m</i> tends to zero in probability.</p>
-        <p>The same paper gives a numerical test. Scale the rows by √<i>m</i> and let <i>S</i><sub>h</sub> be the mean reciprocal volume of all sets of <i>m</i> − <i>h</i> rows. Reaching the inverse-square order would require <i>S</i><sub>4</sub>/(2<i>S</i><sub>2</sub>) to exceed <i>S</i><sub>3</sub>/<i>S</i><sub>1</sub> by a fixed amount in large dimensions. The three <a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/crowding/deletions">finite examples</a> show the reverse order. They cannot decide the limit.</p>
+        <p>The same paper gives a numerical test. Scale the rows by √<i>m</i> and let <i>S</i><sub>h</sub> be the mean reciprocal volume of all sets of <i>m</i> − <i>h</i> rows. Reaching the inverse-square order would require <i>S</i><sub>4</sub>/(2<i>S</i><sub>2</sub>) to exceed <i>S</i><sub>3</sub>/<i>S</i><sub>1</sub> by a fixed amount in large dimensions. The three <a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/crowding/deletions">finite examples</a> show the reverse order. They cannot decide the limit.</p>
         <p>The <a href="#study-volumes">sparse shift example</a> shows that even passing this test in every fixed codimension leaves room for exponential instability. A stronger test repeats the comparison after deleting rows and projecting away equally many others.</p>
       </section>
       <section id="widths" aria-labelledby="widths-title">
@@ -757,52 +833,52 @@
             <figcaption><strong>One interval</strong> · Required power for each comparison</figcaption>
             <div class="width-grid">
               <span>Narrow to wide<small>Order 14</small></span>
-              <span aria-hidden="true" class="width-track largest" style="--power: 95.938375%"></span>
-              <span class="width-value largest">40.29</span>
+              <span aria-hidden="true" class="width-track largest" style="--power: 93.557423%"></span>
+              <span class="width-value largest">39.29</span>
               <small class="width-scale" aria-hidden="true"><span>0</span><span>21</span><span>42</span></small>
             </div>
-            <p>The high moment has to cover the whole range. The largest requirement is <strong>40.29</strong>. Its reciprocal gives an <span class="limit">exponent gain of 0.02482</span>.</p>
+            <p>The high moment has to cover the whole range. The largest requirement is <strong>39.29</strong>. Its reciprocal gives a limiting <span class="limit">exponent gain of 0.02545</span>.</p>
           </figure>
           <figure class="width-figure plan-two" data-orders="14 2">
             <figcaption><strong>Two intervals</strong> · Required power for each comparison</figcaption>
             <div class="width-grid">
               <span>Narrow to last step<small>Order 14</small></span>
-              <span aria-hidden="true" class="width-track largest" style="--power: 78.641457%"></span>
-              <span class="width-value largest">33.03</span>
+              <span aria-hidden="true" class="width-track largest" style="--power: 77.450980%"></span>
+              <span class="width-value largest">32.53</span>
               <span>Last step to wide<small>Order 2</small></span>
-              <span aria-hidden="true" class="width-track" style="--power: 67.366947%"></span>
-              <span class="width-value">28.29</span>
+              <span aria-hidden="true" class="width-track" style="--power: 64.985994%"></span>
+              <span class="width-value">27.29</span>
               <small class="width-scale" aria-hidden="true"><span>0</span><span>21</span><span>42</span></small>
             </div>
-            <p>The last interval can use a low moment. The first interval still sets the limit. The largest requirement is <strong>33.03</strong>. Its reciprocal gives an <span class="limit">exponent gain of 0.03028</span>.</p>
+            <p>The last interval can use a low moment. The first interval still sets the limit. The largest requirement is <strong>32.53</strong>. Its reciprocal gives a limiting <span class="limit">exponent gain of 0.03074</span>.</p>
           </figure>
           <figure class="width-figure plan-three" data-orders="14 8 2">
             <figcaption><strong>Three intervals</strong> · Required power for each comparison</figcaption>
             <div class="width-grid">
               <span>Narrow to first step<small>Order 14</small></span>
-              <span aria-hidden="true" class="width-track" style="--power: 65.966387%"></span>
-              <span class="width-value">27.71</span>
+              <span aria-hidden="true" class="width-track" style="--power: 64.775910%"></span>
+              <span class="width-value">27.21</span>
               <span>First step to last step<small>Order 8</small></span>
-              <span aria-hidden="true" class="width-track" style="--power: 64.355742%"></span>
-              <span class="width-value">27.03</span>
+              <span aria-hidden="true" class="width-track" style="--power: 63.165266%"></span>
+              <span class="width-value">26.53</span>
               <span>Last step to wide<small>Order 2</small></span>
-              <span aria-hidden="true" class="width-track largest" style="--power: 67.366947%"></span>
-              <span class="width-value largest">28.29</span>
+              <span aria-hidden="true" class="width-track largest" style="--power: 64.985994%"></span>
+              <span class="width-value largest">27.29</span>
               <small class="width-scale" aria-hidden="true"><span>0</span><span>21</span><span>42</span></small>
             </div>
-            <p>The last interval now sets the limit. The first two each require less. The largest requirement is <strong>28.29</strong>. Its reciprocal gives an <span class="limit">exponent gain of 0.03534</span>.</p>
+            <p>The last interval now sets the limit. The first two each require less. The largest requirement is <strong>27.29</strong>. Its reciprocal gives a limiting <span class="limit">exponent gain of 0.03664</span>.</p>
           </figure>
         </fieldset>
-        <p>The longest bar sets the limit for each choice. Lowering that limit improves the bound. The three-interval calculation gives a power of about <strong>2.03534</strong> in the Euclidean estimate, allowing a logarithmic factor.</p>
+        <p>The longest bar sets the limit for each choice. Lowering that limit improves the bound. For Euclidean errors the argument gives every fixed power below 2 + 17/464, about <strong>2.03664</strong>. The endpoint itself is open.</p>
         <details>
           <summary>What do the numbers measure?</summary>
-          <p>Each bar gives the required power <i>N</i> in the proof. It relates the dimension <i>m</i> to an assumed bound <i>K</i> on how much a measurement can grow when we extrapolate from selected rows. Up to logarithms the relation is <i>m</i> = <i>K</i><sup><i>N</i></sup>. The gain beyond the inverse-square power is 1/<i>N</i>.</p>
+          <p>Each bar gives a limiting requirement on the power <i>N</i> in the proof. It relates the dimension <i>m</i> to an assumed bound <i>K</i> on how much a measurement can grow when we extrapolate from selected rows. The relation is <i>m</i> = <i>K</i><sup><i>N</i></sup>. Choose <i>N</i> strictly larger than the longest bar. The gain beyond the inverse-square power is 1/<i>N</i>.</p>
           <p>Only the intermediate widths change here. All three choices use order 14 for the first interval and Δ = 98/17. The paper also optimizes over possible initial orders. These numbers compare proof estimates. They give no numerical prediction for an individual array.</p>
         </details>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/gain.pdf#page=18">Comparison diagram in the paper</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/gain/check_powers.py">Check the powers</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/gain/Angular.lean">Angular argument in Lean</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain.pdf#page=18">Comparison diagram in the paper</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain/check_powers.py">Check the powers</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain/Angular.lean">Angular argument in Lean</a></li>
         </ul>
       </section>
       <section id="noise" aria-labelledby="noise-title">
@@ -810,211 +886,211 @@
         <p>Suppose the sensor reports the absolute values of its measurements, with additive error. Measure reconstruction error by the distance to the nearer of the true signal and its negative. For sufficiently small relative noise, an optimal decoder limits this error to the noise norm divided by ω. The least-squares fit after clipping negative data to zero has a different worst-case multiplier <i>K</i>.</p>
         <p>When each reading has an individual error limit, the <a href="#study-radius">sharp small-noise guarantee</a> uses the maximum error divided by τ. For the two dimension-ten examples, τ increases by 10.6% while ω decreases by 8.8%. <a href="#compare">Compare the two noise models</a> for the selected dimension.</p>
         <p>In 32,768 paired synthetic trials in dimension seven, a tight design reduced root mean squared error from 0.05308 to 0.03901 compared with the harmonic frame. The number of errors above 0.2 fell from 83 to 2. The medians were almost identical. These trials used uniform unit signals, Gaussian amplitude noise with standard deviation 0.05/√7, clipping and global least squares. They do not measure hardware performance.</p>
-        <p>In a <a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/calibration">separate simulation</a>, the sensing rows also changed. For the optimized dimension-seven design at perturbation scale 1/7, RMS error was 0.04018 when the decoder used the realized rows and 0.16564 when it still used the original rows. Both estimates used the same 8,192 signals and data.</p>
+        <p>In a <a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/calibration">separate simulation</a>, the sensing rows also changed. For the optimized dimension-seven design at perturbation scale 1/7, RMS error was 0.04018 when the decoder used the realized rows and 0.16564 when it still used the original rows. Both estimates used the same 8,192 signals and data.</p>
         <ul class="links">
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/data/paired.csv">Paired trials</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/design">Optimizer and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/decoder">Rational recovery algorithm</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/data/paired.csv">Paired trials</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/design">Optimizer and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/decoder">Rational recovery algorithm</a></li>
         </ul>
       </section>
       <section id="articles" aria-labelledby="companion">
         <h2 id="companion">Companion preprints</h2>
         <div id="study-completion">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/completion.pdf">Choosing one sensor for stable real phase retrieval</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/completion.pdf">Choosing one sensor for stable real phase retrieval</a></h3>
           <p>With six sensors fixed, one replacement more than triples worst-case separation and reduces the leading mean squared error by 8.13% in a specified noise model. An equivalent formulation of the open conjecture uses distances to hyperplanes.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/completion.pdf" aria-label="Choosing one sensor for stable real phase retrieval (PDF)">Paper PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/completion-arxiv.tar.gz" aria-label="Source for Choosing one sensor for stable real phase retrieval">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/completion">Optimizer and certificates</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/completion.pdf" aria-label="Choosing one sensor for stable real phase retrieval (PDF)">Paper PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/completion-arxiv.tar.gz" aria-label="Source for Choosing one sensor for stable real phase retrieval">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/completion">Optimizer and certificates</a></li>
             <li><a href="#replacement">Compare noisy measurements</a></li>
           </ul>
         </div>
         <div id="study-gain">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/gain.pdf">A power improvement in deterministic instability at the real phase retrieval threshold</a></h3>
-          <p>For every choice of 2m − 1 unit sensors in dimension m, some m rows have least singular value at most C divided by m to the power 2 + 1/29. The proof compares several widths around a plane and controls the spectrum of every block. The exponential conjecture remains open.</p>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain.pdf">A power improvement in deterministic instability at the real phase retrieval threshold</a></h3>
+          <p>For any 2m − 1 real sensors in dimension m with row lengths at most one, some m rows have least singular value at most C divided by m to the power 2 + 2/55. The proof covers every error norm from the sum to the maximum. The exponential conjecture remains open.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/gain.pdf" aria-label="A power improvement in deterministic instability at the real phase retrieval threshold (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/gain-arxiv.tar.gz" aria-label="Source for A power improvement in deterministic instability at the real phase retrieval threshold">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/gain">Exact checks</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain.pdf" aria-label="A power improvement in deterministic instability at the real phase retrieval threshold (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain-arxiv.tar.gz" aria-label="Source for A power improvement in deterministic instability at the real phase retrieval threshold">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/gain">Exact checks</a></li>
           </ul>
         </div>
         <div id="study-lines">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/lines.pdf">Rank loss in real Paley measurements over nonprime fields</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/lines.pdf">Rank loss in real Paley measurements over nonprime fields</a></h3>
           <p>Delete one measurement from a real Paley conference frame. The remaining sensors determine every signal up to sign exactly when the field order is prime. At order 125 the full array splits into two halves, each missing six dimensions. Even ten extra sensors cannot guarantee recovery for this array.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/lines.pdf" aria-label="Rank loss in real Paley measurements over nonprime fields (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/lines-arxiv.tar.gz" aria-label="Source for Rank loss in real Paley measurements over nonprime fields">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/lines">Rank examples</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/lines.pdf" aria-label="Rank loss in real Paley measurements over nonprime fields (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/lines-arxiv.tar.gz" aria-label="Source for Rank loss in real Paley measurements over nonprime fields">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/lines">Rank examples</a></li>
           </ul>
         </div>
         <div id="study-unsigned">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/unsigned.pdf">Unsigned minors and stability in real phase retrieval</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/unsigned.pdf">Unsigned minors and stability in real phase retrieval</a></h3>
           <p>Local tests recover measurement spaces from rounded volumes. For seven sensors, the best volume ratio costs over 5% of the best possible separation. A harmonic design gives smaller average error at low Gaussian noise. The universal exponential bound remains open.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/unsigned.pdf" aria-label="Unsigned minors and stability in real phase retrieval (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/unsigned-arxiv.tar.gz" aria-label="Source for Unsigned minors and stability in real phase retrieval">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/unsigned.pdf" aria-label="Unsigned minors and stability in real phase retrieval (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/unsigned-arxiv.tar.gz" aria-label="Source for Unsigned minors and stability in real phase retrieval">LaTeX package</a></li>
             <li><a href="/research/balan-wang/#volumes">Try the area example</a></li>
           </ul>
         </div>
         <div id="study-symmetry">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/symmetry.pdf">Stability limits for symmetric real phase retrieval</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/symmetry.pdf">Stability limits for symmetric real phase retrieval</a></h3>
           <p>When an array has more projective symmetries than sensors, equally spaced groups of rows already force a loss of stability. Seven explicit designs beat every such array in their respective dimensions. The question for unrestricted sensors remains open.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/symmetry.pdf" aria-label="Stability limits for symmetric real phase retrieval (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/symmetry-arxiv.tar.gz" aria-label="Source for Stability limits for symmetric real phase retrieval">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/symmetry">Use the arrays</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/symmetry.pdf" aria-label="Stability limits for symmetric real phase retrieval (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/symmetry-arxiv.tar.gz" aria-label="Source for Stability limits for symmetric real phase retrieval">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/symmetry">Use the arrays</a></li>
           </ul>
         </div>
         <div id="study-orbits">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/orbits.pdf">Optimizing real phase retrieval within a projective class</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/orbits.pdf">Optimizing real phase retrieval within a projective class</a></h3>
           <p>How much can one change of coordinates improve a fixed set of sensing directions? The paper gives a unique optimal metric, checkable bounds on the best possible score and a way to protect weak signal directions. The practical comparison uses fresh simulated signals and noise.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/orbits.pdf" aria-label="Optimizing real phase retrieval within a projective class (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/orbits-arxiv.tar.gz" aria-label="Source for Optimizing real phase retrieval within a projective class">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/orbits">Design tools</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/orbits.pdf" aria-label="Optimizing real phase retrieval within a projective class (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/orbits-arxiv.tar.gz" aria-label="Source for Optimizing real phase retrieval within a projective class">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/orbits">Design tools</a></li>
           </ul>
         </div>
         <div id="study-elliptic">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/elliptic.pdf">Real phase retrieval on the two circles of an elliptic curve</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/elliptic.pdf">Real phase retrieval on the two circles of an elliptic curve</a></h3>
           <p>Two grids of unequal sizes give an exactly tight family in every dimension. Its exponential base exceeds 0.4784266948571. This constrains any universal upper bound while still giving exponential decay.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/elliptic.pdf" aria-label="Real phase retrieval on the two circles of an elliptic curve (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/elliptic-arxiv.tar.gz" aria-label="Source for Real phase retrieval on the two circles of an elliptic curve">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/elliptic">Interval certificates</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/elliptic.pdf" aria-label="Real phase retrieval on the two circles of an elliptic curve (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/elliptic-arxiv.tar.gz" aria-label="Source for Real phase retrieval on the two circles of an elliptic curve">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/elliptic">Interval certificates</a></li>
           </ul>
         </div>
         <div id="study-positive">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/positive.pdf">Worst Fourier row sets and optimal stability on the positive Grassmannian</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/positive.pdf">Worst Fourier row sets and optimal stability on the positive Grassmannian</a></h3>
           <p>Consecutive rows are eventually the worst at fixed density for consecutive Fourier columns. A weighted design gives sharp asymptotics on one class of determinant signs. With two extra rows the unrestricted optimum is determined exactly.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/positive.pdf" aria-label="Worst Fourier row sets and optimal stability on the positive Grassmannian (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/positive-arxiv.tar.gz" aria-label="Source for Worst Fourier row sets and optimal stability on the positive Grassmannian">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/design/two_extra.py">Formula checker</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/positive.pdf" aria-label="Worst Fourier row sets and optimal stability on the positive Grassmannian (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/positive-arxiv.tar.gz" aria-label="Source for Worst Fourier row sets and optimal stability on the positive Grassmannian">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/design/two_extra.py">Formula checker</a></li>
           </ul>
         </div>
         <div id="study-spectrum">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/spectrum.pdf">Small singular values on the nonnegative Grassmannian and stability under changes of rank</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/spectrum.pdf">Small singular values on the nonnegative Grassmannian and stability under changes of rank</a></h3>
           <p>One interval has a positive fraction of its singular values exponentially small. Changing the measurement matrix by a perturbation of sublinear rank preserves the sharp exponential obstruction for this class.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/spectrum.pdf" aria-label="Small singular values on the nonnegative Grassmannian and stability under changes of rank (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/spectrum-arxiv.tar.gz" aria-label="Source for Small singular values on the nonnegative Grassmannian and stability under changes of rank">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/spectrum.pdf" aria-label="Small singular values on the nonnegative Grassmannian and stability under changes of rank (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/spectrum-arxiv.tar.gz" aria-label="Source for Small singular values on the nonnegative Grassmannian and stability under changes of rank">LaTeX package</a></li>
             <li><a href="/research/balan-wang/#question">Scope</a></li>
           </ul>
         </div>
         <div id="study-concentration">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/concentration.pdf">Exponential concentration in nonnegative subspaces</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/concentration.pdf">Exponential concentration in nonnegative subspaces</a></h3>
           <p>A subspace with nonnegative ordered maximal minors concentrates many independent directions on any prescribed small fraction of the sites. Even partial containment of such a space can force exponential instability.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/concentration.pdf" aria-label="Exponential concentration in nonnegative subspaces (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/concentration-arxiv.tar.gz" aria-label="Source for Exponential concentration in nonnegative subspaces">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/concentration.pdf" aria-label="Exponential concentration in nonnegative subspaces (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/concentration-arxiv.tar.gz" aria-label="Source for Exponential concentration in nonnegative subspaces">LaTeX package</a></li>
             <li><a href="/research/balan-wang/#question">Scope</a></li>
           </ul>
         </div>
         <div id="study-seven">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/seven.pdf">The optimal seven real measurements for phase retrieval in dimension four</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/seven.pdf">The optimal seven real measurements for phase retrieval in dimension four</a></h3>
           <p>The optimum is between 0.18452481556396 and 0.18452481556397. The computer-assisted proof covers all eleven determinant sign classes and identifies one optimizer up to orthogonal coordinates, row signs and row permutations.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/seven.pdf" aria-label="The optimal seven real measurements for phase retrieval in dimension four (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/seven-arxiv.tar.gz" aria-label="Source for The optimal seven real measurements for phase retrieval in dimension four">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/four">Exact checker</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/seven.pdf" aria-label="The optimal seven real measurements for phase retrieval in dimension four (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/seven-arxiv.tar.gz" aria-label="Source for The optimal seven real measurements for phase retrieval in dimension four">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/four">Exact checker</a></li>
           </ul>
         </div>
         <div id="study-exchange">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/exchange.pdf">Row exchanges, worst Fourier blocks and optimal positive measurement arrays</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/exchange.pdf">Row exchanges, worst Fourier blocks and optimal positive measurement arrays</a></h3>
           <p>A sign test on neighboring blocks bounds every block spectrum. The worst square restrictions for consecutive Fourier columns are exactly the consecutive row sets. For a bound on each channel, the optimal positive design has explicit weights at every size.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/exchange.pdf" aria-label="Row exchanges, worst Fourier blocks and optimal positive measurement arrays (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/exchange-arxiv.tar.gz" aria-label="Source for Row exchanges, worst Fourier blocks and optimal positive measurement arrays">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/exchange">Weight calculator</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/exchange.pdf" aria-label="Row exchanges, worst Fourier blocks and optimal positive measurement arrays (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/exchange-arxiv.tar.gz" aria-label="Source for Row exchanges, worst Fourier blocks and optimal positive measurement arrays">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/exchange">Weight calculator</a></li>
           </ul>
         </div>
         <div id="study-radius">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/radius.pdf">Recovery and optimal design with bounded errors in each real phase retrieval measurement</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/radius.pdf">Recovery and optimal design with bounded errors in each real phase retrieval measurement</a></h3>
           <p>If every sensor has the same error budget, the optimal seven rows change. An exact decoder achieves the sharp error multiplier through dimension four up to a linear noise threshold. In dimension five some designs require a quadratic threshold.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/radius.pdf" aria-label="Recovery and optimal design with bounded errors in each real phase retrieval measurement (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/radius-arxiv.tar.gz" aria-label="Source for Recovery and optimal design with bounded errors in each real phase retrieval measurement">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/radius">Designs and checker</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/radius.pdf" aria-label="Recovery and optimal design with bounded errors in each real phase retrieval measurement (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/radius-arxiv.tar.gz" aria-label="Source for Recovery and optimal design with bounded errors in each real phase retrieval measurement">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/radius">Designs and checker</a></li>
           </ul>
         </div>
         <div id="study-smoothing">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/smoothing.pdf">Gaussian perturbations of deterministic measurement arrays at the phase retrieval threshold</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/smoothing.pdf">Gaussian perturbations of deterministic measurement arrays at the phase retrieval threshold</a></h3>
           <p>Start with any fixed array of bounded rows. Add independent Gaussian errors of typical row length 1/m. At the critical count the worst singular value has limiting exponential base 1/4 almost surely. The proof also counts the small restrictions.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/smoothing.pdf" aria-label="Gaussian perturbations of deterministic measurement arrays at the phase retrieval threshold (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/smoothing-arxiv.tar.gz" aria-label="Source for Gaussian perturbations of deterministic measurement arrays at the phase retrieval threshold">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/calibration">Calibration study</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/smoothing.pdf" aria-label="Gaussian perturbations of deterministic measurement arrays at the phase retrieval threshold (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/smoothing-arxiv.tar.gz" aria-label="Source for Gaussian perturbations of deterministic measurement arrays at the phase retrieval threshold">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/calibration">Calibration study</a></li>
           </ul>
         </div>
         <div id="study-crowding">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/crowding.pdf">Crowding in projections of real measurement arrays</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/crowding.pdf">Crowding in projections of real measurement arrays</a></h3>
           <p>An earlier test for the inverse-square order uses the clustering of projected directions and inequalities between averages of reciprocal volumes. The power improvement now excludes this order. The software checks angles, row deletions and volume ratios on individual designs.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/crowding.pdf" aria-label="Crowding in projections of real measurement arrays (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/crowding-arxiv.tar.gz" aria-label="Source for Crowding in projections of real measurement arrays">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/crowding">Projection tests</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/crowding.pdf" aria-label="Crowding in projections of real measurement arrays (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/crowding-arxiv.tar.gz" aria-label="Source for Crowding in projections of real measurement arrays">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/crowding">Projection tests</a></li>
           </ul>
         </div>
         <div id="study-volumes">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/volumes.pdf">Reciprocal volumes of random row sets and the effect of a sparse column shift</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/volumes.pdf">Reciprocal volumes of random row sets and the effect of a sparse column shift</a></h3>
           <p>Changing a small number of entries in one Gaussian column can make a frame pass every fixed volume test while its worst-case score still has exponential base 1/4. Deleting those rows and projecting off the same number of others reveals the difference.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/volumes.pdf" aria-label="Reciprocal volumes of random row sets and the effect of a sparse column shift (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/volumes-arxiv.tar.gz" aria-label="Source for Reciprocal volumes of random row sets and the effect of a sparse column shift">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/volumes">Restriction search</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/volumes.pdf" aria-label="Reciprocal volumes of random row sets and the effect of a sparse column shift (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/volumes-arxiv.tar.gz" aria-label="Source for Reciprocal volumes of random row sets and the effect of a sparse column shift">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/volumes">Restriction search</a></li>
           </ul>
         </div>
         <div id="study-incidence">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/incidence.pdf">Affine interpolation in thin slabs and a test for real measurement arrays</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/incidence.pdf">Affine interpolation in thin slabs and a test for real measurement arrays</a></h3>
           <p>A test on projections to five dimensions improves the inverse-square estimate when the projected data satisfy distribution and volume conditions. Whether every design admits the required projections remains open.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/incidence.pdf" aria-label="Affine interpolation in thin slabs and a test for real measurement arrays (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/incidence-arxiv.tar.gz" aria-label="Source for Affine interpolation in thin slabs and a test for real measurement arrays">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/incidence.tex">Hypotheses</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/incidence.pdf" aria-label="Affine interpolation in thin slabs and a test for real measurement arrays (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/incidence-arxiv.tar.gz" aria-label="Source for Affine interpolation in thin slabs and a test for real measurement arrays">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/incidence.tex">Hypotheses</a></li>
           </ul>
         </div>
         <div id="study-near">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/near.pdf">Erasing rows near the square threshold</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/near.pdf">Erasing rows near the square threshold</a></h3>
           <p>Adding one or two measurements still gives a polynomial upper bound on stability for arbitrary real arrays. For six measurements in dimension three, the six axes of the icosahedron give the exact optimum.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/near.pdf" aria-label="Erasing rows near the square threshold (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/near-arxiv.tar.gz" aria-label="Source for Erasing rows near the square threshold">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/near.pdf" aria-label="Erasing rows near the square threshold (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/near-arxiv.tar.gz" aria-label="Source for Erasing rows near the square threshold">LaTeX package</a></li>
             <li><a href="/research/balan-wang/#question">Scope</a></li>
           </ul>
         </div>
         <div id="study-criteria">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/criteria.pdf">Optimal distortion and least-squares stability for seven real measurements</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/criteria.pdf">Optimal distortion and least-squares stability for seven real measurements</a></h3>
           <p>The smallest distortion is 7.262709215724… in dimension four. The rows that limit worst-case least-squares error differ from those that maximize the amplitude lower bound. Exact certificates cover all eleven sign classes.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/criteria.pdf" aria-label="Optimal distortion and least-squares stability for seven real measurements (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/criteria-arxiv.tar.gz" aria-label="Source for Optimal distortion and least-squares stability for seven real measurements">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/criteria">Exact checks</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/criteria.pdf" aria-label="Optimal distortion and least-squares stability for seven real measurements (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/criteria-arxiv.tar.gz" aria-label="Source for Optimal distortion and least-squares stability for seven real measurements">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/criteria">Exact checks</a></li>
           </ul>
         </div>
         <div id="study-designs">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/designs.pdf">Certified frame design and small-noise risk in real phase retrieval</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/designs.pdf">Certified frame design and small-noise risk in real phase retrieval</a></h3>
           <p>Tight designs beat every cyclic column space in dimensions 4, 5, 6, 8 and 10. In a simulated amplitude-noise experiment the dimension-seven design reduced large errors while barely changing the median.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/designs.pdf" aria-label="Certified frame design and small-noise risk in real phase retrieval (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/designs-arxiv.tar.gz" aria-label="Source for Certified frame design and small-noise risk in real phase retrieval">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/designs.pdf" aria-label="Certified frame design and small-noise risk in real phase retrieval (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/designs-arxiv.tar.gz" aria-label="Source for Certified frame design and small-noise risk in real phase retrieval">LaTeX package</a></li>
             <li><a href="/research/balan-wang/#experiment">Test measurements</a></li>
           </ul>
         </div>
         <div id="study-recovery">
-          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/recovery.pdf">Sharp error bounds for recovery up to sign with unknown noise</a></h3>
+          <h3><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/recovery.pdf">Sharp error bounds for recovery up to sign with unknown noise</a></h3>
           <p>The optimal worst-case error at small relative noise is the noise radius divided by the lower stability constant. Clipped amplitude least squares has a different exact constant. In dimension three its best design differs from the minimax design.</p>
           <ul class="links">
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/recovery.pdf" aria-label="Sharp error bounds for recovery up to sign with unknown noise (PDF)">Read PDF</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/recovery-arxiv.tar.gz" aria-label="Source for Sharp error bounds for recovery up to sign with unknown noise">LaTeX package</a></li>
-            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/decoder">Rational decoder</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/recovery.pdf" aria-label="Sharp error bounds for recovery up to sign with unknown noise (PDF)">Read PDF</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/recovery-arxiv.tar.gz" aria-label="Source for Sharp error bounds for recovery up to sign with unknown noise">LaTeX package</a></li>
+            <li><a href="https://github.com/nazeeh111/open-mathematics/tree/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/decoder">Rational decoder</a></li>
           </ul>
         </div>
       </section>
     </article>
     <footer>
       <a href="/research/">All papers</a>
-      <a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/verification.md">Verification and scope</a>
-      <a href="https://github.com/nazeeh111/open-mathematics/blob/27d32f511b7f59e2eb40af0c456a8d011d1b475b/problems/balan-wang/status.md">Sources and open problem</a>
+      <a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/verification.md">Verification and scope</a>
+      <a href="https://github.com/nazeeh111/open-mathematics/blob/1309456e795e023719774ba0a204de8d2e2414bd/problems/balan-wang/status.md">Sources and open problem</a>
     </footer>
   </main>
 </body>

@@ -24,11 +24,11 @@ def check(problem):
     region = html.split('<section id="widths"', 1)[1].split('</section>', 1)[0]
     require('width: var(--power)' in css and '@media print' in css and
             '@media (max-width:' in css and 'href="widths.css"' in html, 'styles')
-    require('2 + 1/29</sup>' in html and '5/2 + 1/72</sup>' in html,
+    require('2 + 2/55</sup>' in html and '5/2 + 2/79</sup>' in html,
             'simplified powers')
     require(region.count('name="slab-count"') == 3 and region.count(' checked') == 1,
             'one default plan')
-    require('N_2=481/17' in text and '17/481' in text, 'mathematical source')
+    require('464/17' in text and '17/464' in text and '3/2 + 2/43' in html, 'mathematical source')
     # A shorter selector loses to the block rule for small text in the grid.
     require('#widths .width-grid .width-scale {' in css and
             'display: flex' in css.split('#widths .width-grid .width-scale {')[1].split('}')[0] and
@@ -36,7 +36,7 @@ def check(problem):
             region.count('<span>0</span><span>21</span><span>42</span>') == 3,
             'separated tick labels at the ends and midpoint')
     delta = F(3*2+1, 2)/(1-F(1, 4)-F(2, 14))
-    u = F(3)+F(3, 2)
+    u = F(4)
     end = 2*delta+u
     require(f'$\\Delta={delta}$' in text, 'angle cost')
     last = None
@@ -63,7 +63,8 @@ def check(problem):
         require(f'exponent gain of {rounded(1/largest, 5):.5f}<' in fig, 'increment')
         require(last is None or last > largest, 'strict improvement')
         last = largest
-    require(last == F(481, 17) and f'{rounded(2+1/last, 5):.5f}' in region, 'final exponent')
+    require(last == F(464, 17) and f'{rounded(2+1/last, 5):.5f}' in region, 'final exponent')
+    require("strictly larger" in region and "endpoint itself is open" in region, "strict powers")
     print('Verified three plans, six power comparisons, and the resulting exponent.')
 
 
