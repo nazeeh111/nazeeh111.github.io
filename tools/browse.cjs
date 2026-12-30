@@ -78,9 +78,9 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the 37 parallel QSP studies and the separate illustrated guide.
+    // Check the 43 parallel QSP studies and the separate illustrated guide.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 37);
+    assert.equal(await papers.count(), 43);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -1350,6 +1350,8 @@ async function run(browser) {
     await require("./check-pqsp-measures.cjs")(page, width, noOverflow);
     await require("./check-pqsp-proofs.cjs")(page, width, noOverflow);
     await require("./check-pqsp-certificates.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-geometry.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-mixtures.cjs")(page, width, noOverflow);
     await require("./check-pqsp-guide.cjs")(page, width, noOverflow);
     await require("./check-pqsp-quadratics.cjs")(page, width, noOverflow);
     await page.goto("/research/pqsp-tradeoffs/#experiment");
@@ -1757,6 +1759,8 @@ async function run(browser) {
   await require("./check-pqsp-measures.cjs").plain(plain);
   await require("./check-pqsp-proofs.cjs").plain(plain);
   await require("./check-pqsp-certificates.cjs").plain(plain);
+  await require("./check-pqsp-geometry.cjs").plain(plain);
+  await require("./check-pqsp-mixtures.cjs").plain(plain);
   await plain.goto("/research/pqsp-quadratics/");
   assert(await plain.locator("#peak-controls").isHidden());
   assert.equal(await plain.locator("#joint-readout").innerText(), "2.27%");

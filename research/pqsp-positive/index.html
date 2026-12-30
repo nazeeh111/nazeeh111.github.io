@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Positive mixtures of squared affine products in parallel quantum signal processing</title>
+  <meta name="description" content="How much can two positive terms save in parallel QSP factorization? Compare 128 certified pairs with a simple construction at the same uniform error.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-positive/">
+  <meta name="citation_title" content="Positive mixtures of squared affine products in parallel quantum signal processing">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-positive/positive.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-positive/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-positive/mixtures.css">
+  <script defer src="../pqsp-positive/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 30 December 2026</p>
+        <h1>Positive mixtures of squared affine products in parallel quantum signal processing</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">At degree six, two different pairs of products meet the same error tolerance of 0.40. One pair needs less than half the weight of the other. Both use only nonnegative weights.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-positive/positive.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/positive">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/positive/arxiv/positive.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq mixture" data-experiment="positive" data-mixture-example aria-labelledby="example-name">
+        <h2 id="example-name">How much weight can two products save?</h2>
+        <p id="how-to">The target is the square of the Chebyshev polynomial of degree <i>k</i>, defined by <i>T</i><sub><i>k</i></sub>(cos <i>θ</i>) = cos(<i>kθ</i>). The error <i>δ</i> is the largest permitted difference from the target anywhere on [−1, 1]. The elementary pair combines the target with a constant. The chart shows how much less total weight a different pair needs.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Degree k<select name="first"><option value="0">4</option><option value="1">5</option><option value="2" selected>6</option><option value="3">7</option><option value="4">8</option><option value="5">9</option><option value="6">10</option><option value="7">11</option><option value="8">12</option><option value="9">13</option><option value="10">14</option><option value="11">15</option><option value="12">16</option><option value="13">17</option><option value="14">18</option><option value="15">19</option><option value="16">20</option><option value="17">21</option><option value="18">22</option><option value="19">23</option><option value="20">24</option><option value="21">25</option><option value="22">26</option><option value="23">27</option><option value="24">28</option><option value="25">29</option><option value="26">30</option><option value="27">31</option><option value="28">32</option><option value="29">48</option><option value="30">63</option><option value="31">64</option></select></label>
+          <label>Uniform error δ<select name="second"><option value="0">0.01</option><option value="1">0.05</option><option value="2">0.25</option><option value="3" selected>0.40</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 262" role="img" aria-label="Degree 6. Lower bounds on the percentage saved. At error 0.01, 0.75722%. At error 0.05, 3.98162%. At error 0.25, 26.96209%. At error 0.40, 51.34502%.">
+          <text x="8" y="19" class="ink" text-anchor="start">Error δ</text><text x="68" y="19" class="ink" text-anchor="start">Guaranteed saving</text><text x="347" y="19" class="ink" text-anchor="end">k = 6</text><line x1="68" y1="36" x2="68" y2="220" class="level"/><text x="68" y="242" class="" text-anchor="middle">0%</text><line x1="128" y1="36" x2="128" y2="220" class="guide"/><text x="128" y="242" class="" text-anchor="middle">20%</text><line x1="188" y1="36" x2="188" y2="220" class="guide"/><text x="188" y="242" class="" text-anchor="middle">40%</text><line x1="248" y1="36" x2="248" y2="220" class="guide"/><text x="248" y="242" class="" text-anchor="middle">60%</text><text x="51" y="61" class="" text-anchor="end">0.01</text><rect x="68" y="47" width="2.272" height="18" class="bar"/><text x="347" y="61" class="ink" text-anchor="end">0.75722%</text><text x="51" y="109" class="" text-anchor="end">0.05</text><rect x="68" y="95" width="11.945" height="18" class="bar"/><text x="347" y="109" class="ink" text-anchor="end">3.98162%</text><text x="51" y="157" class="" text-anchor="end">0.25</text><rect x="68" y="143" width="80.886" height="18" class="bar"/><text x="347" y="157" class="ink" text-anchor="end">26.96209%</text><rect x="5" y="196.5" width="7" height="7" class="focus"/><text x="51" y="205" class="hot" text-anchor="end">0.40</text><rect x="68" y="191" width="154.035" height="18" class="focus"/><text x="347" y="205" class="hot" text-anchor="end">51.34502%</text>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>More than 51.34502% saved</strong>
+          <p data-note>At degree 6 and error 0.40, the pair costs between 0.4865497 and 0.4865498 times the elementary cost. An even cheaper mixture may exist.</p>
+        </div>
+        <p class="explain">Each bar gives a lower bound on the percentage saved against the elementary pair at that error. A square marks the selected row. Very small savings can be narrower than a pixel. The figures at the right give the bounds to five decimal places.</p>
+        <details>
+          <summary>Check the cost ratios</summary>
+          <table>
+            <caption>Divide the new pair’s cost by the elementary cost. The true ratio lies strictly between these bounds.</caption>
+            <thead><tr><th scope="col">Error δ</th><th scope="col">Lower</th><th scope="col">Upper</th></tr></thead>
+            <tbody><tr data-row="0"><th scope="row">0.01</th><td data-cell="0-0">0.9924277</td><td data-cell="0-1">0.9924278</td></tr><tr data-row="1"><th scope="row">0.05</th><td data-cell="1-0">0.9601837</td><td data-cell="1-1">0.9601838</td></tr><tr data-row="2"><th scope="row">0.25</th><td data-cell="2-0">0.7303790</td><td data-cell="2-1">0.7303791</td></tr><tr data-row="3"><th scope="row">0.40</th><td data-cell="3-0">0.4865497</td><td data-cell="3-1">0.4865498</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>Why can two pairs have different costs?</h2>
+      <p>Each slot contributes |<i>ax</i> + <i>b</i>|², where the magnitude of the affine function stays at most one on [−1, 1]. Multiply <i>k</i> such factors, then add products with nonnegative weights. Their sum of weights is the cost. The weights can add to more than one.</p>
+      <p>Write <i>Z</i><sub><i>k</i></sub> for the exact cost of the target. The elementary pair uses the exact target scaled by 1 − 2<i>δ</i>, plus the constant <i>δ</i>. It lowers each peak and raises each trough by <i>δ</i>. This costs (1 − 2<i>δ</i>)<i>Z</i><sub><i>k</i></sub> + <i>δ</i>.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/positive/finite.tex">alternative construction</a> rotates two polynomial components. A rotation preserves their sum of squares but moves their individual roots. The factors can then need less rescaling to fit the slot bounds. The numerical pairs allow a little extra room for rounding, so their response can differ slightly from the elementary one.</p>
+      <h2>What do the certificates prove?</h2>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/positive/software/finite/verify.py">integer verifier</a> expands <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/positive/software/finite/mixtures.json">each pair</a> and bounds the error by adding the absolute values of the residual coefficients. Every power of <i>x</i> has magnitude at most one on the interval. This checks the spaces between sample points too. The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/positive/software/finite/ratios.csv">128 cost intervals</a> compare two feasible choices.</p>
+      <p>There is an exception outside the table. At degree three the elementary pair is optimal for every error strictly between zero and one half. In every other degree <i>k</i> ≥ 2, the paper gives a cheaper representation of the same elementary response for those errors, using at most three products.</p>
+      <h2>What happens at larger degrees?</h2>
+      <p>At any fixed error strictly between zero and one half, the exact cost divided by the minimum approximate cost tends to infinity more slowly than every positive power of <i>k</i>. The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/positive/intro.tex">large-degree theorem</a> covers both this target and the worst target among squares |<i>p</i>|² with degree of <i>p</i> at most <i>k</i> and |<i>p</i>| ≤ 1 on the interval.</p>
+      <p>With ideal filters the <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/positive/model.tex">sampling rule</a> uses the total weight to bound a trial’s score. These weight comparisons give no lower bound on measurements. Allowing <a href="/research/pqsp-signedcost/#example">signed weights</a> changes the scalar approximation problem.</p>
+    </article>
+  </main>
+</body>
+</html>

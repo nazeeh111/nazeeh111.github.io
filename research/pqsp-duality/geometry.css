@@ -1,0 +1,108 @@
+/* The portfolio and parallel QSP guide supply the type, palette and layout. */
+.geometry svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.geometry svg text.ink {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.geometry svg .trace {
+  stroke-width: 2.2;
+}
+.geometry svg .omitted {
+  fill: none;
+  stroke: var(--rust);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 5 3;
+}
+.geometry svg .other,
+.geometry svg .slot {
+  fill: var(--paper);
+  stroke: var(--muted);
+  stroke-width: 1.3;
+}
+.geometry svg .slot {
+  fill: var(--panel);
+  stroke: var(--edge);
+  stroke-width: 0.8;
+}
+.geometry svg .guide {
+  stroke: var(--rust);
+  stroke-dasharray: 3 3;
+  stroke-width: 1.3;
+}
+.geometry svg .marker {
+  fill: var(--rust);
+  stroke: var(--paper);
+  stroke-width: 1.3;
+}
+.geometry svg .root {
+  fill: var(--paper);
+  stroke: var(--lagoon);
+  stroke-width: 1.6;
+}
+.geometry input[type="range"] {
+  border: 0;
+  background: transparent;
+}
+.geometry summary {
+  color: var(--accent);
+  padding-block: 0.6rem;
+}
+.geometry table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.geometry caption {
+  color: var(--muted);
+  padding-block: 0.4rem;
+  text-align: start;
+}
+.geometry th,
+.geometry td {
+  padding: 0.45rem 0.2rem;
+  line-height: 1.4;
+  text-align: end;
+  border-bottom: 1px solid var(--edge);
+}
+.geometry th:first-child {
+  text-align: start;
+}
+@media (max-width: 28rem) {
+  .geometry svg text {
+    font-size: 14px;
+  }
+  .geometry table {
+    font-size: 0.93rem;
+  }
+}
+@media (forced-colors: active) {
+  .geometry svg * {
+    forced-color-adjust: none;
+  }
+  .geometry {
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --paper: Canvas;
+    --panel: Canvas;
+    --lagoon: CanvasText;
+    --rust: LinkText;
+    --edge: CanvasText;
+  }
+}
+@media print {
+  .geometry {
+    --rust: black;
+    --lagoon: black;
+    --ink: black;
+    --edge: black;
+    --muted: black;
+    --panel: white;
+    --paper: white;
+  }
+  .geometry table {
+    break-inside: avoid;
+  }
+}
