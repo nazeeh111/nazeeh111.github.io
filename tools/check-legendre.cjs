@@ -121,8 +121,8 @@ const shift = k => row.map((_,i) => row[(i+k)%333]);
 assert.deepEqual(align([shift(29),near]).multipliers,[[332],[]]);
 assert.equal(align([row,shift(17)]).low,0);
 assert.equal(align([row,row.map(x=>-x)]).bounds,null);
-console.log("Verified every distance, both orientations and all six examples, plus a one-word symmetry rejection.");
-console.log("Six examples, all 27 motions, a positive length-five control and rejection controls passed." +
+console.log("Verified every distance, both orientations and the first six examples, plus a one-word symmetry rejection.");
+console.log("The first six examples, all 27 motions, a positive length-five control and rejection controls passed." +
   (dir ? " All 3,996 signs, the first five lag tables and the worked figure match the research files." : ""));
 
 const {eight} = require("../research/legendre-333/verify.js");
@@ -154,3 +154,35 @@ for (let k=0;k<3;k++) {
 assert.equal(signatures.size,1);
 assert.throws(()=>eight(-1));
 console.log("All three placements have the same primitive power and three distinct extra residues.");
+
+const {skewTrial} = require("../research/legendre-333/verify.js");
+const boundaries = dir ? JSON.parse(fs.readFileSync(path.join(dir,"third","anc","boundary.json"),"utf8")) : null;
+const sums = dir ? fs.readFileSync(path.join(dir,"third","anc","pairs.txt"),"utf8").trim().split("\n").slice(-2) : null;
+for (const i of [0,1]) {
+  const {u,rows,mask,changes,neighbors,lag} = skewTrial(i);
+  const test = check(rows);
+  assert.deepEqual(test.sums,[1,1]);
+  assert.equal(test.accepted,false);
+  assert.equal(test.failed_lags.length,[308,310][i]);
+  assert.deepEqual(changes,[[16,66],[20,62]][i]);
+  assert.deepEqual(neighbors,[[184,158],[148,168]][i]);
+  assert.equal(lag,[-18,34][i]);
+  assert.equal(lag,test.correlations[1]);
+  assert.equal(rows[0][0],1);
+  for (let k=1;k<333;k++) assert.equal(rows[0][k],-rows[0][333-k]);
+  for (let k=0;k<2;k++) {
+    const word=rows[k];
+    for (let j=0;j<333;j++) assert.equal(mask[k][j],(1-word[j]*word[j*u%333])/2);
+    assert.equal(mask[k].filter(Boolean).length,changes[k]);
+    if (dir) {
+      assert.equal(word.map(x=>x>0?"+":"-").join(""),boundaries[i][k?"b":"a"]);
+      for(let j=0;j<111;j++) assert.equal(word[j]+word[j+111]+word[j+222],2*Number(sums[k][j])-3);
+    }
+  }
+  if (dir) {
+    assert.equal(u,boundaries[i].multiplier);
+    assert.deepEqual(test.correlations,boundaries[i].correlations);
+  }
+}
+assert.throws(()=>skewTrial(2));
+console.log("Checked the 1,332 signs and all 666 lag sums of the two skew trials.");

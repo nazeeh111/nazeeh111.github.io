@@ -285,4 +285,37 @@
   drawEight(0);
   byId("eight-demo").hidden = false;
 
+  const trialButtons = [...document.querySelectorAll("[data-skew]")];
+  let selectedTrial = 0;
+  function showTrial(i) {
+    const {u,mask,changes,neighbors,lag} = Legendre333.skewTrial(i);
+    selectedTrial = i;
+    trialButtons.forEach(button => button.setAttribute("aria-pressed",String(+button.dataset.skew===i)));
+    for (const [w,map] of [...document.querySelectorAll(".skew-maps svg")].entries()) {
+      const paths = ["",""];
+      mask[w].forEach((bit,j) => {
+        const x = 10*(j%37), y = 10*Math.floor(j/37);
+        paths[bit] += bit ? "M"+(x+1)+" "+(y+1)+"h8v8h-8Z" :
+          "M"+(x+4)+" "+(y+4)+"h2v2h-2Z";
+      });
+      map.querySelector(".same").setAttribute("d",paths[0]);
+      map.querySelector(".changed").setAttribute("d",paths[1]);
+      byId(w ? "skew-b" : "skew-a").textContent = (w ? "B" : "A") + " · " + changes[w] + " signs change";
+    }
+    byId("skew-verdict").textContent = "Step " + u + " changes " + (changes[0]+changes[1]) +
+      " signs in total. Now compare neighbors. A changes " + neighbors[0] + " times and B changes " +
+      neighbors[1] + " times. That gives " + (neighbors[0]+neighbors[1]) +
+      " mismatches at shift 1. The target is 334. The sum is " + signed(lag) + ", so this pair fails.";
+  }
+  trialButtons.forEach(button => button.addEventListener("click", () => showTrial(+button.dataset.skew)));
+  byId("skew-inspect").addEventListener("click", () => {
+    picker.value = "trial" + selectedTrial;
+    choose();
+    showShift(1);
+    range.focus({preventScroll:true});
+    byId("report").scrollIntoView({block:"start"});
+  });
+  showTrial(0);
+  byId("skew-demo").hidden = false;
+
 })();
