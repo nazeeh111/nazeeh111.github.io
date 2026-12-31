@@ -1601,6 +1601,25 @@ async function run(browser) {
       await page.locator("#branches summary").click();
       await noOverflow();
       console.log(width, "px, both octagon diagrams passed");
+      const starts = page.locator("#reach-start");
+      const display = page.locator("#reach-verdict");
+      assert.equal(await page.locator("#reach-graph [data-edge]").count(), 23);
+      for (const vertex of "pgtabcqrvy") {
+        await starts.selectOption(vertex);
+        const third = vertex === "g" ? "t" : vertex === "t" ? "g" : "None";
+        assert.equal(await page.locator("#reach-three").innerText(), third);
+        assert.equal((await display.innerText()).includes("two steps suffice"), third === "None");
+        assert.equal(await page.locator('#reach-graph [data-step="0"]').getAttribute("data-corner"), vertex);
+        await noOverflow();
+      }
+      await page.locator('#reach-graph [data-corner="g"] text').click();
+      assert.equal(await starts.inputValue(), "g");
+      await starts.selectOption("p");
+      assert.equal(await page.locator("#reach-two").innerText(), "a, g, q, r");
+      await page.locator("#radius summary").click();
+      assert.equal(await page.locator("#reach-order li").count(), 13);
+      await noOverflow();
+      console.log(width, "px, all ten starting vertices and the checked path passed");
     }
     await page.close();
   }
@@ -1854,6 +1873,9 @@ async function run(browser) {
   assert.equal(await plain.locator("#rim-total").innerText(), "13 cells");
   assert(await plain.locator("#rim-cut").isVisible());
   assert.equal(await plain.locator("#branches [data-join]").count(), 24);
+  assert(await plain.locator("#reach-controls").isHidden());
+  assert.equal(await plain.locator("#reach-graph [data-corner]").count(), 10);
+  assert.match(await plain.locator("#reach-verdict").innerText(), /two steps suffice/);
   assert.match(await plain.locator("#contact-verdict").innerText(), /Ten contacts/);
   assert.equal(await plain.locator("#contacts [data-site]:visible").count(), 12);
   await plain.goto("/research/adams-tournaments/");
