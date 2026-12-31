@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharp powers for balanced factors with roots in exterior sectors</title>
+  <meta name="description" content="What changes when roots move away from an endpoint in parallel QSP factorization? Try a balanced allocation of 21 roots and inspect its exact minimum cost.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-exterior/">
+  <meta name="citation_title" content="Sharp powers for balanced factors with roots in exterior sectors">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/31">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-exterior/exterior.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-exterior/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-cones/clearance.css">
+  <script defer src="../pqsp-cones/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 31 December 2026</p>
+        <h1>Sharp powers for balanced factors with roots in exterior sectors</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Twenty-one roots must fit into four groups of sizes 6, 5, 5 and 5. Two special roots can protect two groups from a large peak. Giving one to each of the two largest groups leaves just ten roots contributing to the cost.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-exterior/exterior.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/exterior">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/exterior/arxiv/exterior.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq clearance" data-experiment="exterior" data-clearance-example aria-labelledby="example-name">
+        <h2 id="example-name">Which groups should get the special roots?</h2>
+        <p id="how-to">Each square represents a root at −1 − <i>d</i>. Group sizes differ by at most one. Each dot represents a copy of an ordinary root one unit above the interval. The clearance <i>d</i> is the distance from the special root to −1. Changing the number of groups or the clearance also retunes the ordinary root.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Clearance d<span aria-hidden="true" data-number="first">0</span><input type="range" name="first" min="0" max="95" step="1" value="0" aria-label="Clearance d" aria-valuetext="0"></label>
+          <label>Groups k<select name="second"><option value="0">2</option><option value="1">3</option><option value="2" selected>4</option><option value="3">5</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 262" role="img" aria-label="The 4 groups have sizes 6, 5, 5, 5. Minimum cost K ≈ 2.485624. At clearance 0, 10 roots lie in groups without a square. The cost stays flat through clearance 2/19.">
+          <text x="8" y="16" class="ink" text-anchor="start">Group</text><text x="95" y="16" class="ink" text-anchor="start">Roots</text><text x="344" y="16" class="ink" text-anchor="end">Norm</text><text x="29" y="44.5" class="ink" text-anchor="middle">1</text><rect x="68" y="35.5" width="10" height="10" class="marker"/><circle cx="89" cy="40.5" r="4.8" class="ordinary"/><circle cx="105" cy="40.5" r="4.8" class="ordinary"/><circle cx="121" cy="40.5" r="4.8" class="ordinary"/><circle cx="137" cy="40.5" r="4.8" class="ordinary"/><circle cx="153" cy="40.5" r="4.8" class="ordinary"/><text x="29" y="67.5" class="ink" text-anchor="middle">2</text><rect x="68" y="58.5" width="10" height="10" class="marker"/><circle cx="89" cy="63.5" r="4.8" class="ordinary"/><circle cx="105" cy="63.5" r="4.8" class="ordinary"/><circle cx="121" cy="63.5" r="4.8" class="ordinary"/><circle cx="137" cy="63.5" r="4.8" class="ordinary"/><text x="29" y="90.5" class="ink" text-anchor="middle">3</text><circle cx="73" cy="86.5" r="4.8" class="ordinary"/><circle cx="89" cy="86.5" r="4.8" class="ordinary"/><circle cx="105" cy="86.5" r="4.8" class="ordinary"/><circle cx="121" cy="86.5" r="4.8" class="ordinary"/><circle cx="137" cy="86.5" r="4.8" class="ordinary"/><text x="29" y="113.5" class="ink" text-anchor="middle">4</text><circle cx="73" cy="109.5" r="4.8" class="ordinary"/><circle cx="89" cy="109.5" r="4.8" class="ordinary"/><circle cx="105" cy="109.5" r="4.8" class="ordinary"/><circle cx="121" cy="109.5" r="4.8" class="ordinary"/><circle cx="137" cy="109.5" r="4.8" class="ordinary"/><text x="8" y="145" class="ink" text-anchor="start">Minimum cost K</text><line x1="34" y1="211" x2="334" y2="211" class="level"/><text x="24" y="215" class="" text-anchor="end">1</text><line x1="34" y1="187" x2="334" y2="187" class="guide"/><text x="24" y="191" class="" text-anchor="end">2</text><line x1="34" y1="163" x2="334" y2="163" class="guide"/><text x="24" y="167" class="" text-anchor="end">3</text><line x1="34" y1="211" x2="34" y2="216" class="level"/><text x="34" y="233" class="" text-anchor="middle">0</text><line x1="94" y1="211" x2="94" y2="216" class="level"/><text x="94" y="233" class="" text-anchor="middle">0.05</text><line x1="154" y1="211" x2="154" y2="216" class="level"/><text x="154" y="233" class="" text-anchor="middle">0.10</text><line x1="214" y1="211" x2="214" y2="216" class="level"/><text x="214" y="233" class="" text-anchor="middle">0.15</text><line x1="274" y1="211" x2="274" y2="216" class="level"/><text x="274" y="233" class="" text-anchor="middle">0.20</text><line x1="334" y1="211" x2="334" y2="216" class="level"/><text x="334" y="233" class="" text-anchor="middle">0.25</text><polyline class="gain" points="34,175.345 37.158,175.345 40.316,175.345 43.474,175.345 46.632,175.345 49.789,175.345 52.947,175.345 56.105,175.345 59.263,175.345 62.421,175.345 65.579,175.345 68.737,175.345 71.895,175.345 75.053,175.345 78.211,175.345 81.368,175.345 84.526,175.345 87.684,175.345 90.842,175.345 94,175.345 97.158,175.345 100.316,175.345 103.474,175.345 106.632,175.345 109.789,175.345 112.947,175.345 116.105,175.345 119.263,175.345 122.421,175.345 125.579,175.345 128.737,175.345 131.895,175.345 135.053,175.345 138.211,175.345 141.368,175.345 144.526,175.345 147.684,175.345 150.842,175.345 154,175.345 157.158,175.345 160.316,175.345 163.474,176.876 166.632,178.331 169.789,179.718 172.947,181.04 176.105,182.301 179.263,183.506 182.421,184.659 185.579,185.762 188.737,186.819 191.895,187.833 195.053,188.806 198.211,189.741 201.368,190.639 204.526,191.504 207.684,192.336 210.842,193.137 214,193.91 217.158,194.655 220.316,195.375 223.474,196.07 226.632,196.741 229.789,197.391 232.947,198.019 236.105,198.627 239.263,199.215 242.421,199.786 245.579,200.339 248.737,200.875 251.895,201.396 255.053,201.901 258.211,202.391 261.368,202.868 264.526,203.331 267.684,203.781 270.842,204.219 274,204.646 277.158,205.06 280.316,205.464 283.474,205.858 286.632,206.241 289.789,206.615 292.947,206.979 296.105,207.334 299.263,207.681 302.421,208.019 305.579,208.349 308.737,208.671 311.895,208.986 315.053,209.294 318.211,209.594 321.368,209.888 324.526,210.176 327.684,210.456 330.842,210.731 334,211"/><text x="184" y="254" class="ink" text-anchor="middle">Endpoint clearance d</text><line x1="34" y1="155" x2="34" y2="211" class="probe"/><circle cx="34" cy="175.345" r="4.5" class="pin"/><text x="344" y="145" class="ink" text-anchor="end">Clearance 0</text><text x="344" y="44.5" class="ink" text-anchor="end">1</text><text x="344" y="67.5" class="ink" text-anchor="end">1</text><text x="344" y="90.5" class="ink" text-anchor="end">1.5766</text><text x="344" y="113.5" class="ink" text-anchor="end">1.5766</text>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Minimum cost K ≈ 2.485624</strong>
+          <p data-note>At clearance 0, 10 roots lie in groups without a square. The cost stays flat through clearance 2/19.</p>
+        </div>
+        <p class="explain">Each group’s norm is its maximum magnitude on [−1, 1]. The last column rounds these norms to four places. Their product is the cost because the full polynomial has maximum one. The lower plot shows the minimum cost across the family as clearance runs from zero to 1/4. Each arrow-key step changes clearance by 1/380.</p>
+        <details>
+          <summary>Check the allocation and cost</summary>
+          <table>
+            <caption>The exponent is D/N. The last three numbers are rounded independently to six decimal places.</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+            <tbody><tr data-row="0"><th scope="row">Group sizes</th><td data-cell="0-0">6, 5, 5, 5</td></tr><tr data-row="1"><th scope="row">Special roots r</th><td data-cell="1-0">2</td></tr><tr data-row="2"><th scope="row">Unprotected roots D</th><td data-cell="2-0">10</td></tr><tr data-row="3"><th scope="row">Ordinary roots per special root N</th><td data-cell="3-0">19/2</td></tr><tr data-row="4"><th scope="row">End of plateau</th><td data-cell="4-0">2/19</td></tr><tr data-row="5"><th scope="row">Base A</th><td data-cell="5-0">2.375000</td></tr><tr data-row="6"><th scope="row">Endpoint ratio B</th><td data-cell="6-0">1.095326</td></tr><tr data-row="7"><th scope="row">Cost K</th><td data-cell="7-0">2.485624</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>Why protect the largest groups?</h2>
+      <p>Every linear factor has magnitude one at 1. An ordinary factor peaks at −1 with magnitude <i>B</i> ≥ 1. Putting one special root into a group keeps its maximum at one. A second special root in that same group cannot lower its maximum further, since the value at 1 already has magnitude one.</p>
+      <p>For <i>k</i> groups use <i>r</i> = ⌊<i>k</i>/2⌋ special roots, one in each of the <i>r</i> largest groups. Let <i>D</i> count the roots in the remaining groups. This allocation minimizes <i>D</i> and gives the minimum cost <i>K</i> = <i>B</i><sup><i>D</i></sup>. At four groups and zero clearance it gives (19/8)<sup>20/19</sup> ≈ 2.485624.</p>
+      <h2>Why is there a flat part?</h2>
+      <p>Set <i>N</i> = (21 − <i>r</i>)/<i>r</i>. The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/exterior/sharp.tex">two-site construction</a> takes <i>A</i> = <i>N</i>/4 until clearance reaches 1/<i>N</i>. Above that threshold it takes <i>A</i> = 1/(4<i>d</i>). Choose the ordinary root so its distance from −1 divided by its distance from 1 is <i>B</i> = <i>A</i><sup>1/<i>N</i></sup>. The proof bounds the magnitudes throughout the interval, including between the endpoints.</p>
+      <p>At four groups, <i>N</i> = 19/2 and the cost stays constant up through clearance 2/19. At clearance 1/4 the base is one. Every allocation then has cost one.</p>
+      <h2>How general is this example?</h2>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/exterior/intro.tex">general result</a> allows any number of roots in sectors pointing outward from the endpoints. Within distance <i>R</i> of [−1, 1], each root must project onto an endpoint or beyond. Its height in absolute value must be at most (1 − <i>δ</i>) times the outward horizontal distance, for 0 &lt; <i>δ</i> ≤ 1. Roots at distance at least <i>R</i> are unrestricted, with 0 &lt; <i>R</i> ≤ 1/10.</p>
+      <p>For fixed sectors, fixed <i>k</i> and zero required clearance, the worst cost grows like the group size raised to the power ⌊<i>k</i>²/4⌋/<i>k</i>, up to powers of a logarithm. The exponents at two, three and four groups are 1/2, 2/3 and 1. The chart prices one family. It does not compute the worst cost at degree 21.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/exterior/checks.tex">six-site study</a> uses <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/exterior/software/norms.py">interval bounds</a> and <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/exterior/cases/norms.json">explicit allocations</a>. Compare the <a href="/research/pqsp-cones/#example">two-factor case with nonreal clusters</a>. These are costs of direct factor normalization, with no lower bound on general measurement procedures.</p>
+    </article>
+  </main>
+</body>
+</html>

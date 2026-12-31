@@ -29,8 +29,8 @@
         <p class="result">One factor peaks on the left and the other on the right. At degree eight the best balanced split already costs about 3.28. Two points on the interval help explain why this example belongs to a class with sharp square-root growth.</p>
         <ul class="links">
           <li><a href="/research/pqsp-markers/markers.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/markers">Examples and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/markers/arxiv/markers.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/markers">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/markers/arxiv/markers.tar.gz">LaTeX and data</a></li>
         </ul>
       </header>
       <section id="example" class="pq choices" data-experiment="markers" data-choice-example aria-labelledby="example-name">
@@ -58,9 +58,9 @@
       </section>
       <h2>How the interval is made</h2>
       <p>Write <i>P</i>(<i>x</i>) = (1 + <i>x</i>)(<i>x</i> − <i>a</i>)⁷. At the test point, replace each distance <i>d</i> to a root by √(<i>d</i>² + <i>h</i>²). Increase the height <i>h</i> from zero until the product of the eight new distances reaches <i>e</i> times the maximum magnitude of <i>P</i>, or until <i>h</i> reaches one. The smallest new distance is the radius.</p>
-      <p>Every interval reaches at least the nearest root, so −1 and <i>a</i> suffice. The intervals at the two endpoints are disjoint, so one marker cannot cover them both. The chart samples the curves for display. The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/markers/software/checks.py">paper’s exact checks</a> enclose the cost and the tests at −1, 0 and 1.</p>
+      <p>Every interval reaches at least the nearest root, so −1 and <i>a</i> suffice. The intervals at the two endpoints are disjoint, so one marker cannot cover them both. The chart samples the curves for display. The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/markers/software/checks.py">paper’s exact checks</a> enclose the cost and the tests at −1, 0 and 1.</p>
       <h2>From eight roots to many</h2>
-      <p>For even degree <i>n</i>, take one root at −1 and the rest at <i>a</i> = (<i>B</i> − 1)/(<i>B</i> + 1), with <i>B</i> = <i>n</i><sup>1/(<i>n</i>−1)</sup>. The product of the two factor norms divided by the full norm is <i>B</i><sup><i>n</i>/2</sup>, asymptotic to √<i>n</i>. At degree eight it lies between 3.281341 and 3.281342. The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/markers/start.tex">construction with distinct roots</a> keeps the same growth and still needs only two markers.</p>
+      <p>For even degree <i>n</i>, take one root at −1 and the rest at <i>a</i> = (<i>B</i> − 1)/(<i>B</i> + 1), with <i>B</i> = <i>n</i><sup>1/(<i>n</i>−1)</sup>. The product of the two factor norms divided by the full norm is <i>B</i><sup><i>n</i>/2</sup>, asymptotic to √<i>n</i>. At degree eight it lies between 3.281341 and 3.281342. The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/markers/start.tex">construction with distinct roots</a> keeps the same growth and still needs only two markers.</p>
       <p>More generally, suppose the marker count grows more slowly than every positive power of <i>n</i>. For real roots, the sharp worst-case power for two balanced factors is 1/2. For complex roots the paper gives an upper power of 3/4. Whether that power is necessary remains open. These bounds concern normalization costs. They do not give a general lower bound on quantum measurements.</p>
     </article>
   </main>

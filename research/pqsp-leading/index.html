@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharp constants for balanced polynomial factors at finitely many root locations</title>
+  <meta name="description" content="How much can a fourth root location change parallel QSP factorization? Explore the limiting constants and a five-location example where a less even assignment wins.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-leading/">
+  <meta name="citation_title" content="Sharp constants for balanced polynomial factors at finitely many root locations">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/31">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-leading/leading.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-leading/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-realroots/splits.css">
+  <script defer src="../pqsp-realroots/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 31 December 2026</p>
+        <h1>Sharp constants for balanced polynomial factors at finitely many root locations</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">With two or three distinct root locations, the hardest equal-degree split costs about 2.680 times the square root of the degree in the limit. A fourth location raises that multiplier to about 3.683.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-leading/leading.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/leading">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/leading/arxiv/leading.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq splits" data-experiment="leading" data-splits-example aria-labelledby="example-name">
+        <h2 id="example-name">How can shifting a few roots cut the cost tenfold?</h2>
+        <p id="how-to">This five-location example has degree <i>n</i> = 1,048,576. Factors <i>F</i> and <i>G</i> each take 524,288 roots. Among the two locations near −1, let <i>d</i> be the count in <i>F</i> minus the count in <i>G</i>. The difference near 1 is set to <i>d</i> − 1. The central location supplies the remaining roots. The goal is to minimize the cost of normalizing the factors separately.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Left difference d<span aria-hidden="true" data-number="first">7</span><input type="range" name="first" min="-9" max="9" step="2" value="7" aria-label="Left difference d"></label>
+          <label>Exterior roots, left then right<select name="second"><option value="0" selected>Best of four</option><option value="1">G G</option><option value="2">G F</option><option value="3">F G</option><option value="4">F F</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 352" role="img" aria-labelledby="leading-title leading-desc"><title id="leading-title">Changing the two root counts together</title><desc id="leading-desc">At left difference 7 and right difference 6, the exterior roots go to G and G. The cost divided by the square root of the degree is about 0.02077.</desc><text x="8" y="18" text-anchor="start" class="ink">Best scaled cost at each difference</text><line x1="40" y1="126" x2="348" y2="126" class="axis"/><text x="32" y="130" text-anchor="end" class="">0</text><line x1="40" y1="90" x2="348" y2="90" class="grid"/><text x="32" y="94" text-anchor="end" class="">0.1</text><line x1="40" y1="54" x2="348" y2="54" class="grid"/><text x="32" y="58" text-anchor="end" class="">0.2</text><rect x="47" y="92.32" width="18" height="33.68" class="other"/><text x="56" y="146" text-anchor="middle" class="">−9</text><rect x="78" y="116.81" width="18" height="9.19" class="other"/><text x="87" y="146" text-anchor="middle" class="">−7</text><rect x="109" y="114.23" width="18" height="11.77" class="other"/><text x="118" y="146" text-anchor="middle" class="">−5</text><rect x="140" y="82.88" width="18" height="43.12" class="other"/><text x="149" y="146" text-anchor="middle" class="">−3</text><rect x="171" y="49.33" width="18" height="76.67" class="other"/><text x="180" y="146" text-anchor="middle" class="">−1</text><rect x="202" y="49.34" width="18" height="76.66" class="other"/><text x="211" y="146" text-anchor="middle" class="">1</text><rect x="233" y="43.46" width="18" height="82.54" class="other"/><text x="242" y="146" text-anchor="middle" class="">3</text><rect x="264" y="103.46" width="18" height="22.54" class="other"/><text x="273" y="146" text-anchor="middle" class="">5</text><rect x="295" y="118.52" width="18" height="7.48" class="cold"/><text x="304" y="146" text-anchor="middle" class="ink">7</text><rect x="326" y="108.4" width="18" height="17.6" class="other"/><text x="335" y="146" text-anchor="middle" class="">9</text><text x="194" y="168" text-anchor="middle" class="ink">Left difference d</text><text x="8" y="198" text-anchor="start" class="ink">Outer roots</text><text x="348" y="198" text-anchor="end" class="ink">Scaled cost · log axis</text><line x1="88" y1="210" x2="88" y2="315" class="grid"/><text x="88" y="338" text-anchor="middle" class="">0.01</text><line x1="148" y1="210" x2="148" y2="315" class="grid"/><text x="148" y="338" text-anchor="middle" class="">1</text><line x1="208" y1="210" x2="208" y2="315" class="grid"/><text x="208" y="338" text-anchor="middle" class="">100</text><text x="13" y="227" text-anchor="start" class="ink">G G</text><line x1="86" y1="223" x2="239" y2="223" class="grid"/><rect x="92.02" y="217.5" width="11" height="11" class="marker"/><text x="347" y="227" text-anchor="end" class="ink">0.02077</text><text x="13" y="254" text-anchor="start" class="">G F</text><line x1="86" y1="250" x2="239" y2="250" class="grid"/><circle cx="165.11" cy="250" r="3.7" class="cold"/><text x="347" y="254" text-anchor="end" class="">3.71833</text><text x="13" y="281" text-anchor="start" class="">F G</text><line x1="86" y1="277" x2="239" y2="277" class="grid"/><circle cx="207.51" cy="277" r="3.7" class="cold"/><text x="347" y="281" text-anchor="end" class="">96.32198</text><text x="13" y="308" text-anchor="start" class="">F F</text><line x1="86" y1="304" x2="239" y2="304" class="grid"/><circle cx="204.94" cy="304" r="3.7" class="cold"/><text x="347" y="308" text-anchor="end" class="">79.08713</text></svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>K / √n ≈ 0.02077</strong>
+          <p data-note>The scaled cost is at least 0.0207719 and below 0.0207720. This split is globally optimal up to exchanging the factors.</p>
+        </div>
+        <p class="explain">The bars show the lowest cost among the four ways to assign the two exterior roots at each difference. For example, G F sends the left exterior root to <i>G</i> and the right one to <i>F</i>. The filled bar marks the current difference. The lower plot shows all four choices there, with a square for the selected one. Moving one grid line to the right multiplies the cost by 100. All costs are divided by √<i>n</i> = 1,024.</p>
+        <details>
+          <summary>Inspect the five root counts</summary>
+          <table>
+            <caption>The outer locations lie just beyond the interval. Each of those roots goes to one factor. The three other locations can supply both factors.</caption>
+            <thead><tr><th scope="col">Location</th><th scope="col">F</th><th scope="col">G</th></tr></thead>
+            <tbody><tr><th scope="row">Left exterior</th><td data-cell="0-0">0</td><td data-cell="0-1">1</td></tr><tr><th scope="row">Left interior</th><td data-cell="1-0">8,196</td><td data-cell="1-1">8,188</td></tr><tr><th scope="row">Central</th><td data-cell="2-0">507,896</td><td data-cell="2-1">507,909</td></tr><tr><th scope="row">Right interior</th><td data-cell="3-0">8,196</td><td data-cell="3-1">8,189</td></tr><tr><th scope="row">Right exterior</th><td data-cell="4-0">0</td><td data-cell="4-1">1</td></tr><tr><th scope="row">Total</th><td data-cell="5-0">524,288</td><td data-cell="5-1">524,288</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>What is being minimized?</h2>
+      <p>On [−1, 1], take the maximum magnitude of each factor. Multiply the two maxima and divide by the maximum magnitude of the full polynomial. This ratio <i>K</i> is at least one. Dividing the cost by 1,024 puts it on the scale used for the limiting constants.</p>
+      <p>Choose the best of four at <i>d</i> = 1. The scaled cost lies between 0.2129474 and 0.2129475. At <i>d</i> = 7 it lies between 0.0207719 and 0.0207720. Six extra units of difference on each side mean that <i>F</i> gains three roots near each end and gives up six near the center. The two factors keep exactly the same degrees.</p>
+      <h2>Could a different split do even better?</h2>
+      <p>The controls cover 40 assignments. Allowing the two differences to vary independently gives 536,969,220 choices after a swap of the factors is counted only once. The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/leading/software/transfer.py">integer calculation</a> rules out every other choice, including those outside the plot.</p>
+      <p>It tests four points, the endpoints and two points close to interior maxima. At any pair of test points the separate magnitudes give a lower bound on the product of maxima. Taking logarithms makes each comparison linear in the counts. Only the displayed optimum at <i>d</i> = 7 survives all these comparisons, up to exchanging the factors. The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/leading/verification.tex">finite verification</a> explains how to check the intervals.</p>
+      <h2>When does a fourth location matter?</h2>
+      <p>A site means one distinct root location, however many times that root occurs. Fix a maximum number of sites. At each even degree, take the most expensive input after choosing its best equal-degree split. Divide the result by the square root of the degree and let the degree grow.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/leading/introduction.tex">limiting multiplier</a> is about 2.67997070 for two or three sites and 3.68343057 for four. The latter can already be attained in the limit using real roots. Two simple roots approach the left endpoint, one approaches the right and all remaining copies share a central location. The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/leading/rigidity.tex">description of equality</a> also constrains every sequence attaining this coefficient.</p>
+      <p>The proof of the four-site upper bound includes a <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/leading/software/cover.py">finite calculation</a> covering 945 triples of counts and 2,304 triangles of relative weights. The general reduction holds for each fixed site bound. It leaves open the sharp power with arbitrarily many complex sites.</p>
+      <section class="pq splits" id="contacts" aria-labelledby="four-title">
+        <h2 id="four-title">Can a finite example exceed the limiting multiplier?</h2>
+        <p>Yes. At degree 106 the minimum scaled cost for one four-site input exceeds 3.8727. Even the four-site example of degree 1,048,576 sits just above the limiting value. It is a different polynomial from the five-site example above.</p>
+        <svg viewBox="0 0 356 281" role="img" aria-labelledby="contacts-title contacts-desc"><title id="contacts-title">Seven certified four-site examples</title><desc id="contacts-desc">The degree-106 input reaches a scaled cost of about 3.873. The rounded example at degree 1,048,576 reaches about 3.68347, just above the limit.</desc><text x="8" y="17" text-anchor="start" class="ink">Cost divided by √n</text><line x1="51" y1="193" x2="343" y2="193" class="axis"/><text x="42" y="197" text-anchor="end" class="">3.5</text><line x1="51" y1="153" x2="343" y2="153" class="grid"/><text x="42" y="157" text-anchor="end" class="">3.6</text><line x1="51" y1="113" x2="343" y2="113" class="grid"/><text x="42" y="117" text-anchor="end" class="">3.7</text><line x1="51" y1="73" x2="343" y2="73" class="grid"/><text x="42" y="77" text-anchor="end" class="">3.8</text><line x1="51" y1="33" x2="343" y2="33" class="grid"/><text x="42" y="37" text-anchor="end" class="">3.9</text><line x1="51" y1="119.63" x2="343" y2="119.63" class="second"/><line x1="66" y1="193" x2="66" y2="198" class="axis"/><text x="66" y="216" text-anchor="middle" class="">2⁵</text><line x1="154" y1="193" x2="154" y2="198" class="axis"/><text x="154" y="216" text-anchor="middle" class="">2¹⁰</text><line x1="242" y1="193" x2="242" y2="198" class="axis"/><text x="242" y="216" text-anchor="middle" class="">2¹⁵</text><line x1="330" y1="193" x2="330" y2="198" class="axis"/><text x="330" y="216" text-anchor="middle" class="">2²⁰</text><circle cx="66" cy="152.4" r="4.2" class="cold"/><rect x="90.91" y="38.42" width="11" height="11" class="marker"/><text x="108.41" y="47.92" text-anchor="start" class="ink">Degree 106</text><circle cx="101.2" cy="101.95" r="4.2" class="cold"/><circle cx="136.4" cy="101.14" r="4.2" class="cold"/><circle cx="154" cy="109.69" r="4.2" class="cold"/><circle cx="171.6" cy="114.3" r="4.2" class="cold"/><circle cx="330" cy="119.61" r="4.2" class="cold"/><text x="193" y="240" text-anchor="middle" class="ink">Degree n · log scale</text><line x1="46" y1="265" x2="70" y2="265" class="second"/><text x="78" y="270" text-anchor="start" class="ink">Four-site limit ≈ 3.68343</text></svg>
+        <p class="explain">Each dot represents an input obtained by rounding four root locations. The square is a separate rational example. The dashed line marks the limit for the worst input as the degree grows. The chart shows the best split for each particular input. It leaves open whether a harder input exists at that degree.</p>
+        <details>
+          <summary>Check all seven intervals</summary>
+          <table>
+            <caption>Each scaled minimum is at least the lower bound and strictly below the upper bound.</caption>
+            <thead><tr><th scope="col">Degree</th><th scope="col">Lower</th><th scope="col">Upper</th></tr></thead>
+            <tbody><tr><th scope="row">32</th><td>3.6015116</td><td>3.6015117</td></tr><tr><th scope="row">106</th><td>3.8727015</td><td>3.8727016</td></tr><tr><th scope="row">128</th><td>3.7276276</td><td>3.7276277</td></tr><tr><th scope="row">512</th><td>3.7296403</td><td>3.7296404</td></tr><tr><th scope="row">1,024</th><td>3.7082828</td><td>3.7082829</td></tr><tr><th scope="row">2,048</th><td>3.6967568</td><td>3.6967569</td></tr><tr><th scope="row">1,048,576</th><td>3.6834729</td><td>3.6834730</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>What determines the exact four-site answer?</h2>
+      <p>For every sufficiently large even degree, the <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/leading/finite.tex">exact formula</a> reduces the worst case to a real cubic. After rescaling the interval, the repeated root is zero and the cubic supplies the three simple roots. Choose it so that multiplying its magnitude by the distance to zero raised to the power <i>n</i> − 3 gives four equal peaks. These peaks determine the worst cost. The theorem gives no numerical cutoff for how large the degree must be.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/leading/expansion.tex">next terms of the formula</a> show that the scaled worst cost eventually approaches 3.68343057… from above. The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/leading/software/contacts.py">finite calculation</a> verifies the displayed examples separately by checking every possible split of the three simple roots, up to exchanging factors.</p>
+      <p>See <a href="/research/pqsp-realroots/#example">the real-zero theorem</a> for an estimate that allows any number of real locations.</p>
+    </article>
+  </main>
+</body>
+</html>

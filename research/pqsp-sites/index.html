@@ -29,8 +29,8 @@
         <p class="result">What happens when a factor has five equally high peaks? Exchanging one root can lift some and lower others. Tracking these changes helps bound the cost of splitting a polynomial even when its roots move as the degree grows.</p>
         <ul class="links">
           <li><a href="/research/pqsp-sites/sites.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/sites">Examples and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/sites/arxiv/sites.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/sites">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/sites/arxiv/sites.tar.gz">LaTeX and data</a></li>
         </ul>
       </header>
       <section id="example" class="pq choices" data-experiment="sites" data-choice-example aria-labelledby="example-name">
@@ -58,7 +58,7 @@
       </section>
       <h2>Why five peaks?</h2>
       <p>This is the fourth Chebyshev polynomial. Substituting <i>x</i> = cos <i>θ</i> gives cos(4<i>θ</i>), so all five peaks of its magnitude reach one. The roots occur between consecutive peaks. In this example each replacement gives two rises in the multiplier and two falls as we read from left to right.</p>
-      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/sites/six.tex">argument behind Figure 4</a> asks which changes can be controlled independently. It uses the signs at the two outer steps and sums of changes in the log multiplier. Interior signs can differ in other configurations. The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/sites/software/verify.py">finite checks</a> include all twelve signs for this example.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/sites/six.tex">argument behind Figure 4</a> asks which changes can be controlled independently. It uses the signs at the two outer steps and sums of changes in the log multiplier. Interior signs can differ in other configurations. The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/sites/software/verify.py">finite checks</a> include all twelve signs for this example.</p>
       <h2>What can be guaranteed as the roots move?</h2>
       <p>Divide <i>kq</i> roots among <i>k</i> factors of degree <i>q</i>. The cost is the product of their maximum magnitudes on [−1, 1] divided by the full polynomial’s maximum magnitude there. The goal is to minimize this ratio.</p>
       <p>For fixed <i>k</i> and at most six locations, suppose all but a constant times <i>q</i><sup>2/3</sup> copies lie at one location. Then the optimal cost is at most a constant times <i>q</i><sup><i>h</i></sup>, where <i>h</i> = ⌊<i>k</i>²/4⌋/<i>k</i>. Two locations already force this power in the worst case. The paper gives additional bounds under other hypotheses. See the <a href="/research/pqsp-markers/">two-factor example</a> for a concrete obstruction.</p>

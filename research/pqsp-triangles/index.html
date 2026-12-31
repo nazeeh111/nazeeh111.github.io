@@ -29,8 +29,8 @@
         <p class="result">Five factors of degree four can share these twenty roots in 149 ways, ignoring the order of the factors. Three comparisons certify the winner. They use just six different factors.</p>
         <ul class="links">
           <li><a href="/research/pqsp-triangles/triangles.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/triangles">Examples and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/triangles/arxiv/triangles.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/triangles">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/triangles/arxiv/triangles.tar.gz">LaTeX and data</a></li>
         </ul>
       </header>
       <section id="example" class="pq choices" data-experiment="triangles" data-choice-example aria-labelledby="example-name">
@@ -58,11 +58,11 @@
       </section>
       <h2>Why can three tests settle 149 possibilities?</h2>
       <p>The norm of a factor is its largest absolute value on [−1, 1]. Give each dot a height equal to the natural log of that norm. Adding the five heights gives the log of the product of the norms. Subtracting the log norm of the full polynomial gives the log of the normalization cost <i>K</i>.</p>
-      <p>Draw the plane through the heights at A, B and C. The tests say the other three marked heights lie above that plane. Two facts make these tests decisive. The height function is convex, and triangle ABC has area 1/2, the smallest possible for a triangle of integer points. The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/triangles/support.tex">proof in Section 2</a> shows that every dot then lies on or above the plane.</p>
-      <p>Summing plane heights gives the same total for every split because the root totals are fixed. The proposed split reaches that lower bound. The <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/triangles/cases/example.json">certificate</a> and <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/triangles/software/example.py">exhaustive check</a> place log <i>K</i> between 1.500978 and 1.500979.</p>
+      <p>Draw the plane through the heights at A, B and C. The tests say the other three marked heights lie above that plane. Two facts make these tests decisive. The height function is convex, and triangle ABC has area 1/2, the smallest possible for a triangle of integer points. The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/triangles/support.tex">proof in Section 2</a> shows that every dot then lies on or above the plane.</p>
+      <p>Summing plane heights gives the same total for every split because the root totals are fixed. The proposed split reaches that lower bound. The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/triangles/cases/example.json">certificate</a> and <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/triangles/software/example.py">exhaustive check</a> place log <i>K</i> between 1.500978 and 1.500979.</p>
       <h2>Finding an answer and verifying it</h2>
       <p>With three root locations and full slots of degree <i>q</i>, the search uses at most a constant times log(2<i>q</i>) comparisons. Once it finds a certificate, at most six row norms suffice to check optimality. Computing <i>K</i> also requires the norm of the full polynomial.</p>
-      <p>Unused places count as another type. The guarantee still covers two physical locations with spare capacity. At three physical locations, <a href="https://github.com/nazeeh111/open-physics/blob/480ebd7b29bdf32aa3e137da38c51f2efd0a798f/problems/parallel-qsp/tradeoffs/triangles/vacancy.tex">one vacancy can force four distinct rows</a>. The <a href="/research/pqsp-hidden/">hidden-location example</a> explores how much information the search needs.</p>
+      <p>Unused places count as another type. The guarantee still covers two physical locations with spare capacity. At three physical locations, <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/triangles/vacancy.tex">one vacancy can force four distinct rows</a>. The <a href="/research/pqsp-hidden/">hidden-location example</a> explores how much information the search needs.</p>
     </article>
   </main>
 </body>
