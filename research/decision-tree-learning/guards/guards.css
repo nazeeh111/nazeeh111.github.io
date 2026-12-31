@@ -1,0 +1,125 @@
+:root {
+  color-scheme: light dark;
+  --paper: #faf9f5;
+  --ink: #152f3b;
+  --muted: #51636b;
+  --rule: #cdd7d5;
+  --field: #fffefa;
+  --teal: #00665c;
+  --soft: #e4f1ec;
+  --rust: #9e431c;
+  --fade: #f9eadf;
+  --focus: #215eae;
+  font: 100%/1.55 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e1a22;
+    --ink: #edf4f4;
+    --muted: #b7c9ce;
+    --rule: #3c535d;
+    --field: #172936;
+    --teal: #71d6c4;
+    --soft: #123c39;
+    --rust: #ffb187;
+    --fade: #40281f;
+    --focus: #adcfff;
+  }
+}
+* { box-sizing: border-box }
+body { background: var(--paper); color: var(--ink); margin: 0 }
+main { max-width: 57rem; padding: 0 1.5rem; margin: auto }
+nav,footer { display: flex; gap: .75rem; align-items: center; justify-content: space-between; font-size: .9rem; padding: 1.35rem 0 }
+nav { border-bottom: 1px solid var(--rule) }
+a,summary { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: .22em }
+header { padding: 1.65rem 0 1.4rem }
+h1,h2,p,figure,ol { margin: 0 }
+h1,h2 { font-family: Georgia, "Times New Roman", serif; text-wrap: balance }
+h1 { font-size: clamp(2.3rem, 6vw, 3.7rem); line-height: 1.1; letter-spacing: -.039em; font-weight: 500 }
+h2 { font-size: 1.6rem; line-height: 1.23; font-weight: 500; letter-spacing: -.02em }
+header p,.totals > p { max-width: 42rem; font-size: 1.045rem; margin-top: .63rem; text-wrap: pretty }
+button, input, select { font: inherit; cursor: pointer; touch-action: manipulation }
+button {
+  border: 1px solid var(--rule); border-radius: .4rem; min-height: 2.65rem;
+  padding: .33rem .86rem; color: var(--ink); background: var(--field);
+}
+button:hover:not(:disabled) { border-color: var(--teal) }
+button:disabled { opacity: .4; cursor: default }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+
+[hidden] {display:none !important}
+
+
+h1 { max-width: 15em }
+header p { max-width: 44rem }
+section { padding: 1.3rem 0 1.5rem; border-top: 1px solid var(--rule) }
+section > p,details p { max-width: 44rem; margin: .75rem 0 0 }
+.heading,.pathControls,.result dl div,.slider,.total { display: flex; justify-content: space-between; align-items: center; gap: .75rem }
+.study { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 2rem; margin-top: 1rem; align-items: center }
+.network { position: relative; width: 100%; aspect-ratio: 400 / 228; max-width: 30rem; margin: 0 auto }
+.network svg { position: absolute; width: 100%; height: 100%; overflow: visible }
+.network path { stroke: var(--muted); fill: none; stroke-width: 2; vector-effect: non-scaling-stroke }
+.network path.cheap { stroke: var(--teal); stroke-width: 4 }
+.vertex { display: flex; position: absolute; flex-direction: column; justify-content: center; align-items:center; padding:0;
+  background:var(--field); width:18%; aspect-ratio:1; border-radius:50%; border:1.5px solid var(--ink); transform:translate(-50%,-50%);
+  top:21.0526%; font-variant-numeric: tabular-nums; line-height:1.12; box-shadow:0 0 0 3px var(--paper) }
+.vertex i,.slider i { font: italic 1.35rem/1 Georgia,serif }
+.vertex span { font-weight:650; padding-top:.16rem }
+#a,#z{left:11%} #b,#y{left:37%} #c{left:63%} #d{left:89%}
+#z,#y{top:78.9474%}
+.vertex[aria-pressed=true],.answers button.primary { background:var(--teal); color:var(--paper); border-color:var(--teal) }
+#pairs,.hint { color:var(--muted); font-size:.91rem }
+#pairs strong,.slider output,.score.good span{color:var(--teal)}
+#pairs { margin:.4rem auto 1rem; text-align:center }
+.slider { border-top:1px solid var(--rule); padding-top:.68rem }
+.slider input{ min-width:3rem; flex:1; height:2.1rem; accent-color:var(--teal) }
+.slider label{white-space:nowrap}
+.slider output{font-variant-numeric:tabular-nums; font-weight:700; min-width:2.4rem; text-align:right}
+.result { background:var(--field); padding:1.2rem 1.4rem; border:1px solid var(--rule); border-top:3px solid var(--teal); border-radius:.25rem }
+.kicker{color:var(--muted);font-weight:650}
+.total {justify-content:flex-start; line-height:1.2; margin:.4rem 0}
+.total strong {font:normal 3.8rem/1 Georgia,serif; color:var(--ink); font-variant-numeric:lining-nums}
+.result dl {margin:1rem 0 .8rem; font-size:.95rem}
+.result dl div {padding:.36rem 0; border-bottom:1px solid var(--rule)}
+dd{margin:0; font-weight:650}
+#math {font-variant-numeric: tabular-nums; color:var(--muted)}
+#judgment {margin-top:.5rem; font-weight:600; color:var(--rust)}
+#judgment.good {color:var(--teal)}
+.scores {display:grid; grid-template-columns:repeat(6,1fr); gap:.5rem; margin-top:1rem}
+.score{padding:.45rem .15rem; display:grid; justify-items:center; font-variant-numeric:tabular-nums}
+.score[aria-pressed=true]{box-shadow: inset 0 0 0 2px var(--teal)}
+.score i{font:italic 1.2rem/1.1 Georgia,serif}
+.score strong{font-size:1.32rem; font-weight:600}
+.score span {font-size:.79rem; color:var(--muted)}
+.score.good{background:var(--soft)}
+details{margin-top:1.1rem;padding:.73rem 0 0; border-top:1px dashed var(--rule)}
+summary{cursor:pointer; font-weight:600}
+#path{padding:0; display:flex; list-style:none; flex-wrap:wrap; gap:.5rem; margin-top:1rem}
+#path:empty{display:none}
+#path li{ padding:.22rem .65rem; display:grid; gap:.12rem; background:var(--field); border:1px solid var(--rule); border-radius:.23rem; font-size:.92rem}
+#path small{ color:var(--muted) }
+.pathControls {padding:1.1rem; background:var(--soft); border-radius:.3rem; margin-top:1rem}
+#next{font-weight:650; font-size:1.08rem}
+.answers{display:flex;gap:.45rem;flex-shrink:0}
+.answers button{min-width:4.3rem;border-color:var(--teal);font-weight:600}
+footer {border-top:1px solid var(--rule); margin-bottom:2rem}
+@media(max-width:46rem){
+  .study{grid-template-columns:minmax(0,1fr); gap:1.25rem}
+  .network{ max-width:23rem }
+  .scores{grid-template-columns:repeat(3,1fr)}
+  .result{padding:1.1rem 1.2rem}
+  .total strong{font-size:3rem}
+}
+@media(max-width:32rem){
+  main{padding:0 1.1rem}
+  header{padding-top:1.35rem}
+  h1{font-size:2.24rem}
+  h2{font-size:1.45rem}
+  .vertex{font-size:.91rem}
+  .vertex i{font-size:1.1rem}
+  .pathControls{align-items:flex-start; flex-direction:column}
+  .answers{width:100%}
+  .answers button{flex:1}
+  nav,footer{font-size:.82rem;gap:.35rem;flex-wrap:wrap}
+  #pairs{font-size:.86rem}
+}
