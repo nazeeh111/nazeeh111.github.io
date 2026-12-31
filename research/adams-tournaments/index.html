@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try all the reversals in two small tournaments, count the cycles that vanish and form, and see what is known about Ádám’s question.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/adams-tournaments/">
+  <title>Can changing one result remove more cycles than it creates?</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="flip.css">
+  <script src="flip.js" defer></script>
+</head>
+<body>
+<main class="page">
+  <nav aria-label="Research navigation"><a href="../#adams-tournaments">← All tournament papers</a></nav>
+  <article>
+    <header class="page-heading">
+      <p class="subject">Graph theory · Ádám’s conjecture · Open</p>
+      <h1>Can changing one result break more cycles than it creates?</h1>
+      <p class="result">Everyone plays everyone else once. There are no draws. A beats B, B beats C, and C beats A. That’s a cycle. If a tournament has any cycles, can we always reverse one game and bring the total down?</p>
+      <p><strong>Yes through 13 players.</strong> For larger tournaments the general question is still open. The first catch is that a change can create new cycles at the same time as it breaks old ones.</p>
+      <p><a href="#four">Try four players</a> · <a href="#eight">Explore 28 reversals</a> · <a href="#proof">Inside a proof</a> · <a href="#sources">Read the research</a></p>
+    </header>
+    <section id="four">
+      <h2>Three cycles share one game</h2>
+      <p>An arrow points from winner to loser. In the first drawing, all three cycles pass through B → C. Change that result and every cycle vanishes.</p>
+      <fieldset id="four-controls" hidden>
+        <legend>Choose a game to reverse</legend>
+        <div class="buttons" id="four-choices"></div>
+      </fieldset>
+      <figure>
+        <div class="boards" id="boards"><div class="draw"><div class="draw-head"><span>Before</span><b>3 cycles</b></div><svg viewBox="0 0 316 234" role="img" aria-labelledby="start-title start-desc"><title id="start-title">Original results</title><desc id="start-desc">A beats B. B beats C. C beats A. C beats D. D beats A. D beats B.</desc><defs><marker id="start-other" refX="9" refY="5" markerWidth="11" markerHeight="11" viewBox="0 0 10 10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path fill="currentColor" class="other-tip" d="M0 0L10 5 0 10Z" /></marker><marker id="start-focus" refX="9" refY="5" markerWidth="11" markerHeight="11" viewBox="0 0 10 10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path fill="currentColor" class="hot-tip" d="M0 0L10 5 0 10Z" /></marker></defs><g fill="none" stroke-linecap="round"><path class="ink-other" d="M79 56H229" marker-end="url(#start-other)" /><path class="ink-move" d="M252 79V173" marker-end="url(#start-focus)" /><path class="ink-other" d="M275 196H286Q296 196 296 186V19Q296 9 286 9H66Q56 9 56 19V33" marker-end="url(#start-other)" /><path class="ink-other" d="M229 196H79" marker-end="url(#start-other)" /><path class="ink-other" d="M56 173V79" marker-end="url(#start-other)" /><path class="ink-other" d="M75 183H143Q153 183 153 173V79Q153 69 163 69H233" marker-end="url(#start-other)" /></g><g transform="translate(56 56)"><circle r="20"/><text y="7">A</text></g><g transform="translate(252 56)"><circle r="20"/><text y="7">B</text></g><g transform="translate(252 196)"><circle r="20"/><text y="7">C</text></g><g transform="translate(56 196)"><circle r="20"/><text y="7">D</text></g></svg><ul><li>A → B → C → A</li><li>A → B → C → D → A</li><li>B → C → D → B</li></ul></div><div class="draw"><div class="draw-head"><span>After</span><b>0 cycles</b></div><svg viewBox="0 0 316 234" role="img" aria-labelledby="changed-title changed-desc"><title id="changed-title">After the reversal</title><desc id="changed-desc">A beats B. C beats A. C beats B. C beats D. D beats A. D beats B.</desc><defs><marker id="changed-other" refX="9" refY="5" markerWidth="11" markerHeight="11" viewBox="0 0 10 10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path fill="currentColor" class="other-tip" d="M0 0L10 5 0 10Z" /></marker><marker id="changed-focus" refX="9" refY="5" markerWidth="11" markerHeight="11" viewBox="0 0 10 10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path fill="currentColor" class="hot-tip" d="M0 0L10 5 0 10Z" /></marker></defs><g fill="none" stroke-linecap="round"><path class="ink-other" d="M79 56H229" marker-end="url(#changed-other)" /><path class="ink-move" d="M252 79V173" marker-start="url(#changed-focus)" /><path class="ink-other" d="M275 196H286Q296 196 296 186V19Q296 9 286 9H66Q56 9 56 19V33" marker-end="url(#changed-other)" /><path class="ink-other" d="M229 196H79" marker-end="url(#changed-other)" /><path class="ink-other" d="M56 173V79" marker-end="url(#changed-other)" /><path class="ink-other" d="M75 183H143Q153 183 153 173V79Q153 69 163 69H233" marker-end="url(#changed-other)" /></g><g transform="translate(56 56)"><circle r="20"/><text y="7">A</text></g><g transform="translate(252 56)"><circle r="20"/><text y="7">B</text></g><g transform="translate(252 196)"><circle r="20"/><text y="7">C</text></g><g transform="translate(56 196)"><circle r="20"/><text y="7">D</text></g></svg><ul><li>No closed route</li></ul></div></div>
+        <figcaption>The thick arrow is the only result that changes. Each trial starts with the same tournament. The lists show every cycle.</figcaption>
+      </figure>
+      <p id="why" role="status">Every cycle used B → C. Flip it and all three disappear. No new cycle takes their place.</p>
+      <p>For a tie in the cycle count, try <strong>C → A</strong>. It breaks A → B → C → A but creates A → C → D → A. We count a loop just once, wherever we start reading it. Each player can appear only once before the loop closes.</p>
+      <noscript><p>The diagrams show one complete example. Enable JavaScript to choose other games.</p></noscript>
+    </section>
+    <section id="eight">
+      <h2>One more cycle, or 114 fewer?</h2>
+      <p>Now take eight players, numbered 0 to 7. Their results make 210 cycles. Reversing <strong>2 → 4</strong> removes 30 cycles and creates 31. The number of triangles stays the same. The longer cycles decide the outcome.</p>
+      <div id="eight-controls" hidden>
+        <div id="presets" class="scenarios" role="group" aria-label="Three examples">
+          <button type="button" value="24">2 → 4</button><button type="button" value="15">1 → 5</button><button type="button" value="76">7 → 6</button>
+        </div>
+        <label for="eight-choice">All 28 games <select id="eight-choice" autocomplete="off"></select></label>
+      </div>
+      <div id="total" role="status" aria-atomic="true"></div>
+      <div id="breakdown"><div class="scores"><div><span>Before</span><strong>210</strong></div><div><span>After flipping 2 → 4</span><strong>211</strong></div><div class="up"><span>Net change</span><strong>1 more</strong></div></div><p class="arithmetic">180 stay, 30 disappear and 31 form.</p><table><caption>Cycles grouped by the number of players</caption><thead><tr><th scope="col">Length</th><th scope="col"><i class="before-key"></i>Before</th><th scope="col"><i class="after-key"></i>After</th><th aria-hidden="true" class="bars"></th><th scope="col">Change</th></tr></thead><tbody><tr><th scope="row">3</th><td>15</td><td>15</td><td class="bars" aria-hidden="true"><span style="width:26.785714285714285%"></span><span style="width:26.785714285714285%"></span></td><td class="same">0</td></tr><tr><th scope="row">4</th><td>26</td><td>27</td><td class="bars" aria-hidden="true"><span style="width:46.42857142857143%"></span><span style="width:48.214285714285715%"></span></td><td class="up">+1</td></tr><tr><th scope="row">5</th><td>45</td><td>44</td><td class="bars" aria-hidden="true"><span style="width:80.35714285714286%"></span><span style="width:78.57142857142857%"></span></td><td class="down">−1</td></tr><tr><th scope="row">6</th><td>55</td><td>56</td><td class="bars" aria-hidden="true"><span style="width:98.21428571428571%"></span><span style="width:100%"></span></td><td class="up">+1</td></tr><tr><th scope="row">7</th><td>48</td><td>47</td><td class="bars" aria-hidden="true"><span style="width:85.71428571428571%"></span><span style="width:83.92857142857143%"></span></td><td class="down">−1</td></tr><tr><th scope="row">8</th><td>21</td><td>22</td><td class="bars" aria-hidden="true"><span style="width:37.5%"></span><span style="width:39.285714285714285%"></span></td><td class="up">+1</td></tr></tbody></table></div>
+      <p>Switch <strong>1 → 5</strong> instead and the count drops to 96. Only one game needs to work. A rule that picks the wrong game can fail even when the tournament has many good choices.</p>
+      <details>
+        <summary>See who beat whom and how to check the count</summary>
+        <ul class="readout">
+          <li><b>0</b> beat 1, 2, 4, 5, 7</li>
+          <li><b>1</b> beat 5</li>
+          <li><b>2</b> beat 1, 3, 4, 5</li>
+          <li><b>3</b> beat 0, 1, 4, 5, 6</li>
+          <li><b>4</b> beat 1, 6, 7</li>
+          <li><b>5</b> beat 4, 6, 7</li>
+          <li><b>6</b> beat 0, 1, 2</li>
+          <li><b>7</b> beat 1, 2, 3, 6</li>
+        </ul>
+        <p>Start a walk at each player in turn. Follow the arrows, adding only players with a higher number than the starting player. Never revisit a player. Whenever at least three players are in the walk and the last beats the first, count that loop. Keep looking for longer ones. Each loop is counted at its smallest label.</p>
+        <p>The page recomputes the counts in your browser. The <a href="https://github.com/nazeeh111/open-mathematics/blob/81f44d41bd8848eac7082c70a1619cc41bee6b8c/problems/adams-tournaments/interval-choice.txt">independent results table</a> has all 28 totals.</p>
+      </details>
+    </section>
+    <section id="local">
+      <h2>When five players are enough to choose</h2>
+      <p>Here is a way to find a useful game without knowing the entire tournament. Find a player who won exactly four times. Each of the four opponents they beat must have at least four wins of their own.</p>
+      <figure class="window">
+        <svg viewBox="0 0 355 260" role="img" aria-labelledby="shell-title shell-desc">
+<title id="shell-title">Two steps out from player 4</title>
+<desc id="shell-desc">Player 4 beat players 0 through 3. They collectively beat players 5 through 10. Three more players are outside those groups. Reversing the win over player 1 removes 127,436 cycles on balance.</desc>
+<defs><marker id="shell-tip" refX="8" refY="5" markerWidth="9" markerHeight="9" viewBox="0 0 10 10" orient="auto" markerUnits="userSpaceOnUse"><path class="other-tip" d="M0 0L10 5 0 10Z"/></marker>
+<marker id="shell-flip" refX="8" refY="5" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" orient="auto" markerUnits="userSpaceOnUse"><path class="hot-tip" d="M0 0L10 5 0 10Z"/></marker></defs>
+<text class="label" x="7" y="18">Player</text><text class="label" x="116" y="18">One step</text><text class="label" x="252" y="18">Two steps</text>
+<rect class="part" x="245" y="42" height="200" width="100" rx="9" />
+<g class="line" marker-end="url(#shell-tip)">
+<path d="M32 122V64Q32 54 42 54H132"/>
+<path d="M46 156V158Q46 170 58 170H132"/>
+<path d="M32 162V218Q32 228 42 228H132"/>
+<path d="M172 54H211Q221 54 221 64V86Q221 96 231 96H244"/>
+<path d="M172 112H244"/><path d="M172 170H244"/>
+<path d="M172 228H211Q221 228 221 218V196Q221 186 231 186H244"/>
+</g>
+<path d="M48 129V122Q48 112 58 112H132" class="old" marker-end="url(#shell-flip)"/>
+<circle class="dot" cx="32" cy="142" r="20"/><text x="32" y="148">4</text>
+<circle class="dot" cx="152" cy="54" r="18"/><text x="152" y="60">0</text>
+<circle class="dot" cx="152" cy="112" r="18"/><text x="152" y="118">1</text>
+<circle class="dot" cx="152" cy="170" r="18"/><text x="152" y="176">2</text>
+<circle class="dot" cx="152" cy="228" r="18"/><text x="152" y="234">3</text>
+<text x="295" y="106">5 to 10</text><text class="sub" x="295" y="135">6 more</text><text class="sub" x="295" y="154">players</text><text class="sub" x="295" y="175">in total</text>
+</svg>
+        <figcaption>In a 14-player example, player 4 beat 0, 1, 2 and 3. Together, those four beat six more players. The last box shows their combined reach. A player in it can be beaten by one or more of the four.</figcaption>
+      </figure>
+      <p>If the four together reach at most six additional players, there is a winning choice among the five original players. The proof uses only the games among those five and which of the four beat each additional player. The other results can be anything.</p>
+      <p>In the example, reverse <strong>4 → 1</strong>. Out of 2,406,282 cycles, 418,379 disappear and 290,943 form. That leaves <strong>2,278,846</strong>. The <a href="https://github.com/nazeeh111/open-mathematics/blob/81f44d41bd8848eac7082c70a1619cc41bee6b8c/problems/adams-tournaments/shell-direct.txt">full results</a> cover all 91 games.</p>
+    </section>
+    <section id="proof">
+      <h2>How can a proof count so many loops?</h2>
+      <p>Look only at what changes. Suppose x beats w. Every lost cycle travels from w back to x, then takes the arrow x → w. Every new cycle goes from x to w by another route, then takes the flipped arrow w → x. Comparing those two kinds of paths is enough.</p>
+      <p>One proof compares large groups of paths by moving a piece of a loop. Read both diagrams clockwise. The blue block keeps its direction from u to v, even when it moves to the bottom.</p>
+      <figure class="window">
+        <svg viewBox="0 0 400 297" role="img" aria-labelledby="move-title move-desc">
+<title id="move-title">Moving a segment while keeping a single cycle</title>
+<desc id="move-desc">In the first cycle a path from u through v lies between x and w. The second uses x to w directly. The displaced path now sits between s and h with new connecting vertices a and b.</desc>
+<defs><marker id="move-base" refX="8" refY="5" markerWidth="9" markerHeight="9" viewBox="0 0 10 10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="other-tip" d="M0 0L10 5 0 10Z"/></marker><marker id="move-bridge" refX="8" refY="5" markerWidth="9" markerHeight="9" viewBox="0 0 10 10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="hot-tip" d="M0 0L10 5 0 10Z"/></marker></defs>
+<text class="label" x="5" y="17">Before · the path sits between x and w</text>
+<g class="line" marker-end="url(#move-base)">
+ <path d="M52 50H121"/><path d="M279 50H348"/>
+ <path d="M365 67V99"/><path d="M348 116H52"/><path d="M35 99V67"/>
+</g>
+<rect x="123" y="32" width="154" height="36" class="part" rx="8"/>
+<text x="200" y="56">u → ··· → v</text>
+<text class="label" x="5" y="170">After · x beats w directly</text>
+<g class="line" marker-end="url(#move-base)"><path d="M365 220V252"/><path d="M35 252V220"/></g>
+<g class="old" marker-end="url(#move-bridge)"><path d="M52 203H348"/><path d="M348 269H326"/><path d="M292 269H279"/><path d="M121 269H108"/><path d="M74 269H52"/></g>
+<rect x="123" y="251" width="154" height="36" class="part" rx="8"/>
+<text x="200" y="275">v ← ··· ← u</text>
+<circle class="dot" cx="35" cy="50" r="15"/><text x="35" y="55">x</text>
+<circle class="dot" cx="365" cy="50" r="15"/><text x="365" y="55">w</text>
+<circle class="dot" cx="365" cy="116" r="15"/><text x="365" y="121">s</text>
+<circle class="dot" cx="35" cy="116" r="15"/><text x="35" y="121">h</text>
+<circle class="dot" cx="35" cy="203" r="15"/><text x="35" y="208">x</text>
+<circle class="dot" cx="365" cy="203" r="15"/><text x="365" y="208">w</text>
+<circle class="dot" cx="365" cy="269" r="15"/><text x="365" y="274">s</text>
+<circle class="dot" cx="35" cy="269" r="15"/><text x="35" y="274">h</text>
+<circle class="dot" cx="309" cy="269" r="15"/><text x="309" y="274">a</text>
+<circle class="dot" cx="91" cy="269" r="15"/><text x="91" y="274">b</text>
+</svg>
+        <figcaption>The lower route runs from right to left. Two players, a and b, connect the moved path to its new neighbors. The proof supplies these connections under its hypotheses. A tournament need not allow this move at every game.</figcaption>
+      </figure>
+      <p>This rearrangement happens <strong>inside the original tournament</strong>. It builds a cycle containing x → w, one of the cycles that flipping the game would destroy. The hard part is bounding how often different starting paths produce the same loop.</p>
+      <p>The resulting <a href="https://github.com/nazeeh111/open-mathematics/blob/81f44d41bd8848eac7082c70a1619cc41bee6b8c/problems/adams-tournaments/long-arcs.pdf">bound on transitive groups</a> applies when removing a small group of players lets us rank everyone else in a single order, with the higher player winning every match.</p>
+    </section>
+    <section id="sources">
+      <h2>What is left to prove?</h2>
+      <p>A counterexample would have to resist <em>every</em> reversal. In a smallest one, every player has at least four wins and four losses. A player with exactly four wins must reach at least seven more players in two steps. The same restriction holds with every result reversed.</p>
+      <p>Even a <strong>prime</strong> tournament can cause trouble. Prime means there is no group of two or more players, short of the entire field, that every outsider either beats in full or loses to in full. The eight-player example above is prime.</p>
+      <ul class="list">
+        <li><a href="https://github.com/nazeeh111/open-mathematics/blob/81f44d41bd8848eac7082c70a1619cc41bee6b8c/problems/adams-tournaments/thirteen.md">The census through 13 players</a> gives the finite guarantee.</li>
+        <li><a href="https://github.com/nazeeh111/open-mathematics/blob/81f44d41bd8848eac7082c70a1619cc41bee6b8c/problems/adams-tournaments/shell.md">Second neighbors</a> explains the five-player test, with its table of 12,869 cases.</li>
+        <li><a href="https://github.com/nazeeh111/open-mathematics/blob/81f44d41bd8848eac7082c70a1619cc41bee6b8c/problems/adams-tournaments/long-arcs.md">Long backward arcs</a> proves the counting bound and gives the eight-player example.</li>
+        <li><a href="https://github.com/nazeeh111/open-mathematics/blob/81f44d41bd8848eac7082c70a1619cc41bee6b8c/problems/adams-tournaments/basin-cuts.md">Two larger examples</a> show why all three games of a chosen triangle can be bad choices.</li>
+        <li><a href="https://github.com/nazeeh111/open-mathematics/blob/81f44d41bd8848eac7082c70a1619cc41bee6b8c/problems/adams-tournaments/lean/dense/README.md">Lean verification</a> separates the formal proofs from the written and computational ones.</li>
+      </ul>
+      <p>Nazeeh Abdul-Hadi chose the problem and the tests on prime tournaments. OpenAI Codex developed the arguments, code and illustrations. These results are unrefereed. <a href="https://www.openproblemgarden.org/op/adams_conjecture">Original problem</a></p>
+    </section>
+  </article>
+  <footer><a href="../#adams-tournaments">All papers</a><a href="#">Back to top</a></footer>
+</main>
+</body>
+</html>
