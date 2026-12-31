@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which switch should you check first?</title>
+  <meta name="description" content="Try six switches with different costs. See how an expensive first question can lower the worst possible total, then follow a small decision tree.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/decision-tree-learning/guards/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Which switch should you check first?">
+  <meta property="og:description" content="A question costing 100 beats either question costing one. Pick an opening move, change the prices and follow the tree.">
+  <meta property="og:url" content="https://nazeeh111.github.io/research/decision-tree-learning/guards/">
+  <meta property="og:image" content="https://nazeeh111.github.io/research/decision-tree-learning/guards/switches.png">
+  <meta property="og:image:alt" content="Six connected switches. Starting at a costs 209 in the worst case, while starting at c costs 208.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="guards.css">
+  <script src="guards.js" defer></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Research">
+    <a href="../#guards">← Decision tree learning</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/4c933fa007995ff7717511482cd07bb53719547b/problems/23-decision-tree-learning/gate-rank/guards.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+  </nav>
+  <header>
+    <h1>Which switch should you check first?</h1>
+    <p>The light is on if <strong>both ends of any line</strong> are on. Checking a switch costs the number inside its circle. How much must you be ready to pay to learn the answer for sure?</p>
+  </header>
+  <noscript>Starting at a or b costs 209 in the worst case. Starting at c or y costs 208. The example works because the first expensive answer can rule out several later tests. Enable JavaScript to change the prices and follow a path.</noscript>
+  <div id="lab" hidden>
+    <section aria-labelledby="choose">
+      <div class="heading">
+        <h2 id="choose">Pick the first switch</h2>
+        <button id="reset" type="button">Reset</button>
+      </div>
+      <div class="study">
+        <div>
+          <div class="network" role="group" aria-label="Six switches and their prices" aria-describedby="pairs">
+            <svg aria-hidden="true" viewBox="0 0 400 228" preserveAspectRatio="none">
+              <path d="M44 48 H356 M44 48 L148 180 L252 48 M44 180 H148"/>
+              <path class="cheap" d="M44 48 H148"/>
+            </svg>
+            <button id="a" type="button" class="vertex" aria-pressed="true"><i>a</i><span>1</span></button>
+            <button id="b" type="button" class="vertex" aria-pressed="false"><i>b</i><span>1</span></button>
+            <button id="c" type="button" class="vertex" aria-pressed="false"><i>c</i><span>100</span></button>
+            <button id="d" type="button" class="vertex" aria-pressed="false"><i>d</i><span>2</span></button>
+            <button id="y" type="button" class="vertex" aria-pressed="false"><i>y</i><span>105</span></button>
+            <button id="z" type="button" class="vertex" aria-pressed="false"><i>z</i><span>2</span></button>
+          </div>
+          <p id="pairs">The six pairs are <strong>ab</strong>, bc, cd, ay, cy and yz.</p>
+          <div class="slider">
+            <label for="price">Price of <i>c</i></label>
+            <input type="range" min="2" max="200" value="100" id="price">
+            <output for="price" id="m">100</output>
+          </div>
+          <p class="hint">The price of <i>y</i> stays five units above <i>c</i>.</p>
+        </div>
+        <div class="result" role="status" aria-atomic="true">
+          <span class="kicker" id="headline">Starting at a</span>
+          <div class="total"><strong id="total">209</strong> in the worst case</div>
+          <dl>
+            <div><dt id="feeLabel">Cost to check a</dt><dd id="fee">1</dd></div>
+            <div><dt>Still needed if off</dt><dd id="low">208</dd></div>
+            <div><dt>Still needed if on</dt><dd id="high">208</dd></div>
+          </dl>
+          <p id="math"></p>
+          <p id="judgment"></p>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="choices">
+      <h2 id="choices">Compare all six starts</h2>
+      <p>After the first answer, use the best possible strategy for what remains. A lower worst-case total is better.</p>
+      <div class="scores" id="scores"></div>
+      <p id="gap" class="hint"></p>
+      <details>
+        <summary>Why does asking about c work?</summary>
+        <p>If <i>c</i> is on, any of its neighbors <i>b</i>, <i>d</i> or <i>y</i> can turn the light on. If all three are off, no other pair can work. Those three checks are enough.</p>
+        <p>If <i>c</i> is off, the remaining lines are <i>ab</i>, <i>ay</i> and <i>yz</i>. Ask about <i>a</i>. When it is off, only <i>yz</i> remains. When it is on, either <i>b</i> or <i>y</i> will do.</p>
+        <p>The calculator tries every first question, then repeats the calculation for both possible answers until the light is decided. It keeps the cheaper strategy and charges the more expensive answer at every step.</p>
+      </details>
+    </section>
+    <section aria-labelledby="journey">
+      <div class="heading">
+        <h2 id="journey">Follow one path</h2>
+        <button id="back" type="button">Undo</button>
+      </div>
+      <p id="startNote"></p>
+      <ol id="path" aria-label="Answers and prices"></ol>
+      <div class="pathControls">
+        <div aria-live="polite">
+          <p id="next"></p>
+          <p class="hint" id="account"></p>
+        </div>
+        <div class="answers">
+          <button type="button" id="off">Off</button>
+          <button type="button" id="on" class="primary">On</button>
+          <button type="button" id="again" hidden>Try another path</button>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="study">
+      <h2 id="study">What changes inside a larger tree?</h2>
+      <p>In the paper, finding one switch’s value can require a whole decision tree. The learner first checks shared conditions. It can skip a large branch once a condition has failed. When it writes the final tree, every copy of a branch counts.</p>
+      <p>On a separate example with 15 bits, the learner wrote a tree with <strong>10 leaves</strong>. It made 1,024 errors on 32,768 inputs, exactly the allowed fraction of 1 in 32. The proof gives a polynomial-time guarantee for a family of hidden rules. The general monotone problem remains open.</p>
+    </section>
+  </div>
+  <footer>
+    <a href="../#guards">Back to the research</a>
+    <a href="../transcripts/">Try another rule →</a>
+  </footer>
+</main>
+</body>
+</html>
