@@ -50,8 +50,41 @@ const values = id => {
 };
 for(const id of ["dimension","neighbor-design"]) get(id).value=values(id)[0];
 const scripts=Array.from(html.matchAll(/<script src="([^"]+)" defer/g),m=>m[1]);
-assert.deepEqual(scripts,['neighbors.js','proof.js','records.js','reader.js']);
+assert.deepEqual(scripts,['gain-list.js','neighbors.js','proof.js','records.js','reader.js']);
 for(const name of scripts)vm.runInContext(read(name),ctx,{filename:name});
+{
+  const checkGain = (winner,ratio) => {
+    assert.equal(get('gain-panel').hidden,false);
+    assert.equal(get('gain-fallback').hidden,true);
+    assert.equal(get('gain-winner').textContent,'Sensors '+winner);
+    assert.equal(get('gain-ratio').textContent,'≤ '+ratio+' × RMS');
+    const selected = Array.from({length:7},(_,k)=>k).filter(k=>get('gain-block-'+k).dataset.min==='yes');
+    assert.equal(selected.length,1);
+    assert.equal(get('gain-upper-'+selected[0]).textContent,'≤ '+ratio);
+  };
+  checkGain('3, 4, 5, 6','0.044215');
+  get('gain-default').emit('click');
+  checkGain('1, 4, 5, 6','0.082390');
+  get('gain-four').emit('click');
+  checkGain('2, 3, 4, 7','0.011517');
+  for(let i=0;i<7;i++){
+    for(let k=-4;k<=4;k++){
+      const switcher=get('gain-control-'+i);
+      switcher.value=String(k);
+      switcher.emit('input');
+      assert(!get('gain-panel').hidden);
+      assert.equal(switcher['aria-valuetext'],(k<0?'1/'+2**(-k):String(2**k))+'×');
+      assert(Number(get('gain-ratio').textContent.split(' ')[1])<=.083);
+    }
+  }
+  get('gain-control-3').value='5';
+  get('gain-control-3').emit('input');
+  assert(get('gain-panel').hidden);
+  assert(!get('gain-fallback').hidden);
+  get('gain-one').emit('click');
+  checkGain('3, 4, 5, 6','0.044215');
+  console.log('Verified all 63 sensor slider positions, three presets and an invalid setting.');
+}
 assert(!get('reader').hidden);
 const keys = values("dimension");
 assert.deepEqual(keys.sort(),Object.keys(records).sort());

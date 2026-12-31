@@ -1,0 +1,55 @@
+#gain-list { --gain: #00665c; --strong: #fff; }
+#gain-panel { margin: 1.2rem 0; background: var(--panel); padding: clamp(.65rem, 2vw, 1.15rem); }
+#gain-list .gain-result {
+  display: flex; flex-wrap: wrap; gap: .2rem .9rem; align-items: center;
+  justify-content: space-between; background: var(--paper); padding: .75rem 1rem;
+  border-left: 4px solid var(--gain); color: var(--ink);
+}
+#gain-list .gain-result b { display: block; }
+#gain-list .gain-result strong { font-size: clamp(1.05rem, 3.4vw, 1.45rem); font-variant-numeric: tabular-nums; color: var(--gain); }
+#gain-list .gain-note { color: var(--muted); font-size: .94rem; margin: .7rem 0 .1rem; }
+#gain-list .gain-actions { display: flex; flex-wrap: wrap; gap: .48rem; margin: .9rem 0 1rem; }
+#gain-list button {
+  cursor: pointer; font: inherit; color: var(--accent); background: var(--paper);
+  border: 1px solid var(--edge); padding: .5rem .7rem; min-height: 2.65rem;
+}
+#gain-list button:hover { text-decoration: underline; }
+#gain-list :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#gain-list .gain-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr); gap: 1.3rem; }
+#gain-list fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
+#gain-list legend { padding: 0; font-weight: 650; margin: 0 0 .22rem; }
+#gain-list label { display: grid; grid-template-columns: 1.1rem 1fr 3.5rem; gap: .35rem; align-items: center; min-height: 2.45rem; }
+#gain-list label span { font-variant-numeric: tabular-nums; }
+#gain-list label span:last-child { text-align: right; }
+#gain-list input[type="range"] { margin: 0; min-width: 0; width: 100%; height: 2.25rem; accent-color: var(--gain); cursor: pointer; }
+#gain-list table { border-collapse: collapse; width: 100%; margin: 0; padding: 0; font-variant-numeric: tabular-nums; }
+#gain-list th,#gain-list td { border: 0; padding: .18rem .28rem; white-space: nowrap; text-align: right; }
+#gain-list thead th { font-size: .88rem; color: var(--muted); padding-top: 0; }
+#gain-list th:first-child { text-align: left; }
+#gain-list tbody tr { height: 2.45rem; }
+#gain-list tbody th { font-weight: 525; letter-spacing: .08em; }
+#gain-list tbody th::before { content: ""; display: inline-block; width: 1.2em; }
+#gain-list tr[data-min="yes"] { background: var(--gain); color: var(--strong); }
+#gain-list tr[data-min="yes"] th::before { content: "→"; }
+#gain-list summary { cursor: pointer; padding: .45rem 0; color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+  #gain-list { --gain: #7cddce; --strong: #0c2925; }
+}
+@media (max-width: 42rem) {
+  #gain-list .gain-grid { grid-template-columns: minmax(0,1fr); gap: 1.2rem; }
+  #gain-list table { font-size: .96rem; }
+  #gain-list thead th { font-size: .83rem; }
+  #gain-list button { font-size: .91rem; }
+}
+@media (max-width: 23rem) {
+  #gain-list thead th { white-space: normal; }
+  #gain-list th,#gain-list td { font-size: .83rem; padding-inline: .1rem; }
+}
+@media print {
+  #gain-list { --gain: #102d40; --strong: #fff; }
+  #gain-list .gain-actions,#gain-list input,#gain-help { display: none; }
+  #gain-list label { grid-template-columns: 2rem auto; min-height: 1.7rem; }
+  #gain-list label span:last-child { text-align: left; }
+  #gain-list tr[data-min="yes"] { background: transparent; color: var(--ink); font-weight: 700; }
+  #gain-list .gain-grid { grid-template-columns: 1fr 2fr; break-inside: avoid; }
+}
