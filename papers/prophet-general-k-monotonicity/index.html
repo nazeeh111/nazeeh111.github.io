@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Strict Horizon Monotonicity for the Multi-Unit i.i.d. Prophet Inequality (ORdos Problem 58)</title>
-  <meta name="description" content="Partial progress on ORdos Problem 58: Lean 4 formalization of strict horizon decrease for D &gt;= 50 (ORdos issue 9), with computer-assisted certificates for the remaining ranges.">
+  <meta name="description" content="The December 17 preprint reports a computer-assisted comparison of adjacent horizons and a partial Lean proof. A December 31 follow-up gives a stronger bound and corrects the second cost calculation.">
   <link rel="canonical" href="https://nazeeh111.github.io/papers/prophet-general-k-monotonicity/">
   <meta name="citation_title" content="Strict horizon monotonicity for the multi-unit i.i.d. prophet inequality">
   <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
@@ -36,7 +36,7 @@
       "@id": "https://nazeeh111.github.io/papers/prophet-general-k-monotonicity/#article",
       "headline": "Strict horizon monotonicity for the multi-unit i.i.d. prophet inequality",
       "name": "Strict horizon monotonicity for the multi-unit i.i.d. prophet inequality",
-      "description": "Partial progress on ORdos Problem 58: Lean 4 formalization of strict horizon decrease for D >= 50 (ORdos issue 9), with computer-assisted certificates for the remaining ranges.",
+      "description": "The December 17 preprint reports a computer-assisted comparison of adjacent horizons and a partial Lean proof. A December 31 follow-up gives a stronger bound and corrects the second cost calculation.",
       "author": {
         "@id": "https://nazeeh111.github.io/#nazeeh-abdul-hadi"
       },
@@ -75,13 +75,21 @@
       <p>Nazeeh Abdul-Hadi (ORCID <a href="https://orcid.org/0009-0002-8713-2577">0009-0002-8713-2577</a>) · 2026-12-17</p>
     </header>
     <section>
-      <h2>Abstract and Scope</h2>
-      <p>This paper reports partial progress on ORdos Problem 58 (contributed by Will Ma), the question whether the multi-unit prophet ratio strictly decreases with the horizon for every 1 &lt;= k &lt;= T over known nonnegative i.i.d. laws of finite positive mean. The Lean 4 formalization covers the regime D &gt;= 50, recorded as partial progress in <a href="https://github.com/ordos-problems/ordos-problems.github.io/issues/9">ORdos issue 9</a>, which states that the monotonicity question for each fixed k remains open. The manuscript gives a computer-assisted argument for a strict decrease of at least (1 / (1000 T)) * sqrt(k / ((T+1)(T+1-k))), combining a stopped-moment bound, 17,639 finite rectangle rows, 196 free-rule rows, and 58 continuous spline regions verified by integer arithmetic. Scope limit: this is partial progress, not a resolution of Problem 58; the optimal uniform constant remains open. The displayed bound is the manuscript's computer-assisted argument. The Lean 4 result recorded in ORdos issue 9 is the separate regime D &gt;= 50.</p>
-      <p><strong>Direct PDF (same-host):</strong> <a href="monotonicity.pdf">monotonicity.pdf</a></p>
-      <p><strong>Zenodo Version DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25386109">https://doi.org/10.5281/zenodo.25386109</a></p>
-      <p><strong>Figshare preprint DOI:</strong> <a href="https://doi.org/10.6084/m9.figshare.35411527">10.6084/m9.figshare.35411527</a></p>
-      <p><a href="https://github.com/ordos-problems/ordos-problems.github.io/issues/9">ORdos issue 9 (partial progress, D &gt;= 50)</a></p>
-      <p><strong>Pinned Repository Source:</strong> <a href="https://github.com/nazeeh111/open-mathematics/blob/f3739c1ef7cdfa59a24dab26370a53a9995bf015/problems/22-multi-unit-prophet-inequality/monotonicity/monotonicity.pdf">nazeeh111/open-mathematics @ f3739c1ef7cd</a></p>
+      <h2>Research update of 31 December 2026</h2>
+      <p><a href="https://github.com/nazeeh111/open-mathematics/blob/dc2331a4aeee2d01d77f2b00fff89956de4c02fd/problems/22-multi-unit-prophet-inequality/horizon-comparison/comparison.pdf">One fewer draw in the multi-unit i.i.d. prophet inequality</a> gives a computer-assisted proof of strict decrease for every selection budget. The proof is an unrefereed author claim. Two cost estimates still rely on calculations outside Lean.</p>
+      <p>With five places and 23 offers, a buyer can pass 18 times. With 22 offers, the buyer can pass only 17 times. The paper asks how much of the value of the best five offers a buyer can guarantee in each game. The buyer knows the common law, can use private randomness and must decide on each offer as it arrives.</p>
+      <p>In general, let <var>v</var>(<var>k</var>, <var>T</var>) be the worst guaranteed fraction of the expected sum of the largest <var>k</var> actual offers. The two horizons are optimized separately over nonnegative i.i.d. laws of finite positive mean. Will Ma’s ORdős Problem 58 asks whether the guarantee can ever increase. The paper claims that for every 1 ≤ <var>k</var> ≤ <var>T</var>,</p>
+      <p><var>v</var>(<var>k</var>, <var>T</var>) − <var>v</var>(<var>k</var>, <var>T</var> + 1) &gt; √[<var>k</var> / ((<var>T</var> + 1)(<var>T</var> + 1 − <var>k</var>))] / (400<var>T</var>).</p>
+      <p>Recomputing all 21,118 rectangle tests after a <a href="https://github.com/nazeeh111/open-mathematics/blob/dc2331a4aeee2d01d77f2b00fff89956de4c02fd/problems/22-multi-unit-prophet-inequality/horizon-comparison/correction.md">boundary correction</a> changed 323 upper bounds in the second calculation. Both calculations retain positive margins. The separate <a href="https://github.com/nazeeh111/open-mathematics/blob/dc2331a4aeee2d01d77f2b00fff89956de4c02fd/problems/22-multi-unit-prophet-inequality/horizon-comparison/review.md">Lean reduction</a> leaves 11,296,390 pairs for weak and strict decrease. No universal Lean proof or official acceptance is claimed.</p>
+      <p><a href="https://github.com/nazeeh111/open-mathematics/blob/dc2331a4aeee2d01d77f2b00fff89956de4c02fd/problems/22-multi-unit-prophet-inequality/horizon-comparison/README.md">Reader’s guide</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/dc2331a4aeee2d01d77f2b00fff89956de4c02fd/problems/22-multi-unit-prophet-inequality/horizon-comparison/comparison.tex">LaTeX</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/dc2331a4aeee2d01d77f2b00fff89956de4c02fd/problems/22-multi-unit-prophet-inequality/horizon-comparison/arxiv.tar.gz">Source archive</a></p>
+    </section>
+    <section>
+      <h2>Original paper of 17 December 2026</h2>
+      <p>The original paper gave a computer-assisted argument with coefficient 1/1000. The result recorded in <a href="https://github.com/ordos-problems/ordos-problems.github.io/issues/9">ORdős issue 9</a> covers the range √[<var>k</var>(<var>T</var> + 1 − <var>k</var>) / (<var>T</var> + 1)] ≥ 50. The PDF and identifiers below refer to that earlier version. For a new calculation use the corrected archive above.</p>
+      <p><strong>Original PDF</strong> · <a href="monotonicity.pdf">monotonicity.pdf</a></p>
+      <p><strong>Zenodo version DOI</strong> · <a href="https://doi.org/10.5281/zenodo.25386109">https://doi.org/10.5281/zenodo.25386109</a></p>
+      <p><strong>Figshare preprint DOI</strong> · <a href="https://doi.org/10.6084/m9.figshare.35411527">10.6084/m9.figshare.35411527</a></p>
+      <p><strong>Pinned repository source</strong> · <a href="https://github.com/nazeeh111/open-mathematics/blob/f3739c1ef7cdfa59a24dab26370a53a9995bf015/problems/22-multi-unit-prophet-inequality/monotonicity/monotonicity.pdf">nazeeh111/open-mathematics @ f3739c1ef7cd</a></p>
     </section>
   </main>
 </body>
