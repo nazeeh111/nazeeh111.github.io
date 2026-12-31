@@ -2,6 +2,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const { chromium } = require("playwright-core");
+require("./check-tournament.cjs");
 
 async function run(browser) {
   const baseURL = process.argv[2] || "http://127.0.0.1:8000";
@@ -14,16 +15,48 @@ async function run(browser) {
     });
     page.setDefaultTimeout(5000);
     page.on("pageerror", error => faults.push(error.message));
-    await page.goto(width === 390 ? "/research/" : "/");
     const papers = page.locator(".paper:visible");
+    await page.goto(width === 390 ? "/research/" : "/");
     const total = await papers.count();
     assert(total > 0);
     const noOverflow = async () =>
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
              "Horizontal overflow at " + width + " on " + page.url());
     await noOverflow();
+    // Each choice starts again from the original tournament.
+    await page.goto("/research/adams-tournaments/");
+    const four = page.locator("#four-choices button");
+    assert.equal(await four.count(), 6);
+    const testGames = require("../research/adams-tournaments/flip.js");
+    for (const [i,j] of testGames.arcs(testGames.matches.four)) {
+      const btn = page.locator('#four-choices button[value="'+i+j+'"]');
+      await btn.click();
+      const size = testGames.compare(testGames.matches.four,i,j).after.length;
+      assert.equal(await btn.getAttribute("aria-pressed"),"true");
+      assert.equal(await page.locator("#boards .draw:nth-child(2) b").innerText(), size+(size===1?" cycle":" cycles"));
+      assert.equal(await page.locator("#boards .ink-move").count(),2);
+    }
+    assert.equal(await page.locator("#eight-choice option").count(),28);
+    for (const [i,j] of testGames.arcs(testGames.matches.eight)) {
+      await page.selectOption("#eight-choice",""+i+j);
+      const result = testGames.compare(testGames.matches.eight,i,j);
+      assert.equal(await page.locator(".scores div:nth-child(2) strong").innerText(),String(result.after.length));
+      assert.deepEqual((await page.locator("#breakdown tbody tr td:nth-child(3)").allInnerTexts()).map(Number),result.newCounts);
+    }
+    await page.locator('#presets button[value="15"]').click();
+    assert.equal(await page.inputValue("#eight-choice"),"15");
+    assert.equal(await page.locator(".scores div:last-child strong").innerText(),"114 fewer");
+    await noOverflow();
     if (process.env.PAPER_SCREENS) {
       fs.mkdirSync(process.env.PAPER_SCREENS, { recursive: true });
+      await page.locator('#four-choices button[value="12"]').click();
+      await page.locator('#presets button[value="24"]').click();
+      for (const name of ["four","eight","local","proof"]) {
+        await page.locator("#"+name).screenshot({path:process.env.PAPER_SCREENS+"/adam-"+name+"-"+width+".png"});
+      }
+    }
+    await page.goto(width === 390 ? "/research/" : "/");
+    if (process.env.PAPER_SCREENS) {
       await page.screenshot({ path: process.env.PAPER_SCREENS + "/" + width + ".png" });
     }
     const query = page.getByRole("searchbox");
@@ -78,9 +111,9 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the 44 parallel QSP studies and the separate illustrated guide.
+    // Check the 50 parallel QSP studies and the separate illustrated guide.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 44);
+    assert.equal(await papers.count(), 50);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -1368,6 +1401,8 @@ async function run(browser) {
     await require("./check-pqsp-certificates.cjs")(page, width, noOverflow);
     await require("./check-pqsp-geometry.cjs")(page, width, noOverflow);
     await require("./check-pqsp-mixtures.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-splits.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-clearance.cjs")(page, width, noOverflow);
     await require("./check-pqsp-guide.cjs")(page, width, noOverflow);
     await require("./check-pqsp-quadratics.cjs")(page, width, noOverflow);
     await page.goto("/research/pqsp-tradeoffs/#experiment");
@@ -1789,6 +1824,8 @@ async function run(browser) {
   await require("./check-pqsp-certificates.cjs").plain(plain);
   await require("./check-pqsp-geometry.cjs").plain(plain);
   await require("./check-pqsp-mixtures.cjs").plain(plain);
+  await require("./check-pqsp-splits.cjs").plain(plain);
+  await require("./check-pqsp-clearance.cjs").plain(plain);
   await plain.goto("/research/pqsp-quadratics/");
   assert(await plain.locator("#peak-controls").isHidden());
   assert.equal(await plain.locator("#joint-readout").innerText(), "2.27%");
@@ -1819,6 +1856,12 @@ async function run(browser) {
   assert.equal(await plain.locator("#branches [data-join]").count(), 24);
   assert.match(await plain.locator("#contact-verdict").innerText(), /Ten contacts/);
   assert.equal(await plain.locator("#contacts [data-site]:visible").count(), 12);
+  await plain.goto("/research/adams-tournaments/");
+  assert(await plain.locator("#four-controls").isHidden());
+  assert(await plain.locator("#eight-controls").isHidden());
+  assert.equal(await plain.locator("svg").count(),4);
+  assert.equal(await plain.locator("#breakdown tbody tr").count(),6);
+  assert.equal(await plain.locator(".scores div:nth-child(2) strong").innerText(),"211");
   await plain.close();
   assert.deepEqual(faults, []);
 }

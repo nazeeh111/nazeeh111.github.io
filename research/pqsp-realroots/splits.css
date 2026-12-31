@@ -1,0 +1,103 @@
+/* The portfolio and parallel QSP guide supply the type, palette and layout. */
+.splits svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.splits svg text.ink {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.splits svg .trace {
+  stroke-width: 2.2;
+}
+.splits svg .second {
+  fill: none;
+  stroke: var(--rust);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 5 3;
+}
+.splits svg .other,
+.splits svg .slot {
+  fill: var(--paper);
+  stroke: var(--muted);
+  stroke-width: 1.3;
+}
+.splits svg .slot {
+  fill: var(--panel);
+  stroke: var(--edge);
+  stroke-width: 0.8;
+}
+.splits svg .marker {
+  fill: var(--rust);
+  stroke: var(--paper);
+  stroke-width: 1.3;
+}
+.splits svg .root {
+  fill: var(--paper);
+  stroke: var(--lagoon);
+  stroke-width: 1.6;
+}
+.splits input[type="range"] {
+  border: 0;
+  background: transparent;
+}
+.splits summary {
+  color: var(--accent);
+  padding-block: 0.6rem;
+}
+.splits table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.splits caption {
+  color: var(--muted);
+  padding-block: 0.4rem;
+  text-align: start;
+}
+.splits th,
+.splits td {
+  padding: 0.45rem 0.2rem;
+  line-height: 1.4;
+  text-align: end;
+  border-bottom: 1px solid var(--edge);
+}
+.splits th:first-child {
+  text-align: start;
+}
+@media (max-width: 28rem) {
+  .splits svg text {
+    font-size: 14px;
+  }
+  .splits table {
+    font-size: 0.93rem;
+  }
+}
+@media (forced-colors: active) {
+  .splits svg * {
+    forced-color-adjust: none;
+  }
+  .splits {
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --paper: Canvas;
+    --panel: Canvas;
+    --lagoon: CanvasText;
+    --rust: LinkText;
+    --edge: CanvasText;
+  }
+}
+@media print {
+  .splits {
+    --rust: black;
+    --lagoon: black;
+    --ink: black;
+    --edge: black;
+    --muted: black;
+    --panel: white;
+    --paper: white;
+  }
+  .splits table {
+    break-inside: avoid;
+  }
+}
