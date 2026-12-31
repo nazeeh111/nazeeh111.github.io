@@ -95,6 +95,8 @@ Run `node tools/check-pqsp-quadratics.cjs` for the two-circuit figure. Run `node
 
 ## Split a polynomial between parallel threads
 
+[Compare all 35 splits](https://nazeeh111.github.io/research/parallel-angles/#experiment) of eight roots. Recompute the complete rank order, slopes, continuous price bounds and trial ceilings with `python3 -BO tools/check-angles-data.py ../open-physics/problems/parallel-qsp` at the [linked revision](https://github.com/nazeeh111/open-physics/tree/15e57002a7df2d519b49bb26df86e2f65594a3e0/problems/parallel-qsp). Run `node tools/check-angles.cjs` to test every row and all three shortcuts without a browser.
+
 [Move one root](https://nazeeh111.github.io/research/parallel-packets/#experiment) between two million-degree factors. Compare the exact trial prescriptions and certified costs under two choices of background root. Run `node tools/check-root-transfer.cjs ../open-physics/problems/parallel-qsp` with the [matching source](https://github.com/nazeeh111/open-physics/tree/b75ee40d07c31398f0411dad350fea7e50984f0f/problems/parallel-qsp) to verify the PDF, all 18 enclosures and the controls.
 
 [Select three or four roots](https://nazeeh111.github.io/research/parallel-mesh/#roots), then change the tolerance on 21 Gaussian filters. [Compare the cosine filters](https://nazeeh111.github.io/research/parallel-waves/#compare) at eleven frequencies and two serial caps. Use `python3 -BO tools/check-filter-data.py ../open-physics/problems/parallel-qsp` with the [matching source](https://github.com/nazeeh111/open-physics/tree/5cd2c86106f1499ccd18ccb0d6453fef9986802a/problems/parallel-qsp) to verify the numbers and PDFs. `node tools/check-filter-prices.cjs` checks the interactions against every row without a browser.

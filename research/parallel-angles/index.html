@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The one-half exponent for splitting a polynomial with roots on an interval</title>
+  <meta name="description" content="Why two polynomial factors can peak in different places. Explore every split of an eight-root filter and see which split actually costs least.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/parallel-angles/">
+  <meta name="citation_title" content="The one-half exponent for splitting a polynomial with roots on an interval">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/31">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/parallel-angles/angles.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/parallel-angles/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="angles.css">
+  <script src="data.js" defer></script>
+  <script src="angles.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Approximation theory · Quantum information · Preprint · 31 December 2026</p>
+        <h1>The one-half exponent for splitting a polynomial with roots on an interval</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Split <i>n</i> roots between two factors of nearly equal degree. If all roots lie between −1 and 1, the worst cost of the best split grows as <i>n</i><sup>½ + o(1)</sup>. The roots can be repeated or spaced however you like.</p>
+        <ul class="links">
+          <li><a href="/research/parallel-angles/angles.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/15e57002a7df2d519b49bb26df86e2f65594a3e0/problems/parallel-qsp/paper/arxiv/angles.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/15e57002a7df2d519b49bb26df86e2f65594a3e0/problems/parallel-qsp/edges">Inputs and certificates</a></li>
+        </ul>
+      </header>
+      <section>
+        <h2>Why the peaks matter</h2>
+        <p>Take the largest magnitude of each factor on the interval. Multiply these two numbers and divide by the largest magnitude of the original polynomial. That ratio is the normalization cost <i>K</i>. It is one when both factors peak together. If the peaks separate, scaling the factors for two parallel quantum filters can cost much more.</p>
+        <p>The exponent above means that every fixed power just above one half eventually suffices. A bound by a fixed multiple of √<i>n</i> is still open. <a href="angles.pdf#page=20">Theorem 9.1</a> also permits a narrow band of nonreal roots. The sharp power for roots anywhere in the complex plane remains open.</p>
+      </section>
+      <section id="experiment" aria-labelledby="question">
+        <h2 id="question">Does the flattest split win?</h2>
+        <p>Here the full polynomial peaks at zero. A quick rule chooses the split with the smallest slope magnitude there. Check it against the true maxima for eight roots. Swapping the two factors changes nothing, leaving 35 splits.</p>
+        <div class="example">
+          <div id="actions" hidden>
+            <button type="button" id="small">Smallest slope</button>
+            <button type="button" id="best">Lowest cost</button>
+            <button type="button" id="worst">Highest cost</button>
+          </div>
+          <div id="selection" hidden>
+            <label for="item">Rank by cost</label>
+            <input type="range" id="item" min="1" max="35" value="2" step="1">
+          </div>
+          <div class="reading" aria-live="polite" aria-atomic="true">
+            <p id="rank">Rank 2 of 35</p>
+            <p class="set"><b>Factor A</b><span id="row-a">1, 2, 7, 8</span></p>
+            <p class="set"><b>Factor B</b><span id="row-b">3, 4, 5, 6</span></p>
+            <dl class="numbers">
+              <div><dt>Slope numerator</dt><dd id="rise">28,671</dd></div>
+              <div><dt>Cost <i>K</i>, rounded</dt><dd id="norm">1.00001070965</dd></div>
+              <div><dt>Sufficient trials</dt><dd id="trials">295,133</dd></div>
+            </dl>
+            <p id="interpret">The smallest slope gives the second-lowest cost. It needs the same rounded number of trials as the optimum.</p>
+          </div>
+          <figure id="chart" hidden>
+            <figcaption><strong>Cost above one</strong> · Logarithmic scale</figcaption>
+            <svg id="plot" viewBox="0 0 480 211" role="img" aria-label="Excess costs of all 35 splits, sorted from cheapest to most expensive"></svg>
+            <p class="key">Each dot is a different split. The larger dot marks your choice. Each vertical step multiplies the excess by 100.</p>
+          </figure>
+          <details>
+            <summary>Check the roots and continuous bounds</summary>
+            <p>Each factor has four terms of the form 1 + <i>v</i><i>x</i> / 4,194,304. Both have value one at zero. Their derivatives there have opposite signs. Divide the reported slope numerator by 4,194,304 to get the magnitude.</p>
+            <p>The signed integers <i>v</i> for terms 1 through 8 are</p>
+            <ol class="slopes">
+              <li>−4,448,256</li><li>−4,423,681</li><li>−4,341,759</li><li>−4,313,088</li>
+              <li>4,251,648</li><li>4,374,528</li><li>4,444,160</li><li>4,456,448</li>
+            </ol>
+            <p>For this choice the cost lies between <span id="lo">1.0000107096531</span> and <span id="hi">1.0000107096532</span>. Each interval uses rational polynomial bounds over the entire domain. <a href="https://github.com/nazeeh111/open-physics/tree/15e57002a7df2d519b49bb26df86e2f65594a3e0/problems/parallel-qsp/edges/independent">Independent check</a> · <a href="https://github.com/nazeeh111/open-physics/blob/15e57002a7df2d519b49bb26df86e2f65594a3e0/problems/parallel-qsp/software/edge_eight.py">Derivative calculation</a></p>
+          </details>
+        </div>
+        <p>The lowest cost occurs with terms 1, 3, 6 and 7 together. Its slope numerator is 28,673, slightly larger than 28,671. Both choices give 295,133 sufficient trials after rounding. The most expensive choice puts all four slopes of the same sign together.</p>
+      </section>
+      <section>
+        <h2>Reading the trial count</h2>
+        <p>The example uses the direct estimator for tr(ρ²<i>P</i>(ρ)²), where ρ is a density matrix and <i>P</i> is the product of the two factors. Each trial consumes two copies. With independent ideal observations, a sampling error of 0.005 and confidence of at least 95%, the rule rounds 295,120 <i>K</i><sup>4</sup> up to an integer. These are sufficient bounds. They do not measure device performance.</p>
+        <p>When the approximation can change, a short serial polynomial can win for the <a href="angles.pdf#page=28">near-end filters</a>. The <a href="/research/parallel-waves/#compare">cosine example</a> shows where a direct product beats every mixture in the stated comparison class.</p>
+        <p><a href="https://arxiv.org/abs/2409.19043">Martyn, Rossi, Cheng, Liu and Chuang</a> introduced the parallel model. This unrefereed preprint includes an AI assistance statement. <a href="https://github.com/nazeeh111/open-physics/tree/15e57002a7df2d519b49bb26df86e2f65594a3e0/problems/parallel-qsp/lean">Selected proofs in Lean</a> · <a href="https://github.com/nazeeh111/open-physics/blob/15e57002a7df2d519b49bb26df86e2f65594a3e0/problems/parallel-qsp/AUDIT.md">Verification record</a></p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

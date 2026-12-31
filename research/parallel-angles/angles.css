@@ -1,0 +1,29 @@
+.page { --data: #166577; --focus-point: #a43217; }
+@media (prefers-color-scheme: dark) {
+  .page { --data: #82dee2; --focus-point: #ffad80; }
+}
+h2 { font: 600 clamp(1.5rem,4vw,2rem)/1.2 Georgia,serif; letter-spacing:-.018em; margin-block:2rem .7rem; }
+.example { padding-block: 1.35rem; border-block: 1px solid var(--edge); margin-block: 1.5rem; font-variant-numeric:tabular-nums; }
+#actions { display:flex; flex-wrap:wrap; gap:.65rem; }
+#actions button { min-height:2.7rem; padding:.5rem .75rem; border:1px solid var(--edge); color:var(--accent); background:transparent; font-size:.96rem; }
+#actions button[aria-pressed="true"] { background:var(--accent); color:var(--paper); border-color:var(--accent); }
+#actions button:hover { text-decoration:underline; text-underline-offset:.17em; }
+#selection { margin:1.25rem 0 .25rem; color:var(--muted); font-size:.94rem; font-weight:600; }
+#item { display:block; width:100%; padding:0; height:2.2rem; margin:.15rem 0 0; border:0; background:none; accent-color:var(--focus-point); }
+#rank { color:var(--focus-point); margin:.55rem 0; font-size:1.21rem; font-weight:650; }
+.set { display:inline-flex; gap:.6rem; margin:.18rem 1.6rem 0 0; color:var(--muted); }
+.set span { color:var(--ink); }
+.numbers { display:grid; grid-template-columns:auto auto; gap:1rem 1.4rem; margin:1.15rem 0; }
+.numbers dt { color:var(--muted); font-size:.93rem; }
+.numbers dd { margin:.16rem 0 0; font-size:clamp(1.08rem,3.5vw,1.45rem); font-weight:610; line-height:1.24; letter-spacing:-.025em; }
+.numbers div:last-child { grid-column: 1 / -1; }
+#interpret { border-inline-start:3px solid var(--focus-point); padding-inline-start:.8rem; }
+#chart { margin:1.35rem 0 .5rem; }
+#plot { display:block; width:100%; height:auto; margin-block:.6rem 0; }
+.key,figcaption,details { font-size:.928rem; }
+.key,figcaption { color:var(--muted); }
+.key { margin:.25rem 0 1.2rem; }
+.slopes { display:grid; grid-template-columns:repeat(2,1fr); column-gap:1.6rem; padding-left:1.35rem; }
+details summary { padding:.6rem 0; cursor:pointer; font-weight:600; color:var(--accent); }
+@media(max-width:29rem) { .numbers { grid-template-columns:1fr; } .set { display:flex; } #actions { gap:.5rem; } }
+@media print { #actions, #selection { display:none; } }
