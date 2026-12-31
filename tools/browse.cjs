@@ -1550,6 +1550,16 @@ async function run(browser) {
       await page.locator("#rim-proof summary").click();
       await noOverflow();
       console.log(width, "px, rim cuts, lift and traversal steps passed");
+      const branchDiagrams = page.locator("#branches figure svg");
+      assert.equal(await branchDiagrams.count(), 2);
+      for (const [i, expected] of [[0, 12], [1, 8]]) {
+        const item = branchDiagrams.nth(i);
+        assert(await item.isVisible());
+        assert.equal(await item.locator("[data-dual-site]").count(), expected);
+      }
+      await page.locator("#branches summary").click();
+      await noOverflow();
+      console.log(width, "px, both octagon diagrams passed");
     }
     await page.close();
   }
@@ -1800,6 +1810,7 @@ async function run(browser) {
   assert(await plain.locator("#rim-trace").isHidden());
   assert.equal(await plain.locator("#rim-total").innerText(), "13 cells");
   assert(await plain.locator("#rim-cut").isVisible());
+  assert.equal(await plain.locator("#branches [data-join]").count(), 24);
   assert.match(await plain.locator("#contact-verdict").innerText(), /Ten contacts/);
   assert.equal(await plain.locator("#contacts [data-site]:visible").count(), 12);
   await plain.close();
