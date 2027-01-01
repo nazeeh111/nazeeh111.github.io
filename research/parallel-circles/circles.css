@@ -1,0 +1,74 @@
+:root {
+  --curve: #205c79;
+  --peak: #a93b16;
+  --middle: #5c6b7c;
+}
+.theorem {
+  font: 1.42rem/1.6 Georgia,serif;
+  background: var(--panel);
+  text-align:center;
+  padding:.6rem;
+  font-variant-numeric:tabular-nums;
+}
+.theorem sub,.theorem sup {font-size:.72em;}
+.example-lab,#compare {
+  margin:1rem 0 1.65rem;
+  padding:clamp(.9rem,3vw,1.45rem);
+  border:1px solid var(--edge);
+  border-radius:.3rem;
+  font-variant-numeric:tabular-nums;
+}
+select {
+  display:block;
+  width:min(100%,14rem);
+  margin-top:.42rem;
+  padding:.45rem .6rem;
+  min-height:2.75rem;
+  border:1px solid var(--edge);
+  border-radius:.25rem;
+  color:var(--ink);
+  background:var(--paper);
+  font:inherit;
+}
+label,figcaption {font-weight:650;}
+.example-result {
+  display:flex;
+  align-items:baseline;
+  gap:.2rem .65rem;
+  flex-wrap:wrap;
+}
+.example-result strong {font:600 1.65rem Georgia,serif;color:var(--peak);}
+.example-result span {margin-left:auto; color:var(--muted);}
+.plots {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.plots figure {margin:0;}
+.plots svg {display:block; width:100%; height:auto;}
+svg text {font-size:12px;fill:var(--muted);}
+.frame,.trace {fill:none;}
+.frame {stroke:var(--edge);stroke-opacity:.52;stroke-width:.7;}
+.trace {stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+#full {stroke:var(--ink);}
+#f {stroke:var(--peak);}
+#g {stroke:var(--curve);stroke-dasharray:5 3;}
+#explain,#stats,dd {font-size:.95rem;color:var(--muted);}
+#compare h3 {margin:1.1rem 0;}
+.entry {display:flex;flex-wrap:wrap;gap:.25rem .6rem;justify-content:space-between;}
+.rail {margin:.23rem 0 .92rem;height:.8rem;width:100%;background:var(--panel);}
+.rail div {height:100%;background:var(--middle);}
+#best-bar {background:var(--curve);}
+#mix-bar {background:var(--peak);}
+#reading {font-weight:560;}
+#detail {margin-top:1rem;padding-top:.85rem;border-top:1px solid var(--edge);}
+dt {font-weight:600;margin-top:.62rem;}
+dd {margin-left:0; overflow-wrap:anywhere;}
+summary {cursor:pointer;}
+details p:last-child {margin-bottom:.1rem;}
+@media (max-width:560px) {
+  .plots {grid-template-columns:minmax(0,1fr);}
+  .example-result span {margin-left:0;}
+  #compare .entry {font-size:.95em;}
+  .theorem {font-size:1.28rem;}
+}
+@media (prefers-color-scheme:dark) {
+  :root {--curve:#85c8e7;--peak:#ffa175;--middle:#b8c7d8;}
+}
+@media print { .example-lab,#compare {break-inside:avoid;} }

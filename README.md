@@ -121,6 +121,8 @@ Run `node tools/check-pqsp-quadratics.cjs` for the two-circuit figure. Run `node
 
 ## Split a polynomial between parallel threads
 
+[Compare four heat filters](https://nazeeh111.github.io/research/parallel-circles/#experiment) and see the [example forcing a square-root cost](https://nazeeh111.github.io/research/parallel-circles/#example). Run `node tools/check-circles.cjs` to check every displayed cost and link. Run `python3 -BSO tools/check-circles-data.py ../open-physics/problems/parallel-qsp` against the [linked source](https://github.com/nazeeh111/open-physics/tree/0788209e45ca5011ce7f2f0cf1c1424552cac3f8/problems/parallel-qsp) to recheck the underlying rational certificates, data binding and PDF.
+
 [Compare the 16 heat filters](https://nazeeh111.github.io/research/parallel-lift/#experiment) against a positive mixture of the same degree per thread. Run `node tools/check-lift.cjs` to check every displayed cost and link. Run `python3 -BSO tools/check-lift-data.py ../open-physics/problems/parallel-qsp` against the [linked source](https://github.com/nazeeh111/open-physics/tree/86a0f1f026dab8c5099d2afca223111478612ebb/problems/parallel-qsp) to recheck the underlying rational certificates, data binding and PDF.
 
 [Compare all 35 splits](https://nazeeh111.github.io/research/parallel-angles/#experiment) of eight roots. Recompute the complete rank order, slopes, continuous price bounds and trial ceilings with `python3 -BO tools/check-angles-data.py ../open-physics/problems/parallel-qsp` at the [linked revision](https://github.com/nazeeh111/open-physics/tree/15e57002a7df2d519b49bb26df86e2f65594a3e0/problems/parallel-qsp). Run `node tools/check-angles.cjs` to test every row and all three shortcuts without a browser.
