@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 394" width="1000" height="394" role="img" aria-labelledby="title desc">
+<title id="title">The last eight mistakes</title>
+<desc id="desc">For each pass the columns are the votes of A and B. Rows are C and D. The bottom left square is the only one with mistakes on pass two. It needs H to settle the vote.</desc>
+<rect width="1000" height="394" rx="10" fill="#faf9f4"/>
+<g text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
+<text x="185" y="38" fill="#182d37" font-size="21" font-weight="600">Pass 1</text>
+<text x="101" y="75" fill="#182d37" font-size="19" font-weight="400">00</text>
+<text x="49" y="118" fill="#182d37" font-size="19" font-weight="400">00</text>
+<text x="157" y="75" fill="#182d37" font-size="19" font-weight="400">01</text>
+<text x="49" y="174" fill="#182d37" font-size="19" font-weight="400">01</text>
+<text x="213" y="75" fill="#182d37" font-size="19" font-weight="400">10</text>
+<text x="49" y="230" fill="#182d37" font-size="19" font-weight="400">10</text>
+<text x="269" y="75" fill="#182d37" font-size="19" font-weight="400">11</text>
+<text x="49" y="286" fill="#182d37" font-size="19" font-weight="400">11</text>
+<rect x="76" y="85" width="50" height="50" rx="3" fill="#f6ddce"/>
+<text x="101" y="118" fill="#84351d" font-size="23" font-weight="700">8</text>
+<rect x="132" y="85" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="157" y="118" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="188" y="85" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="213" y="118" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="244" y="85" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="269" y="118" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="76" y="141" width="50" height="50" rx="3" fill="#f6ddce"/>
+<text x="101" y="174" fill="#84351d" font-size="23" font-weight="700">8</text>
+<rect x="132" y="141" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="157" y="174" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="188" y="141" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="213" y="174" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="244" y="141" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="269" y="174" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="76" y="197" width="50" height="50" rx="3" fill="#f6ddce"/>
+<text x="101" y="230" fill="#84351d" font-size="23" font-weight="700">8</text>
+<rect x="132" y="197" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="157" y="230" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="188" y="197" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="213" y="230" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="244" y="197" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="269" y="230" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="76" y="253" width="50" height="50" rx="3" fill="#f6ddce"/>
+<rect x="75" y="252" width="52" height="52" rx="3" fill="none" stroke="#182d37" stroke-width="3"/>
+<text x="101" y="286" fill="#84351d" font-size="23" font-weight="700">8</text>
+<rect x="132" y="253" width="50" height="50" rx="3" fill="#f6ddce"/>
+<text x="157" y="286" fill="#84351d" font-size="23" font-weight="700">8</text>
+<rect x="188" y="253" width="50" height="50" rx="3" fill="#f6ddce"/>
+<text x="213" y="286" fill="#84351d" font-size="23" font-weight="700">8</text>
+<rect x="244" y="253" width="50" height="50" rx="3" fill="#f6ddce"/>
+<text x="269" y="286" fill="#84351d" font-size="23" font-weight="700">8</text>
+<text x="185" y="342" fill="#84351d" font-size="23" font-weight="600">56 mistakes</text>
+<text x="504" y="38" fill="#182d37" font-size="21" font-weight="600">Pass 2</text>
+<text x="420" y="75" fill="#182d37" font-size="19" font-weight="400">00</text>
+<text x="368" y="118" fill="#182d37" font-size="19" font-weight="400">00</text>
+<text x="476" y="75" fill="#182d37" font-size="19" font-weight="400">01</text>
+<text x="368" y="174" fill="#182d37" font-size="19" font-weight="400">01</text>
+<text x="532" y="75" fill="#182d37" font-size="19" font-weight="400">10</text>
+<text x="368" y="230" fill="#182d37" font-size="19" font-weight="400">10</text>
+<text x="588" y="75" fill="#182d37" font-size="19" font-weight="400">11</text>
+<text x="368" y="286" fill="#182d37" font-size="19" font-weight="400">11</text>
+<rect x="395" y="85" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="420" y="118" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="451" y="85" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="476" y="118" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="507" y="85" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="532" y="118" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="563" y="85" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="588" y="118" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="395" y="141" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="420" y="174" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="451" y="141" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="476" y="174" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="507" y="141" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="532" y="174" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="563" y="141" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="588" y="174" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="395" y="197" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="420" y="230" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="451" y="197" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="476" y="230" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="507" y="197" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="532" y="230" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="563" y="197" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="588" y="230" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="395" y="253" width="50" height="50" rx="3" fill="#f6ddce"/>
+<rect x="394" y="252" width="52" height="52" rx="3" fill="none" stroke="#182d37" stroke-width="3"/>
+<text x="420" y="286" fill="#84351d" font-size="23" font-weight="700">8</text>
+<rect x="451" y="253" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="476" y="286" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="507" y="253" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="532" y="286" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="563" y="253" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="588" y="286" fill="#004f54" font-size="23" font-weight="400">0</text>
+<text x="504" y="342" fill="#84351d" font-size="23" font-weight="600">8 mistakes</text>
+<text x="823" y="38" fill="#182d37" font-size="21" font-weight="600">Pass 3</text>
+<text x="739" y="75" fill="#182d37" font-size="19" font-weight="400">00</text>
+<text x="687" y="118" fill="#182d37" font-size="19" font-weight="400">00</text>
+<text x="795" y="75" fill="#182d37" font-size="19" font-weight="400">01</text>
+<text x="687" y="174" fill="#182d37" font-size="19" font-weight="400">01</text>
+<text x="851" y="75" fill="#182d37" font-size="19" font-weight="400">10</text>
+<text x="687" y="230" fill="#182d37" font-size="19" font-weight="400">10</text>
+<text x="907" y="75" fill="#182d37" font-size="19" font-weight="400">11</text>
+<text x="687" y="286" fill="#182d37" font-size="19" font-weight="400">11</text>
+<rect x="714" y="85" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="739" y="118" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="770" y="85" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="795" y="118" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="826" y="85" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="851" y="118" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="882" y="85" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="907" y="118" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="714" y="141" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="739" y="174" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="770" y="141" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="795" y="174" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="826" y="141" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="851" y="174" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="882" y="141" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="907" y="174" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="714" y="197" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="739" y="230" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="770" y="197" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="795" y="230" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="826" y="197" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="851" y="230" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="882" y="197" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="907" y="230" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="714" y="253" width="50" height="50" rx="3" fill="#dfefeb"/>
+<rect x="713" y="252" width="52" height="52" rx="3" fill="none" stroke="#182d37" stroke-width="3"/>
+<text x="739" y="286" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="770" y="253" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="795" y="286" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="826" y="253" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="851" y="286" fill="#004f54" font-size="23" font-weight="400">0</text>
+<rect x="882" y="253" width="50" height="50" rx="3" fill="#dfefeb"/>
+<text x="907" y="286" fill="#004f54" font-size="23" font-weight="400">0</text>
+<text x="823" y="342" fill="#004f54" font-size="23" font-weight="600">0 mistakes</text>
+<text x="500" y="377" fill="#182d37" font-size="18" font-weight="400">Columns show A and B. Rows show C and D. Each square covers 16 ballots.</text>
+</g>
+</svg>

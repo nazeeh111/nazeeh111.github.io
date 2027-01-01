@@ -33,6 +33,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang proved a conditional barrier for general targets. The increasing case remains open. Switch on a cube’s edges to see how hidden tests work, compare two ways to explain a six-bit answer, or try recovering a missing bit.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#precision">The last eight mistakes</a></li>
           <li><a href="#bounded">The ninth question</a></li>
           <li><a href="#repetition">When does the fourth vote matter?</a></li>
           <li><a href="#paired">Which group can a decision tree skip?</a></li>
@@ -100,6 +101,24 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="precision">
+        <h2>The last eight mistakes</h2>
+        <p>Eight people vote. After two passes, a decision tree gets 248 of the 256 ballots right. It keeps missing the same question. Can you find the vote that changes the answer?</p>
+        <p><a href="precision/">Try a ballot and compare the paths in four learned trees</a>. Choose a square with eight mistakes. Change just the last vote and see which trees notice.</p>
+        <details>
+          <summary>Why run another pass?</summary>
+          <p>Every pass grows the tree at its leaves. The three passes together looked at 1,059 partial answers. A separate run looked at 4,752 and found a smaller tree. Both runs made the same 74 requests for labels. The first run uses higher cutoffs to illustrate the tradeoff.</p>
+          <p>The paper improves a general time bound when the allowed error is very small. Under the promise that the target is increasing, the learner uses at most (n + 1)s membership queries for n inputs and a bound of s leaves. The time spent choosing questions can still be superpolynomial. Polynomial time for all increasing targets remains open.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/69ed69a0b54c1f1e7aa5559ff1ec35112df2c656/problems/23-decision-tree-learning/precision/precision.pdf">Illustrated paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/69ed69a0b54c1f1e7aa5559ff1ec35112df2c656/problems/23-decision-tree-learning/precision/precision.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/69ed69a0b54c1f1e7aa5559ff1ec35112df2c656/problems/23-decision-tree-learning/precision/precision.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/69ed69a0b54c1f1e7aa5559ff1ec35112df2c656/problems/23-decision-tree-learning/precision/code/README.md">Run the example</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/69ed69a0b54c1f1e7aa5559ff1ec35112df2c656/problems/23-decision-tree-learning/precision/code/phase_fit.py">Membership learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/69ed69a0b54c1f1e7aa5559ff1ec35112df2c656/problems/23-decision-tree-learning/precision/verification.md">Lean proof coverage</a></li>
         </ul>
       </section>
       <section id="bounded">

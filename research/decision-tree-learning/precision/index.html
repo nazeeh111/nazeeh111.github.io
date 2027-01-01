@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The last eight mistakes · Learning decision trees</title>
+  <meta name="description" content="See exactly which answers a decision tree misses on 256 ballots. Try the actual trees from four fits, follow each path and see what the last vote changes.">
+  <link rel="stylesheet" href="maps.css">
+  <script defer src="trees.js"></script>
+  <script defer src="maps.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Research">
+    <a href="../#precision">← Decision tree learning</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/69ed69a0b54c1f1e7aa5559ff1ec35112df2c656/problems/23-decision-tree-learning/precision/precision.pdf">Read the paper (PDF)</a>
+  </nav>
+  <header>
+    <h1>The last eight mistakes</h1>
+    <p>Eight people vote. After two passes, a decision tree gets 248 of the 256 ballots right. All eight mistakes sit in one square.</p>
+  </header>
+
+  <section id="lab" hidden aria-labelledby="which">
+    <h2 id="which">Choose a tree</h2>
+    <div class="stages" id="stages" role="group" aria-label="Choose a tree">
+      <button type="button"><span>Pass 1</span><b>56 misses</b></button>
+      <button type="button"><span>Pass 2</span><b>8 misses</b></button>
+      <button type="button"><span>Pass 3</span><b>0 misses</b></button>
+      <button type="button"><span>Deep fit</span><b>0 misses</b></button>
+    </div>
+    <p id="summary" aria-live="polite"></p>
+
+    <div class="maps">
+      <section>
+        <h3><span>1</span> Pick the first four votes</h3>
+        <p>Each square counts mistakes on the 16 ways the others could vote.</p>
+        <div class="grid" id="pairs" role="group" aria-label="First four votes. Columns A B, rows C D."></div>
+      </section>
+      <section>
+        <h3><span>2</span> Pick the last four votes</h3>
+        <p>Zoom in on the chosen square. Each mark stands for one ballot.</p>
+        <div class="grid" id="rest" role="group" aria-label="Last four votes. Columns E F, rows G H."></div>
+      </section>
+    </div>
+
+    <div class="legend">
+      <span><b class="wrong">×</b> Mistake</span>
+      <span><b class="right">✓</b> Correct</span>
+      <span>0 = No</span>
+      <span>1 = Yes</span>
+    </div>
+
+    <section class="trail" aria-labelledby="ballot">
+      <div class="head">
+        <h3 id="ballot">Follow the ballot</h3>
+        <button type="button" id="start">Back to a missed ballot</button>
+      </div>
+      <div id="votes" role="group" aria-label="Flip one vote"></div>
+      <div role="status" aria-atomic="true">
+        <p id="verdict"></p>
+        <p id="explain"></p>
+        <p id="route"></p>
+      </div>
+    </section>
+    <p class="hint">Try changing only H. Then switch between passes 2 and 3. Which path actually asks H?</p>
+  </section>
+
+  <noscript>
+    <figure>
+      <img src="mistakes.svg" width="1000" height="394" alt="There are seven squares with eight mistakes each after the first pass. The second pass leaves only the bottom left square. The third clears it.">
+      <figcaption>Enable JavaScript to try the four fitted trees. The rule and results are below.</figcaption>
+    </figure>
+  </noscript>
+
+  <article>
+    <h2>Who decides?</h2>
+    <p>The first pair, A and B, vote Yes if either says Yes. The second pair, C and D, need both to say Yes. When the pairs agree, that settles it.</p>
+    <ul>
+      <li>If only the first pair says Yes, take a majority of E, F and G.</li>
+      <li>If only the second says Yes, use H alone.</li>
+    </ul>
+    <p>That last rule applies only when <strong>AB = 00</strong> and <strong>CD = 11</strong>. The second tree never asks H. For each of the eight settings of E, F and G, it gives the same answer on the two possible votes of H. It must miss exactly one of them.</p>
+
+    <h2>The price of another pass</h2>
+    <p>Each pass adds questions below the old leaves. In a separate run the learner searches more thoroughly from the start. Both runs need 74 actual requests for a label. The work done between requests differs.</p>
+    <table>
+      <caption>All four trees tested on all 256 ballots</caption>
+      <thead><tr><th scope="col">Tree</th><th scope="col">Faces</th><th scope="col">Leaves</th><th scope="col">Depth</th><th scope="col">Misses</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Pass 1</th><td>261</td><td>6</td><td>3</td><td>56</td></tr>
+        <tr><th scope="row">Pass 2</th><td>678</td><td>18</td><td>5</td><td>8</td></tr>
+        <tr><th scope="row">Pass 3</th><td>120</td><td>36</td><td>8</td><td>0</td></tr>
+        <tr><th scope="row">Deep fit</th><td>4,752</td><td>28</td><td>7</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p>A <em>face</em> fixes some votes and leaves the rest open. Each row counts faces processed in that pass. The first three passes together process <strong>1,059</strong>. Their final tree has 36 leaves. The separate deep fit processes <strong>4,752</strong> and writes a smaller tree with 28 leaves, the minimum for this rule.</p>
+    <details>
+      <summary>How the experiment relates to the theorem</summary>
+      <p>In both runs the learner knows the size bound 28 and the tolerance 1/128. It can request the answer to any ballot. It receives no description of the voting rule. The maps use all 256 ballots to test the resulting trees.</p>
+      <p>The first run raises two cutoffs to make the effect visible. It requires at least one quarter of the initial minority mass and compares the flip rate to a threshold of (local minority probability + 1/8192) / 32. Only the deep fit uses the settings from the proof.</p>
+      <p>The theorem improves a running time bound for very small allowed errors. The example illustrates a tradeoff. A polynomial time guarantee for every increasing target and every tolerance remains open.</p>
+      <p><a href="https://github.com/nazeeh111/open-mathematics/blob/69ed69a0b54c1f1e7aa5559ff1ec35112df2c656/problems/23-decision-tree-learning/precision/precision.pdf#page=3">Main theorem</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/69ed69a0b54c1f1e7aa5559ff1ec35112df2c656/problems/23-decision-tree-learning/precision/code/check_votes.py">Reproduce the experiment</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/69ed69a0b54c1f1e7aa5559ff1ec35112df2c656/problems/23-decision-tree-learning/precision/verification.md">Proof coverage</a></p>
+    </details>
+  </article>
+  <footer>Nazeeh Abdul-Hadi · <a href="https://github.com/nazeeh111/open-mathematics/blob/69ed69a0b54c1f1e7aa5559ff1ec35112df2c656/problems/23-decision-tree-learning/precision/README.md">Paper, code and proofs</a></footer>
+</main>
+</body>
+</html>
