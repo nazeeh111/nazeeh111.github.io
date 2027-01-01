@@ -110,6 +110,11 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(
 #result code{overflow-wrap:anywhere}
 .scroll-area{overflow-x:auto;padding:4px;max-width:100%;margin:10px 0}
 .scroll-area.diagram{padding-left:0}
+.obstruction{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0;align-items:start}
+.obstruction figure{width:min(238px,100%);text-align:center}
+.obstruction figcaption{margin:0 0 4px;font:18px/1.3 var(--serif);color:var(--text)}
+.obstruction .wall{fill:currentColor;font:17px var(--serif)}
+#result .obstruction p{margin:0 0 5px}
 .cells{border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:center;line-height:1}
 .cells th{font-weight:450;color:var(--muted);font-size:14px;padding:7px 0}
 .cells th:first-child{padding:5px 10px 5px 0;text-align:left}
@@ -152,7 +157,7 @@ button{padding:8px 7px}
 </head>
 <body><main>
 <div class="topline"><a href="https://nazeeh111.github.io/research/#map-folding">Research / Map folding</a>
-<div><a href="#experiment">Try a map</a><a href="two-rows.pdf">Paper PDF</a><a href="https://github.com/nazeeh111/open-mathematics/blob/38b0857a1dd861c9fa2d9d3439465e717b30ea7c/problems/09-map-folding/lean/TwoRows.lean">Lean proof</a></div></div>
+<div><a href="#experiment">Try a map</a><a href="two-rows.pdf">Paper PDF</a><a href="https://github.com/nazeeh111/open-mathematics/blob/878de15d4fddfa2eebb44bc8e938863b43c714fb/problems/09-map-folding/lean/MapClassification.lean">Lean proof</a></div></div>
 <header><h1>How five columns become one stack</h1>
 <p>Ten squares, thirteen labelled creases. Can they fit in one stack without a crossing? This example <b>folds</b>. Follow the six steps below, or <a href="#experiment">test your own map</a>.</p></header>
 <section aria-label="Steps of the sweep">
@@ -304,8 +309,8 @@ button{padding:8px 7px}
 <div id="result" role="status" aria-live="polite" aria-atomic="true"></div>
 </section>
 <footer><p><strong>Why two rows?</strong> A two-row map admits a cubic-time test. Adding just one row makes recognition NP-complete in the same static model. Only the final order of the squares matters.</p>
-<p>Example 1.2 and Section 3 of <a href="two-rows.pdf"><em>A cubic algorithm for two-row map folding</em></a> by Nazeeh Abdul-Hadi. The proof builds on the ray method of Erik D. Demaine, Eric Liu and Tom Morgan and on Demaine’s repair of the stack argument.</p>
-<p><a href="https://github.com/nazeeh111/open-mathematics/tree/38b0857a1dd861c9fa2d9d3439465e717b30ea7c/problems/09-map-folding">Open Mathematics</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/38b0857a1dd861c9fa2d9d3439465e717b30ea7c/problems/09-map-folding/joint-replay.md">Kernel replay</a> · <a href="https://erikdemaine.org/theses/tmorgan.pdf">Morgan’s thesis</a></p>
+<p>Examples 1.2 and 1.3 and the sweep in Section 3 of <a href="two-rows.pdf"><em>A cubic algorithm for two-row map folding</em></a> by Nazeeh Abdul-Hadi. The proof builds on the ray method of Erik D. Demaine, Eric Liu and Tom Morgan and on Demaine’s repair of the stack argument.</p>
+<p><a href="https://github.com/nazeeh111/open-mathematics/tree/878de15d4fddfa2eebb44bc8e938863b43c714fb/problems/09-map-folding">Open Mathematics</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/878de15d4fddfa2eebb44bc8e938863b43c714fb/problems/09-map-folding/joint-replay.md">Kernel replay</a> · <a href="https://erikdemaine.org/theses/tmorgan.pdf">Morgan’s thesis</a> · <a href="https://github.com/edemaine/lean-mapfolding/tree/a8e094c1c2a65634d0bfc2f6332c916cdc3f1342">Joint Horn proof</a></p>
 <p>The browser code computes locally. Its own crossing test checks each displayed order. The Lean proofs apply to the Lean program. The sweep explains the final order and does not prescribe a folding motion.</p></footer>
 </main>
 <script>
@@ -660,7 +665,21 @@ const TwoRows = (() => {
     const [a,b] = cuts[0], w = ring+ring;
     return {...result,ranks,cut:[a,b%ring.length],u:w.slice(a+1,b),f:w.slice(b+1,a+ring.length)};
   }
-  return {solve,verify,encode};
+  // The two possible containments in Example 1.3 and Section 4.1.
+  // Reversing the two rows' comparison signs reverses each displayed list.
+  function crossings({word,bits}) {
+    if (!/^[NS]EW[NS]$/.test(word)) return [];
+    const firstLeft = (word[0] === 'N') === (bits[1] === '1');
+    const lastRight = (word[3] === 'S') === (bits[1] === '1');
+    return [
+      {inside:1,outside:3,page:0,row:word[0] === 'N' ? 1 : 0,
+        columns:firstLeft ? [0,2,1,3] : [3,1,2,0]},
+      {inside:3,outside:1,page:1,row:word[3] === 'S' ? 0 : 1,
+        columns:lastRight ? [1,3,2,4] : [4,2,3,1]}
+    ];
+  }
+
+  return {solve,verify,encode,crossings};
 })();
 if (typeof module !== 'undefined') module.exports = TwoRows;
 
@@ -700,17 +719,49 @@ if (typeof module !== 'undefined') module.exports = TwoRows;
     }
   }
 
+  const shape = (name, attr, text = null) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg',name);
+    for (const [key,value] of Object.entries(attr)) el.setAttribute(key,value);
+    if (text !== null) el.textContent=text;
+    return el;
+  };
+
+  function obstruction(result) {
+    const cases = TwoRows.crossings(result);
+    if (!cases.length) return;
+    add(output,'p','Here is a short obstruction. Look at the ranks of the two cells in each column. Column 2 lies inside both 1 and 3. The seam forces one of those columns to enclose the other.');
+    const box = add(output,'div',null,'obstruction');
+    for (const {inside,outside,page,row,columns} of cases) {
+      const kind = row ? 'lower' : 'upper';
+      const name = row ? 'Bottom' : 'Top';
+      const item = add(box,'figure',null);
+      add(item,'figcaption','Column '+inside+' inside column '+outside);
+      const x = i => 27+i*59;
+      const labels = columns.map(c => (row ? 'Y' : 'X')+c);
+      const svg = shape('svg',{viewBox:'0 0 231 92',role:'img',
+        'aria-label':name+' row on page '+page+'. In order of increasing rank, '+
+          labels.join(', ')+'. The first and third are joined, as are the second and fourth.'});
+      item.appendChild(svg);
+      svg.appendChild(shape('path',{d:'M11 58H220',class:'stem'}));
+      for (const i of [0,1]) {
+        const path = 'M'+x(i)+' 58C'+x(i)+' -4 '+x(i+2)+' -4 '+x(i+2)+' 58';
+        svg.appendChild(shape('path',{d:path,class:'arc '+kind,'data-page':page}));
+      }
+      for (const [i,label] of labels.entries()) {
+        svg.appendChild(shape('circle',{cx:x(i),cy:58,r:4.4,class:'dot '+kind}));
+        svg.appendChild(shape('text',{x:x(i),y:82,class:'wall '+kind},label));
+        if (i) svg.appendChild(shape('text',{x:x(i)-29.5,y:82,class:'col'},'<'));
+      }
+      add(item,'p',name+' row · '+(page ? 'odd' : 'even')+' links','small');
+    }
+    add(output,'p','Read from lower to higher rank. X marks a top cell and Y a bottom cell. The number is its column. In both cases the endpoints alternate on one page, forcing a crossing.','small');
+  }
+
   function arches(parent, result) {
     const {ranks, n} = result;
     const x = i => 19+i*32;
     const w = x(2*n-1)+19, h = 48+Math.min(88,10*n);
     const box = add(parent,'div',null,'scroll-area diagram');
-    const shape = (name, attr, text = null) => {
-      const el = document.createElementNS('http://www.w3.org/2000/svg',name);
-      for (const [key,value] of Object.entries(attr)) el.setAttribute(key,value);
-      if (text !== null) el.textContent=text;
-      return el;
-    };
     const svg = shape('svg',{viewBox:'0 0 '+w+' '+(3*h+42),role:'img',
       'aria-label':'Three noncrossing pages for the ranks in the table'});
     svg.style.width = w+'px';
@@ -769,9 +820,7 @@ if (typeof module !== 'undefined') module.exports = TwoRows;
     } else {
       add(output,'p','The local vertex checks pass. The test tries all '+starts+
         ' possible starting corners. None has a second corner with a valid parse on both sides.');
-      if (/^[NS]EW[NS]$/.test(word)) {
-        add(output,'p','There is also a short obstruction. Column 2 must be inside columns 1 and 3. Whichever of 1 and 3 contains the other, a link crosses a link of the opposite end ray. Section 4.1 proves both cases.');
-      }
+      obstruction(result);
     }
     detail('Compass',word);
     detail('Crease bits',bits);
