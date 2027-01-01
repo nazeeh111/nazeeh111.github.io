@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const { chromium } = require("playwright-core");
 require("./check-tournament.cjs");
+require("./check-ranking.cjs");
 
 async function run(browser) {
   const baseURL = process.argv[2] || "http://127.0.0.1:8000";
@@ -76,12 +77,47 @@ async function run(browser) {
       await page.locator("#lengths summary").first().click();
     }
     await page.selectOption("#profile-size", "11");
+    const preview = page.locator("#rank-result .rank-effect");
+    assert.equal(await preview.innerText(),"0.046% more");
+    assert.equal(await page.locator("#rank-arc option").count(),903);
+    await page.locator('#rank-try [value="31"]').click();
+    assert.equal(await preview.innerText(),"0.002% fewer");
+    await page.locator('#rank-try [value="32"]').click();
+    assert.equal(await preview.innerText(),"0.003% more");
+    await page.locator('#rank-try [value="43"]').click();
+    await noOverflow();
+    const ranking=require("../research/adams-tournaments/ranking.js");
+    for(const key of ["P43-","B18","B27","P17","C17","W15","W11","P43+"]) {
+      const g=ranking.openCase(key);
+      await page.selectOption("#rank-event",key);
+      assert.equal(await page.locator("#rank-arc option").count(),g.games.length);
+      const all=ranking.range(g,"through",g.n);
+      assert.equal(await page.inputValue("#rank-arc"),String(all.most));
+      if(key==="P43-")assert.equal(await preview.innerText(),"1.687% fewer");
+      await page.locator('#rank-actions [value="best"]').click();
+      assert.equal(await page.inputValue("#rank-arc"),String(all.best));
+      await page.locator('#rank-actions [value="most"]').click();
+      assert.equal(await page.inputValue("#rank-arc"),String(all.most));
+      await page.selectOption("#rank-arc",String(g.games.length-1));
+      const numeric=await page.locator(".rank-ledger dd").allTextContents();
+      assert.equal(numeric.at(-1).replaceAll(",",""),String(all.scores.at(-1).after));
+      await noOverflow();
+    }
+    await page.selectOption("#rank-mode","exact");
+    await page.locator("#rank-stop").press("Home");
+    await page.selectOption("#rank-arc","0");
+    assert.equal(await page.inputValue("#rank-stop"),"3");
+    assert.equal(await page.locator(".rank-difference b").innerText(),"1 fewer");
+    await page.selectOption("#rank-mode","from");
+    assert.equal(await preview.innerText(),"0.046% more");
+    await page.locator('#rank-try [value="43"]').click();
+    await noOverflow();
     await noOverflow();
     if (process.env.PAPER_SCREENS) {
       fs.mkdirSync(process.env.PAPER_SCREENS, { recursive: true });
       await page.locator('#four-choices button[value="12"]').click();
       await page.locator('#presets button[value="24"]').click();
-      for (const name of ["four","eight","lengths","local","proof"]) {
+      for (const name of ["four","eight","lengths","ranking","local","proof"]) {
         await page.locator("#"+name).screenshot({path:process.env.PAPER_SCREENS+"/adam-"+name+"-"+width+".png"});
       }
     }
@@ -1923,6 +1959,9 @@ async function run(browser) {
   assert(await plain.locator("#experiment").isHidden());
   await plain.goto("/research/adams-tournaments/");
   assert(await plain.locator("#four-controls").isHidden());
+  assert(await plain.locator("#rank-controls").isHidden());
+  assert.equal(await plain.locator("#rank-result .rank-effect").innerText(),"0.046% more");
+  assert.equal(await plain.locator("#ranking .rank-strip i").count(),82);
   assert(await plain.locator("#profile-controls").isHidden());
   assert.equal(await plain.locator("#length-plot tbody tr").count(),9);
   assert.equal(await plain.locator("#profile-result b").innerText(),"16 more");
