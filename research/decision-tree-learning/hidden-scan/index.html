@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four switches in a sealed box · Learning decision trees</title>
+  <meta name="description" content="Recover the order of four switches using only a yes or no signal. See the comparison used by a decision tree learner.">
+  <link rel="stylesheet" href="scan.css">
+  <script defer src="scan.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Research">
+    <a href="../#hidden-scan">← Decision trees</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/54bb927f01bc096d0cd8fc12cf80a4217f8ee2e2/problems/23-decision-tree-learning/gate-rank/frequency.pdf">Read the paper ↗</a>
+  </nav>
+  <header>
+    <h1>Four switches in a sealed box</h1>
+    <p>A machine checks A, B, C and D in a secret order. It stops at the first switch that’s off. Its only signal is whether it needed <strong>more than the allowed checks</strong>.</p>
+  </header>
+  <noscript>For an example without JavaScript, see Figure 4 in the paper. The column totals give the hidden order.</noscript>
+  <section id="lab" aria-label="Find the hidden order" hidden>
+    <div class="band">
+      <div>
+        <h2>Run four tests</h2>
+        <p>Turn off one switch at a time. Use the same limit for all four.</p>
+      </div>
+      <div class="actions" role="group" aria-label="Run all four tests at this limit">
+        <button type="button" data-limit="1" aria-pressed="false">Allow 1</button>
+        <button type="button" data-limit="2" aria-pressed="true">Allow 2</button>
+        <button type="button" data-limit="3" aria-pressed="false">Allow 3</button>
+      </div>
+    </div>
+    <div class="panel">
+      <table aria-describedby="instructions">
+        <caption>Did the machine need another check?</caption>
+        <thead>
+          <tr><th scope="col">Limit</th><th scope="col">A off</th><th scope="col">B off</th><th scope="col">C off</th><th scope="col">D off</th></tr>
+        </thead>
+        <tbody id="results"></tbody>
+        <tfoot id="sums"></tfoot>
+      </table>
+      <div id="deduction" aria-live="polite" aria-atomic="true">
+        <div class="clue"><p id="remaining"></p><p id="count"></p></div>
+        <div id="sequence" role="img" aria-label="Order still unknown"></div>
+        <p id="clue"></p>
+      </div>
+    </div>
+    <div class="under">
+      <p id="instructions">Toggle any limit. Each column records one switch.</p>
+      <div class="tools"><button type="button" id="reset">Clear tests</button><button type="button" id="shuffle">New order</button></div>
+    </div>
+    <details>
+      <summary>See every order still possible</summary>
+      <ul id="list"></ul>
+    </details>
+  </section>
+  <section class="explain">
+    <h2>Why count the yeses?</h2>
+    <p>The first switch never runs over the limit. The last switch always does. Once you’ve tried all three limits, each switch has a different total. Read the switches from the fewest yeses to the most.</p>
+    <h2>How the learner uses this</h2>
+    <p>In the paper, several rows share a single limit. The learner can’t set the exact number of checks left for one row. It can keep the other rows fixed for four tests, then change them and try again. A later switch can never get fewer yeses than an earlier one. When all counts differ, the order is known.</p>
+    <p>On the constructed targets, a learner that finds this order can write a small exact decision tree. Two familiar ways to choose the next question can still force a much larger tree, even if the rule can switch between them. The general problem for all increasing functions remains open.</p>
+  </section>
+  <footer>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/54bb927f01bc096d0cd8fc12cf80a4217f8ee2e2/problems/23-decision-tree-learning/gate-rank/frequency.pdf#page=15">The comparison in Figure 4 ↗</a>
+    <a href="../#hidden-scan">Proof, code and scope →</a>
+  </footer>
+</main>
+</body>
+</html>
