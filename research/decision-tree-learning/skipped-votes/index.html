@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which group can the tree skip?</title>
+  <meta name="description" content="Try a learned decision tree on twelve votes. Follow each question, change the error allowance and explore all 4,096 inputs.">
+  <link rel="stylesheet" href="vote.css">
+  <script src="learned.js" defer></script>
+  <script src="vote.js" defer></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Research"><a href="../#paired">← Decision tree learning</a><a href="https://github.com/nazeeh111/open-mathematics/blob/1bbdf3cd6b89298a9c0cbf603863f4a198dfb265/problems/23-decision-tree-learning/gate-rank/paired.pdf">Read the paper ↗</a></nav>
+  <header>
+    <h1>Which group can the tree skip?</h1>
+    <p>A group votes yes when at least <strong>two of its three</strong> members do. The light comes on when <strong>two neighboring groups</strong> vote yes. The tree can always skip at least one entire group.</p>
+  </header>
+  <noscript><p>Please enable JavaScript to try the trees. The example and all counts are also available in the paper.</p></noscript>
+  <div id="experiment" hidden>
+    <section aria-labelledby="try">
+      <div class="head">
+        <h2 id="try">Change any vote</h2>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <div class="lesson">
+        <div>
+          <div id="groups" aria-label="Twelve individual votes"></div>
+          <p class="key">Numbers show the question order. A dash means the tree did not ask.</p>
+        </div>
+        <div class="result" id="result" aria-live="polite" aria-atomic="true">
+          <p class="kicker" id="verdict"></p>
+          <h3 id="used"></h3>
+          <p id="explain"></p>
+          <div class="path" id="path"></div>
+        </div>
+      </div>
+      <div class="btnline">
+        <button id="flip" type="button">Change B’s answer</button>
+        <button id="example" type="button">Show a mistake</button>
+      </div>
+    </section>
+    <section aria-labelledby="size">
+      <h2 id="size">How small can this tree be?</h2>
+      <p>Choose a row to load the tree built for that error allowance. All three learned from the same 462 membership answers. A leaf is one place the tree can stop.</p>
+      <div class="choices" aria-label="Choose the learned tree">
+        <div class="tablehead" aria-hidden="true"><span>Allowance</span><span>Leaves</span><span>Depth</span><span>Errors</span></div>
+        <div id="rows"></div>
+      </div>
+      <div class="whole">
+        <div class="map">
+          <canvas id="grid" width="512" height="512" tabindex="0" aria-label="All 4,096 inputs. Use arrow keys to explore one cell at a time."></canvas>
+        </div>
+        <div>
+          <h3>All 4,096 settings</h3>
+          <p id="cube" aria-live="polite"></p>
+          <ul class="legend">
+            <li><i class="yes"></i>Correct on</li>
+            <li><i class="no"></i>Correct off</li>
+            <li><i class="err"></i>Missed on</li>
+          </ul>
+          <p class="key">Each square is one equally likely setting. Columns vary A and B, rows vary C and D. The outlined square is your input.</p>
+          <p class="key" id="word"></p>
+          <button type="button" id="jump">See this path ↑</button>
+        </div>
+      </div>
+    </section>
+    <section class="why">
+      <h2>Why does the first question matter?</h2>
+      <p>Ask group B first. If B votes no, only C and D can turn the light on together. If B votes yes, just one more yes from A or C is enough. D no longer affects the answer.</p>
+      <p>A majority of three has six ways to stop, three for each answer. Either branch after B needs 21 leaves. Attaching a separate copy at every exit gives <strong>3 × 21 + 3 × 21 = 126</strong> leaves.</p>
+      <details>
+        <summary>What does the paper prove?</summary>
+        <p>The learner can handle nested rules of arbitrary depth when the occurrences and the number of complicated children per row are bounded. The paper gives more general conditions too. It counts every copied branch and controls the total error on the whole cube.</p>
+        <p>This example uses the actual output of the Python learner. The general question for all increasing targets with small trees remains open.</p>
+      </details>
+    </section>
+  </div>
+  <footer><a href="../#paired">Read the illustrated guide</a><a href="../guards/">Try six switches →</a></footer>
+</main>
+</body>
+</html>

@@ -33,6 +33,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang proved a conditional barrier for general targets. The increasing case remains open. Switch on a cube’s edges to see how hidden tests work, compare two ways to explain a six-bit answer, or try recovering a missing bit.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#paired">Which group can a decision tree skip?</a></li>
           <li><a href="#guards">Which switch should you check first?</a></li>
           <li><a href="#test-lists">Can two changes hide each other?</a></li>
           <li><a href="#transcripts">When is the next question a waste?</a></li>
@@ -97,6 +98,25 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="paired">
+        <h2>Which group can a decision tree skip?</h2>
+        <p>Four groups vote in a line. A group needs two yes votes out of three. Two neighboring yes groups turn on the light. Each vote matters on some input, yet the tree can always skip a whole group.</p>
+        <p><a href="skipped-votes/">Try all twelve votes and see exactly which ones the tree reads</a>. Switch between three trees built from the same 462 membership answers. The map shows all 4,096 inputs and every mistake.</p>
+        <details>
+          <summary>Why can it skip an entire group?</summary>
+          <p>Start with B. A no leaves only C and D. A yes means that one more yes from A or C is enough, so D drops out. The exact tree has 126 leaves. Reducing the tree to 110 leaves costs 128 wrong answers out of 4,096.</p>
+          <p>The general proof accounts for questions that ruled out a row, even when a later comparison can skip those questions. It gives polynomial time for arbitrarily deep hidden rules with bounded occurrences and a fixed number of complicated conditions per row. It also allows enough symmetry in place of those bounds. The unrestricted monotone question remains open.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1bbdf3cd6b89298a9c0cbf603863f4a198dfb265/problems/23-decision-tree-learning/gate-rank/paired/README.md">Illustrated guide</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1bbdf3cd6b89298a9c0cbf603863f4a198dfb265/problems/23-decision-tree-learning/gate-rank/paired.pdf">Illustrated paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1bbdf3cd6b89298a9c0cbf603863f4a198dfb265/problems/23-decision-tree-learning/gate-rank/paired.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1bbdf3cd6b89298a9c0cbf603863f4a198dfb265/problems/23-decision-tree-learning/gate-rank/paired.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1bbdf3cd6b89298a9c0cbf603863f4a198dfb265/problems/23-decision-tree-learning/gate-rank/code/README.md#accounting-for-failed-tests">Run the learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1bbdf3cd6b89298a9c0cbf603863f4a198dfb265/problems/23-decision-tree-learning/gate-rank/lean/README.md#accounting-for-failed-tests">Lean proof coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/1bbdf3cd6b89298a9c0cbf603863f4a198dfb265/problems/23-decision-tree-learning/gate-rank/verification.md">Evidence and contributions</a></li>
         </ul>
       </section>
       <section id="guards">
