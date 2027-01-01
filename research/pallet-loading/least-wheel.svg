@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="414" viewBox="0 0 740 414" role="img" aria-labelledby="title desc">
+<title id="title">One certificate for two square pallets</title>
+<desc id="desc">Each board contains four groups of six tiles. The red central gap shrinks from four by four to one by one when the tile sides change from 14 and 19 to 3 and 4. Each square is shown at its own scale.</desc>
+<rect width="740" height="414" fill="#fbfaf6"/>
+<g font-family="system-ui, sans-serif" text-anchor="middle" fill="#142e42">
+<text x="188" y="37" font-size="23" font-weight="650">80 × 80 pallet</text>
+<svg x="44" y="56" width="288" height="288" viewBox="0 0 80 80">
+<rect width="80" height="80" fill="#ad361c"/>
+<g stroke="#173347" stroke-width="0.333333">
+<rect x="0" y="61" width="14" height="19" fill="#a5d1cf"/>
+<rect x="14" y="61" width="14" height="19" fill="#a5d1cf"/>
+<rect x="28" y="61" width="14" height="19" fill="#a5d1cf"/>
+<rect x="0" y="42" width="14" height="19" fill="#a5d1cf"/>
+<rect x="14" y="42" width="14" height="19" fill="#a5d1cf"/>
+<rect x="28" y="42" width="14" height="19" fill="#a5d1cf"/>
+<rect x="0" y="28" width="19" height="14" fill="#f5d994"/>
+<rect x="19" y="28" width="19" height="14" fill="#f5d994"/>
+<rect x="0" y="14" width="19" height="14" fill="#f5d994"/>
+<rect x="19" y="14" width="19" height="14" fill="#f5d994"/>
+<rect x="0" y="0" width="19" height="14" fill="#f5d994"/>
+<rect x="19" y="0" width="19" height="14" fill="#f5d994"/>
+<rect x="38" y="19" width="14" height="19" fill="#a5d1cf"/>
+<rect x="52" y="19" width="14" height="19" fill="#a5d1cf"/>
+<rect x="66" y="19" width="14" height="19" fill="#a5d1cf"/>
+<rect x="38" y="0" width="14" height="19" fill="#a5d1cf"/>
+<rect x="52" y="0" width="14" height="19" fill="#a5d1cf"/>
+<rect x="66" y="0" width="14" height="19" fill="#a5d1cf"/>
+<rect x="42" y="66" width="19" height="14" fill="#f5d994"/>
+<rect x="61" y="66" width="19" height="14" fill="#f5d994"/>
+<rect x="42" y="52" width="19" height="14" fill="#f5d994"/>
+<rect x="61" y="52" width="19" height="14" fill="#f5d994"/>
+<rect x="42" y="38" width="19" height="14" fill="#f5d994"/>
+<rect x="61" y="38" width="19" height="14" fill="#f5d994"/>
+</g></svg>
+<text x="188" y="384" font-size="20">14 × 19 tiles<tspan fill="#93331a" font-weight="650"> · 4 × 4 gap</tspan></text>
+<text x="552" y="37" font-size="23" font-weight="650">17 × 17 pallet</text>
+<svg x="408" y="56" width="288" height="288" viewBox="0 0 17 17">
+<rect width="17" height="17" fill="#ad361c"/>
+<g stroke="#173347" stroke-width="0.070833">
+<rect x="0" y="13" width="3" height="4" fill="#a5d1cf"/>
+<rect x="3" y="13" width="3" height="4" fill="#a5d1cf"/>
+<rect x="6" y="13" width="3" height="4" fill="#a5d1cf"/>
+<rect x="0" y="9" width="3" height="4" fill="#a5d1cf"/>
+<rect x="3" y="9" width="3" height="4" fill="#a5d1cf"/>
+<rect x="6" y="9" width="3" height="4" fill="#a5d1cf"/>
+<rect x="0" y="6" width="4" height="3" fill="#f5d994"/>
+<rect x="4" y="6" width="4" height="3" fill="#f5d994"/>
+<rect x="0" y="3" width="4" height="3" fill="#f5d994"/>
+<rect x="4" y="3" width="4" height="3" fill="#f5d994"/>
+<rect x="0" y="0" width="4" height="3" fill="#f5d994"/>
+<rect x="4" y="0" width="4" height="3" fill="#f5d994"/>
+<rect x="8" y="4" width="3" height="4" fill="#a5d1cf"/>
+<rect x="11" y="4" width="3" height="4" fill="#a5d1cf"/>
+<rect x="14" y="4" width="3" height="4" fill="#a5d1cf"/>
+<rect x="8" y="0" width="3" height="4" fill="#a5d1cf"/>
+<rect x="11" y="0" width="3" height="4" fill="#a5d1cf"/>
+<rect x="14" y="0" width="3" height="4" fill="#a5d1cf"/>
+<rect x="9" y="14" width="4" height="3" fill="#f5d994"/>
+<rect x="13" y="14" width="4" height="3" fill="#f5d994"/>
+<rect x="9" y="11" width="4" height="3" fill="#f5d994"/>
+<rect x="13" y="11" width="4" height="3" fill="#f5d994"/>
+<rect x="9" y="8" width="4" height="3" fill="#f5d994"/>
+<rect x="13" y="8" width="4" height="3" fill="#f5d994"/>
+</g></svg>
+<text x="552" y="384" font-size="20">3 × 4 tiles<tspan fill="#93331a" font-weight="650"> · 1 × 1 gap</tspan></text>
+</g></svg>
