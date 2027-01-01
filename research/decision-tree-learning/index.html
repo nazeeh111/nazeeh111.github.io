@@ -33,6 +33,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang proved a conditional barrier for general targets. The increasing case remains open. Switch on a cube’s edges to see how hidden tests work, compare two ways to explain a six-bit answer, or try recovering a missing bit.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#bounded">The ninth question</a></li>
           <li><a href="#repetition">When does the fourth vote matter?</a></li>
           <li><a href="#paired">Which group can a decision tree skip?</a></li>
           <li><a href="#guards">Which switch should you check first?</a></li>
@@ -99,6 +100,25 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="bounded">
+        <h2>The ninth question</h2>
+        <p>Two paths have each checked eight switches. Both now want to know whether b and d are on. With only one more question, which path can finish?</p>
+        <p><a href="saved-question/">Change the question limit and choose which switch pair to try first</a>. Follow the answers, then compare the share of all inputs each strategy leaves unfinished. Try the example with 12 switches or the proof’s 1,148 switches.</p>
+        <details>
+          <summary>Why is the ninth question different?</summary>
+          <p>The second path remembers that b is on, so it can ask about d immediately. The first needs to ask about b. The planner can use one calculation for both paths. The tree it writes must preserve their different histories.</p>
+          <p>The new proof removes a restriction on how many complicated inputs may occur together in a row. It allows hidden rules of any depth when each gate has bounded occurrences or enough symmetry. On a separate 15-bit target, 2,556 membership answers gave a 700-leaf tree that missed 1,216 of 32,768 inputs. The unrestricted monotone problem remains open.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3b1242b1ccd2593ed38eef04a2d97a456b41bfc0/problems/23-decision-tree-learning/gate-rank/bounded/README.md">Illustrated guide</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3b1242b1ccd2593ed38eef04a2d97a456b41bfc0/problems/23-decision-tree-learning/gate-rank/bounded.pdf">Illustrated paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3b1242b1ccd2593ed38eef04a2d97a456b41bfc0/problems/23-decision-tree-learning/gate-rank/bounded.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3b1242b1ccd2593ed38eef04a2d97a456b41bfc0/problems/23-decision-tree-learning/gate-rank/bounded.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3b1242b1ccd2593ed38eef04a2d97a456b41bfc0/problems/23-decision-tree-learning/gate-rank/code/README.md#bounded-occurrence-at-every-gate">Run the learner</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3b1242b1ccd2593ed38eef04a2d97a456b41bfc0/problems/23-decision-tree-learning/gate-rank/lean/README.md#bounded-occurrence-at-every-gate">Lean proof coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/3b1242b1ccd2593ed38eef04a2d97a456b41bfc0/problems/23-decision-tree-learning/gate-rank/verification.md">Evidence and contributions</a></li>
         </ul>
       </section>
       <section id="repetition">

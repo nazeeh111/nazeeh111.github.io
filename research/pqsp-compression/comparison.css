@@ -134,3 +134,36 @@
     break-inside: avoid;
   }
 }
+/* Degree tiles keep their numeric labels in dark, high-contrast and print modes. */
+.complex svg text.cap-tile {
+  fill: var(--paper);
+  font-weight: 650;
+}
+.complex svg .cap-active {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+}
+.complex [data-cap-number] {
+  float: right;
+  color: var(--accent);
+}
+.complex[data-cap-example] form label {
+  flex-basis: 16rem;
+}
+.complex[data-cap-example] table {
+  table-layout: fixed;
+}
+.complex[data-cap-example] th,
+.complex[data-cap-example] td {
+  overflow-wrap: anywhere;
+}
+.complex[data-cap-example] th:first-child {
+  width: 15%;
+}
+.complex[data-cap-example] th:nth-child(2) {
+  width: 26%;
+}
+.complex[data-cap-example] th:nth-child(3) {
+  width: 32%;
+}

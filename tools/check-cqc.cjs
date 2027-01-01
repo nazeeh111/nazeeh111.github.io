@@ -3,6 +3,7 @@
 require("./check-cover.cjs");
 require("./check-worked.cjs");
 require("./check-basis-choice.cjs");
+require("./check-preparations.cjs");
 require("./check-fixed.cjs");
 require("./check-near.cjs");
 require("./check-columns.cjs");

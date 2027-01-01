@@ -3,6 +3,12 @@
 // Standalone tests use only Node. The two browser hooks fit tools/browse.cjs.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const { createHash } = require("node:crypto");
+const revision = "b53ab2c03c421d3f387a01065983f393c4e80ebb";
+const pdfHash = {
+  compression: "9fe2fc0e4495474f9674e5ddc79086db618d708c5df117200bae214ade7ef23d",
+  displaced: "f30b0058e044ba5284a108f35f4fd621d1e240a2122d0f7248f94f2c6bfa9d9e",
+};
 const path = require("node:path");
 const top =
   path.basename(__dirname) === "tools" ? path.dirname(__dirname) : __dirname;
@@ -14,12 +20,12 @@ const base = path.join(
 );
 const file = (key, name) => path.join(base, "pqsp-" + key, name);
 const read = (f) => fs.readFileSync(f, "utf8");
-const { view, mount, cases, profiles } = require(
+const { view, mount, cases, profiles, capView, mountCap } = require(
   file("compression", "examples.js"),
 );
 const names = ["compression", "displaced"];
 const title = {
-  compression: "Distant zeros in balanced polynomial factorization",
+  compression: "Distant zeros and endpoint clearance in balanced polynomial factorization",
   displaced:
     "A local count condition for balanced factors with displaced complex zeros",
 };
@@ -476,6 +482,106 @@ function parsePapers(arg) {
   if (fs.existsSync(nested)) base = nested;
   return Object.fromEntries(names.map((key) => [key, path.join(base, key)]));
 }
+// Exact comparison for every feasible allocation of the degree-eight
+// polynomial. Its unrestricted maximum occurs at x=3/4. The marked
+// factor increases throughout [-1,1] when it has at most six copies of 447.
+function checkCaps(html) {
+  const section = html.split('<section id="cap"')[1].split("</section>")[0];
+  const initial = capView(6);
+  assert(section.includes('data-cap-example aria-labelledby="cap-name"'));
+  assert(section.includes('<form hidden aria-describedby="cap-help">'));
+  assert(section.includes('type="range" name="cap" min="4" max="7" value="6" step="1"'));
+  assert(section.includes('aria-label="Degree cap" aria-valuetext="At most 6 per factor"'));
+  assert(section.includes('<svg viewBox="0 0 356 278" role="img" aria-labelledby="cap-title cap-desc">' + initial.svg + "</svg>"));
+  assert(section.includes('<strong data-cap-summary>' + initial.summary + "</strong>"));
+  assert(section.includes('<p data-cap-detail>' + initial.detail + "</p>"));
+  assert(section.includes('aria-live="polite" aria-atomic="true"'));
+  const slider = {
+    value: "6",
+    defaultValue: "6",
+    setAttribute(k, val) { this[k] = val; },
+  };
+  const reset = new EventTarget(), form = new EventTarget();
+  form.hidden = true;
+  form.elements = { namedItem: (name) => ({ resetCap: reset, cap: slider })[name] };
+  const nodes = { form, svg: {}, "[data-cap-number]": {},
+    "[data-cap-summary]": {}, "[data-cap-detail]": {} };
+  mountCap({ querySelector: (name) => nodes[name] });
+  assert(!form.hidden);
+  assert(!form.dispatchEvent(new Event("submit", { cancelable: true })));
+  function match(c) {
+    const model = capView(c);
+    assert.equal(nodes.svg.innerHTML, model.svg);
+    assert.equal(nodes["[data-cap-number]"].textContent, String(c));
+    assert.equal(nodes["[data-cap-detail]"].textContent, model.detail);
+    assert.equal(nodes["[data-cap-summary]"].textContent, model.summary);
+    assert.equal(slider["aria-valuetext"], "At most " + c + " per factor");
+    assert.equal(slider.value, String(c));
+  }
+  assert.equal(4 * (447 - 7 * 63), 8 * 3);
+  const den = 255n * 1785n ** 7n;
+  const rounded = (x, y, digits) => {
+    const scale = 10n ** BigInt(digits);
+    const m = (2n * x * scale + y) / (2n * y);
+    return String(m / scale) + "." + String(m % scale).padStart(digits, "0");
+  };
+  let previous;
+  const expectedBars = [];
+  for (let c = 4; c <= 7; c++) {
+    let best;
+    for (let d = 8 - c; d <= c; d++) {
+      assert(446 > 64 * (7 - d));
+      const num = 4n ** 8n * 64n * 446n ** BigInt(7 - d) * 448n ** BigInt(d);
+      if (!best || num < best.num) best = { d, num };
+    }
+    assert.equal(best.d, 8 - c);
+    const v = capView(c);
+    const p = best.num;
+    if (previous) assert.equal(448n * p, 446n * previous);
+    previous = p;
+    const cost = rounded(p, den, 6);
+    const mult = rounded(p ** 4n, den ** 4n, 4);
+    const pct = rounded(100n * (p ** 4n - den ** 4n), den ** 4n, 2);
+    expectedBars.push([pct, 191 * 100 * (Number(p ** 4n) / Number(den ** 4n) - 1) / 8]);
+    assert.equal(v.summary, "Degrees " + c + " and " + (8 - c) + " · cost " + cost);
+    assert(v.detail.includes("takes " + (c - 1) + " of the seven"));
+    assert(v.detail.includes("is " + mult + ", about " + pct + "% above one."));
+    assert(v.description.includes(v.detail));
+    assert(section.includes('<th scope="row">' + c + "</th><td>" + c + " + " +
+      (8 - c) + "</td><td>" + cost + "</td><td>" + mult + "</td>"));
+    const tiles = [...v.svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)" text-anchor="middle" class="cap-tile">([^<]+)<\/text>/g)];
+    assert.equal(tiles.length, 8);
+    assert.equal(tiles[0][3], "−63");
+    for (const [j, tile] of tiles.entries()) {
+      assert.equal(tile[3], j === 0 ? "−63" : "447");
+      near(tile[1], 31 + 48 * (j < c ? j : j - c));
+      near(tile[2], j < c ? 42.5 : 102.5);
+    }
+    assert(!/NaN|undefined|Infinity/.test(v.svg));
+    assert(v.svg.includes('<rect x="4" y="' + (152 + 31 * (c - 4)) +
+      '" width="348" height="26" class="cap-active"/>'));
+    for (const type of ["input", "change"]) {
+      slider.value = String(c);
+      form.dispatchEvent(new Event(type));
+      match(c);
+      reset.dispatchEvent(new Event("click"));
+      match(6);
+    }
+  }
+  for (let c = 4; c <= 7; c++) {
+    const { svg } = capView(c);
+    const bars = [...svg.matchAll(/<rect x="73" y="(\d+)" width="([\d.]+)" height="12" class="(warm|cold)"\/>/g)];
+    assert.equal(bars.length, 4);
+    for (const [i, [pct, w]] of expectedBars.entries()) {
+      assert(svg.includes(">" + pct + "%</text>"));
+      near(bars[i][1], 159 + 31 * i);
+      near(bars[i][2], w);
+      assert.equal(bars[i][3], c === i + 4 ? "warm" : "cold");
+    }
+  }
+  for (const invalid of [0, 3, 8, 5.1, NaN, "6", null])
+    assert.throws(() => capView(invalid), RangeError);
+}
 function staticPages(papers) {
   const revs = new Set();
   const host = "https://nazeeh111.github.io";
@@ -484,6 +590,23 @@ function staticPages(papers) {
       def = view(key, 0, cfg.start);
     const html = read(file(key, "index.html"));
     const pdf = key + ".pdf";
+    const metadata = path.join(base, "links.json");
+    if (fs.existsSync(metadata) && path.basename(base) === "atlas") {
+      const meta = JSON.parse(read(metadata))[key];
+      assert.equal(meta.title, title[key]);
+      assert(html.includes('<meta name="description" content="' + meta.blurb + '">'));
+      for (const [to, caption] of meta.links)
+        assert(html.includes('<a href="' + to + '">' + caption + "</a>"));
+    }
+    assert(!/optimal exponent (?:for|of) (?:all|unrestricted) complex (?:zeros|roots) open|Neither paper settles/.test(html));
+    assert(html.includes("<title>" + title[key] + "</title>"));
+    assert(html.includes('rel="canonical" href="' + host + route(key) + '"'));
+    const pages = Array.from(html.matchAll(/href="(compression|displaced)\.pdf#page=(\d+)"/g),
+      ([, study, index]) => {
+        assert.equal(key, study);
+        return +index;
+      });
+    assert.deepEqual(pages, key === "compression" ? [3, 33, 1, 29, 21, 27, 34] : [2, 15]);
     assert(html.includes("<h1>" + title[key] + "</h1>"));
     for (const [name, data] of [
       ["citation_title", title[key]],
@@ -542,7 +665,10 @@ function staticPages(papers) {
     )) {
       set.split(" ").forEach((x) => assert(ids.includes(x)));
     }
+    for (const [, ref] of html.matchAll(/href="#([^"]+)"/g))
+      assert(ids.includes(ref), "Missing local fragment " + ref);
     const local = fs.readFileSync(file(key, pdf));
+    assert.equal(createHash("sha256").update(local).digest("hex"), pdfHash[key]);
     assert(
       local.length > 325000 && local.subarray(0, 5).toString() === "%PDF-",
     );
@@ -555,8 +681,10 @@ function staticPages(papers) {
     ];
     assert.equal(
       links.length,
-      html.match(/href="https:\/\/github\.com/g).length,
+      html.match(/href="https:\/\/github\.com/g).length - 1,
     );
+    assert(html.includes('href="https://github.com/nazeeh111/open-physics/blob/' +
+      revision + '/problems/parallel-qsp/paper/circles.pdf"'));
     const files = new Set();
     let tree = false;
     for (const [, kind, rev, paper, leaf] of links) {
@@ -580,6 +708,10 @@ function staticPages(papers) {
             "cases/height14.json",
             "software/witness.py",
             "software/drawings.py",
+            "cases/slack.json",
+            "cases/slack-proof.json",
+            "software/slack.py",
+            "software/balance.py",
           ]
         : [
             "finite.tex",
@@ -590,8 +722,9 @@ function staticPages(papers) {
           ];
     needed.forEach((f) => assert(files.has(f), f));
     panelControls(key, html);
+    if (key === "compression") checkCaps(html);
   }
-  assert.equal(revs.size, 1);
+  assert.deepEqual([...revs], [revision]);
   if (process.env.PQSP_COMPLEX_REV)
     assert(revs.has(process.env.PQSP_COMPLEX_REV));
   const css = read(file("compression", "comparison.css"));
@@ -600,6 +733,20 @@ function staticPages(papers) {
     const fixture = (key, id) =>
       JSON.parse(read(path.join(papers[key], "cases", id + ".json")));
     assert.deepEqual(fixture("compression", "height14"), cases.compression[0]);
+    assert.deepEqual(fixture("compression", "slack"), { k: 2, roots: [[-63, 0, 1], [447, 0, 7]] });
+    const cap = fixture("compression", "slack-proof");
+    assert.equal(cap.cap, 6);
+    assert.deepEqual(cap.allocation, [[1, 5], [0, 2]]);
+    assert.deepEqual(cap.norms.map((p) => p.at), ["3/4", "1", "-1"]);
+    assert.equal(cap.log_bits, 54);
+    const [lo, hi] = cap.log_cost;
+    const expectedLog = Math.log((64 * 446 ** 5 * 448 ** 2) / (63.75 * 446.25 ** 7));
+    assert(lo / 2 ** 54 <= expectedLog && expectedLog <= hi / 2 ** 54);
+    const four = fixture("displaced", "bands-answer");
+    assert.equal(four.n, 76804);
+    assert.equal(four.demand_per_occurrence, 19200);
+    assert.equal(four.passes_sufficient_test, true);
+    assert.equal(four.box_failure, null);
     assert.deepEqual(fixture("displaced", "nested"), {
       kappa: 0,
       D: 1,
@@ -620,7 +767,7 @@ function staticPages(papers) {
       width: "1/16",
     });
     console.log(
-      "Matched both PDFs, source paths, the height-14 certificate and the nested allocation failure.",
+      "Matched both PDFs, pinned source paths, height-14 and cap-six certificates, and both box outcomes.",
     );
   }
 }
@@ -637,7 +784,7 @@ function verify(arg) {
     "Checked 195 probes, the global 14,481 threshold, box demands and the 16,000 sufficient estimate.",
   );
   console.log(
-    "All 840 settings pass input, change, reset, chart, static content and reciprocal-link checks.",
+    "All 840 original settings and four degree caps pass controls, charts and plain content. Verified each cap optimum and trial multiplier by exact integer comparison.",
   );
 }
 
@@ -753,6 +900,37 @@ async function browser(page, width, noOverflow) {
     await compare(0, cfg.start);
     await summary.press("Enter");
     assert(await panel.locator("table").isHidden());
+    if (key === "compression") {
+      const cap = page.locator("[data-cap-example]");
+      const slider = cap.locator("[name=cap]");
+      const clear = cap.locator("[name=resetCap]");
+      const checkCap = async (c) => {
+        const expected = capView(c);
+        assert.equal(await slider.inputValue(), String(c));
+        assert.equal(await slider.getAttribute("aria-valuetext"), "At most " + c + " per factor");
+        assert.equal(await cap.locator("svg desc").textContent(), expected.description);
+        assert.equal(await cap.locator("[data-cap-summary]").innerText(), expected.summary);
+        assert.equal(await cap.locator("[data-cap-detail]").innerText(), expected.detail);
+        await noOverflow();
+      };
+      await checkCap(6);
+      await slider.focus();
+      await slider.press("Home");
+      await checkCap(4);
+      for (let c = 5; c <= 7; c++) {
+        await slider.press("ArrowRight");
+        await checkCap(c);
+      }
+      await slider.press("Tab");
+      assert(await clear.evaluate((el) => el === document.activeElement));
+      await clear.press("Enter");
+      await checkCap(6);
+      await cap.locator("summary").click();
+      assert(await cap.locator("table").isVisible());
+      await noOverflow();
+      await cap.locator("summary").click();
+      await compare(0, cfg.start);
+    }
     if (process.env.PAPER_SCREENS)
       await panel.screenshot({
         path: path.join(
@@ -778,6 +956,14 @@ browser.plain = async function (page) {
     assert.equal(await panel.locator("[data-note]").innerText(), v.detail);
     await panel.locator("summary").click();
     assert(await panel.locator("table").isVisible());
+    if (key === "compression") {
+      const cap = page.locator("[data-cap-example]");
+      assert(await cap.locator("form").isHidden());
+      assert(await cap.locator("svg").isVisible());
+      assert.equal(await cap.locator("svg desc").textContent(), capView(6).description);
+      await cap.locator("summary").click();
+      assert.equal(await cap.locator("tbody tr").count(), 4);
+    }
     if (key === "displaced") {
       await page.locator("#threshold summary").click();
       assert(await page.locator("#threshold .formula").first().isVisible());

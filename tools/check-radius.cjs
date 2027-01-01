@@ -11,7 +11,7 @@ const { readoutProfile } = require(path.join(dir, "radius.js"));
 assert.match(html, /<script src="radius\.js" defer><\/script>/);
 const view = html.split('<section id="biased-readout">')[1].split("</section>")[0];
 for (const p of ["paper/readout.pdf", "paper/arxiv/readout.tar.gz", "lean/Readout.md"]) {
-  assert(view.includes("14ffd840f47f30de6d491fc54043f9cc04d4ef61/problems/cqc-2x3/" + p));
+  assert(view.includes("2a147a9832b35ed0398953b6a4126d56dd71e7fa/problems/cqc-2x3/" + p));
 }
 assert.match(view,/type="range" min="0" max="500" step="1" value="250"/);
 const controls = new Map();

@@ -66,13 +66,13 @@
   #bias-help { display: none; }
 }
 
-/* Proof regions share the palette of Figure 2 in the preprint. */
+/* Monochrome key to the regions of the proof. */
 .region-figure {
-  --small: #d4c5e0;
-  --both: #a7cade;
-  --scaled: #f5d099;
-  --tail: #85c2ab;
-  --plane: #e8ebec;
+  --small: #707070;
+  --both: #c8c8c8;
+  --scaled: #a3a3a3;
+  --tail: #858585;
+  --plane: #ececec;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
   align-items: center;
@@ -81,11 +81,11 @@
 }
 @media (prefers-color-scheme: dark) {
   .region-figure {
-    --small: #6c517e;
-    --both: #355e84;
-    --scaled: #905c28;
-    --tail: #2c7865;
-    --plane: #595f70;
+    --small: #929292;
+    --both: #4e4e4e;
+    --scaled: #696969;
+    --tail: #808080;
+    --plane: #313131;
   }
 }
 .region-B { fill: var(--both); background: var(--both); }
@@ -307,4 +307,47 @@
   #limit-lab .limit-chart { font-size: .8rem; gap: .2rem .3rem; }
   #limit-presets button { padding-inline: .64rem; }
   #limit-lab .control { font-size: .95rem; }
+}
+
+#signal-reader { color-scheme: light; border: 1px solid #bcbcbc; color: #151515; background: #f6f6f6; }
+#signal-reader .signal-tables, #signal-reader .signal-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 1rem 2rem;
+}
+#signal-reader table { margin: 0; }
+#signal-reader :is(td, th) { border-color: #aaa; }
+#signal-reader svg { width: 100%; max-width: 21rem; justify-self: center; }
+#signal-reader :is(output, button) { color: inherit; }
+#signal-reader dt { color: #444; }
+#signal-reader input { accent-color: black; }
+#signal-reader .signal-presets { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+#signal-reader button { min-height: 44px; text-align: left; border: 0; font-size: .95rem; }
+#signal-reader :focus-visible { outline: 2px solid black; outline-offset: 2px; }
+@media (max-width: 42rem) {
+  #signal-reader .signal-tables, #signal-reader .signal-layout { grid-template-columns: 1fr; }
+  #signal-reader svg { max-width: 16rem; }
+}
+@media (forced-colors: active) {
+  #signal-reader svg { forced-color-adjust: none; color: black; background: white; }
+}
+
+#cover-purity { color-scheme: light; border: 1px solid #c5c5c5; background: #fff; color: #131313; }
+.purity-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); gap: 1rem 1.5rem; align-items: center; }
+.purity-grid svg { width: 100%; max-width: 20rem; margin: auto; display: block; }
+#cover-purity input { accent-color: black; }
+#cover-purity :is(output, button) { color: #141414; }
+#cover-purity :is(dt, .ticks) { color: #444; }
+#cover-purity button { border: 0; font-size: .95rem; text-align: left; }
+#cover-purity :focus-visible { outline: 2px solid black; outline-offset: 2px; }
+#cover-purity dd, #cover-purity output { font-variant-numeric: tabular-nums; }
+#purity-help { border-top: 1px solid #bbb; margin: .9rem 0 0; padding-top: .8rem; font-size: .95rem; }
+#cover-verdict { min-height: 5.2em; margin: .85rem 0 0; }
+@media (max-width: 42rem) {
+  .purity-grid { grid-template-columns: 1fr; }
+  .purity-grid svg { max-width: 15rem; }
+}
+@media (forced-colors: active) {
+  .purity-grid svg { forced-color-adjust: none; color: black; background: white; }
 }

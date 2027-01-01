@@ -1,0 +1,131 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f8f9f5;
+  --field: #fffffd;
+  --ink: #122f42;
+  --muted: #49616a;
+  --rule: #cbdbda;
+  --quiet: #e8efee;
+  --teal: #00675e;
+  --mint: #dcf3eb;
+  --rust: #973914;
+  --sand: #ffecdd;
+  --focus: #2c5bd1;
+  font: 100%/1.55 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101e28;
+    --field: #152934;
+    --ink: #f3f7f6;
+    --muted: #bbced6;
+    --rule: #44606c;
+    --quiet: #263f4a;
+    --teal: #7bddc5;
+    --mint: #153e3e;
+    --rust: #ffba91;
+    --sand: #462d20;
+    --focus: #a9caff;
+  }
+}
+* { box-sizing: border-box }
+body, figure, h1, h2, h3, p, fieldset, ol, ul { margin: 0 }
+body { color: var(--ink); background: var(--paper) }
+main { width: min(54rem, 93%); margin-inline: auto }
+a, summary { color: var(--teal); text-underline-offset: .21em }
+nav, footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; gap: .5rem; font-size: .92rem; flex-wrap: wrap;
+}
+nav { border-bottom: 1px solid var(--rule) }
+header { padding: 1.5rem 0 1.4rem }
+h1, h2 { font: 500 2rem/1.16 Georgia, serif; letter-spacing: -.023em; text-wrap: balance }
+h1 { font-size: clamp(2.36rem, 6.5vw, 3.95rem); letter-spacing: -.036em }
+header p { max-width: 43em; font-size: clamp(1rem, 2vw, 1.16rem); margin-top: .6rem }
+form { display: flex; align-items: flex-end; gap: .9rem 1.35rem; flex-wrap: wrap; margin-bottom: 1.25rem }
+fieldset { border: 0; padding: 0; min-inline-size: auto }
+legend, button, label, summary, h3 { font: 620 .96rem/1.4 system-ui, sans-serif }
+legend { font-size: .84rem; color: var(--muted); margin-bottom: .42rem; padding: 0 }
+.tabs { display: flex }
+input { position: absolute; opacity: 0; width: 1px; height: 1px }
+label, button {
+  display: grid; place-items: center; color: var(--ink); background: var(--field);
+  padding: .54rem 1rem; min-width: 3em; min-height: 44px; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 6px;
+}
+label { border-radius: 0 }
+label:first-of-type { border-radius: 6px 0 0 6px }
+label:last-of-type { border-radius: 0 6px 6px 0 }
+label + input + label { margin-left: -1px }
+label:hover, button:hover { background: var(--mint) }
+input:checked + label { color: var(--paper); background: var(--teal); border-color: var(--teal); z-index: 1 }
+input:focus-visible + label, :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; z-index: 2 }
+button { color: var(--teal); margin-left: auto; background: none }
+.plate { background: var(--field); border: 1px solid var(--rule); border-radius: 8px }
+.question { font-weight: 600; text-align: center; padding: .8rem .6rem; border-bottom: 1px solid var(--rule) }
+#paths { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 1rem 0 }
+.route { text-align: center; padding: 0 .36rem }
+.route + .route { border-left: 1px solid var(--rule) }
+.lane { display: block; margin: .6rem auto .46rem; width: min(100%,12.5rem) }
+.lane .link, .lane .arrow { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linejoin: round }
+.lane .step { fill: var(--paper); stroke: var(--rule) }
+.lane .saved { fill: var(--mint); stroke: var(--teal) }
+.lane .out { fill: none; stroke: var(--muted); stroke-dasharray: 4 3 }
+.lane text { font: 570 16px system-ui, sans-serif; fill: var(--ink); text-anchor: middle }
+.lane .muted { fill: var(--muted) }
+.lane .note { font-size: 14px }
+.verdict { width: fit-content; margin: auto; padding: .32rem 1.1rem; font-weight: 670; border-radius: 20px; font-size: .96rem }
+.yes { color: var(--teal); background: var(--mint) }
+.waiting { color: var(--rust); background: var(--sand) }
+figcaption { background: var(--quiet); padding: .9rem 1.1rem; text-align: center; border-radius: 0 0 7px 7px }
+details { border-bottom: 1px solid var(--rule); padding: .3rem 0 }
+details[open] { padding-bottom: 1.1rem }
+summary { padding: .85rem 0; cursor: pointer }
+#strips { margin-block: .9rem }
+#strips h3 { font-size: .88rem }
+ol { list-style: none; padding: 0; margin-block: .42rem 1rem; display: grid; grid-template-columns: repeat(10,1fr); gap: .32rem }
+ol li { display: grid; justify-items: center; padding: .32rem 0; background: var(--field); border: 1px solid var(--rule); border-radius: 4px }
+ol small { color: var(--muted) }
+ol span { font: 1.18rem Georgia, serif }
+.diff { background: var(--sand); border-color: var(--rust) }
+.fresh { background: var(--mint); border-color: var(--teal) }
+.mass, .story { padding: 2rem 0 .6rem }
+.mass p, .story p, .story details { max-width: 44rem; margin-top: .75rem }
+.mass h2, .story h2 { font-size: clamp(1.62rem, 4vw, 2rem) }
+#bar { display: flex; height: 1.35rem; margin: 1rem 0 .75rem; border-radius: 4px; overflow: hidden }
+#legend { list-style: none; display: flex; gap: .5rem 1.35rem; padding: 0; font-size: .93rem; flex-wrap: wrap }
+#legend i { display: inline-block; width: .73rem; height: .73rem; margin-right: .36rem; border-radius: 2px }
+#legend li:first-child i, #bar span:first-child { background: var(--ink) }
+#legend li:nth-child(2) i, #bar span:nth-child(2) { background: var(--teal) }
+#legend li:last-child i, #bar span:last-child { background: repeating-linear-gradient(135deg,var(--rust) 0 2px,var(--sand) 2px 5px) }
+.small, footer { color: var(--muted); font-size: .93rem }
+.rows { display: flex; gap: .66rem; flex-wrap: wrap; margin-block: 1rem }
+.rows span { padding: .32rem .82rem; font: italic 1.3rem/1.5 Georgia,serif; background: var(--quiet); border-radius: 4px }
+footer { margin-bottom: 1rem }
+@media (max-width: 48rem) {
+  form { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem }
+  label { padding-inline: .42rem; flex: 1; min-width: 0 }
+  button { width: 100% }
+  ol { grid-template-columns: repeat(5,1fr) }
+  .rows { gap: .46rem }
+}
+@media (max-width: 30rem) {
+  header { padding-block: 1rem }
+  form { margin-bottom: .92rem }
+  nav, footer { font-size: .84rem }
+  .question, figcaption { font-size: .92rem }
+  .rows span { padding: .2rem .6rem }
+  .verdict { padding-inline: .75rem }
+  .mass, .story { padding-top: 1.5rem }
+  #paths { padding: .7rem 0 }
+}
+@media (forced-colors: active) {
+  input:checked + label { outline: 3px solid Highlight }
+  .lane text { fill: CanvasText }
+  .lane rect { fill: Canvas; stroke: CanvasText }
+}
+@media print {
+  form, nav, footer { display: none }
+  .plate,.mass { break-inside: avoid }
+}

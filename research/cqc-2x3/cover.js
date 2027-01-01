@@ -47,10 +47,24 @@
     return plane;
   }
 
-  // Zero-based addresses in StripAtlas. The file names determine the order.
-  // Include every certified rectangle at a seam, even if locate picked another one.
-  const selected = [72, 1023, 1272, 1273, 1274, 1275, 1276, 1277, 1278, 1279, 1280,
-                    1281, 1282, 1288, 1289, 1290, 1291, 1297, 1298, 1306, 1331];
+  // Inclusive ranges of zero-based addresses checked in CheckedSelection.lean.
+  // A point on a shared edge has several witnesses. Report all of them.
+  const ranges = [
+    [0,2], [4,6], [8,8], [11,12], [14,17], [19,19],
+    [24,25], [27,28], [31,35], [37,38], [41,42], [46,46],
+    [50,50], [52,52], [54,56], [59,60], [62,64], [68,68],
+    [72,74], [76,77], [79,79], [82,83], [85,86], [91,91],
+    [93,96], [100,100], [103,105], [107,107], [115,115], [117,119],
+    [132,133], [138,138], [141,141], [143,143], [147,147], [149,149],
+    [151,151], [183,183], [190,190], [196,196], [201,202], [216,216],
+    [218,219], [222,222], [224,224], [230,230], [235,235], [238,238],
+    [242,242], [252,252], [257,259], [262,263], [275,275], [281,283],
+    [294,295], [301,302], [316,317], [328,328], [340,340], [351,351],
+    [363,363], [408,409], [420,420], [441,441], [460,460], [471,471],
+    [490,490], [983,985], [992,992], [1022,1023], [1272,1752],
+  ];
+  const selected = ranges.flatMap(([lo, hi]) =>
+    Array.from({ length: hi - lo + 1 }, (_, j) => lo + j));
   const catalogue = Object.keys(groups).sort().flatMap(name => groups[name]);
   const proved = Array.from({ length: units + 1 }, () => []);
   for (const row of selected) {
@@ -83,8 +97,15 @@
     return { mantissa: Number(m / d), exponent };
   }
 
+  function spectrum(a) {
+    if (!Number.isInteger(a) || a < 5000 || a > 10000) throw new RangeError("Eigenvalue outside the slider.");
+    // The comparison is made in units of 10^-8, before formatting.
+    const b = 10000 - a, p = a * a + b * b;
+    return { b, p, within: 200000000n * BigInt(p) <= 11282564733503297n, length: a - b };
+  }
+
   if (local) {
-    module.exports = { locate, fraction, provedRows };
+    module.exports = { locate, fraction, provedRows, spectrum };
     return;
   }
 
@@ -133,7 +154,8 @@
     get("verified").hidden = !rows.length;
     get("verified").textContent = rows.length ?
       "Lean verifies " + (rows.length === 1 ? "row " : "rows ") + rows.join(", ") +
-      " here. The gap is at least the product of the measured informations divided by 6,400,000,000." : "";
+      " here. The gap is at least the product of the measured informations divided by " +
+      (z >= 500 ? "6,400,000,000." : "10,000,000,000.") : "";
     const rate = fraction(p, q);
     get("rate").textContent = rate && rate.mantissa ?
       "For a nonproduct, the gap is at least " + (rate.mantissa / 100).toFixed(2) +
@@ -154,4 +176,40 @@
   show();
   get("selection").setAttribute("visibility", "visible");
   get("reader").hidden = false;
+
+  // Use the same closed rectangles as the point query, in physical units.
+  const lambda = get("lambda");
+  const shade = ["M32 224V184H72V224Z"];
+  for (const i of selected) {
+    const [l, r, b, t] = catalogue[i].map(v => v / 500000);
+    shade.push("M" + (32 + l) + " " + (224 - b) + "V" + (224 - t) + "H" + (32 + r) + "V" + (224 - b) + "Z");
+  }
+  get("shade").setAttribute("d", shade.join(""));
+  function updateSpectrum() {
+    const value = lambda.valueAsNumber;
+    const { b, p, within, length } = spectrum(value);
+    const r = length / 50, u = r / Math.SQRT2;
+    get("arc").setAttribute("d", r ? "M32 " + (224 - r) + "A" + r + " " + r + " 0 0 1 " + (32 + u) + " " + (224 - u) : "M32 224");
+    get("radial-dot").setAttribute("cx", 32 + u);
+    get("radial-dot").setAttribute("cy", 224 - u);
+    const shown = (value / 10000).toFixed(4);
+    lambda.setAttribute("aria-valuetext", shown);
+    get("lambda-v").textContent = shown;
+    get("other").textContent = (b / 10000).toFixed(4);
+    get("p").textContent = (p / 100000000).toFixed(8);
+    get("verdict").textContent = within ?
+      "Within the proven purity range. Lean covers all complementary bases." :
+      value === 10000 ? "Pure qubit. The joint state is a product, so the gap is zero." :
+      "Above the threshold. This purity test is inconclusive. The unrestricted preprint still applies.";
+  }
+  lambda.addEventListener("input", updateSpectrum);
+  for (const [name, value] of Object.entries({ example: 6700, "just-in": 6790, "just-out": 6791 })) {
+    get(name).addEventListener("click", () => {
+      lambda.value = value;
+      updateSpectrum();
+      lambda.focus({ preventScroll: true });
+    });
+  }
+  updateSpectrum();
+  get("purity").hidden = false;
 })();

@@ -1,0 +1,52 @@
+#pentagon figure {
+  max-width: none;
+  padding-block: 1rem;
+  margin-block: 1.15rem .35rem;
+  border-block: 1px solid var(--rule);
+}
+.pentagon-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 1fr);
+  gap: 1.6rem;
+  align-items: center;
+}
+.pentagon-layout p { margin: 0 0 .6rem; }
+.pentagon-layout p:last-child { margin-bottom: 0; }
+#pentagon-graph { max-width: 26rem; }
+#pentagon-graph text { font: 20px Georgia, serif; letter-spacing: 0; }
+#pentagon-graph .pentagon-label { font: 600 15px system-ui, sans-serif; }
+#pentagon-graph path { fill: none; }
+.pentagon-rim { stroke: var(--rule); stroke-width: 1.6; }
+.pentagon-loop { stroke: var(--muted); stroke-width: 2; }
+.pentagon-gaps { stroke: var(--exit); stroke-width: 3.6; stroke-dasharray: 7 4; }
+#pentagon-graph circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+#pentagon-graph .skipped circle { fill: var(--accent); stroke: var(--accent); }
+#pentagon-graph .skipped text { fill: var(--paper); }
+#pentagon-graph .missing circle { stroke: var(--exit); stroke-width: 3; stroke-dasharray: 5 3; }
+#pentagon-presets { margin-bottom: 1rem; }
+#pentagon-presets button { min-height: 2.8rem; font-weight: 600; }
+#pentagon-presets [aria-pressed="false"] { color: var(--accent); background: var(--paper); border-color: var(--edge); }
+#pentagon-result { color: var(--cut); }
+#pentagon-result.failed { color: var(--exit); }
+#pentagon-custom fieldset { margin: 0; padding: 0; border: none; min-inline-size: 0; }
+#pentagon-custom legend { padding: 0; }
+#pentagon-custom fieldset div { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 32rem; }
+#pentagon-custom label { display: flex; align-items: center; gap: .4rem; min-height: 2.8rem; cursor: pointer; }
+#pentagon-custom input { flex: none; margin: 0; width: 1.15rem; height: 1.15rem; accent-color: var(--exit); cursor: pointer; }
+@media (max-width: 42rem) {
+  .pentagon-layout { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+}
+@media (max-width: 24rem) {
+  #pentagon-custom fieldset div { grid-template-columns: repeat(3, 1fr); }
+}
+@media (forced-colors: active) {
+  .pentagon-gaps, .pentagon-loop, .pentagon-rim, #pentagon-graph circle, #pentagon-graph .missing circle { stroke: CanvasText; }
+  #pentagon-graph circle { fill: Canvas; }
+  #pentagon-graph .skipped circle { fill: CanvasText; stroke: CanvasText; }
+  #pentagon-graph .skipped text { fill: Canvas; }
+  #pentagon-presets [aria-pressed="true"] { border: 3px double ButtonText; }
+}
+@media print {
+  #pentagon-presets, #pentagon-custom { display: none; }
+  #pentagon figure { break-inside: avoid; }
+}

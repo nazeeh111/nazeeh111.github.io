@@ -177,9 +177,9 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the 66 parallel QSP studies and the separate illustrated guide.
+    // Check the 67 parallel QSP studies and the separate illustrated guide.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 66);
+    assert.equal(await papers.count(), 67);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -555,6 +555,59 @@ async function run(browser) {
     await choice.locator("#tilt-off").press("ArrowRight");
     await checkBasis(secondView, firstView, "0 bits");
     console.log(width, "px, two bases, strict gap, equality and keyboard passed");
+    const signalExperiment = page.locator("#two-signals");
+    const firstSignal = signalExperiment.getByRole("slider", { name: "First signal", exact: true });
+    const secondSignal = signalExperiment.getByRole("slider", { name: "Second signal", exact: true });
+    const compareSignals = async (rank, bits, gap) => {
+      assert.equal(await signalExperiment.locator("#signal-rank").textContent(), rank);
+      assert.equal(await signalExperiment.locator("#signal-quantum").textContent(), bits);
+      assert.equal(await signalExperiment.locator("#signal-gap").textContent(), gap);
+      assert.equal(await signalExperiment.locator("td").count(), 12);
+      assert(await signalExperiment.evaluate(el => [el, ...el.querySelectorAll("table, td, th, dl, dd")]
+        .every(n => n.scrollWidth <= n.clientWidth + 1)));
+      await noOverflow();
+    };
+    await firstSignal.waitFor();
+    assert.equal(await secondSignal.getAttribute("aria-valuetext"), "−100%");
+    await compareSignals("2", "0.65787", "0.53427");
+    const fixedProbabilities = await signalExperiment.locator("td").allTextContents();
+    await signalExperiment.getByRole("button", {name:"Matching signs", exact:true}).click();
+    await compareSignals("2", "0.37864", "0.25504");
+    assert(await firstSignal.evaluate(el => document.activeElement === el));
+    await firstSignal.press("ArrowLeft");
+    assert.equal(await signalExperiment.locator("#signal-rank").textContent(), "3");
+    assert.equal(await firstSignal.getAttribute("aria-valuetext"), "+99%");
+    await signalExperiment.getByRole("button", {name:"Center", exact:true}).click();
+    await compareSignals("4", "0.21454", "0.09093");
+    assert.equal(await signalExperiment.locator("#signal-point").getAttribute("cy"), "180");
+    await firstSignal.press("End");
+    await secondSignal.press("Home");
+    await compareSignals("2", "0.65787", "0.53427");
+    assert.deepEqual(await signalExperiment.locator("td").allTextContents(), fixedProbabilities);
+    if (process.env.PAPER_SCREENS) {
+      await signalExperiment.screenshot({path: process.env.PAPER_SCREENS + "/two-signals-" + width + ".png"});
+    }
+    console.log(width, "px, same twelve probabilities, all three ranks and keyboard controls passed");
+    const purity = page.locator("#purity");
+    const eigen = purity.getByRole("slider");
+    await eigen.waitFor();
+    assert.equal(await purity.locator("#cover-p").textContent(), "0.55780000");
+    await purity.getByRole("button", {name:"Just inside"}).click();
+    assert(await eigen.evaluate(el => el === document.activeElement));
+    assert.match(await purity.locator("#cover-verdict").textContent(), /^Within/);
+    assert.equal(await eigen.getAttribute("aria-valuetext"), "0.6790");
+    await eigen.press("ArrowRight");
+    assert.match(await purity.locator("#cover-verdict").textContent(), /^Above/);
+    await eigen.press("End");
+    assert.match(await purity.locator("#cover-verdict").textContent(), /product/);
+    await eigen.press("Home");
+    assert.equal(await purity.locator("#cover-p").textContent(), "0.50000000");
+    await purity.getByRole("button", {name:"Example", exact:true}).click();
+    await noOverflow();
+    if (process.env.PAPER_SCREENS) {
+      await purity.screenshot({path: process.env.PAPER_SCREENS + "/purity-" + width + ".png"});
+    }
+    console.log(width, "px, both sides of the exact purity limit and degenerate inputs passed");
     const near = page.locator("#near-equality");
     const nearStrength = near.getByRole("slider", {name:"Signal strength",exact:true});
     await nearStrength.waitFor();
@@ -672,13 +725,15 @@ async function run(browser) {
     await map.locator("#cover-corner").click();
     const rowsAtPoint = map.locator("#cover-verified");
     assert(await rowsAtPoint.isVisible());
-    assert.match(await rowsAtPoint.textContent(), /rows 1280, 1281, 1297 here/);
+    assert.match(await rowsAtPoint.textContent(), /rows 1280, 1281, 1296, 1297 here/);
     await noOverflow();
     await mapA.press("ArrowRight");
-    assert.match(await rowsAtPoint.textContent(), /row 1297 here/);
+    assert.match(await rowsAtPoint.textContent(), /rows 1296, 1297 here/);
     await map.locator("#cover-b").press("ArrowLeft");
+    assert.match(await rowsAtPoint.textContent(), /row 1296 here/);
+    await mapA.press("End");
     assert(!await rowsAtPoint.isVisible());
-    console.log(width, "px, three certified rows, shared edge and keyboard steps passed");
+    console.log(width, "px, four certified rows, shared edge and keyboard steps passed");
     await map.locator("#cover-pure").click();
     assert.match(await proofName.textContent(), /Pure qubit/);
     assert(await mapA.evaluate(el => el === document.activeElement));
@@ -1491,6 +1546,7 @@ async function run(browser) {
     await require("./check-pqsp-transport.cjs")(page, width, noOverflow);
     await require("./check-pqsp-quantiles.cjs")(page, width, noOverflow);
     await require("./check-pqsp-plateau.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-quota.cjs")(page, width, noOverflow);
     await require("./check-pqsp-guide.cjs")(page, width, noOverflow);
     await require("./check-pqsp-quadratics.cjs")(page, width, noOverflow);
     await page.goto("/research/pqsp-tradeoffs/#experiment");
@@ -1945,6 +2001,7 @@ async function run(browser) {
   await require("./check-pqsp-transport.cjs").plain(plain);
   await require("./check-pqsp-quantiles.cjs").plain(plain);
   await require("./check-pqsp-plateau.cjs").plain(plain);
+  await require("./check-pqsp-quota.cjs").plain(plain);
   await plain.goto("/research/pqsp-quadratics/");
   assert(await plain.locator("#peak-controls").isHidden());
   assert.equal(await plain.locator("#joint-readout").innerText(), "2.27%");

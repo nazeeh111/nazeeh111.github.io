@@ -29,8 +29,8 @@
         <p class="result">Two nonreal zeros compete for the same 19,200 real roots. The paper’s box test asks for 38,400. For these two locations, a separate calculation below shows that exactly 14,481 suffice for the weighted inequality.</p>
         <ul class="links">
           <li><a href="/research/pqsp-displaced/displaced.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced">Examples and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced/arxiv/displaced.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/displaced">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/displaced/arxiv/displaced.tar.gz">LaTeX and data</a></li>
         </ul>
       </header>
       <section id="example" class="pq complex" data-experiment="displaced" data-complex-example aria-labelledby="example-name">
@@ -69,8 +69,8 @@
       </section>
       <section>
         <h2>Why the two boxes need 38,400</h2>
-        <p>Write a nonreal zero as <i>t</i> + <i>ib</i>, with horizontal coordinate <i>t</i> and height <i>b</i>. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced/cases/nested.json">nested example</a> uses the pairs (1/1024, 1/512) and (1/32, 1/16). Each horizontal coordinate is half its height.</p>
-        <p>The sufficient box test asks for 19,200 distinct real roots in each of the intervals [0, 1/512) and [0, 1/16). Every root at zero qualifies for both. Each occurrence can serve only one request. With 19,200 available, filling the smaller request leaves nothing for the larger one.</p>
+        <p>Write a nonreal zero as <i>t</i> + <i>ib</i>, with horizontal coordinate <i>t</i> and height <i>b</i>. The <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/displaced/cases/nested.json">nested example</a> uses the pairs (1/1024, 1/512) and (1/32, 1/16). Each horizontal coordinate is half its height.</p>
+        <p>The sufficient box test asks for 19,200 separate occurrences of real roots in each of the intervals [0, 1/512) and [0, 1/16). Every root at zero qualifies for both. Each occurrence can serve only one request. With 19,200 available, filling the smaller request leaves nothing for the larger one.</p>
       </section>
       <section>
         <h2>Why the direct comparison works with fewer</h2>
@@ -99,16 +99,16 @@
       </section>
       <section>
         <h2>What this says about splitting a polynomial</h2>
-        <p>For two factors whose degrees differ by at most one, <i>K</i>₂ is the least product of their maximum magnitudes on [−1, 1] divided by the maximum magnitude of the full product. Theorem 1.1 bounds <i>K</i>₂ by <i>n</i><sup>½+<i>o</i>(1)</sup> along sequences satisfying the local inequality and height conditions. Here <i>n</i> is the degree. The exponent ½ is sharp for that class.</p>
+        <p>For two factors whose degrees differ by at most one, <i>K</i>₂ is the least product of their maximum magnitudes on [−1, 1] divided by the maximum magnitude of the full product. <a href="displaced.pdf#page=2">Theorem 1.1</a> bounds <i>K</i>₂ by <i>n</i><sup>½+<i>o</i>(1)</sup> along sequences satisfying the local inequality and height conditions. Here <i>n</i> is the degree. The exponent ½ is sharp for that class.</p>
         <p>The example uses real primary roots and only two fixed nonreal heights, so the height restrictions are automatic for the corresponding sequence. The checker reports a sufficient geometric test. It does not compute the best split or give a measurement lower bound.</p>
-        <p>For an exact optimum, see the <a href="/research/pqsp-compression/#example">companion example with distant roots</a>. It keeps one root nearby and places hundreds of copies at a distant complex location. Neither paper settles the optimal exponent for all complex roots.</p>
+        <p>For an exact optimum, see the <a href="/research/pqsp-compression/#example">companion example with distant roots</a>. It keeps one root nearby and places hundreds of copies at a distant complex location. The <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/paper/circles.pdf">winding-number theorem</a> also gives the sharp exponent ½ for arbitrary complex roots. The local test here checks a specific geometric condition.</p>
       </section>
       <section class="complex">
         <h2>Reproduce the box test</h2>
-        <p>Use Python 3.12 in the <a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced">paper directory</a> or under <code>anc/</code> in its archive. The first command reproduces the <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced/cases/nested-answer.json">failed box allocation</a>. An <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced/cases/bands.json">example with four nonreal roots</a> meets its box demands exactly.</p>
+        <p>Use Python 3.12 in the <a href="https://github.com/nazeeh111/open-physics/tree/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/displaced">paper directory</a> or under <code>anc/</code> in its archive. The first command reproduces the <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/displaced/cases/nested-answer.json">failed box allocation</a>. An <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/displaced/cases/bands.json">example with four nonreal roots</a> meets its box demands exactly.</p>
         <pre><code>python3 -BSO software/boxes.py cases/nested.json
 python3 -BSO software/boxes.py cases/bands.json</code></pre>
-        <p>Read <code>passes_sufficient_test</code> in the <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced/software/boxes.py">program’s</a> output. A valid input can return false with a successful exit code. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced/finite.tex">direct comparison in Section 7</a> explains how to establish the local inequality independently.</p>
+        <p>Read <code>passes_sufficient_test</code> in the <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/displaced/software/boxes.py">program’s</a> output. A valid input can return false with a successful exit code. The <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/displaced/finite.tex">direct comparison</a> in <a href="displaced.pdf#page=15">Section 7.3</a> explains how to establish the local inequality independently.</p>
       </section>
     </article>
   </main>

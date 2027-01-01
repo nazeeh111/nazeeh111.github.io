@@ -5,10 +5,11 @@ from collections import Counter
 import gzip
 import hashlib
 import json
+import re
 from pathlib import Path
 
 ARTICLE = Path(__file__).resolve().parents[1] / "research/cqc-2x3"
-MANIFEST = "d99c0a7eadae364c045f782de32b83785cdc81551ada857e39ee282b0d65e94c"
+MANIFEST = "88f7405c999766c9b365189d5a4925111f2ddf453e166cfe3fb553d7b4f4c698"
 START = "          <!-- proof regions -->"
 STOP = "          <!-- end proof regions -->"
 M = 10**8
@@ -152,6 +153,24 @@ def main():
         "--write", action="store_true", help="Regenerate the data and update the paths"
     )
     args = p.parse_args()
+    # Compare the exact list used for the independent column test with
+    # the theorem source, including the check for each matrix/disk pair.
+    source = args.certificates.resolve().parents[1]/"lean/certificates/CQC/CheckedSelection.lean"
+    require(hashlib.sha256(source.read_bytes()).hexdigest() ==
+            "de2fa2fa115d740ce1d55875cf6a1f5577d146b986519c7b542f790e3ae62939",
+            "unexpected Lean proof")
+    text = source.read_text()
+    addresses = json.loads(re.search(r"def ids : List Address := (\[[0-9,]+\])", text)[1])
+    pairs = re.findall(r"apply step (\d+) Checked.matrix(\d+) Checked.disk(\d+)", text)
+    require(len(addresses) == len(set(addresses)) == 599, "wrong list length")
+    require([tuple(map(int, p)) for p in pairs] == [(i, i, i) for i in addresses], "wrong pairs")
+    tests = Path(__file__).with_name("check-cover.cjs").read_text()
+    block = re.search(r"const ids = \[([\s0-9,]+)\];", tests)[1]
+    require([int(i) for i in re.findall(r"[0-9]+", block)] == addresses, "wrong list in test")
+    body = (ARTICLE/"cover.js").read_text().split("const ranges = [", 1)[1].split("];", 1)[0]
+    limits = re.findall(r"\[(\d+),(\d+)\]", body)
+    require([i for l, r in limits for i in range(int(l), int(r)+1)] == addresses, "wrong ranges")
+    print("All 599 distinct Lean row pairs match the diagram and test list.")
     js, svg = generate(load(args.certificates))
     data = ARTICLE / "cover-data.js"
     html = ARTICLE / "index.html"
