@@ -144,3 +144,6 @@ tbody tr:nth-child(odd) { background: var(--panel); }
 #cycles-demo .mirror-row svg { max-width: 38rem; }
 #cycles-demo .key { flex-wrap: wrap; }
 @media print { #cycles-demo button, #cycles-demo input { display: none; } }
+.power-example { margin: 1.25rem 0; }
+.power-example svg { display: block; width: 100%; max-width: 29rem; height: auto; }
+.power-example figcaption { max-width: 62ch; color: var(--muted); font-size: .94rem; }

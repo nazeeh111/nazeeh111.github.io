@@ -79,6 +79,10 @@ With Node 20 or later, run `node tools/check-balan-wang.cjs` to check all 125,49
 
 Run `node tools/check-pqsp-guide.cjs` to compare the four demonstrations with independent calculations. With a neighboring source checkout, `node tools/check-pqsp-guide.cjs ../open-physics/problems/parallel-qsp/tradeoffs` also checks the rate and divisor values against the research tables. The drawing uses rounded values. The linked research packages contain the continuous norm proofs.
 
+## What happens at higher width?
+
+[Regroup six roots](https://nazeeh111.github.io/research/pqsp-frontier/#example) to change a sufficient trial term by a factor of 256. The [exponent chart](https://nazeeh111.github.io/research/pqsp-frontier/#growth) shows where the lower and upper powers are still different. [Move the roots in two bands](https://nazeeh111.github.io/research/pqsp-radial/#example) to see what can change while the counts stay fixed. Both pages distinguish finite certificates from estimates as the degree grows.
+
 ## What can one count prove?
 
 A [cutoff on one root count](https://nazeeh111.github.io/research/pqsp-quota/#example) certifies the best of 35 factorizations. On the next example, even the best such cutoff leaves a gap. Try [changing the degree cap](https://nazeeh111.github.io/research/pqsp-compression/#cap) to see how the exact cost and a sufficient trial count change together.

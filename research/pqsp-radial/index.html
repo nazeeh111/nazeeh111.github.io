@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balanced factors of real-rooted polynomials below the one-third exponent</title>
+  <meta name="description" content="Move roots close to the endpoints in a parallel QSP factorization. Three degree-256 examples keep the same counts, yet the best cost changes from 1.247 to 2.311.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-radial/">
+  <meta name="citation_title" content="Balanced factors of real-rooted polynomials below the one-third exponent">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2027/01/01">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-radial/radial.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-radial/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-radial/radial.css">
+  <script defer src="../pqsp-radial/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 1 January 2027</p>
+        <h1>Balanced factors of real-rooted polynomials below the one-third exponent</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Put 31 roots near the left end of an interval and 30 near the right. Switching which group sits closer to its endpoint changes the best factorization cost from about 1.247 to 2.311. The counts stay the same.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-radial/radial.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/652453e41c8185db5d124d30a5ad2fca00b7b221/problems/parallel-qsp/tradeoffs/radial">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/652453e41c8185db5d124d30a5ad2fca00b7b221/problems/parallel-qsp/tradeoffs/radial/arxiv/radial.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq radial" data-experiment="radial" data-radial-example aria-labelledby="example-name">
+        <h2 id="example-name">What changes when the roots move?</h2>
+        <p>Split a polynomial of degree 256 into two factors <i>F</i> and <i>G</i> of degree 128. Each can peak at a different point of [−1, 1]. The cost is the product of those two peak magnitudes divided by the peak magnitude of the original polynomial. The smallest possible cost is called <i>K</i>₂.</p>
+        <p id="how-to">Choose a root pattern to see its best split. Each row starts at its own endpoint and runs inward. Move the distance slider to count the roots within the shaded region. Only the pattern changes the cost.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Distance index i<span aria-hidden="true" data-number="first">8</span><input type="range" name="first" min="1" max="15" step="1" value="8" aria-label="Distance index i" aria-valuetext="8"></label>
+          <label>Root pattern<select name="second"><option value="0" selected>Grid</option><option value="1">Left closer</option><option value="2">Right closer</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 357" role="img" aria-labelledby="radial-title radial-desc" aria-label="Grid · distance index 8 of 15">
+          <title id="radial-title">Grid · distance index 8 of 15</title><desc id="radial-desc">Within 1/240 of the ends, the left count is 16 and the right count is 16. Factor F receives 17 of these roots and G receives 15. In the full bands F takes 16 left and 15 right. G takes 15 on each side. Best cost ≈ 1.787524.</desc><text x="9" y="19" class="ink" text-anchor="start">Left −1</text><text x="347" y="19" class="hot" text-anchor="end">16 of 31 inside</text><rect x="13" y="30" width="176" height="48" class="inside"/><line x1="24" y1="31" x2="24" y2="77" class="guide"/><circle cx="24" cy="46.5" r="4.8" class="first"/><circle cx="24" cy="61.5" r="4.8" class="first"/><line x1="46" y1="31" x2="46" y2="77" class="guide"/><circle cx="46" cy="46.5" r="4.8" class="first"/><circle cx="46" cy="61.5" r="4.8" class="first"/><line x1="68" y1="31" x2="68" y2="77" class="guide"/><circle cx="68" cy="46.5" r="4.8" class="first"/><circle cx="68" cy="61.5" r="4.8" class="first"/><line x1="90" y1="31" x2="90" y2="77" class="guide"/><circle cx="90" cy="46.5" r="4.8" class="first"/><circle cx="90" cy="61.5" r="4.8" class="first"/><line x1="112" y1="31" x2="112" y2="77" class="guide"/><circle cx="112" cy="46.5" r="4.8" class="first"/><circle cx="112" cy="61.5" r="4.8" class="first"/><line x1="134" y1="31" x2="134" y2="77" class="guide"/><circle cx="134" cy="46.5" r="4.8" class="first"/><circle cx="134" cy="61.5" r="4.8" class="first"/><line x1="156" y1="31" x2="156" y2="77" class="guide"/><circle cx="156" cy="46.5" r="4.8" class="first"/><circle cx="156" cy="61.5" r="4.8" class="first"/><line x1="178" y1="31" x2="178" y2="77" class="guide"/><circle cx="178" cy="46.5" r="4.8" class="first"/><circle cx="178" cy="61.5" r="4.8" class="first"/><line x1="200" y1="31" x2="200" y2="77" class="guide"/><rect x="195.5" y="42" width="9" height="9" class="second"/><rect x="195.5" y="57" width="9" height="9" class="second"/><line x1="222" y1="31" x2="222" y2="77" class="guide"/><rect x="217.5" y="42" width="9" height="9" class="second"/><rect x="217.5" y="57" width="9" height="9" class="second"/><line x1="244" y1="31" x2="244" y2="77" class="guide"/><rect x="239.5" y="42" width="9" height="9" class="second"/><rect x="239.5" y="57" width="9" height="9" class="second"/><line x1="266" y1="31" x2="266" y2="77" class="guide"/><rect x="261.5" y="42" width="9" height="9" class="second"/><rect x="261.5" y="57" width="9" height="9" class="second"/><line x1="288" y1="31" x2="288" y2="77" class="guide"/><rect x="283.5" y="42" width="9" height="9" class="second"/><rect x="283.5" y="57" width="9" height="9" class="second"/><line x1="310" y1="31" x2="310" y2="77" class="guide"/><rect x="305.5" y="42" width="9" height="9" class="second"/><rect x="305.5" y="57" width="9" height="9" class="second"/><line x1="332" y1="31" x2="332" y2="77" class="guide"/><rect x="327.5" y="34.5" width="9" height="9" class="second"/><rect x="327.5" y="49.5" width="9" height="9" class="second"/><rect x="327.5" y="64.5" width="9" height="9" class="second"/><line x1="188" y1="30" x2="188" y2="78" class="probe"/><text x="9" y="95" class="ink" text-anchor="start">Right +1</text><text x="347" y="95" class="hot" text-anchor="end">16 of 30 inside</text><rect x="13" y="106" width="176" height="48" class="inside"/><line x1="24" y1="107" x2="24" y2="153" class="guide"/><rect x="19.5" y="118" width="9" height="9" class="second"/><rect x="19.5" y="133" width="9" height="9" class="second"/><line x1="46" y1="107" x2="46" y2="153" class="guide"/><rect x="41.5" y="118" width="9" height="9" class="second"/><rect x="41.5" y="133" width="9" height="9" class="second"/><line x1="68" y1="107" x2="68" y2="153" class="guide"/><rect x="63.5" y="118" width="9" height="9" class="second"/><rect x="63.5" y="133" width="9" height="9" class="second"/><line x1="90" y1="107" x2="90" y2="153" class="guide"/><rect x="85.5" y="118" width="9" height="9" class="second"/><rect x="85.5" y="133" width="9" height="9" class="second"/><line x1="112" y1="107" x2="112" y2="153" class="guide"/><rect x="107.5" y="118" width="9" height="9" class="second"/><rect x="107.5" y="133" width="9" height="9" class="second"/><line x1="134" y1="107" x2="134" y2="153" class="guide"/><rect x="129.5" y="118" width="9" height="9" class="second"/><rect x="129.5" y="133" width="9" height="9" class="second"/><line x1="156" y1="107" x2="156" y2="153" class="guide"/><rect x="151.5" y="118" width="9" height="9" class="second"/><rect x="151.5" y="133" width="9" height="9" class="second"/><line x1="178" y1="107" x2="178" y2="153" class="guide"/><circle cx="178" cy="122.5" r="4.8" class="first"/><rect x="173.5" y="133" width="9" height="9" class="second"/><line x1="200" y1="107" x2="200" y2="153" class="guide"/><circle cx="200" cy="122.5" r="4.8" class="first"/><circle cx="200" cy="137.5" r="4.8" class="first"/><line x1="222" y1="107" x2="222" y2="153" class="guide"/><circle cx="222" cy="122.5" r="4.8" class="first"/><circle cx="222" cy="137.5" r="4.8" class="first"/><line x1="244" y1="107" x2="244" y2="153" class="guide"/><circle cx="244" cy="122.5" r="4.8" class="first"/><circle cx="244" cy="137.5" r="4.8" class="first"/><line x1="266" y1="107" x2="266" y2="153" class="guide"/><circle cx="266" cy="122.5" r="4.8" class="first"/><circle cx="266" cy="137.5" r="4.8" class="first"/><line x1="288" y1="107" x2="288" y2="153" class="guide"/><circle cx="288" cy="122.5" r="4.8" class="first"/><circle cx="288" cy="137.5" r="4.8" class="first"/><line x1="310" y1="107" x2="310" y2="153" class="guide"/><circle cx="310" cy="122.5" r="4.8" class="first"/><circle cx="310" cy="137.5" r="4.8" class="first"/><line x1="332" y1="107" x2="332" y2="153" class="guide"/><circle cx="332" cy="122.5" r="4.8" class="first"/><circle cx="332" cy="137.5" r="4.8" class="first"/><line x1="188" y1="106" x2="188" y2="154" class="probe"/><text x="24" y="174" class="" text-anchor="middle">1</text><text x="90" y="174" class="" text-anchor="middle">4</text><text x="178" y="174" class="" text-anchor="middle">8</text><text x="266" y="174" class="" text-anchor="middle">12</text><text x="332" y="174" class="" text-anchor="middle">15</text><text x="178" y="195" class="ink" text-anchor="middle">Distance index i</text><circle cx="38" cy="216" r="4.8" class="first"/><text x="51" y="221" class="ink" text-anchor="start">Factor F</text><rect x="219.5" y="211.5" width="9" height="9" class="second"/><text x="237" y="221" class="ink" text-anchor="start">Factor G</text><line x1="8" y1="236" x2="348" y2="236" class="guide"/><text x="8" y="256" class="ink" text-anchor="start">Root pattern</text><text x="348" y="256" class="ink" text-anchor="end">Best cost</text><rect x="4" y="265" width="348" height="26" class="inside"/><text x="9" y="283" class="hot" text-anchor="start">Grid</text><rect x="118" y="272" width="96.526" height="12" class="focusbar"/><text x="347" y="283" class="hot" text-anchor="end">1.787524</text><text x="9" y="313" class="ink" text-anchor="start">Left closer</text><rect x="118" y="302" width="124.793" height="12" class="bar"/><text x="347" y="313" class="ink" text-anchor="end">2.310978</text><text x="9" y="343" class="ink" text-anchor="start">Right closer</text><rect x="118" y="332" width="67.356" height="12" class="bar"/><text x="347" y="343" class="ink" text-anchor="end">1.247330</text><line x1="118" y1="266" x2="118" y2="348" class="level"/>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Best cost ≈ 1.787524</strong>
+          <p data-note>Within 1/240 of the ends, the left count is 16 and the right count is 16. Factor F receives 17 of these roots and G receives 15.</p>
+        </div>
+        <p class="explain">Each circle goes to <i>F</i> and each square to <i>G</i>. A multiplier beside an endpoint heading counts copies of a root at one position. Index <i>i</i> means a distance of <i>i</i>/1920 from the endpoint. The bars start at zero and show the minimum costs rounded to six decimal places.</p>
+        <details>
+          <summary>Check the counts and the certified cost</summary>
+          <table>
+            <caption>The counts include roots at the selected distance. The cost uses the full polynomial and is truncated to twelve decimal places as in the paper.</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+            <tbody><tr data-row="0"><th scope="row">Root pattern</th><td data-cell="0-0">Grid</td></tr><tr data-row="1"><th scope="row">Distance index i</th><td data-cell="1-0">8</td></tr><tr data-row="2"><th scope="row">Radius i/1920</th><td data-cell="2-0">1/240</td></tr><tr data-row="3"><th scope="row">Left roots in F</th><td data-cell="3-0">16</td></tr><tr data-row="4"><th scope="row">Left roots in G</th><td data-cell="4-0">0</td></tr><tr data-row="5"><th scope="row">Left total</th><td data-cell="5-0">16</td></tr><tr data-row="6"><th scope="row">Right roots in F</th><td data-cell="6-0">1</td></tr><tr data-row="7"><th scope="row">Right roots in G</th><td data-cell="7-0">15</td></tr><tr data-row="8"><th scope="row">Right total</th><td data-cell="8-0">16</td></tr><tr data-row="9"><th scope="row">Both ends in F</th><td data-cell="9-0">17</td></tr><tr data-row="10"><th scope="row">Both ends in G</th><td data-cell="10-0">15</td></tr><tr data-row="11"><th scope="row">Minimum cost K₂</th><td data-cell="11-0">1.787524074548</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <section>
+        <h2>Where are the other 195 roots?</h2>
+        <p>They all sit at the same point just to the right of zero in all three examples. The diagram magnifies the two short bands at the endpoints. Each band is only 1/128 long.</p>
+        <ul>
+          <li><strong>Grid.</strong> Each band has two roots at every index from 1 to 15. The left band has one extra root at index 15. At index 8 on the right the best split gives one copy to each factor.</li>
+          <li><strong>Left closer.</strong> All 31 left roots sit at index 1 and all 30 right roots at index 15.</li>
+          <li><strong>Right closer.</strong> All 31 left roots sit at index 15 and all 30 right roots at index 1.</li>
+        </ul>
+        <p>At index 15 the count is always 31 on the left and 30 on the right. In an optimal split <i>F</i> takes 16 left roots, 15 right roots and 97 central roots. <i>G</i> takes 15, 15 and 98. Both have exactly 128 roots.</p>
+        <p>The left band has an extra root. When we swap distances, this extra root stays on the left and the central root stays fixed. Reflecting the whole polynomial would move both.</p>
+      </section>
+      <section>
+        <h2>How can we rule out a cheaper split?</h2>
+        <p>For a monic polynomial, multiply the distances from a test point to all its roots to get its magnitude there. A test of <i>F</i> on the right and <i>G</i> on the left gives a lower bound on the product of their peaks. The proof places the tests between the two bands.</p>
+        <p>Call the factor with more left than right roots <i>F</i>. Exactly one factor has this property because the two signed differences add to one. There are 496 possible pairs of band counts for <i>F</i>. At fixed counts, giving <i>F</i> the smallest coordinates in both bands minimizes the test product. That means the nearest roots on the left and the farthest on the right.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/652453e41c8185db5d124d30a5ad2fca00b7b221/problems/parallel-qsp/tradeoffs/radial/checks.tex">certificate argument</a> starts by testing at 7/8 and −7/8. It needs closer checks for just 14 count pairs on the grid and 16 for each concentrated pattern. Bounds on the maxima over the whole interval settle the comparison. The winning assignment is unique up to exchanging the factors and identical copies.</p>
+        <details class="radial">
+          <summary>Locate the central root exactly</summary>
+          <p>Write <i>x</i> = 7/8. The central root <i>a</i> is the unique solution between 0 and 1/4 of the following equation.</p>
+          <p class="formula">(<i>x</i> + <i>a</i>)<sup>256</sup> = 15(<i>x</i> − <i>a</i>)<sup>256</sup></p>
+          <p>As <i>a</i> increases, the left side increases and the right side decreases. The checker brackets the root between rational numbers by comparing integer powers.</p>
+        </details>
+      </section>
+      <section>
+        <h2>What does the exponent below one third mean?</h2>
+        <p>More generally, divide the real roots among <i>k</i> factors whose degrees differ by at most one. Write <i>K</i><sub>k</sub> for the smallest cost. The paper bounds its <i>k</i>th root, the cost per factor.</p>
+        <p class="formula"><i>K</i><sub>k</sub><sup>1/<i>k</i></sup> ≤ <i>C</i> (1 + <i>M</i>/<i>k</i>)<sup>α</sup> for some α &lt; 1/3</p>
+        <p>The <a href="/research/pqsp-effective/#example">effective count</a> <i>M</i> starts at one and adds 1/(1 + |<i>t</i>|)² for each root <i>t</i>, counting every copy. Distant roots add less. The <a href="https://github.com/nazeeh111/open-physics/blob/652453e41c8185db5d124d30a5ad2fca00b7b221/problems/parallel-qsp/tradeoffs/radial/result.tex">uniform theorem</a> applies to all real root lists and all widths from two to the degree.</p>
+        <p>The proof gives no numerical size for the improvement below 1/3. Examples require α ≥ 1/4. The optimal exponent is open. The three calculations above certify finite two-factor costs. They do not estimate that exponent.</p>
+        <p>For another way that location and multiplicity matter, see <a href="/research/pqsp-manyreal/#example">the six-location example for many factors</a>.</p>
+      </section>
+      <section id="code" class="radial" aria-labelledby="run-title">
+        <h2 id="run-title">Recheck the six band examples</h2>
+        <p>From the <a href="https://github.com/nazeeh111/open-physics/blob/652453e41c8185db5d124d30a5ad2fca00b7b221/problems/parallel-qsp/tradeoffs/radial/README.md">paper directory</a>, or from <code>anc</code> in the source archive, run the <a href="https://github.com/nazeeh111/open-physics/blob/652453e41c8185db5d124d30a5ad2fca00b7b221/problems/parallel-qsp/tradeoffs/radial/software/bands.py">integer checker</a> with Python 3.12.</p>
+        <pre><code>python3 -BSO software/bands.py</code></pre>
+        <p>It checks the <a href="https://github.com/nazeeh111/open-physics/blob/652453e41c8185db5d124d30a5ad2fca00b7b221/problems/parallel-qsp/tradeoffs/radial/cases/bands.json">recorded assignments</a> and the <a href="https://github.com/nazeeh111/open-physics/blob/652453e41c8185db5d124d30a5ad2fca00b7b221/problems/parallel-qsp/tradeoffs/radial/bands-table.tex">table entries</a>. The three rows with <i>q</i> = 128 appear above. The largest grid example uses two factors of degree 512 and has minimum cost 2.799064038695, truncated to twelve decimals.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
