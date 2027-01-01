@@ -112,3 +112,38 @@ summary { color:var(--accent); }
   .boards, #breakdown, .window { break-inside:avoid; }
   h2,h3 { break-after:avoid; }
 }
+
+#profile-controls { margin-block:1rem; }
+.profile-choices { display:flex; gap:1.1rem; flex-wrap:wrap; align-items:center; }
+.profile-choices label { display:inline-flex; align-items:center; gap:.5rem; }
+#profile-presets button { font-size:.95rem; }
+#length-plot { margin-top:1rem; border-top:2px solid var(--accent); }
+#profile-result .cycle-sum { display:flex; align-items:baseline; flex-wrap:wrap; gap:.25rem .55rem; margin:.65em 0 .3em; font:500 clamp(1.45rem,5.8vw,2.35rem)/1.2 Georgia,serif; font-variant-numeric:tabular-nums; }
+.cycle-sum b { margin-left:auto; font:650 .71em/1.35 system-ui,sans-serif; }
+#profile-result p+p { margin:.45rem 0 1rem; }
+.changes { table-layout:fixed; }
+.changes td,.changes th { padding:.37rem .32rem; }
+.changes th:first-child { width:4.45rem; }
+.changes th:last-child { width:7rem; }
+.axis-head span { display:inline-block; width:50%; padding:0 .45rem; text-align:right; color:var(--decrease); }
+.axis-head span+span { text-align:left; color:var(--increase); }
+.direction div { display:block; position:relative; height:.96rem; }
+.direction div::before { content:""; position:absolute; background:var(--edge); left:50%; width:1px; top:-.8rem; bottom:-.8rem; }
+.direction span { display:block; position:absolute; top:0; bottom:0; }
+.bar-up { left:50%; background:var(--increase); }
+.bar-down { right:50%; background:var(--decrease); }
+@media(max-width:34rem) {
+  .profile-choices { gap:.6rem; }
+  .profile-choices label { gap:.3rem; font-size:.9rem; }
+  #profile-presets button { padding:.5rem .48rem; font-size:.86rem; }
+  .cycle-sum b { flex:1 0 100%; }
+  .changes th:first-child { width:3.1rem; }
+  .changes th:last-child { width:5.6rem; }
+  .axis-head span { padding:0 .22rem; }
+  .changes td,.changes th,.full-counts th,.full-counts td { padding:.36rem .12rem; font-size:.86rem; }
+  .changes thead th { font-size:.76rem; }
+}
+@media print {
+  #profile-controls { display:none!important; }
+  #length-plot { break-inside:avoid; }
+}

@@ -47,12 +47,41 @@ async function run(browser) {
     await page.locator('#presets button[value="15"]').click();
     assert.equal(await page.inputValue("#eight-choice"),"15");
     assert.equal(await page.locator(".scores div:last-child strong").innerText(),"114 fewer");
+    const levelData = require("../research/adams-tournaments/profiles.js");
+    for (const size of ["11","15"]) {
+      await page.selectOption("#profile-size", size);
+      const group=levelData.profiles[size];
+      assert.equal(await page.locator("#profile-game option").count(),group.games.length);
+      assert.equal(await page.inputValue("#profile-game"),"0");
+      assert.equal(await page.locator("#profile-result b").innerText(),size==="11"?"16 more":"1,817,191 more");
+      await noOverflow();
+      await page.locator("#profile-presets button").last().click();
+      assert.equal(await page.locator("#profile-result .cycle-sum span").last().innerText(),size==="11"?"5,893":"51,056,193");
+      await page.locator("#profile-presets button").first().click();
+      assert.equal(await page.inputValue("#profile-game"),"0");
+      const profilesRead = await page.locator("#profile-game").evaluate(node => {
+        const all=[];
+        for (const option of node.options) {
+          node.value=option.value;
+          node.dispatchEvent(new Event("change"));
+          const total=document.querySelector("#profile-result .cycle-sum span:last-of-type");
+          const parse=el=>Number(el.textContent.replaceAll(",",""));
+          all.push([parse(total),...[...document.querySelectorAll("#profile-numbers tr td:last-child")].map(parse)]);
+        }
+        return all;
+      });
+      assert.deepEqual(profilesRead,group.games.map(x=>[x.total,...x.after]));
+      await page.locator("#lengths summary").first().click();
+      await noOverflow();
+      await page.locator("#lengths summary").first().click();
+    }
+    await page.selectOption("#profile-size", "11");
     await noOverflow();
     if (process.env.PAPER_SCREENS) {
       fs.mkdirSync(process.env.PAPER_SCREENS, { recursive: true });
       await page.locator('#four-choices button[value="12"]').click();
       await page.locator('#presets button[value="24"]').click();
-      for (const name of ["four","eight","local","proof"]) {
+      for (const name of ["four","eight","lengths","local","proof"]) {
         await page.locator("#"+name).screenshot({path:process.env.PAPER_SCREENS+"/adam-"+name+"-"+width+".png"});
       }
     }
@@ -1892,6 +1921,9 @@ async function run(browser) {
   assert(await plain.locator("#experiment").isHidden());
   await plain.goto("/research/adams-tournaments/");
   assert(await plain.locator("#four-controls").isHidden());
+  assert(await plain.locator("#profile-controls").isHidden());
+  assert.equal(await plain.locator("#length-plot tbody tr").count(),9);
+  assert.equal(await plain.locator("#profile-result b").innerText(),"16 more");
   assert(await plain.locator("#eight-controls").isHidden());
   assert.equal(await plain.locator("svg").count(),4);
   assert.equal(await plain.locator("#breakdown tbody tr").count(),6);
