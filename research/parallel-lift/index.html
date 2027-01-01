@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How root heights affect balanced polynomial factors on an interval</title>
+  <meta name="description" content="Compare exact splits of 16 heat filters with a positive mixture. See the effects of root height on the optimal cost of two-factor normalization.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/parallel-lift/">
+  <meta name="citation_title" content="How root heights affect balanced polynomial factors on an interval">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2027/01/01">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/parallel-lift/lift.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/parallel-lift/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="lift.css">
+  <script src="data.js" defer></script>
+  <script src="lift.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Approximation theory · Quantum information · Preprint · 1 January 2027</p>
+        <h1>How root heights affect balanced polynomial factors on an interval</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Suppose the imaginary heights of the roots change more slowly than their positions along the interval. With two nearly equal factors, the largest possible cost of the best split grows as the square root of the degree, up to a subpower factor.</p>
+        <ul class="links">
+          <li><a href="lift.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/86a0f1f026dab8c5099d2afca223111478612ebb/problems/parallel-qsp/paper/arxiv/lift.tar.gz">LaTeX package</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/86a0f1f026dab8c5099d2afca223111478612ebb/problems/parallel-qsp/lift">Inputs and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/86a0f1f026dab8c5099d2afca223111478612ebb/problems/parallel-qsp/lean/PQSP/Heat.lean">Heat theorem in Lean</a></li>
+        </ul>
+      </header>
+      <section>
+        <h2>Why the heights matter</h2>
+        <p>Each point below represents a complex root. Its horizontal position is the real part. Its height is the absolute imaginary part. The black points lie on the real interval. The orange points rise and fall between them.</p>
+        <figure class="lift-figure">
+          <svg viewBox="0 0 520 167" role="img" aria-labelledby="ltitle ldesc">
+            <title id="ltitle">Root heights that obey the bound</title>
+            <desc id="ldesc">The maximum absolute slope between marked roots is 0.8. Several roots lie on the real line. Heights between them vary.</desc>
+            <g stroke="currentColor" opacity=".2"><path d="M36 125H494 M36 82H494 M36 39H494"/></g>
+            <path d="M36 108.2 L57 125 L159 43.4 L261 125 L300 93.8 L339 125 L404 73 L469 125 L494 105" stroke="#23637e" fill="none" stroke-width="2.2"/>
+            <g fill="#b54523" stroke="white" stroke-width="1.1"><circle cx="38" cy="109.8" r="4"/><circle cx="80" cy="106.6" r="4"/><circle cx="119" cy="75.4" r="4"/><circle cx="159" cy="43.4" r="4"/><circle cx="213" cy="86.6" r="4"/><circle cx="245" cy="112.2" r="4"/><circle cx="277" cy="112.2" r="4"/><circle cx="300" cy="93.8" r="4"/><circle cx="320" cy="109.8" r="4"/><circle cx="355" cy="112.2" r="4"/><circle cx="399" cy="77" r="4"/><circle cx="421" cy="86.6" r="4"/><circle cx="447" cy="107.4" r="4"/><circle cx="485" cy="112.2" r="4"/></g>
+            <g fill="currentColor"><circle cx="57" cy="125" r="4"/><circle cx="261" cy="125" r="4"/><circle cx="339" cy="125" r="4"/><circle cx="469" cy="125" r="4"/></g>
+            <g text-anchor="middle" fill="currentColor" font-size="14"><text x="36" y="146">−1</text><text x="265" y="146">0</text><text x="494" y="146">1</text><text x="265" y="163">Real part</text></g>
+            <g fill="currentColor" font-size="14"><text x="36" y="21">Root height</text><text x="10" y="130">0</text></g>
+          </svg>
+          <figcaption>The steepest change here is 0.8 units of height per horizontal unit. The theorem allows any fixed limit strictly below one, and arbitrarily close or repeated roots.</figcaption>
+        </figure>
+        <p>Each factor may reach its maximum magnitude at a different point. Multiply those maxima and divide by the maximum magnitude of the full product. That is the cost <i>K</i>. A common maximum gives cost one. The result bounds the best possible <i>K</i> across splits of the same root list.</p>
+        <p>For degree <i>n</i> the upper bound is <i>C</i><sub>ε</sub> <i>n</i><sup>½+ε</sup> for each positive ε and fixed slope limit. The constant can increase as ε decreases. A fixed multiple of √<i>n</i> remains open. A more general condition in the paper also allows roots outside the interval and several heights at one projection.</p>
+      </section>
+      <section id="experiment" aria-labelledby="question">
+        <h2 id="question">Is the best direct split the cheapest measurement?</h2>
+        <p>These 16 examples approximate a heat filter that gives more weight to eigenvalues near the ends of the interval. Compare three ways to estimate exactly the same polynomial trace. The degree limit per thread stays fixed across the three strategies.</p>
+        <div id="lab">
+          <div class="heat-inputs">
+            <label for="degree">Degree per thread
+              <select id="degree"><option value="7">7</option><option value="15">15</option><option value="31">31</option><option value="63">63</option><option value="127">127</option><option value="255">255</option><option value="511">511</option><option value="1023" selected>1,023</option></select>
+            </label>
+            <label for="spread">Spread of endpoint gains
+              <select id="spread"><option value="1">Narrow</option><option value="28" selected>Wider</option></select>
+            </label>
+          </div>
+          <p class="legend-heat" id="stats">2,046 roots · Degree 4,092 response</p>
+          <h3>Trials sufficient under the ideal rule</h3>
+          <div aria-live="polite" aria-atomic="true" id="live">
+            <div class="heat-price">
+              <div class="heat-amount"><span>Alternating roots</span><strong id="cyclic">204,945</strong></div>
+              <div aria-hidden="true" class="rail"><div id="cyclic-bar" style="width:93.156818%"></div></div>
+            </div>
+            <div class="heat-price">
+              <div class="heat-amount"><span>Optimal direct split</span><strong id="optimal">80,593</strong></div>
+              <div aria-hidden="true" class="rail"><div id="optimal-bar" style="width:36.633182%"></div></div>
+            </div>
+            <div class="heat-price">
+              <div class="heat-amount"><span>Positive mixture</span><strong id="mixed">73,780</strong></div>
+              <div aria-hidden="true" class="rail"><div id="mixed-bar" style="width:33.536364%"></div></div>
+            </div>
+            <p id="reading">The optimal split saves 124,352 trials over alternating roots. The positive mixture saves another 6,813.</p>
+          </div>
+          <p class="lift-note">Every bar starts at zero. The scale is the same for all 16 choices.</p>
+          <details id="detail">
+            <summary>Check the numbers for this filter</summary>
+            <dl>
+              <dt>Certified optimal cost <i>K</i></dt><dd><span id="lower">1.022325252264</span> to <span id="upper">1.022325252265</span></dd>
+              <dt>Heat parameter, rounded down</dt><dd id="tau">1970.8512677</dd>
+              <dt>Uniform error bound</dt><dd id="bias">0.0001491430</dd>
+              <dt>Compared assignments</dt><dd id="allocation">All balanced splits of 2,046 roots</dd>
+            </dl>
+            <p><a id="case" href="https://github.com/nazeeh111/open-physics/blob/86a0f1f026dab8c5099d2afca223111478612ebb/problems/parallel-qsp/lift/heat/heat-1023-28.json">Exact input</a> · <a id="witness" href="https://github.com/nazeeh111/open-physics/blob/86a0f1f026dab8c5099d2afca223111478612ebb/problems/parallel-qsp/lift/heat/heat-1023-28.proof.json">Proof for this input</a></p>
+          </details>
+          <noscript><p>The displayed case uses degree 1,023 with wider spread. All sixteen comparisons are available in the table below.</p></noscript>
+        </div>
+        <p><a href="https://github.com/nazeeh111/open-physics/blob/86a0f1f026dab8c5099d2afca223111478612ebb/problems/parallel-qsp/lift/heat/heat.csv">All 16 certified comparisons</a> · <a href="https://github.com/nazeeh111/open-physics/tree/86a0f1f026dab8c5099d2afca223111478612ebb/problems/parallel-qsp/lift/comparison">Three independent solver comparisons</a></p>
+      </section>
+      <section>
+        <h2>How two comparisons cover every split</h2>
+        <p>Each root on the left has a partner on the right. Both factors have odd degree, so one factor must get more roots from the left. There are two choices for which factor that is. Within each choice, sort the gains at the endpoints and take the cheapest available ones. These two lower bounds meet the cost of the proposed split.</p>
+        <p>In the last strategy, the normalized polynomial is a weighted average of even powers of the signal. Each trial picks one power. The coefficients are nonnegative and sum to one. That keeps the outcome magnitude at most one, even when the best single product costs more. The <a href="/research/parallel-waves/#compare">cosine experiment</a> shows a different ordering.</p>
+        <h2>What the trial count means</h2>
+        <p>The desired quantity is tr(ρ² exp(−τ(<i>I</i>−ρ²))) for a density operator ρ. The polynomial’s uniform error also bounds the trace bias. The trial rule rounds up 73,780 <i>K</i><sup>4</sup> for independent bounded observations, sampling error 0.01 and confidence of at least 95%. Add the bias separately. This is a sufficient count in the ideal two-copy model. It does not measure device performance.</p>
+        <p><a href="https://arxiv.org/abs/2409.19043">Martyn, Rossi, Cheng, Liu and Chuang</a> introduced the parallel model. This unrefereed preprint discloses AI assistance. <a href="https://github.com/nazeeh111/open-physics/tree/86a0f1f026dab8c5099d2afca223111478612ebb/problems/parallel-qsp/lean">Selected formal proofs</a> · <a href="https://github.com/nazeeh111/open-physics/blob/86a0f1f026dab8c5099d2afca223111478612ebb/problems/parallel-qsp/AUDIT.md">Verification record</a></p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

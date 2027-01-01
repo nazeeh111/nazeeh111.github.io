@@ -23,6 +23,7 @@ async function run(browser) {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
              "Horizontal overflow at " + width + " on " + page.url());
     await noOverflow();
+    await require("./check-map-page.cjs")(page, width, noOverflow);
     // Each choice starts again from the original tournament.
     await page.goto("/research/adams-tournaments/");
     const four = page.locator("#four-choices button");
@@ -46,12 +47,41 @@ async function run(browser) {
     await page.locator('#presets button[value="15"]').click();
     assert.equal(await page.inputValue("#eight-choice"),"15");
     assert.equal(await page.locator(".scores div:last-child strong").innerText(),"114 fewer");
+    const levelData = require("../research/adams-tournaments/profiles.js");
+    for (const size of ["11","15"]) {
+      await page.selectOption("#profile-size", size);
+      const group=levelData.profiles[size];
+      assert.equal(await page.locator("#profile-game option").count(),group.games.length);
+      assert.equal(await page.inputValue("#profile-game"),"0");
+      assert.equal(await page.locator("#profile-result b").innerText(),size==="11"?"16 more":"1,817,191 more");
+      await noOverflow();
+      await page.locator("#profile-presets button").last().click();
+      assert.equal(await page.locator("#profile-result .cycle-sum span").last().innerText(),size==="11"?"5,893":"51,056,193");
+      await page.locator("#profile-presets button").first().click();
+      assert.equal(await page.inputValue("#profile-game"),"0");
+      const profilesRead = await page.locator("#profile-game").evaluate(node => {
+        const all=[];
+        for (const option of node.options) {
+          node.value=option.value;
+          node.dispatchEvent(new Event("change"));
+          const total=document.querySelector("#profile-result .cycle-sum span:last-of-type");
+          const parse=el=>Number(el.textContent.replaceAll(",",""));
+          all.push([parse(total),...[...document.querySelectorAll("#profile-numbers tr td:last-child")].map(parse)]);
+        }
+        return all;
+      });
+      assert.deepEqual(profilesRead,group.games.map(x=>[x.total,...x.after]));
+      await page.locator("#lengths summary").first().click();
+      await noOverflow();
+      await page.locator("#lengths summary").first().click();
+    }
+    await page.selectOption("#profile-size", "11");
     await noOverflow();
     if (process.env.PAPER_SCREENS) {
       fs.mkdirSync(process.env.PAPER_SCREENS, { recursive: true });
       await page.locator('#four-choices button[value="12"]').click();
       await page.locator('#presets button[value="24"]').click();
-      for (const name of ["four","eight","local","proof"]) {
+      for (const name of ["four","eight","lengths","local","proof"]) {
         await page.locator("#"+name).screenshot({path:process.env.PAPER_SCREENS+"/adam-"+name+"-"+width+".png"});
       }
     }
@@ -111,9 +141,9 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the 50 parallel QSP studies and the separate illustrated guide.
+    // Check the 51 parallel QSP studies and the separate illustrated guide.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 50);
+    assert.equal(await papers.count(), 51);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -356,6 +386,12 @@ async function run(browser) {
     await page.goBack();
     await query.waitFor();
     assert.equal(await query.inputValue(), "parallel qsp factorization");
+    await page.locator("#parallel-lift").getByRole("link", {name:"Compare 16 heat filters"}).click();
+    await page.waitForURL("**/research/parallel-lift/#experiment");
+    await require("./check-lift.cjs")(page,width,noOverflow);
+    await page.goBack();
+    await query.waitFor();
+    assert.equal(await query.inputValue(),"parallel qsp factorization");
     await page.locator("#parallel-angles").getByRole("link", {name:"Compare 35 splits"}).click();
     await page.waitForURL("**/research/parallel-angles/#experiment");
     await require("./check-angles.cjs")(page,width,noOverflow);
@@ -1878,8 +1914,16 @@ async function run(browser) {
   assert.match(await plain.locator("#reach-verdict").innerText(), /two steps suffice/);
   assert.match(await plain.locator("#contact-verdict").innerText(), /Ten contacts/);
   assert.equal(await plain.locator("#contacts [data-site]:visible").count(), 12);
+  await plain.goto("/research/map-folding/");
+  assert.equal(await plain.locator("svg").count(), 2);
+  assert.equal(await plain.locator("[data-step]").count(), 13);
+  assert(await plain.locator("#controls").isHidden());
+  assert(await plain.locator("#experiment").isHidden());
   await plain.goto("/research/adams-tournaments/");
   assert(await plain.locator("#four-controls").isHidden());
+  assert(await plain.locator("#profile-controls").isHidden());
+  assert.equal(await plain.locator("#length-plot tbody tr").count(),9);
+  assert.equal(await plain.locator("#profile-result b").innerText(),"16 more");
   assert(await plain.locator("#eight-controls").isHidden());
   assert.equal(await plain.locator("svg").count(),4);
   assert.equal(await plain.locator("#breakdown tbody tr").count(),6);

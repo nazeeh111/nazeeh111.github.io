@@ -19,13 +19,13 @@
         <p class="subject">Algebra and coding theory · Open problem</p>
         <h1>Can two circles of 333 signs form a Legendre pair?</h1>
         <p class="result">Put 167 plus signs and 166 minus signs on each circle. Compare each circle with a rotated copy of itself. Can you arrange the signs so that every nonzero rotation gives exactly 332 matches and 334 mismatches across the two circles?</p>
-        <p>Nazeeh Abdul-Hadi · <a href="#distance">Compare circles</a> · <a href="#eight">Eight sites</a> · <a href="#triples">Move a sign</a> · <a href="#skew">82 changes</a> · <a href="#results">Partial results</a> · <a href="#sources">Papers and code</a></p>
+        <p>Nazeeh Abdul-Hadi · <a href="#distance">Compare circles</a> · <a href="#mirror">Move the centers</a> · <a href="#eight">Eight sites</a> · <a href="#triples">Move a sign</a> · <a href="#skew">82 changes</a> · <a href="#results">Partial results</a> · <a href="#sources">Papers and code</a></p>
       </header>
 
       <section id="check">
         <h2>Check all 332 shifts</h2>
         <p>A match contributes +1 and a mismatch contributes −1. The target sum is always <strong>−2</strong>. The first example passes shift 1. At shift 2 the two circles give −3 and 17, so their sum is 14 and the pair fails.</p>
-        <noscript><p>The interactive check needs JavaScript. The <a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/code/check_pair.py">standalone Python checker</a> also checks every shift.</p></noscript>
+        <noscript><p>The interactive check needs JavaScript. The <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/code/check_pair.py">standalone Python checker</a> also checks every shift.</p></noscript>
         <div id="lab" hidden>
           <label for="example">Sign data</label>
           <select id="example">
@@ -86,7 +86,7 @@
       <section id="distance" aria-labelledby="distance-heading">
         <h2 id="distance-heading">How close can the circles get?</h2>
         <p>Keep A still. Rotate B, then try it backwards. Count the places where A and B disagree. This is their <strong>Hamming distance</strong>. There are 333 starting positions in each direction.</p>
-        <p>A solution must have between <strong>8 and 324</strong> differences in every alignment. If either circle has a nonidentity <a href="#symmetry">multiplier</a>, the <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/separation/paper.pdf">distance theorem</a> narrows the range to <strong>12 through 322</strong>. Even in the closest alignment there must be 12 differences. In the farthest there must still be 11 matches.</p>
+        <p>A solution must have between <strong>8 and 324</strong> differences in every alignment. If either circle has a nonidentity <a href="#symmetry">multiplier</a>, the <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/separation/paper.pdf">distance theorem</a> narrows the range to <strong>12 through 322</strong>. Even in the closest alignment there must be 12 differences. In the farthest there must still be 11 matches.</p>
         <div id="comparison" hidden>
           <p id="distance-data"></p>
           <div class="distance-panel">
@@ -109,10 +109,51 @@
         <p class="note" id="distance-help">Choose an example or paste signs in the <a href="#check">shift checker</a> to compare the two circles. The distance bounds are necessary conditions. The 332 tests above compare each circle to itself and decide whether a proposed pair works.</p>
       </section>
 
+      <section id="mirror" aria-labelledby="mirror-heading">
+        <h2 id="mirror-heading">How close can the signs come to mirror symmetry?</h2>
+        <p>Choose a center on each circle. Compare the signs one step to either side, then two steps, up to 166. Ask for equal signs throughout, or opposite signs throughout. You can choose a different rule for each circle.</p>
+        <p><strong>At least five of the 332 comparisons must fail</strong> for any solution, however you choose the centers and rules. Each failure needs a separate change to fix. Keeping both sums at one requires an even number of changes, so a solution is at least six changes from any normalized pair that obeys both rules.</p>
+        <div id="mirror-demo" hidden>
+          <div class="key"><strong id="mirror-source"></strong><span>Dot · passes &nbsp; Square ■ fails</span></div>
+          <p class="note">Each row runs from left to right. The top row shows distances 1–83, the bottom row 84–166. Move the centers by dragging or using the arrow keys.</p>
+          <div class="mirror-row">
+            <div class="key"><label for="mirror-c0" id="mirror-label0">Center of A</label><strong id="mirror-count0"></strong></div>
+            <svg viewBox="0 0 830 20" role="img" aria-labelledby="mirror-label0 mirror-count0">
+              <path class="mirror-dot" id="mirror-pass0"></path>
+              <path class="mirror-box" id="mirror-fail0"></path>
+            </svg>
+            <input id="mirror-c0" type="range" min="0" max="332" step="1" value="0">
+            <div class="actions" role="group" aria-label="Rule for A">
+              <button type="button" id="mirror-equal0" aria-pressed="true">Equal</button>
+              <button type="button" id="mirror-opposite0" aria-pressed="false">Opposite</button>
+              <button type="button" id="mirror-best0">Best center for this rule</button>
+            </div>
+            <p id="mirror-pair0" class="note"></p>
+          </div>
+          <div class="mirror-row">
+            <div class="key"><label for="mirror-c1" id="mirror-label1">Center of B</label><strong id="mirror-count1"></strong></div>
+            <svg viewBox="0 0 830 20" role="img" aria-labelledby="mirror-label1 mirror-count1">
+              <path class="mirror-dot" id="mirror-pass1"></path>
+              <path class="mirror-box" id="mirror-fail1"></path>
+            </svg>
+            <input id="mirror-c1" type="range" min="0" max="332" step="1" value="0">
+            <div class="actions" role="group" aria-label="Rule for B">
+              <button type="button" id="mirror-equal1" aria-pressed="true">Equal</button>
+              <button type="button" id="mirror-opposite1" aria-pressed="false">Opposite</button>
+              <button type="button" id="mirror-best1">Best center for this rule</button>
+            </div>
+            <p id="mirror-pair1" class="note"></p>
+          </div>
+          <p id="mirror-status" role="status"></p>
+          <div class="actions"><button type="button" id="mirror-reset">Fewest failures across both circles</button></div>
+        </div>
+        <p class="note">Use the <a href="#check">shift checker</a> to change the signs. The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/opposite/paper.pdf">illustrated proof</a> allows every pair of centers, including pairs with no common symmetry.</p>
+      </section>
+
       <section id="eight" aria-labelledby="eight-heading">
         <h2 id="eight-heading">If exactly eight signs differ</h2>
         <p>Eight is the closest the circles could possibly get under the known bounds. At that distance, knowing <em>where</em> they differ would determine the signs at those eight sites up to exchanging the circles. This leaves 325 common signs to find.</p>
-        <p>Mark + when only A is positive and − when only B is positive. Leave agreements blank. The picture uses the first of the <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/eight/paper.pdf#page=4">fourteen possible column patterns</a>. It illustrates a measurement. No completion of these sites to a solution is known.</p>
+        <p>Mark + when only A is positive and − when only B is positive. Leave agreements blank. The picture uses the first of the <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/eight/paper.pdf#page=4">fourteen possible column patterns</a>. It illustrates a measurement. No completion of these sites to a solution is known.</p>
         <div id="eight-demo" hidden>
           <div class="key"><strong>Eight marked positions</strong><span>9 rows × 37 columns</span></div>
           <svg id="eight-grid" role="img" viewBox="0 0 574 164" aria-labelledby="eight-note eight-sites"></svg>
@@ -131,13 +172,21 @@
         <details>
           <summary>Why one extra measurement works</summary>
           <p>Imagine 333 arrows of equal length, each turned by one more step around the circle. Reverse the arrows at minus signs and add only the eight marked arrows. In all three placements the arrows of the moving triple form an equilateral triangle and cancel. Even the exact length of the sum cannot distinguish the placements.</p>
-          <p>Instead, count products of marks at a given shift. A pair of equal marks contributes +1, opposite marks contribute −1 and a blank contributes 0. Subtract the total at shift 1 from the total at shift 297 and take the remainder modulo 3. Each placement gives a different answer. <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/eight/paper.pdf#page=15">The proof</a> explains why a triple is the only ambiguity left after decoding a single Fourier power, apart from the permitted symmetries.</p>
+          <p>Instead, count products of marks at a given shift. A pair of equal marks contributes +1, opposite marks contribute −1 and a blank contributes 0. Subtract the total at shift 1 from the total at shift 297 and take the remainder modulo 3. Each placement gives a different answer. <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/eight/paper.pdf#page=15">The proof</a> explains why a triple is the only ambiguity left after decoding a single Fourier power, apart from the permitted symmetries.</p>
         </details>
+        <h3>One more restriction on the eight sites</h3>
+        <p>Consider the two words, their half-sum and their half-difference. Suppose at least one has rational squared Fourier magnitude at a primitive ninth root. This is an extra condition. The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/ninth/paper.pdf">signed-site paper</a> starts with 10,560 possible placements in this case.</p>
+        <ol class="site-counts">
+          <li><strong>696</strong> remain after the order-111 test</li>
+          <li><strong>396</strong> remain after testing roots of order 333</li>
+          <li><strong>132</strong> representatives after grouping equivalent triples of placements</li>
+        </ol>
+        <p>On that list two readings over the field of eleven elements determine the marked sites up to rotation, reversal and swapping the words. Choose the second reading using the first. The <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/ninth/anc/README.md">decoder</a> gives a worked example. Finding the common signs is still open.</p>
       </section>
 
       <section id="triples" aria-labelledby="triples-heading">
         <h2 id="triples-heading">What does a triple sum hide?</h2>
-        <p>Start with the rejected pair from Table 4 of the <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/rotate/paper.pdf">illustrated paper</a>. Below are nine signs from circle A. Each column contains three positions spaced 111 apart. The sum in each column is −1, wherever you put its single plus sign.</p>
+        <p>Start with the rejected pair from Table 4 of the <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/rotate/paper.pdf">illustrated paper</a>. Below are nine signs from circle A. Each column contains three positions spaced 111 apart. The sum in each column is −1, wherever you put its single plus sign.</p>
         <noscript><p>Moving the plus sign from position 75 to 297 changes the answer at 214 shifts, even though all 111 triple sums stay fixed.</p></noscript>
         <div id="triple-demo" hidden>
           <p class="note">Choose a square to move the plus sign in that column. The small numbers are positions on the circle, starting at zero.</p>
@@ -162,7 +211,7 @@
       <section id="skew" aria-labelledby="skew-title">
         <h2 id="skew-title">Why 82 changes are too few</h2>
         <p>On a <strong>skew circle</strong>, position 0 is positive and the signs at positions <em>i</em> and 333−<em>i</em> are opposite for every other position. Add the signs in each triple spaced 111 places apart. This gives a list of 111 sums.</p>
-        <p>The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/reflection/paper.pdf">reflection theorem</a> leaves two possible degrees for one squared Fourier magnitude of that list, 12 and 36. In the degree-12 case the <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/third/paper.pdf">new calculation</a> leaves only two pairs of lists up to symmetry. It still takes work to choose where the actual signs go.</p>
+        <p>The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/reflection/paper.pdf">reflection theorem</a> leaves two possible degrees for one squared Fourier magnitude of that list, 12 and 36. In the degree-12 case the <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/third/paper.pdf">new calculation</a> leaves only two pairs of lists up to symmetry. It still takes work to choose where the actual signs go.</p>
         <p>Read both circles in a new order. You can start anywhere on either circle, reverse either one, take a common step coprime to 333 and swap the circles. In a solution with a skew circle and degree 12, any two different index permutations of this kind must disagree in <strong>at least 84 of the 666 signs</strong>. This compares an entire pair with another reading of itself.</p>
         <div id="skew-demo" hidden>
           <p>Try the two rejected pairs at the end of the proof. The diagrams compare each position <em>i</em> with <em>u</em> × <em>i</em> modulo 333. The larger squares mark signs that change.</p>
@@ -192,7 +241,7 @@
         <details>
           <summary>What does the degree measure?</summary>
           <p>At each of the 111 equally spaced points on a unit circle, draw an arrow from the center and multiply that arrow by the corresponding triple sum. Add the arrows and take the squared length. Repeat using all 72 step sizes coprime to 111 to place the arrows. The number of distinct squared lengths is the degree. Reading the arrows backwards preserves length, so at most 36 lengths can occur. For both trials the number is 12.</p>
-          <p>The <a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/third/anc/degrees.py">degree check</a> uses exact arithmetic. The <a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/third/anc/boundary.json">signs and lag totals</a> give every comparison in the two trials. The <a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/lean/LiftCounts.lean">Lean criterion</a> relates the sums to positions of the minority signs even without skewness. The degree-12 case remains open.</p>
+          <p>The <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/third/anc/degrees.py">degree check</a> uses exact arithmetic. The <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/third/anc/boundary.json">signs and lag totals</a> give every comparison in the two trials. The <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/lean/LiftCounts.lean">Lean criterion</a> relates the sums to positions of the minority signs even without skewness. The degree-12 case remains open.</p>
         </details>
       </section>
 
@@ -203,44 +252,46 @@
         <details>
           <summary>Why 70 checks suffice</summary>
           <p>Of the 216 other shifts, opposite shifts give the same sum. Pick the one congruent to 1 modulo 3. Group these 108 sums by the shift’s remainders modulo 9 and 37. This gives three rows, labeled 1, 4 and 7, and 36 columns, labeled 1 through 36.</p>
-          <p>Subtract the target −2 from each sum. The compression equations and the 116 known shifts make every row sum and every column sum of this table zero. In the first two rows check all columns except column 19. Those 2 × 35 entries determine the missing entries by addition. This is the <a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/lean/Remaining.lean">criterion checked in Lean</a>.</p>
+          <p>Subtract the target −2 from each sum. The compression equations and the 116 known shifts make every row sum and every column sum of this table zero. In the first two rows check all columns except column 19. Those 2 × 35 entries determine the missing entries by addition. This is the <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/lean/Remaining.lean">criterion checked in Lean</a>.</p>
         </details>
-        <p>The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/metric/paper.pdf">distance reconstruction theorem</a> asks what could be recovered from a solution. Imagine all 333 rotations of each circle. Erase the 666 labels and keep the distance between every two rotations. This table still determines the two circles up to exchanging them, changing the starting positions and using the same new step size around each circle.</p>
+        <p>The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/metric/paper.pdf">distance reconstruction theorem</a> asks what could be recovered from a solution. Imagine all 333 rotations of each circle. Erase the 666 labels and keep the distance between every two rotations. This table still determines the two circles up to exchanging them, changing the starting positions and using the same new step size around each circle.</p>
         <h2 id="symmetry">How much symmetry can we assume?</h2>
         <p>A multiplier permutes positions by multiplying their indices modulo 333, allowing a shift of the starting point. A common multiplier works for both circles, each with its own starting point.</p>
         <p>The only remaining possibilities for the common group are the identity alone and the groups generated by 73, 10, 121 or 211. This leaves pairs with no shared symmetry in play. Separately, each circle can have at most four multipliers.</p>
-        <p>A <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/skew/paper.pdf">skew circle</a> has a central plus sign and opposite signs at every pair of positions equally far from that center. If one circle is skew, neither can have a nonidentity multiplier. A <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/orbits/paper.pdf">separate sign test</a> excludes a construction in which multiplying the column index by 16 modulo 37 rotates the nine signs by a fixed amount on each of four cycles. The amounts can differ between cycles.</p>
-        <p>One way to detect more symmetry is to inspect triples of signs 111 positions apart. When all three agree, leave the triple blank. Otherwise record the minority sign and its location. Group the triples by the remainder of their positions modulo three. Suppose one circle has a multiplier of order three. In two groups of the other circle, let multiplication by 10 modulo 37 about the same center preserve the blanks and minority signs and advance each minority position by a fixed number of steps per group. The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/centers/paper.pdf">row-centers paper</a> proves that the two circles then share that multiplier.</p>
+        <p>A <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/skew/paper.pdf">skew circle</a> has a central plus sign and opposite signs at every pair of positions equally far from that center. If one circle is skew, neither can have a nonidentity multiplier. A <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/orbits/paper.pdf">separate sign test</a> excludes a construction in which multiplying the column index by 16 modulo 37 rotates the nine signs by a fixed amount on each of four cycles. The amounts can differ between cycles.</p>
+        <p>One way to detect more symmetry is to inspect triples of signs 111 positions apart. When all three agree, leave the triple blank. Otherwise record the minority sign and its location. Group the triples by the remainder of their positions modulo three. Suppose one circle has a multiplier of order three. In two groups of the other circle, let multiplication by 10 modulo 37 about the same center preserve the blanks and minority signs and advance each minority position by a fixed number of steps per group. The <a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/centers/paper.pdf">row-centers paper</a> proves that the two circles then share that multiplier.</p>
       </section>
 
       <section id="sources">
         <h2>Papers and code</h2>
-        <p><cite>Multiplier descent and the limits of compression for Legendre pairs of length 333</cite> gives the main results. The <a href="https://github.com/nazeeh111/open-mathematics/tree/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/#audit-of-prior-exclusions">audit</a> distinguishes the original exclusions by <a href="https://arxiv.org/abs/2607.20765v2">Ramos, Hulak and de Queiroz</a> from subsequent work. A Legendre pair would give a Hadamard matrix of order 668. Other constructions at that order leave this question open.</p>
+        <p><cite>Multiplier descent and the limits of compression for Legendre pairs of length 333</cite> gives the main results. The <a href="https://github.com/nazeeh111/open-mathematics/tree/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/#audit-of-prior-exclusions">audit</a> distinguishes the original exclusions by <a href="https://arxiv.org/abs/2607.20765v2">Ramos, Hulak and de Queiroz</a> from subsequent work. A Legendre pair would give a Hadamard matrix of order 668. Other constructions at that order leave this question open.</p>
         <ul class="links">
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/eight/paper.pdf">Eight disagreements (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/eight/arxiv.tar.gz">Source and certificates, 43 MB</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/third/paper.pdf">Two projections and a distance bound (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/third/paper.tex">LaTeX</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/third/arxiv.tar.gz">Source and checks</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/reflection/paper.pdf">A reflection obstruction at order 111 (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/reflection/arxiv.tar.gz">Source and checks</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/skew/paper.pdf">Skew signs and lag symmetries (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/skew/arxiv.tar.gz">Source and checks</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/metric/paper.pdf">Reconstructing the circles from distances (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/metric/arxiv.tar.gz">Source and checks</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/orbits/paper.pdf">Four cycles of columns (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/orbits/arxiv.tar.gz">Source and checks</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/separation/paper.pdf">Distance bounds (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/separation/arxiv.tar.gz">Distance paper and certificates</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/lean/Distance.lean">Distance implications in Lean</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/paper.pdf">Main paper (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/paper/paper.tex">LaTeX</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/arxiv.tar.gz">Source bundle</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/rotate/paper.pdf">Sign triples (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/rotate/arxiv.tar.gz">Sign triples source</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/characters/paper.pdf">Fourier angles and sign changes (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/characters/arxiv.tar.gz">Fourier angles and sign changes source</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/fields/paper.pdf">Finite fields (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/fields/arxiv.tar.gz">Finite fields source</a></li>
-          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/centers/paper.pdf">Row centers (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/centers/arxiv.tar.gz">Row centers source</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/code/check_pair.py">Python checker</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/evidence/witnesses/">Sign data</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/verification.md">Verification</a></li>
-          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/6e7b3de62038cbd0e29b24d431ba95cbd5ac1f60/problems/41-legendre-333/lean/">Lean scope</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/opposite/paper.pdf">Signs across a center (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/opposite/arxiv.tar.gz">Source and certificates</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/ninth/paper.pdf">Eight sites and a ninth root (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/ninth/arxiv.tar.gz">Source and certificates</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/eight/paper.pdf">Eight disagreements (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/eight/arxiv.tar.gz">Source and certificates, 43 MB</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/third/paper.pdf">Two projections and a distance bound (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/third/paper.tex">LaTeX</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/third/arxiv.tar.gz">Source and checks</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/reflection/paper.pdf">A reflection obstruction at order 111 (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/reflection/arxiv.tar.gz">Source and checks</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/skew/paper.pdf">Skew signs and lag symmetries (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/skew/arxiv.tar.gz">Source and checks</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/metric/paper.pdf">Reconstructing the circles from distances (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/metric/arxiv.tar.gz">Source and checks</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/orbits/paper.pdf">Four cycles of columns (PDF)</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/orbits/arxiv.tar.gz">Source and checks</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/separation/paper.pdf">Distance bounds (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/separation/arxiv.tar.gz">Distance paper and certificates</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/lean/Distance.lean">Distance implications in Lean</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/paper.pdf">Main paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/paper/paper.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/arxiv.tar.gz">Source bundle</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/rotate/paper.pdf">Sign triples (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/rotate/arxiv.tar.gz">Sign triples source</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/characters/paper.pdf">Fourier angles and sign changes (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/characters/arxiv.tar.gz">Fourier angles and sign changes source</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/fields/paper.pdf">Finite fields (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/fields/arxiv.tar.gz">Finite fields source</a></li>
+          <li><a href="https://raw.githubusercontent.com/nazeeh111/open-mathematics/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/centers/paper.pdf">Row centers (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/centers/arxiv.tar.gz">Row centers source</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/code/check_pair.py">Python checker</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/evidence/witnesses/">Sign data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/verification.md">Verification</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/tree/6f8e084ec8df24ca803093ccb2229ccc9a8b7f7f/problems/41-legendre-333/lean/">Lean scope</a></li>
         </ul>
       </section>
     </article>

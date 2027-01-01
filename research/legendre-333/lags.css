@@ -122,3 +122,16 @@ tbody tr:nth-child(odd) { background: var(--panel); }
 .skew-maps .changed { fill: var(--accent); }
 #skew-verdict, .skew-maps { font-variant-numeric: tabular-nums; }
 @media print { #skew-demo button { display: none; } }
+
+#mirror { scroll-margin-top: 1rem; margin-block: 2rem; }
+#mirror-demo { border-block: 1px solid var(--edge); padding-block: 1rem; font-variant-numeric: tabular-nums; }
+.mirror-row { padding-block: .9rem .3rem; border-bottom: 1px solid var(--edge); }
+.mirror-row svg { display: block; width: 100%; height: auto; margin-top: .65rem; }
+.mirror-dot { stroke: var(--muted); stroke-linecap: round; stroke-width: 3; }
+.mirror-box { fill: var(--accent); }
+.mirror-row input { accent-color: var(--accent); width: 100%; min-height: 2.8rem; margin: 0; cursor: pointer; }
+.mirror-row button[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+.site-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); padding: 0; list-style: none; gap: 1rem; }
+.site-counts li { border-top: 2px solid var(--accent); padding-top: .35rem; line-height: 1.4; }
+.site-counts strong { display: block; font-size: 1.45rem; color: var(--accent); }
+@media print { #mirror-demo button, #mirror-demo input { display: none; } }
