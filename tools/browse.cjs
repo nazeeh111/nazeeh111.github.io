@@ -87,7 +87,13 @@ async function run(browser) {
     await page.locator('#rank-try [value="43"]').click();
     await noOverflow();
     const ranking=require("../research/adams-tournaments/ranking.js");
-    for(const key of ["P43-","B18","B27","P17","C17","W15","W11","P43+"]) {
+    await page.locator("#rank-group").click();
+    assert.equal(await page.inputValue("#rank-event"),"R16");
+    assert.equal(await page.locator("#rank-arc option:checked").textContent(),"8 → 9");
+    assert.equal((await page.locator(".rank-ledger dd").last().innerText()).replaceAll(",",""),"165676828");
+    assert.equal(await page.locator("#groups img").evaluate(img=>img.naturalWidth),720);
+    await noOverflow();
+    for(const key of ["P43-","R16","B18","B27","P17","C17","W15","W11","P43+"]) {
       const g=ranking.openCase(key);
       await page.selectOption("#rank-event",key);
       assert.equal(await page.locator("#rank-arc option").count(),g.games.length);
@@ -117,7 +123,7 @@ async function run(browser) {
       fs.mkdirSync(process.env.PAPER_SCREENS, { recursive: true });
       await page.locator('#four-choices button[value="12"]').click();
       await page.locator('#presets button[value="24"]').click();
-      for (const name of ["four","eight","lengths","ranking","local","proof"]) {
+      for (const name of ["four","eight","lengths","ranking","groups","local","proof"]) {
         await page.locator("#"+name).screenshot({path:process.env.PAPER_SCREENS+"/adam-"+name+"-"+width+".png"});
       }
     }

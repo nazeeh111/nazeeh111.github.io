@@ -111,6 +111,17 @@ const tournamentRanking = (() => {
     pick.value="P43+";
     chooseCase();
     el("rank-controls").hidden=false;
+    const example=el("rank-group");
+    if (example) {
+      example.hidden=false;
+      example.addEventListener("click",()=>{
+        pick.value="R16";
+        chooseCase();
+        arc.value=String(group.games.find(g=>g.x===8 && g.y===9).id);
+        render();
+        arc.focus({preventScroll:true});
+      });
+    }
   }
   return {openCase,range,review,pct,attach};
 })();
