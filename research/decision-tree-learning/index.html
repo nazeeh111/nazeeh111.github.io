@@ -33,6 +33,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang proved a conditional barrier for general targets. The increasing case remains open. Switch on a cube’s edges to see how hidden tests work, compare two ways to explain a six-bit answer, or try recovering a missing bit.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#repetition">When does the fourth vote matter?</a></li>
           <li><a href="#paired">Which group can a decision tree skip?</a></li>
           <li><a href="#guards">Which switch should you check first?</a></li>
           <li><a href="#test-lists">Can two changes hide each other?</a></li>
@@ -98,6 +99,19 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="repetition">
+        <h2>When does the fourth vote matter?</h2>
+        <p>Three votes are in. D can decide two of the four remaining ballots. But those same two ballots are only a sixth of all the times D can change the outcome. Which fraction should a learner use?</p>
+        <p><a href="repetition/">Try all 32 ballots and follow the tree</a>. As you change the cutoff, the learner goes from listening to one voter to getting every ballot right.</p>
+        <p>For increasing targets with a bound on copies of each question, the paper gives a polynomial-time range using uniform labeled examples alone. The output fits the original leaf budget. A second search saves labels by correcting its previous tree. Both searches can slow down when questions repeat freely. The general increasing case remains open.</p>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/0f22ad99b9d6f8e4fd9c15945e6adbc7c4a669a4/problems/23-decision-tree-learning/repetition/repeat.pdf">Illustrated paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/0f22ad99b9d6f8e4fd9c15945e6adbc7c4a669a4/problems/23-decision-tree-learning/repetition/repeat.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/0f22ad99b9d6f8e4fd9c15945e6adbc7c4a669a4/problems/23-decision-tree-learning/repetition/repeat.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/0f22ad99b9d6f8e4fd9c15945e6adbc7c4a669a4/problems/23-decision-tree-learning/repetition/code/README.md">Run the learners</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/0f22ad99b9d6f8e4fd9c15945e6adbc7c4a669a4/problems/23-decision-tree-learning/repetition/verification.md">Lean and numerical checks</a></li>
         </ul>
       </section>
       <section id="paired">

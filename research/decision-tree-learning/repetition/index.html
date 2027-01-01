@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When does the fourth vote matter?</title>
+  <meta name="description" content="Try all 32 ballots for five voters. Watch how one rule for keeping questions changes the size and accuracy of a learned decision tree.">
+  <link rel="stylesheet" href="votes.css">
+  <script defer src="trees.js"></script>
+  <script defer src="votes.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Research navigation">
+    <a href="../#repetition">← Decision tree learning</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/0f22ad99b9d6f8e4fd9c15945e6adbc7c4a669a4/problems/23-decision-tree-learning/repetition/repeat.pdf">Illustrated paper (PDF)</a>
+  </nav>
+  <header>
+    <h1>When does the fourth vote matter?</h1>
+    <p>Five people vote. Three yes votes pass the proposal. A learner sees all 32 ballots and their outcomes, then writes a decision tree. How could that tree still be wrong?</p>
+  </header>
+  <noscript><p>The comparison and explanation below work without JavaScript. Enable JavaScript to change the votes and trace the learned trees.</p></noscript>
+  <section id="lab" aria-labelledby="try" hidden>
+    <h2 id="try">Try a ballot</h2>
+    <p>Press a voter to change their vote. The tree stops as soon as it reaches a prediction.</p>
+    <div class="ballot" role="group" aria-label="Votes">
+      <button type="button" id="vote-0" aria-label="Vote A" aria-pressed="true"><b>A</b><span>Yes</span></button>
+      <button type="button" id="vote-1" aria-label="Vote B" aria-pressed="false"><b>B</b><span>No</span></button>
+      <button type="button" id="vote-2" aria-label="Vote C" aria-pressed="false"><b>C</b><span>No</span></button>
+      <button type="button" id="vote-3" aria-label="Vote D" aria-pressed="true"><b>D</b><span>Yes</span></button>
+      <button type="button" id="vote-4" aria-label="Vote E" aria-pressed="true"><b>E</b><span>Yes</span></button>
+    </div>
+    <div class="strip">
+      <div role="status" aria-atomic="true">
+        <strong id="verdict"></strong>
+        <span id="how"></span>
+      </div>
+      <button type="button" id="reset">Reset ballot</button>
+    </div>
+    <ol id="path" aria-label="Path through the learned tree"></ol>
+    <fieldset>
+      <legend>What share of a voter’s deciding ballots must reach a question?</legend>
+      <div class="limits">
+        <label><input type="radio" name="share" value="0">½</label>
+        <label><input type="radio" name="share" value="1" checked>¼</label>
+        <label><input type="radio" name="share" value="2">⅛</label>
+        <label><input type="radio" name="share" value="3">No limit</label>
+      </div>
+    </fieldset>
+    <p id="note"></p>
+    <figure>
+      <figcaption id="grid-title">All 32 ballots under this tree</figcaption>
+      <div class="legend"><span>✓ Right</span><span class="miss">× Wrong</span><span>▣ Current ballot</span></div>
+      <p class="key">Read the votes from A to E. A 1 means yes, a 0 means no. Pick any ballot to follow its path.</p>
+      <div id="grid" role="group" aria-labelledby="grid-title"></div>
+      <p id="score" role="status"></p>
+    </figure>
+  </section>
+  <section aria-labelledby="two">
+    <h2 id="two">Two ways to count the same votes</h2>
+    <p>Fix the first three votes to <strong>yes, no, no</strong>. Four ballots remain. D can change the outcome exactly when E votes yes.</p>
+    <figure class="count">
+      <div>
+        <p class="question">How often does D decide here?</p>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p><strong>2 of 4</strong> ballots in this group</p>
+      </div>
+      <div>
+        <p class="question">How much of D’s role is here?</p>
+        <div class="dots share" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p><strong>2 of 12</strong> deciding ballots for D</p>
+      </div>
+    </figure>
+    <p>The first fraction is one half. The second is only <strong>one sixth</strong>. Requiring a quarter of D’s deciding ballots cuts this question out of the search. An eighth lets it back in.</p>
+    <details>
+      <summary>Where do the twelve ballots come from?</summary>
+      <p>D decides when exactly two of the other four people say yes. There are six ways to pick the pair. D can vote either way, so twelve ballots count. A 1 means yes and a 0 means no.</p>
+      <a href="ballots.svg">See all twelve marked in the ballot diagram</a>
+    </details>
+  </section>
+  <section aria-labelledby="cost">
+    <h2 id="cost">A smaller search can miss a vote</h2>
+    <p>A question must also change the result often enough among the remaining ballots. Among all permitted trees with at most 20 leaves, the learner picks one with the fewest errors. A leaf is one place where the tree gives its final answer.</p>
+    <table>
+      <caption>Four runs on the same 32 ballots</caption>
+      <thead><tr><th scope="col">Share</th><th scope="col">States</th><th scope="col">Splits</th><th scope="col">Leaves</th><th scope="col">Errors</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">½</th><td>51</td><td>45</td><td>2</td><td>10</td></tr>
+        <tr><th scope="row">¼</th><td>111</td><td>105</td><td>6</td><td>6</td></tr>
+        <tr><th scope="row">⅛</th><td>221</td><td>315</td><td>20</td><td>0</td></tr>
+        <tr><th scope="row">None</th><td>221</td><td>315</td><td>20</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p>Each state fixes some votes. A split is one question allowed there. The four trees above come from the <a href="https://github.com/nazeeh111/open-mathematics/blob/0f22ad99b9d6f8e4fd9c15945e6adbc7c4a669a4/problems/23-decision-tree-learning/repetition/code/popular.py">Python learner</a>. We chose the first three cutoffs to show what they do. With the paper’s parameters for this example, the learner drops the share test.</p>
+  </section>
+  <section aria-labelledby="scale">
+    <h2 id="scale">How far does the method go?</h2>
+    <p>A voter can occur in many branches of one tree. If there are few such copies, throwing away the least frequent ones costs little accuracy. The paper counts how many different histories can remain.</p>
+    <p>At fixed error, the proof allows the number of copies of each question to grow faster than any fixed power of the logarithm of the tree size. With the stated bound on copies, the learner runs in polynomial time and keeps the original leaf budget. An increasing rule needs only labeled examples drawn uniformly at random.</p>
+    <p>The paper also gives a search that corrects its earlier predictions to use fewer labels. Both searches can take superpolynomial time without the bound on copies. A polynomial-time learner for every increasing target remains open.</p>
+  </section>
+  <footer>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/0f22ad99b9d6f8e4fd9c15945e6adbc7c4a669a4/problems/23-decision-tree-learning/repetition/repeat.pdf">Read the paper</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/0f22ad99b9d6f8e4fd9c15945e6adbc7c4a669a4/problems/23-decision-tree-learning/repetition/code/check_ballots.py">Reproduce the four runs</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/0f22ad99b9d6f8e4fd9c15945e6adbc7c4a669a4/problems/23-decision-tree-learning/repetition/code/votes.md">Try the correction step</a>
+    <a href="https://github.com/nazeeh111/open-mathematics/blob/0f22ad99b9d6f8e4fd9c15945e6adbc7c4a669a4/problems/23-decision-tree-learning/repetition/verification.md">Proofs and checks</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 407" role="img" aria-labelledby="title desc">
+<title id="title">When can voter D change the result?</title>
+<desc id="desc">Circles mark the 12 ballots on which changing D flips the outcome. Two lie in the row with first three votes 100. The row contains four ballots in all.</desc>
+<rect width="840" height="407" rx="8" fill="#fafaf7"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#173348">
+<text x="30" y="40" font-size="29" text-anchor="start" fill="#173348" font-weight="bold" font-family="Georgia, serif">When does the fourth vote matter?</text>
+<text x="31" y="70" font-size="17" text-anchor="start" fill="#173348">One cell per ballot. A dot means changing D reverses the result.</text>
+<text x="53" y="110" font-size="16" text-anchor="middle" fill="#173348" font-weight="bold">ABC</text>
+<text x="325" y="110" font-size="16" text-anchor="start" fill="#173348" font-weight="bold">DE</text>
+<text x="116" y="110" font-size="17" text-anchor="middle" fill="#173348">00</text>
+<text x="172" y="110" font-size="17" text-anchor="middle" fill="#173348">01</text>
+<text x="228" y="110" font-size="17" text-anchor="middle" fill="#173348">10</text>
+<text x="284" y="110" font-size="17" text-anchor="middle" fill="#173348">11</text>
+<text x="53" y="138" font-size="17" text-anchor="middle" fill="#173348">000</text>
+<path d="M110 132h12" stroke="#85949a" stroke-width="2"/>
+<path d="M166 132h12" stroke="#85949a" stroke-width="2"/>
+<path d="M222 132h12" stroke="#85949a" stroke-width="2"/>
+<path d="M278 132h12" stroke="#85949a" stroke-width="2"/>
+<text x="53" y="171" font-size="17" text-anchor="middle" fill="#173348">001</text>
+<path d="M110 165h12" stroke="#85949a" stroke-width="2"/>
+<circle cx="172" cy="165" r="8" fill="#00635e"/>
+<path d="M222 165h12" stroke="#85949a" stroke-width="2"/>
+<circle cx="284" cy="165" r="8" fill="#00635e"/>
+<text x="53" y="204" font-size="17" text-anchor="middle" fill="#173348">010</text>
+<path d="M110 198h12" stroke="#85949a" stroke-width="2"/>
+<circle cx="172" cy="198" r="8" fill="#00635e"/>
+<path d="M222 198h12" stroke="#85949a" stroke-width="2"/>
+<circle cx="284" cy="198" r="8" fill="#00635e"/>
+<text x="53" y="237" font-size="17" text-anchor="middle" fill="#173348">011</text>
+<circle cx="116" cy="231" r="8" fill="#00635e"/>
+<path d="M166 231h12" stroke="#85949a" stroke-width="2"/>
+<circle cx="228" cy="231" r="8" fill="#00635e"/>
+<path d="M278 231h12" stroke="#85949a" stroke-width="2"/>
+<rect x="17" y="248" width="307" height="32" rx="4" fill="#e1f3ee" stroke="#00635e" stroke-width="1.5"/>
+<text x="53" y="270" font-size="17" text-anchor="middle" fill="#173348" font-weight="bold">100</text>
+<path d="M110 264h12" stroke="#85949a" stroke-width="2"/>
+<circle cx="172" cy="264" r="8" fill="#00635e"/>
+<path d="M222 264h12" stroke="#85949a" stroke-width="2"/>
+<circle cx="284" cy="264" r="8" fill="#00635e"/>
+<text x="53" y="303" font-size="17" text-anchor="middle" fill="#173348">101</text>
+<circle cx="116" cy="297" r="8" fill="#00635e"/>
+<path d="M166 297h12" stroke="#85949a" stroke-width="2"/>
+<circle cx="228" cy="297" r="8" fill="#00635e"/>
+<path d="M278 297h12" stroke="#85949a" stroke-width="2"/>
+<text x="53" y="336" font-size="17" text-anchor="middle" fill="#173348">110</text>
+<circle cx="116" cy="330" r="8" fill="#00635e"/>
+<path d="M166 330h12" stroke="#85949a" stroke-width="2"/>
+<circle cx="228" cy="330" r="8" fill="#00635e"/>
+<path d="M278 330h12" stroke="#85949a" stroke-width="2"/>
+<text x="53" y="369" font-size="17" text-anchor="middle" fill="#173348">111</text>
+<path d="M110 363h12" stroke="#85949a" stroke-width="2"/>
+<path d="M166 363h12" stroke="#85949a" stroke-width="2"/>
+<path d="M222 363h12" stroke="#85949a" stroke-width="2"/>
+<path d="M278 363h12" stroke="#85949a" stroke-width="2"/>
+<path d="M324 264 H361 V161 H396" stroke="#00635e" stroke-width="2" fill="none"/>
+<text x="408" y="118" font-size="19" text-anchor="start" fill="#173348" font-weight="bold">After the first three votes are 100</text>
+<text x="409" y="169" font-size="29" text-anchor="start" fill="#00635e" font-weight="bold" font-family="Georgia, serif">2 of 4</text>
+<text x="524" y="169" font-size="18" text-anchor="start" fill="#173348">ballots in this row</text>
+<text x="409" y="225" font-size="29" text-anchor="start" fill="#923a17" font-weight="bold" font-family="Georgia, serif">2 of 12</text>
+<text x="524" y="225" font-size="18" text-anchor="start" fill="#173348">deciding ballots for D</text>
+<text x="409" y="268" font-size="17" text-anchor="start" fill="#173348">D matters on half the row. Yet the row holds</text>
+<text x="409" y="292" font-size="17" text-anchor="start" fill="#173348">only one sixth of all D’s deciding ballots.</text>
+<text x="409" y="338" font-size="18" text-anchor="start" fill="#923a17" font-weight="bold">A quarter excludes this split.</text>
+<text x="409" y="364" font-size="18" text-anchor="start" fill="#00635e" font-weight="bold">An eighth keeps it and gives 0 errors here.</text>
+</g>
+</svg>

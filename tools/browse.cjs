@@ -1665,6 +1665,7 @@ async function run(browser) {
       reducedMotion: "reduce"
     });
     page.on("pageerror", error => faults.push(error.message));
+    await require("./check-repetition.cjs")(page, width);
     await require("./check-lists.cjs")(page, width);
     await page.goto("/research/decision-tree-learning/#one-missing-answer");
     const button = page.locator("#erasure-ask");
@@ -1849,6 +1850,7 @@ async function run(browser) {
   await plain.locator("#central").getByText("45% and 55%", {exact:true}).waitFor();
   await plain.getByText(/limiting factor is about 1.577/).waitFor();
   await plain.getByText(/0.00171047 bit/).waitFor();
+  await require("./check-repetition.cjs").plain(plain);
   await require("./check-lists.cjs").plain(plain);
   await plain.goto("/research/decision-tree-learning/#split-experiment");
   assert.match(await plain.locator("#split-experiment").innerText(), /13 leaves/);
