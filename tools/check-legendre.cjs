@@ -186,3 +186,26 @@ for (const i of [0,1]) {
 }
 assert.throws(()=>skewTrial(2));
 console.log("Checked the 1,332 signs and all 666 lag sums of the two skew trials.");
+
+const {reflections} = require("../research/legendre-333/verify.js");
+for(const id of ["trivial","id1-axes","id3-axes","id4","id5","triples","trial0","trial1","uniform"]) {
+  const rows=id==="uniform"?[Array(333).fill(1),Array(333).fill(-1)]:example(id);
+  const data=reflections(rows);
+  for(const [i,row] of rows.entries()) {
+    // Count ordered differences at reflected positions, including the fixed point.
+    const expected=Array.from({length:333},(_,c)=>{
+      const diff=row.reduce((s,u,j)=>s+Number(u!==row[(2*c+333-j)%333]),0);
+      return [diff/2,(332-diff)/2];
+    });
+    const {counts,centers,rule,minimum}=data[i];
+    assert.deepEqual(counts,expected);
+    for(const k of [0,1]) {
+      const slice=expected.map(x=>x[k]);
+      assert.equal(centers[k],slice.indexOf(Math.min(...slice)));
+    }
+    assert.equal(minimum,Math.min(...expected.flat()));
+    assert.equal(counts[centers[rule]][rule],minimum);
+  }
+}
+assert.throws(()=>reflections([[],[]]));
+console.log("Both mirror rules verified at every center for nine pairs.");
