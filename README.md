@@ -75,6 +75,10 @@ With Node 20 or later, run `node tools/check-balan-wang.cjs` to check all 125,49
 
 Run `node tools/check-pqsp-guide.cjs` to compare the four demonstrations with independent calculations. With a neighboring source checkout, `node tools/check-pqsp-guide.cjs ../open-physics/problems/parallel-qsp/tradeoffs` also checks the rate and divisor values against the research tables. The drawing uses rounded values. The linked research packages contain the continuous norm proofs.
 
+## What can one count prove?
+
+A [cutoff on one root count](https://nazeeh111.github.io/research/pqsp-quota/#example) certifies the best of 35 factorizations. On the next example, even the best such cutoff leaves a gap. Try [changing the degree cap](https://nazeeh111.github.io/research/pqsp-compression/#cap) to see how the exact cost and a sufficient trial count change together.
+
 ## Try a change of assignment
 
 Move two pairs of [uniformly spaced roots](https://nazeeh111.github.io/research/pqsp-quantiles/#example). The price falls from 16.737049 to 1.210205 while the full polynomial stays the same. The [purity experiment](https://nazeeh111.github.io/research/pqsp-purity/#example) separates the effect of normalization from the error of a Gaussian approximation. [Height changes](https://nazeeh111.github.io/research/pqsp-curves/#example) and [real replacements](https://nazeeh111.github.io/research/pqsp-transport/#example) explore two different ways to compare the costs of complex roots.

@@ -525,8 +525,85 @@
     refresh();
     form.hidden = false;
   }
+  // Section 9.6. One root at -63 and seven at 447. For each cap
+  // c=4,...,7 the optimal marked factor has degree c and peaks at 1.
+  // The full modulus peaks at 3/4, where both distances have denominator 4.
+  function capView(cap) {
+    if (!Number.isInteger(cap) || cap < 4 || cap > 7)
+      throw new RangeError("Choose a cap from 4 through 7.");
+    const cost = (c) =>
+      (64 * 446 ** (c - 1) * 448 ** (8 - c)) / (63.75 * 446.25 ** 7);
+    const k = cost(cap);
+    const multiplier = k ** 4;
+    const extra = (c) => 100 * (cost(c) ** 4 - 1);
+    const summary =
+      "Degrees " + cap + " and " + (8 - cap) + " · cost " + k.toFixed(6);
+    const detail =
+      "The marked factor takes " + (cap - 1) + " of the seven copies at 447. " +
+      "The trial multiplier is " + multiplier.toFixed(4) + ", about " +
+      extra(cap).toFixed(2) + "% above one.";
+    const title = "Optimal split for a degree cap of " + cap;
+    const description =
+      "One root at −63 is marked. " + detail +
+      " The extra percentage falls as the cap increases from 4 to 7.";
+    let svg = alt("cap", title, description);
+    const group = (y, labelText, count, marked) => {
+      let marks = label(10, y, labelText, "ink", "start");
+      marks += label(346, y, "Degree " + count, "", "end");
+      for (let i = 0; i < count; i++) {
+        const x = 10 + 48 * i;
+        const special = marked && i === 0;
+        marks += box(x, y + 9, 42, 25, special ? "warm" : "cold");
+        marks += label(x + 21, y + 26.5, special ? "−63" : "447", "cap-tile");
+      }
+      return marks;
+    };
+    svg += group(16, "Marked factor", cap, true);
+    svg += group(76, "Other factor", 8 - cap, false);
+    svg += label(10, 144, "Extra trials in the bound", "ink", "start");
+    for (let c = 4; c <= 7; c++) {
+      const i = c - 4;
+      const y = 165 + 31 * i;
+      const pct = extra(c);
+      svg += label(10, y + 5, "Cap " + c, c === cap ? "ink" : "", "start");
+      svg += box(73, y - 6, 191, 12, "band");
+      svg += box(73, y - 6, (191 * pct) / 8, 12, c === cap ? "warm" : "cold");
+      svg += label(346, y + 5, pct.toFixed(2) + "%", c === cap ? "ink" : "", "end");
+      if (c === cap) svg += box(4, y - 13, 348, 26, "cap-active");
+    }
+    return { title, description, svg, summary, detail };
+  }
+
+  function mountCap(panel) {
+    const form = panel.querySelector("form");
+    const slider = form.elements.namedItem("cap");
+    let previous;
+    const update = () => {
+      const cap = Number(slider.value);
+      if (cap === previous) return;
+      previous = cap;
+      const v = capView(cap);
+      panel.querySelector("svg").innerHTML = v.svg;
+      panel.querySelector("[data-cap-number]").textContent = String(cap);
+      panel.querySelector("[data-cap-summary]").textContent = v.summary;
+      panel.querySelector("[data-cap-detail]").textContent = v.detail;
+      slider.setAttribute("aria-valuetext", "At most " + cap + " per factor");
+    };
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    form.addEventListener("submit", (e) => e.preventDefault());
+    form.elements.namedItem("resetCap").addEventListener("click", () => {
+      slider.value = slider.defaultValue;
+      update();
+    });
+    update();
+    form.hidden = false;
+  }
+
   if (typeof module !== "undefined")
-    module.exports = { view, mount, cases, profiles };
-  if (typeof document !== "undefined")
+    module.exports = { view, mount, cases, profiles, capView, mountCap };
+  if (typeof document !== "undefined") {
     document.querySelectorAll("[data-complex-example]").forEach(mount);
+    document.querySelectorAll("[data-cap-example]").forEach(mountCap);
+  }
 })();

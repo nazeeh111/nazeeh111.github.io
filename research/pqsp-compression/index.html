@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Distant zeros in balanced polynomial factorization</title>
-  <meta name="description" content="Explore parallel QSP factorization with one nearby zero. Compare the peaks of two factors and their product in an exact family with distant complex zeros.">
+  <title>Distant zeros and endpoint clearance in balanced polynomial factorization</title>
+  <meta name="description" content="See why the best split can peak at opposite ends. Adjust a degree cap to compare exact factorization costs and the resulting trial bounds in parallel QSP.">
   <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-compression/">
-  <meta name="citation_title" content="Distant zeros in balanced polynomial factorization">
+  <meta name="citation_title" content="Distant zeros and endpoint clearance in balanced polynomial factorization">
   <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
   <meta name="citation_author_orcid" content="0009-0002-8713-2577">
   <meta name="citation_publication_date" content="2027/01/01">
@@ -24,15 +24,16 @@
     <article>
       <header class="page-heading">
         <p class="subject">Quantum information · Preprint · 1 January 2027</p>
-        <h1>Distant zeros in balanced polynomial factorization</h1>
+        <h1>Distant zeros and endpoint clearance in balanced polynomial factorization</h1>
         <p>By Nazeeh Abdul-Hadi</p>
-        <p class="result">The two factors in a degree-986 example peak at opposite ends of the interval. Even the best balanced split costs about 2.238 times as much to normalize as the full polynomial.</p>
+        <p class="result">A single root at an endpoint can make a balanced split expensive. In the first example the extra normalization factor is 2.238. In the second, a higher degree cap lets one factor take more roots and lowers the cost.</p>
         <ul class="links">
           <li><a href="/research/pqsp-compression/compression.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression">Examples and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression/arxiv/compression.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/compression">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/compression/arxiv/compression.tar.gz">LaTeX and data</a></li>
         </ul>
       </header>
+      <nav aria-label="Study examples"><a href="#example">Compare the peaks</a> · <a href="#cap">Change the cap</a> · <a href="#budget">Read the bounds</a></nav>
       <section id="example" class="pq complex" data-experiment="compression" data-complex-example aria-labelledby="example-name">
         <h2 id="example-name">Where do the two factors peak?</h2>
         <p>Take one root at −1 and put every other root at the same complex number <i>a</i> + <i>iR</i>. The factor containing −1 is marked. Its magnitude peaks at 1. The other factor peaks at −1.</p>
@@ -70,24 +71,68 @@
       <section>
         <h2>Why the peaks separate</h2>
         <p>For any polynomial <i>P</i>, its norm is the largest magnitude it reaches on [−1, 1]. Splitting <i>P</i> into two factors costs the product of their norms divided by the norm of <i>P</i>. A balanced split has degrees differing by at most one. The smallest cost over such splits is <i>K</i>₂. It is one if the two factors share a peak.</p>
-        <p>In the <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression/cases/height14.json">degree-986 example</a>, take <i>R</i> = 14. Choose the real coordinate <i>a</i> so that the 985 distant copies together have five times the magnitude at −1 that they have at 1. But the nearby root makes the product vanish at −1. Section 2 proves that the full product peaks at 1.</p>
+        <p>In the <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/compression/cases/height14.json">degree-986 example</a>, take <i>R</i> = 14. Choose the real coordinate <i>a</i> so that the 985 distant copies together have five times the magnitude at −1 that they have at 1. But the nearby root makes the product vanish at −1. <a href="compression.pdf#page=3">Section 2.1</a> proves that the full product peaks at 1.</p>
         <p>Each factor must have degree 493. The marked factor takes 492 distant copies. The other takes 493 and retains a fraction 493/985 of the logarithm of that fivefold gain. This gives the exact cost.</p>
         <p class="formula"><i>K</i>₂ = 5<sup>493/985</sup> ≈ 2.238</p>
         <p>For degree <i>n</i> and height <i>R</i> in the example family, the gain is <i>B</i> = (<i>n</i> − 1)/(1 + <i>R</i>²). Each example chooses its own <i>a</i> to realize that gain. The factor without the nearby zero takes the smaller allowed degree <i>d</i>. The exact minimum is <i>B</i><sup><i>d</i>/(<i>n</i>−1)</sup>. This formula requires <i>R</i> ≥ 13 and <i>B</i> ≥ 4.</p>
       </section>
-      <section>
-        <h2>What changes when a root moves away?</h2>
-        <p>Start with one and add 1/(1 + |<i>z</i>|)² for each complex zero <i>z</i>, counting repetitions. This gives the effective count <i>M</i>. If the number of roots of modulus at most 12 stays bounded, the paper bounds the cost by a constant times √<i>M</i>. That constant can depend on the bound on nearby roots.</p>
-        <p>More precisely, fix a positive integer <i>s</i>. For any radius <i>R</i> ≥ 13, allow at most <i>s</i> roots of modulus less than <i>R</i>. The worst minimum cost is comparable to √(1 + <i>n</i>/<i>R</i>²). The family above exhibits the growth with a single nearby root. With no nearby roots the cost is bounded by an absolute constant.</p>
-        <p>The <a href="/research/pqsp-displaced/#example">companion example with displaced roots</a> keeps thousands of real zeros together. There the question is whether they outnumber the nonreal zeros at every position and scale. These two results leave the optimal exponent for unrestricted complex zeros open.</p>
+      <section id="cap" class="pq complex" data-cap-example aria-labelledby="cap-name">
+        <h2 id="cap-name">What does one more degree buy?</h2>
+        <p>Keep the polynomial fixed. It has one root at −63 and seven at 447. At degree eight, a cap of four forces a four–four split. A cap of six lets the marked factor take five copies of 447 alongside −63.</p>
+        <p id="cap-help">Choose the largest degree allowed for either factor. Each tile is one root. The bars show how much the normalization increases a sufficient trial budget in direct parallel QSP. The outline marks the selected cap.</p>
+        <form hidden aria-describedby="cap-help">
+          <label>Degree cap<span data-cap-number aria-hidden="true">6</span><input type="range" name="cap" min="4" max="7" value="6" step="1" aria-label="Degree cap" aria-valuetext="At most 6 per factor"></label>
+          <button type="button" name="resetCap">Reset cap</button>
+        </form>
+        <svg viewBox="0 0 356 278" role="img" aria-labelledby="cap-title cap-desc"><title id="cap-title">Optimal split for a degree cap of 6</title><desc id="cap-desc">One root at −63 is marked. The marked factor takes 5 of the seven copies at 447. The trial multiplier is 1.0364, about 3.64% above one. The extra percentage falls as the cap increases from 4 to 7.</desc><text x="10" y="16" text-anchor="start" class="ink">Marked factor</text><text x="346" y="16" text-anchor="end" class="">Degree 6</text><rect x="10" y="25" width="42" height="25" class="warm"/><text x="31" y="42.5" text-anchor="middle" class="cap-tile">−63</text><rect x="58" y="25" width="42" height="25" class="cold"/><text x="79" y="42.5" text-anchor="middle" class="cap-tile">447</text><rect x="106" y="25" width="42" height="25" class="cold"/><text x="127" y="42.5" text-anchor="middle" class="cap-tile">447</text><rect x="154" y="25" width="42" height="25" class="cold"/><text x="175" y="42.5" text-anchor="middle" class="cap-tile">447</text><rect x="202" y="25" width="42" height="25" class="cold"/><text x="223" y="42.5" text-anchor="middle" class="cap-tile">447</text><rect x="250" y="25" width="42" height="25" class="cold"/><text x="271" y="42.5" text-anchor="middle" class="cap-tile">447</text><text x="10" y="76" text-anchor="start" class="ink">Other factor</text><text x="346" y="76" text-anchor="end" class="">Degree 2</text><rect x="10" y="85" width="42" height="25" class="cold"/><text x="31" y="102.5" text-anchor="middle" class="cap-tile">447</text><rect x="58" y="85" width="42" height="25" class="cold"/><text x="79" y="102.5" text-anchor="middle" class="cap-tile">447</text><text x="10" y="144" text-anchor="start" class="ink">Extra trials in the bound</text><text x="10" y="170" text-anchor="start" class="">Cap 4</text><rect x="73" y="159" width="191" height="12" class="band"/><rect x="73" y="159" width="177.09" height="12" class="cold"/><text x="346" y="170" text-anchor="end" class="">7.42%</text><text x="10" y="201" text-anchor="start" class="">Cap 5</text><rect x="73" y="190" width="191" height="12" class="band"/><rect x="73" y="190" width="131.6" height="12" class="cold"/><text x="346" y="201" text-anchor="end" class="">5.51%</text><text x="10" y="232" text-anchor="start" class="ink">Cap 6</text><rect x="73" y="221" width="191" height="12" class="band"/><rect x="73" y="221" width="86.92" height="12" class="warm"/><text x="346" y="232" text-anchor="end" class="ink">3.64%</text><rect x="4" y="214" width="348" height="26" class="cap-active"/><text x="10" y="263" text-anchor="start" class="">Cap 7</text><rect x="73" y="252" width="191" height="12" class="band"/><rect x="73" y="252" width="43.03" height="12" class="cold"/><text x="346" y="263" text-anchor="end" class="">1.80%</text></svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-cap-summary>Degrees 6 and 2 · cost 1.008980</strong>
+          <p data-cap-detail>The marked factor takes 5 of the seven copies at 447. The trial multiplier is 1.0364, about 3.64% above one.</p>
+        </div>
+        <p>The multiplier is the fourth power of the cost. Raising the cap from four to seven reduces the extra allowance from about 7.42% to 1.80%, but the largest factor now has degree seven. Actual measurement counts depend on the experiment.</p>
+        <details>
+          <summary>All four caps and the proof of optimality</summary>
+          <table>
+            <caption>The marked degree comes first. Costs and trial multipliers are rounded.</caption>
+            <thead><tr><th scope="col">Cap</th><th scope="col">Degrees</th><th scope="col">Cost <i>K</i></th><th scope="col">Trials <i>K</i>⁴</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">4</th><td>4 + 4</td><td>1.018049</td><td>1.0742</td></tr>
+              <tr><th scope="row">5</th><td>5 + 3</td><td>1.013504</td><td>1.0551</td></tr>
+              <tr><th scope="row">6</th><td>6 + 2</td><td>1.008980</td><td>1.0364</td></tr>
+              <tr><th scope="row">7</th><td>7 + 1</td><td>1.004475</td><td>1.0180</td></tr>
+            </tbody>
+          </table>
+          <p>The full magnitude (<i>x</i> + 63)(447 − <i>x</i>)⁷ peaks at <i>x</i> = 3/4. If the unmarked factor takes <i>d</i> copies of 447, it peaks at −1. The marked factor has at most six such copies, so its magnitude increases up to 1. Its logarithmic derivative is at least 1/64 − 6/446 &gt; 0.</p>
+          <p>Giving one more copy to the unmarked factor multiplies the product of the two maxima by 448/446. The best split therefore gives that factor as few copies as possible. With cap <i>c</i>, it takes <i>d</i> = 8 − <i>c</i>. The exact ratio is</p>
+          <p class="formula"><i>K</i> = (64 × 446<sup><i>c</i>−1</sup> × 448<sup>8−<i>c</i></sup>) / (63.75 × 446.25⁷).</p>
+          <p>See the <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/compression/cases/slack.json">input</a>, <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/compression/cases/slack-proof.json">cap-six certificate</a> and <a href="compression.pdf#page=33">Section 9.6</a>.</p>
+        </details>
+      </section>
+      <section id="budget">
+        <h2>How much do distant roots matter?</h2>
+        <p>Count each zero <i>z</i> with weight 1/(1 + |<i>z</i>|)², including repetitions. Call the sum <i>U</i>. A zero at the origin contributes one. A zero 99 units from the origin contributes only one ten-thousandth.</p>
+        <p><a href="compression.pdf#page=1">Theorem 1.2</a> distinguishes two ways a product can peak. Fix a positive number of exceptions and take all other roots at distance at least <i>R</i> ≥ 13 from the origin. For degree <i>n</i>, the worst minimum cost for two balanced factors has the following orders, up to constant factors.</p>
+        <ul>
+          <li>With no endpoint restriction, the order is √(1 + <i>n</i>/<i>R</i>²).</li>
+          <li>If every root stays a fixed positive distance from both ends, the order falls to the fourth root of 1 + <i>n</i>/<i>R</i>⁴.</li>
+        </ul>
+        <p>A single exceptional root suffices for both lower bounds. With no exceptions the cost stays bounded.</p>
+        <h2>What changes with more factors?</h2>
+        <p>At degree <i>n</i> = <i>kq</i>, divide the roots equally among <i>k</i> factors of degree <i>q</i>. Among polynomials with <i>U</i> ≤ <i>u</i>, the largest possible natural log of the optimal cost has order</p>
+        <p class="formula"><i>k</i> log(1 + √(<i>u</i>/<i>k</i>)), for 0 &lt; <i>u</i> ≤ <i>n</i>.</p>
+        <p><a href="compression.pdf#page=29">Theorem 8.7</a> gives this order for all such budgets. When <i>u</i>/<i>k</i> tends to zero, <a href="compression.pdf#page=21">Theorem 8.1</a> gives the sharp leading coefficient. Its <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/compression/software/balance.py">sorting rule</a> attains the worst-case guarantee, although it can miss the best split for an individual input.</p>
+        <p>For two factors with degree cap <i>n</i> − <i>m</i>, each must take at least <i>m</i> roots. Write <i>α</i> = <i>m</i>/<i>n</i>. When 0 &lt; <i>u</i> &lt; 1/169 the worst log cost has order <i>α</i>√<i>u</i> + (<i>αu</i>)<sup>2/3</sup>. The second term dominates when <i>α</i> is much smaller than √<i>u</i>. See <a href="compression.pdf#page=27">Theorem 8.6</a>.</p>
+        <p>The <a href="/research/pqsp-displaced/#example">companion example with displaced roots</a> asks a different question about root counts near each point and at each scale. For arbitrary complex roots, the <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/paper/circles.pdf">winding-number theorem</a> establishes the sharp degree exponent of one half for two balanced factors.</p>
       </section>
       <section class="complex">
-        <h2>Check the exact cost</h2>
-        <p>From the <a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression">paper directory</a> or <code>anc/</code> in the archive, run the <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression/software/witness.py">certificate checker</a> with Python 3.12.</p>
+        <h2>Reproduce the examples</h2>
+        <p>From the <a href="https://github.com/nazeeh111/open-physics/tree/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/compression">paper directory</a> or <code>anc/</code> in the archive, run the <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/compression/software/witness.py">certificate checker</a> with Python 3.12.</p>
         <pre><code>python3 -BSO software/witness.py 986 14 --bits 35 --check cases/height14.json
-python3 -BSO software/witness.py 987 14 --bits 40</code></pre>
+python3 -BSO software/witness.py 987 14 --bits 40
+python3 -BSO software/slack.py cases/slack.json 6 --check cases/slack-proof.json</code></pre>
         <p>For the first example, 2<sup>35</sup><i>a</i> lies strictly between 5,530,708,947 and 5,530,708,948. Each plot uses the midpoint of its own certified interval, scaled back to the real coordinate. The exact power refers to the calibrated root. Rounding the root changes the polynomial.</p>
-        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression/lower.tex">proof</a> and <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression/software/drawings.py">drawing checks</a> explain this particular split. For two equal degrees in a direct parallel QSP experiment the separate normalizations attenuate the ideal response by 1/<i>K</i>². The resulting factor of <i>K</i>⁴ in one sufficient trial budget gives no lower bound on the number of measurements.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/compression/lower.tex">proof</a> and <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/compression/software/drawings.py">drawing checks</a> explain this particular split. The <a href="https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/compression/software/slack.py">degree-cap checker</a> verifies the other example using intervals that cover the full domain.</p>
+        <p>In a direct parallel QSP experiment the separate normalizations attenuate the ideal response by 1/<i>K</i>². The resulting factor of <i>K</i>⁴ in a <a href="compression.pdf#page=34">sufficient trial budget</a> gives no lower bound on the number of measurements.</p>
       </section>
     </article>
   </main>
