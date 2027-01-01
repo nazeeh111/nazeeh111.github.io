@@ -49,7 +49,7 @@ assert.equal(2406282-418379+290943,2278846);
 console.log("Matched all 34 game choices, their cycle sets, and the script-free examples.");
 
 // Count simple cycles by largest label, extending paths in decreasing
-// order of unused sets. All intermediate integer counts are below 15!.
+// order of unused sets. All intermediate integer counts are below 3·16! < 2^53.
 function profileByLength(rows) {
   const n=rows.length, a=Array(n-2).fill(0), pop=new Uint8Array(1<<n);
   for(let i=1;i<pop.length;i++) pop[i]=pop[i>>1]+(i&1);
@@ -101,3 +101,15 @@ for (const n of [11,15]) {
   } else assert(p.profileDifference(group,peak).every(a=>a>0));
 }
 console.log("Recounted every length for all 55 + 105 published reversals.");
+
+// A separate recount of the whole 16-player example, one reversal at a time.
+const board=require(path.join(root,"records.js")).R16;
+const rows=board.rows.map(Number), series=board.base.split(" ").map(Number);
+assert.deepEqual(profileByLength(rows),series);
+assert.deepEqual(t.arcs(rows),board.games.map(([i,j])=>[i,j]));
+for (const [i,j,k] of board.games) {
+  const [loss,gain]=board.profiles[k].map(s=>s.split(" ").map(Number));
+  const after=profileByLength(t.reverse(rows,i,j));
+  assert.deepEqual(after,series.map((count,h)=>count-loss[h]+gain[h]));
+}
+console.log("Recounted all 120 reversals of the 16-player example at each length.");
