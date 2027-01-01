@@ -147,3 +147,50 @@ summary { color:var(--accent); }
   #profile-controls { display:none!important; }
   #length-plot { break-inside:avoid; }
 }
+
+/* The paired tournaments have one mark per exact length, from 3 to 43. */
+.rank-pair { border-block:1px solid var(--rule); padding:1.1rem 0; }
+.rank-pair figcaption { color:var(--ink); font-weight:650; font-size:1.04rem; margin:0; }
+.rank-pair-top,.rank-pair-key { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.12rem .6rem; }
+.rank-pair-top { margin:1.3rem 0 .45rem; }
+.rank-pair-top b { font:500 1.3rem/1.25 Georgia,serif; }
+.rank-pair-key { font-size:.93rem; font-weight:550; margin-top:.25rem; }
+.rank-pair p { margin:.85rem 0 0; font-size:.92rem; color:var(--muted); }
+.rank-strip { display:grid; grid-template-columns:repeat(41,minmax(0,1fr)); gap:clamp(1px,.24vw,3px); }
+.rank-strip i { height:clamp(1.6rem,5vw,2.7rem); display:grid; place-items:center; }
+.rank-strip .rise { color:var(--increase); background:color-mix(in srgb, var(--increase) 12%, transparent); }
+.rank-strip .fall { color:var(--decrease); background:color-mix(in srgb, var(--decrease) 12%, transparent); }
+.rank-strip i::before { content:""; width:83%; max-width:11px; height:56%; background:currentColor; clip-path:polygon(50% 0,100% 36%,65% 36%,65% 100%,35% 100%,35% 36%,0 36%); }
+.rank-strip .fall::before { transform:rotate(180deg); }
+.rank-choices,.rank-range { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem 1.1rem; margin:.75em 0; }
+.rank-choices label,.rank-range label { min-width:0; display:flex; flex-direction:column; gap:.25rem; margin:0; }
+.rank-choices label:first-child { flex:3 1 17rem; }
+.rank-choices label+label { flex:1 0 8rem; }
+.rank-range label:first-child { flex:0 1 auto; }
+.rank-range label.rank-select { flex-direction:row; align-items:center; flex:1 0 12rem; }
+#rank-controls select { max-width:100%; }
+#rank-stop { margin:0; flex:1 1 7rem; min-width:0; height:44px; accent-color:var(--accent); }
+#rank-mark { font:600 1.65rem/1.1 Georgia,serif; min-width:2ch; text-align:right; }
+#rank-controls .scenarios { margin-top:.8rem; }
+#rank-controls button { font-size:.94rem; }
+#rank-result { border-top:2px solid var(--accent); margin-top:1.3rem; padding:.9rem 0 .4rem; font-variant-numeric:tabular-nums; }
+#rank-result p { margin:0 0 .4rem; }
+.rank-scope { font-weight:650; }
+.rank-effect { font:500 clamp(2.05rem,6vw,2.85rem)/1.13 Georgia,serif; }
+.rank-meaning { color:var(--muted); }
+.rank-ledger { margin:1rem 0 .6rem; }
+.rank-ledger div,.rank-difference { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.1rem 1rem; border-bottom:1px solid var(--rule); padding:.55rem 0; }
+.rank-ledger dt,.rank-difference { font-weight:600; }
+.rank-ledger dd,.rank-difference b { margin:0; font-family:ui-monospace,monospace; font-size:.98rem; text-align:right; overflow-wrap:anywhere; }
+.rank-reader { position:absolute; height:1px; width:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
+@media(max-width:38rem) {
+  #rank-controls button { font-size:.87rem; padding:.45rem .5rem; }
+  .rank-ledger div,.rank-difference { display:block; }
+  .rank-ledger dd,.rank-difference b { display:block; text-align:left; font-size:clamp(.81rem,3vw,.97rem); }
+  .rank-range label:first-child { flex:1 0 100%; }
+  .rank-pair-key { font-size:.84rem; }
+}
+@media print {
+  #rank-controls { display:none!important; }
+  #rank-result,.rank-pair { break-inside:avoid; }
+}
