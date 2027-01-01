@@ -4,7 +4,7 @@
 
 ## Can deleting a crease marker prevent a fold?
 
-[Follow the ten squares in ENWS](https://nazeeh111.github.io/research/map-folding/) and [compare NENWS with NEWS](https://nazeeh111.github.io/research/map-folding/#experiment). The browser reconstructs one order, then checks each crease direction and all three pages. The [paper](https://nazeeh111.github.io/research/map-folding/two-rows.pdf) and [Lean replay](https://github.com/nazeeh111/open-mathematics/blob/bcffb2572f0e2574816e24a122dcb0ade884db93/problems/09-map-folding/joint-replay.md) give the general result and its verification scope.
+[Follow the ten squares in ENWS](https://nazeeh111.github.io/research/map-folding/) and [compare NENWS with NEWS](https://nazeeh111.github.io/research/map-folding/#experiment). The browser reconstructs one order, then checks each crease direction and all three pages. The [paper](https://nazeeh111.github.io/research/map-folding/two-rows.pdf) and [Lean replay](https://github.com/nazeeh111/open-mathematics/blob/38b0857a1dd861c9fa2d9d3439465e717b30ea7c/problems/09-map-folding/joint-replay.md) give the general result and its verification scope. [Read one six-bit entry by hand](https://github.com/nazeeh111/open-mathematics/blob/38b0857a1dd861c9fa2d9d3439465e717b30ea7c/problems/09-map-folding/two-rows.md#reading-one-entry-by-hand).
 
 Use `python3 -B tools/check-map-folding.py ../open-mathematics` to compare the page, illustration and PDF with the pinned Open Mathematics revision. Add `--write` to regenerate them. The browser code and example data are identical to the offline walkthrough.
 
