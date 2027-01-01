@@ -590,17 +590,22 @@
           <a class="permalink" href="#binary-formula-avoidability" aria-describedby="binary-formula-avoidability-title">Permalink</a>
         </li>
         <li class="paper" id="map-folding">
-          <h3 id="map-folding-title"><a href="https://github.com/nazeeh111/open-mathematics/blob/47576d11cd24ff189a96d3ca8fe4b839f7ae5b49/problems/09-map-folding/grid-hardness.pdf">Flat foldability of three-row maps is NP-complete</a></h3>
-          <p>Can all the cells fit in a single stack that respects the crease labels without crossing? For three rows this decision is NP-complete. Lean verifies the result in a one-tape machine model.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/47576d11cd24ff189a96d3ca8fe4b839f7ae5b49/problems/09-map-folding/grid-hardness.pdf" aria-label="Paper PDF for three-row map folding">Paper PDF</a>
+          <h3 id="map-folding-title"><a href="/research/map-folding/">Map folding on two and three rows</a></h3>
+          <p>Can all the squares fit into one stack without crossing a crease? With every mountain and valley prescribed, two rows admit a cubic-time test. Adding just one row makes recognition NP-complete.</p>
+          <a href="/research/map-folding/" aria-describedby="map-folding-title">Follow ten squares</a>
+          <a href="/research/map-folding/#experiment" aria-describedby="map-folding-title">Test a map</a>
+          <a href="/research/map-folding/two-rows.pdf" aria-describedby="map-folding-title">Two-row PDF</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/bcffb2572f0e2574816e24a122dcb0ade884db93/problems/09-map-folding/two-rows.md" aria-describedby="map-folding-title">Proof guide</a>
+          <p>The two-row algorithm builds on Demaine, Liu and Morgan’s ray method and Demaine’s repair. Lean verifies both directions, the scheduled loop count and both complexity results in one model. The paper gives the word-RAM cost argument.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/bcffb2572f0e2574816e24a122dcb0ade884db93/problems/09-map-folding/lean/TwoRows.lean" aria-describedby="map-folding-title">Lean statements</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/bcffb2572f0e2574816e24a122dcb0ade884db93/problems/09-map-folding/joint-replay.md" aria-describedby="map-folding-title">Joint kernel replay</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/bcffb2572f0e2574816e24a122dcb0ade884db93/problems/09-map-folding/two-rows-arxiv.tar.gz" aria-describedby="map-folding-title">Two-row source</a>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/bcffb2572f0e2574816e24a122dcb0ade884db93/problems/09-map-folding/two-rows-replay.tar.gz" aria-describedby="map-folding-title">Offline proof kit</a>
+          <p><em>Flat foldability of three-row maps is NP-complete</em> encodes the choices of a satisfying assignment in the order of the layers. Submitted to Journal of Computational Geometry, submission 7595.</p>
+          <a href="https://github.com/nazeeh111/open-mathematics/blob/47576d11cd24ff189a96d3ca8fe4b839f7ae5b49/problems/09-map-folding/grid-hardness.pdf" aria-label="Paper PDF for three-row map folding">Three-row PDF</a>
           <a href="https://github.com/nazeeh111/open-mathematics/blob/47576d11cd24ff189a96d3ca8fe4b839f7ae5b49/problems/09-map-folding/changing-page.pdf" aria-label="Counting paper for three-row map folding">Counting paper</a>
           <a aria-describedby="map-folding-title" href="https://github.com/nazeeh111/open-mathematics/releases/tag/map-folding-v1.0.1">Revision 1.0.1</a>
-          <a href="https://doi.org/10.5281/zenodo.25297019" aria-describedby="map-folding-title">DOI</a>
-          <p>Submitted to Journal of Computational Geometry, submission 7595.</p>
-          <p>For two rows, Demaine and Morgan gave a polynomial algorithm. The illustrated paper follows a folding order through the interval test. Lean verifies a polynomial time bound and proves that every accepted map folds. The converse remains open for this test.</p>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d86efd2f8a0514a024b6030b5d53c180c8dc8542/problems/09-map-folding/two-rows.pdf" aria-describedby="map-folding-title">Two-row paper</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d86efd2f8a0514a024b6030b5d53c180c8dc8542/problems/09-map-folding/two-rows.md" aria-describedby="map-folding-title">Proof guide</a>
-          <a href="https://github.com/nazeeh111/open-mathematics/blob/d86efd2f8a0514a024b6030b5d53c180c8dc8542/problems/09-map-folding/joint-replay.md" aria-describedby="map-folding-title">Joint kernel replay</a>
+          <a href="https://doi.org/10.5281/zenodo.25297019" aria-describedby="map-folding-title">Three-row DOI</a>
           <a class="permalink" href="#map-folding" aria-describedby="map-folding-title">Permalink</a>
         </li>
         <li class="paper" id="counting-three-row-folds">
