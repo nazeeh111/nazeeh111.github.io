@@ -118,7 +118,7 @@
       [64, "1"],
     ]) {
       svg += line(X(v), 119, X(v), 251);
-      svg += label(X(v), 271, t);
+      svg += label(X(v), 277, t);
     }
     svg += curve(plans[0].trace, "baseline") + curve(trace, "gain");
     svg += label(8, 300, "Swaps", "ink", "start") + label(346, 300, "Cost", "ink", "end");
