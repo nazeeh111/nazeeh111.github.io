@@ -50,7 +50,7 @@ const values = id => {
 };
 for(const id of ["dimension","neighbor-design"]) get(id).value=values(id)[0];
 const scripts=Array.from(html.matchAll(/<script src="([^"]+)" defer/g),m=>m[1]);
-assert.deepEqual(scripts,['rounding.js','gain-list.js','neighbors.js','proof.js','records.js','reader.js']);
+assert.deepEqual(scripts,['swap.js','rounding.js','gain-list.js','neighbors.js','proof.js','records.js','reader.js']);
 for(const name of scripts)vm.runInContext(read(name),ctx,{filename:name});
 {
   const checkGain = (winner,ratio) => {
@@ -122,6 +122,46 @@ for(const name of scripts)vm.runInContext(read(name),ctx,{filename:name});
   get('quant-show-22').emit('click');
   view(22,47,'1,826,000','1,826,000');
   console.log('Verified the 47 labels, 30 precisions, both presets and an invalid input.');
+}
+{
+  const panel = get('swap-panel'), design = get('swap-design'), gain = get('swap-gain');
+  const anchor = get('swap-anchor');
+  assert.equal(panel.hidden,false);
+  assert.equal(get('swap-fallback').hidden,true);
+  assert.equal(get('swap-trade').textContent,'Trade sensors 1 and 2');
+  assert.equal(get('swap-ratio').textContent,'× 4,676,362.52…');
+  assert.match(get('swap-certificate').textContent,/2,162/);
+  assert.equal(values('swap-anchor').length,13);
+  assert.equal(values('swap-design').length,3);
+  for (const key of values('swap-design')) {
+    design.value=key; design.emit('change');
+    for (const id of values('swap-anchor')) {
+      anchor.value=id; anchor.emit('change');
+      const cells=get('swap-cells').children;
+      assert.equal(cells.length,52);
+      const group=r=>cells.slice(r*13,(r+1)*13).filter(s=>s.dataset.kind!=='blank').map(s=>+s.textContent);
+      const [a,b,c,d]=[0,1,2,3].map(group);
+      for (const row of [a,b,c,d]) assert.equal(row.length,7);
+      assert.equal(a.filter(k=>b.includes(k)).length,3);
+      assert(a.includes(+id) && !b.includes(+id) && !c.includes(+id) && d.includes(+id));
+      assert.deepEqual([...a,...b].sort(),[...c,...d].sort());
+      const fixed = get('swap-fraction').textContent;
+      const [p,q] = fixed.split(' / ').map(BigInt);
+      assert(p > q && q > 0n);
+      const f = get('swap-one').textContent, g = get('swap-two').textContent;
+      for(const e of [-10,1,10]){
+        gain.value=String(e); gain.emit('input');
+        assert.equal(get('swap-fraction').textContent,fixed);
+        assert.notEqual(get('swap-one').textContent,f);
+        assert.notEqual(get('swap-two').textContent,g);
+      }
+      get('swap-reset').emit('click');
+      assert.equal(get('swap-one').textContent,f);
+      assert.equal(get('swap-two').textContent,g);
+      assert.equal(gain.value,'0');
+    }
+  }
+  console.log('Checked 39 fixed choices, both extreme gain settings and reset.');
 }
 assert(!get('reader').hidden);
 const keys = values("dimension");
