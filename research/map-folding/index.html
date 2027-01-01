@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-row map folding · Nazeeh Abdul-Hadi</title>
+<meta name="description" content="Can a labelled map fit into one stack? Follow an example, try your own map, and explore why two rows have a cubic test while three rows are NP-complete.">
+<link rel="canonical" href="https://nazeeh111.github.io/research/map-folding/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How five columns become one stack">
+<meta property="og:url" content="https://nazeeh111.github.io/research/map-folding/">
+<meta property="og:description" content="A worked example of two-row map folding. Inspect the order of ten squares or test your own crease pattern.">
+<meta property="og:image" content="https://nazeeh111.github.io/research/map-folding/pages.png">
+<meta property="og:image:alt" content="Ten numbered squares and their thirteen creases drawn as arches on three pages.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--paper:#fcfaf6;--text:#202a30;--muted:#58616a;--rule:#cdcac1;--top:#174877;--bottom:#993c1a;--seam:#00645c;--tint:#dceee9;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+main{margin:auto;max-width:1110px;padding:clamp(14px,4vw,52px)}
+header{border-top:2px solid var(--text);padding-top:16px}
+h1,h2,h3,p,figure{margin:0}
+h1{font:normal clamp(35px,4.4vw,58px)/1.08 var(--serif);letter-spacing:-1.2px}
+header p{font:normal clamp(17px,2vw,21px)/1.4 var(--serif);margin-top:10px;max-width:49em}
+.view{display:grid;grid-template-columns:45% 55%;margin-top:24px;border-block:1px solid var(--rule)}
+.view>div{padding:23px 0}
+.view>div:first-child{border-right:1px solid var(--rule);padding-right:7%}
+.view>div+div{padding-left:6%}
+svg{width:100%;height:auto;display:block;overflow:visible}
+svg text{text-anchor:middle;font:15px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:var(--text)}
+svg .rank{font:22px var(--serif)}
+svg .word{font:17px var(--serif);letter-spacing:0}
+svg .col,.axis,.line-label{fill:var(--muted);font-size:13px}
+svg .line-label{text-anchor:start;font-weight:550}
+.mark{fill:transparent}
+.mark.live{fill:var(--tint)}
+.outline,.mountain,.valley{fill:none;stroke:var(--text);stroke-width:1.5}
+.outline{stroke-width:1}
+.valley{stroke-dasharray:4 3}
+.guide{stroke:var(--rule);stroke-dasharray:1.8 3.7}
+.stem{stroke:#989a99;stroke-width:1}
+.upper{color:var(--top)}
+.lower{color:var(--bottom)}
+.seam{color:var(--seam)}
+.rank{fill:currentColor}
+.arc{fill:none;stroke:currentColor;stroke-width:1.75}
+.arc.current{stroke-width:3.2}
+.arc.later,.dot.later{opacity:.13}
+.dot{fill:var(--paper);stroke:currentColor;stroke-width:1.5}
+.dot.lower{fill:currentColor}
+.dot.live{stroke-width:2.6}
+h2{font:normal 26px/1.2 var(--serif)}
+h3{font:normal 23px/1.3 var(--serif)}
+.small,figcaption,footer{font-size:14px;color:var(--muted)}
+.small{margin:4px 0 15px}
+figcaption{margin-top:9px}
+code{color:var(--text);font-size:14px;letter-spacing:.04em}
+.readout{padding-top:16px;border-top:1px solid var(--rule);margin-top:18px}
+.readout p{font-size:15px;margin-top:6px}
+.ink{color:var(--seam);font-weight:600}
+#info{display:grid;grid-template-columns:1fr 2.3fr;gap:16px;margin-top:17px;padding:20px 0 16px}
+#info p{font-size:16px}
+#count{font-weight:650;color:var(--seam);font-variant-numeric:tabular-nums}
+#active{font-size:15px;color:var(--muted);margin-top:5px}
+button{font:inherit;cursor:pointer;color:var(--text);background:transparent;padding:9px 14px;border:1px solid #898e89;border-radius:4px}
+button:hover:not([disabled]){background:var(--tint)}
+button:focus-visible{outline:3px solid var(--top);outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+#track{display:flex;gap:0;padding:0 0 12px;position:relative}
+#track:before{content:"";position:absolute;top:16px;left:8.33%;right:8.33%;border-top:1px solid var(--muted)}
+#track button{flex:1;position:relative;border:0;display:flex;align-items:center;flex-direction:column;gap:6px;padding:2px 0;font-size:14px}
+#track button span{font-variant-numeric:tabular-nums;background:var(--paper);border:1px solid var(--muted);border-radius:50%;height:29px;width:29px;line-height:27px}
+#track button[aria-current=step]{color:var(--seam);font-weight:700}
+#track button[aria-current=step] span{color:white;background:var(--seam);border-color:var(--seam)}
+nav{display:flex;align-items:center;gap:10px}
+#finish{margin-left:auto}
+footer{margin-top:30px;padding-top:13px;border-top:1px solid var(--rule)}
+@media(max-width:695px){
+.view{display:flex;flex-direction:column;margin-top:20px}
+.view>div:first-child{padding:18px 0 16px;border:0}
+.view>div+div{padding:18px 0;border-top:1px solid var(--rule)}
+.view figure{max-width:445px;margin:auto}
+h2{font-size:23px}.readout{margin-top:10px;padding-top:10px}
+#info{grid-template-columns:1fr;gap:8px;margin-top:0}#track button{font-size:12px}
+button{font-size:14px;padding:8px 9px}
+}
+@media print{body{background:white}main{padding:6px}nav,#track{display:none}
+.arc.later,.dot.later{opacity:1}.mark.live{fill:transparent}.arc.current{stroke-width:1.75}}
+a{color:var(--top);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--seam)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--top);outline-offset:3px}
+.topline{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;margin-bottom:20px}
+.topline a{color:var(--seam)}
+.topline div{display:flex;gap:20px;flex-wrap:wrap}
+.topline div a{color:var(--top)}
+#experiment{border-top:2px solid var(--text);margin:28px 0 0;padding:22px 0 0}
+#experiment h2{font-size:clamp(28px,3.7vw,40px);letter-spacing:-.5px}
+#experiment h2+p{font:normal 20px/1.45 var(--serif);margin:6px 0 18px}
+#trial label{font-size:15px;font-weight:600}
+.input-row{display:flex;gap:10px;max-width:635px;padding:6px 0}
+#raw{min-width:0;width:100%;font:18px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.07em;padding:9px 12px;border:1px solid #898e89;border-radius:4px;color:var(--text);background:white}
+.input-row button{white-space:nowrap;color:white;background:var(--seam);font-weight:600;border-color:var(--seam)}
+.input-row button:hover{background:#004a44}
+.samples{display:flex;flex-wrap:wrap;gap:4px 13px;align-items:baseline}
+.samples button{font-size:14px;border:none;text-decoration:underline;text-underline-offset:3px;color:var(--top);padding:5px 0}
+#hints{max-width:78ch;line-height:1.55}
+#result{border-left:3px solid var(--seam);padding:3px 0 3px 22px;min-width:0;max-width:100%;margin-top:22px}
+#result:empty{display:none}
+#result h3{color:var(--seam);font-size:26px;margin-bottom:4px}
+#result p{max-width:76ch;margin:.5em 0}
+#result p.datum{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px;align-items:baseline;font-size:14px;color:var(--muted);line-height:1.35}
+#result code{overflow-wrap:anywhere}
+.scroll-area{overflow-x:auto;padding:4px;max-width:100%;margin:10px 0}
+.scroll-area.diagram{padding-left:0}
+.cells{border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:center;line-height:1}
+.cells th{font-weight:450;color:var(--muted);font-size:14px;padding:7px 0}
+.cells th:first-child{padding:5px 10px 5px 0;text-align:left}
+.cells td{border:solid 1.5px var(--text);border-left:0;border-top:0;min-width:41px;height:41px;font:21px var(--serif)}
+.cells td:first-of-type{border-left:1.5px solid var(--text)}
+.cells tbody tr:first-child td{border-top:1.5px solid var(--text)}
+.cells td.east{border-right-style:dashed}
+.cells td.south{border-bottom-style:dashed}
+details{margin-top:13px}summary{cursor:pointer;color:var(--top);text-decoration:underline;text-underline-offset:3px;width:max-content;max-width:100%}
+footer p{margin-bottom:9px;max-width:91ch}
+footer p a{white-space:nowrap}
+@media(max-width:695px){#result{padding-left:12px}.samples button{min-height:40px}
+#result p.datum{grid-template-columns:7em minmax(0,1fr)}
+.topline{margin-bottom:14px;gap:6px 20px;font-size:14px}
+.topline div{gap:12px}
+.cells td{font-size:18px;min-width:34px;height:34px}
+}
+@media print{.topline,#trial,#experiment h2+p{display:none}#result{break-inside:avoid}.scroll-area{overflow:visible}}
+#controls:not([hidden]){display:grid;grid-template-columns:minmax(0,1.9fr) auto;gap:14px 26px;align-items:start;margin-top:22px}
+#controls nav{padding-top:6px}
+#controls p{margin:0;grid-column:1/-1}
+#track{padding-bottom:0}
+#info{grid-template-columns:1fr 2.2fr;min-height:116px;padding:16px 0 12px;border-top:1px solid var(--rule)}
+#finish{color:white;background:var(--seam);border-color:var(--seam);min-width:125px}
+#finish:hover{background:#004d46}
+.view{margin-top:0;border-bottom:0}
+header{padding-top:15px}
+@media(max-width:842px){#controls:not([hidden]){grid-template-columns:1fr;gap:6px}#controls nav{padding-top:3px}#finish{min-width:108px}}
+@media(max-width:695px){#info{grid-template-columns:1fr;min-height:0;margin-top:10px}
+#info p{font-size:15px}#count{font-size:14px}#active{font-size:14px}
+.readout{margin-top:15px}.view{margin:0}
+button{padding:8px 7px}
+}
+@media print{#controls:not([hidden]),#info,.topline{display:none}}
+</style><meta name="citation_title" content="A cubic algorithm for two-row map folding">
+<meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+<meta name="citation_publication_date" content="2026/12/31">
+<meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/map-folding/two-rows.pdf">
+<meta name="citation_language" content="en">
+</head>
+<body><main>
+<div class="topline"><a href="https://nazeeh111.github.io/research/#map-folding">Research / Map folding</a>
+<div><a href="#experiment">Try a map</a><a href="two-rows.pdf">Paper PDF</a><a href="https://github.com/nazeeh111/open-mathematics/blob/bcffb2572f0e2574816e24a122dcb0ade884db93/problems/09-map-folding/lean/TwoRows.lean">Lean proof</a></div></div>
+<header><h1>How five columns become one stack</h1>
+<p>Ten squares, thirteen labelled creases. Can they fit in one stack without a crossing? This example <b>folds</b>. Follow the six steps below, or <a href="#experiment">test your own map</a>.</p></header>
+<section aria-label="Steps of the sweep">
+<div id="controls" hidden>
+<div id="track" role="group" aria-label="Sweep order"></div>
+<nav aria-label="Move through the example">
+<button id="prev" type="button">Previous</button><button id="next" type="button">Next</button>
+<button id="finish" type="button">Full stack</button></nav>
+<p class="small">Choose a step or use ← and →. Green shading marks active columns. Faint arches are still to come.</p>
+</div><div id="info" aria-live="polite"><div><div id="count">Step 6 of 6</div><h3 id="heading">Read the finished stack</h3></div>
+<div><p id="body">All thirteen creases have their required direction. No two arches cross on a common page.</p>
+<div id="active">No columns are active.</div></div></div>
+</section>
+
+<section class="view" aria-label="The map and its layer order">
+<div>
+<h2>Read the map</h2>
+<p class="small">Read the four interior vertices as ENWS. Each letter names the one crease that differs from the other three.</p>
+<figure><svg viewBox="0 0 310 172" role="img" aria-labelledby="enws-grid-title enws-grid-desc"><title id="enws-grid-title">The five columns of ENWS</title><desc id="enws-grid-desc">The top ranks are 4, 3, 5, 0, 9 and the bottom ranks are 1, 2, 6, 7, 8.</desc>
+<text class="col" x="39" y="15">0</text>
+<rect class="mark" data-col="0" x="12" y="26" width="54" height="112"/>
+<text class="rank upper" x="39" y="60">4</text>
+<text class="rank lower" x="39" y="118">1</text>
+<text class="col" x="97" y="15">1</text>
+<rect class="mark" data-col="1" x="70" y="26" width="54" height="112"/>
+<text class="rank upper" x="97" y="60">3</text>
+<text class="rank lower" x="97" y="118">2</text>
+<text class="col" x="155" y="15">2</text>
+<rect class="mark" data-col="2" x="128" y="26" width="54" height="112"/>
+<text class="rank upper" x="155" y="60">5</text>
+<text class="rank lower" x="155" y="118">6</text>
+<text class="col" x="213" y="15">3</text>
+<rect class="mark" data-col="3" x="186" y="26" width="54" height="112"/>
+<text class="rank upper" x="213" y="60">0</text>
+<text class="rank lower" x="213" y="118">7</text>
+<text class="col" x="271" y="15">4</text>
+<rect class="mark" data-col="4" x="244" y="26" width="54" height="112"/>
+<text class="rank upper" x="271" y="60">9</text>
+<text class="rank lower" x="271" y="118">8</text>
+<rect x="10" y="24" width="290" height="116" class="outline"/>
+<path class="valley" d="M10 82l58 0"/>
+<path class="valley" d="M68 24l0 58"/>
+<path class="valley" d="M68 82l0 58"/>
+<text class="word" x="68" y="162">E</text>
+<path class="mountain" d="M68 82l58 0"/>
+<path class="valley" d="M126 24l0 58"/>
+<path class="mountain" d="M126 82l0 58"/>
+<text class="word" x="126" y="162">N</text>
+<path class="mountain" d="M126 82l58 0"/>
+<path class="valley" d="M184 24l0 58"/>
+<path class="valley" d="M184 82l0 58"/>
+<text class="word" x="184" y="162">W</text>
+<path class="valley" d="M184 82l58 0"/>
+<path class="valley" d="M242 24l0 58"/>
+<path class="mountain" d="M242 82l0 58"/>
+<text class="word" x="242" y="162">S</text>
+<path class="valley" d="M242 82l58 0"/></svg>
+<figcaption>Each number is a final rank. Solid creases are mountains and dashed ones are valleys. Read the bits as <code>1110101111010</code>.</figcaption></figure>
+<div class="readout">
+<h3>What stays in the stack?</h3>
+<p>A column is active between the start and end of its sweep interval. When it leaves the list, both squares and every completed link stay in the stack.</p>
+<p>The <span class="ink">counter</span> between two active columns records extra north rays minus extra south rays. A gap closed inside the stack must balance. A gap open to the outside can let the count go.</p>
+</div></div>
+<div><h2>Check the three pages</h2>
+<p class="small">Each crease is an arch. Open circles mark the top row and solid circles the bottom row.</p>
+<figure><svg viewBox="0 0 376 354" role="img" aria-labelledby="enws-pages-title enws-pages-desc"><title id="enws-pages-title">The three pages of the stack</title><desc id="enws-pages-desc">Each of the thirteen creases joins its two ranks without crossing any other arch on the same page.</desc>
+<path class="guide" d="M17 54V282"/>
+<path class="guide" d="M55 54V282"/>
+<path class="guide" d="M93 54V282"/>
+<path class="guide" d="M131 54V282"/>
+<path class="guide" d="M169 54V282"/>
+<path class="guide" d="M207 54V282"/>
+<path class="guide" d="M245 54V282"/>
+<path class="guide" d="M283 54V282"/>
+<path class="guide" d="M321 54V282"/>
+<path class="guide" d="M359 54V282"/>
+<path class="stem" d="M6 54H370"/>
+<path data-step="3" data-page="0" data-pair="3-4" class="arc upper" d="M131 54C131 39 169 39 169 54"/>
+<path data-step="0" data-page="0" data-pair="0-5" class="arc upper" d="M17 54C17 -1 207 -1 207 54"/>
+<path data-step="3" data-page="0" data-pair="1-2" class="arc lower" d="M55 54C55 39 93 39 93 54"/>
+<path data-step="0" data-page="0" data-pair="6-7" class="arc lower" d="M245 54C245 39 283 39 283 54"/>
+<circle cx="169" cy="54" r="4.2" class="dot upper" data-wall="0" data-placed="2"/>
+<circle cx="131" cy="54" r="4.2" class="dot upper" data-wall="1" data-placed="1"/>
+<circle cx="207" cy="54" r="4.2" class="dot upper" data-wall="2" data-placed="0"/>
+<circle cx="17" cy="54" r="4.2" class="dot upper" data-wall="3" data-placed="0"/>
+<circle cx="359" cy="54" r="4.2" class="dot upper" data-wall="4" data-placed="4"/>
+<circle cx="55" cy="54" r="4.2" class="dot lower" data-wall="0" data-placed="2"/>
+<circle cx="93" cy="54" r="4.2" class="dot lower" data-wall="1" data-placed="1"/>
+<circle cx="245" cy="54" r="4.2" class="dot lower" data-wall="2" data-placed="0"/>
+<circle cx="283" cy="54" r="4.2" class="dot lower" data-wall="3" data-placed="0"/>
+<circle cx="321" cy="54" r="4.2" class="dot lower" data-wall="4" data-placed="4"/>
+<text class="line-label" x="6" y="75">Even links</text>
+<path class="stem" d="M6 172H370"/>
+<path data-step="1" data-page="1" data-pair="3-5" class="arc upper" d="M131 172C131 143 207 143 207 172"/>
+<path data-step="4" data-page="1" data-pair="0-9" class="arc upper" d="M17 172C17 59 359 59 359 172"/>
+<path data-step="1" data-page="1" data-pair="2-6" class="arc lower" d="M93 172C93 119 245 119 245 172"/>
+<path data-step="4" data-page="1" data-pair="7-8" class="arc lower" d="M283 172C283 155 321 155 321 172"/>
+<circle cx="169" cy="172" r="4.2" class="dot upper" data-wall="0" data-placed="2"/>
+<circle cx="131" cy="172" r="4.2" class="dot upper" data-wall="1" data-placed="1"/>
+<circle cx="207" cy="172" r="4.2" class="dot upper" data-wall="2" data-placed="0"/>
+<circle cx="17" cy="172" r="4.2" class="dot upper" data-wall="3" data-placed="0"/>
+<circle cx="359" cy="172" r="4.2" class="dot upper" data-wall="4" data-placed="4"/>
+<circle cx="55" cy="172" r="4.2" class="dot lower" data-wall="0" data-placed="2"/>
+<circle cx="93" cy="172" r="4.2" class="dot lower" data-wall="1" data-placed="1"/>
+<circle cx="245" cy="172" r="4.2" class="dot lower" data-wall="2" data-placed="0"/>
+<circle cx="283" cy="172" r="4.2" class="dot lower" data-wall="3" data-placed="0"/>
+<circle cx="321" cy="172" r="4.2" class="dot lower" data-wall="4" data-placed="4"/>
+<text class="line-label" x="6" y="193">Odd links</text>
+<path class="stem" d="M6 278H370"/>
+<path data-step="2" data-page="2" data-pair="1-4" class="arc seam" d="M55 278C55 237 169 237 169 278"/>
+<path data-step="1" data-page="2" data-pair="2-3" class="arc seam" d="M93 278C93 261 131 261 131 278"/>
+<path data-step="0" data-page="2" data-pair="5-6" class="arc seam" d="M207 278C207 261 245 261 245 278"/>
+<path data-step="0" data-page="2" data-pair="0-7" class="arc seam" d="M17 278C17 189 283 189 283 278"/>
+<path data-step="4" data-page="2" data-pair="8-9" class="arc seam" d="M321 278C321 261 359 261 359 278"/>
+<circle cx="169" cy="278" r="4.2" class="dot upper" data-wall="0" data-placed="2"/>
+<circle cx="131" cy="278" r="4.2" class="dot upper" data-wall="1" data-placed="1"/>
+<circle cx="207" cy="278" r="4.2" class="dot upper" data-wall="2" data-placed="0"/>
+<circle cx="17" cy="278" r="4.2" class="dot upper" data-wall="3" data-placed="0"/>
+<circle cx="359" cy="278" r="4.2" class="dot upper" data-wall="4" data-placed="4"/>
+<circle cx="55" cy="278" r="4.2" class="dot lower" data-wall="0" data-placed="2"/>
+<circle cx="93" cy="278" r="4.2" class="dot lower" data-wall="1" data-placed="1"/>
+<circle cx="245" cy="278" r="4.2" class="dot lower" data-wall="2" data-placed="0"/>
+<circle cx="283" cy="278" r="4.2" class="dot lower" data-wall="3" data-placed="0"/>
+<circle cx="321" cy="278" r="4.2" class="dot lower" data-wall="4" data-placed="4"/>
+<text class="line-label" x="6" y="299">Seam</text>
+<text class="col" x="17" y="322">0</text>
+<text class="col" x="55" y="322">1</text>
+<text class="col" x="93" y="322">2</text>
+<text class="col" x="131" y="322">3</text>
+<text class="col" x="169" y="322">4</text>
+<text class="col" x="207" y="322">5</text>
+<text class="col" x="245" y="322">6</text>
+<text class="col" x="283" y="322">7</text>
+<text class="col" x="321" y="322">8</text>
+<text class="col" x="359" y="322">9</text>
+<text class="axis" x="188" y="345">Rank, from bottom to top</text></svg>
+<figcaption>Even and odd refer to the column left of each link. The seam joins the rows. Arches may nest, but they cannot cross on the same line.</figcaption></figure></div>
+</section>
+<section id="experiment" hidden aria-labelledby="try-title">
+<h2 id="try-title">Try a different map</h2>
+<p>Deleting one letter can prevent a fold. Compare <b>NENWS</b> with <b>NEWS</b>, then try your own map.</p>
+<form id="trial">
+<label for="raw">Compass word or crease bits</label>
+<div class="input-row"><input type="text" id="raw" value="NENWS" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="hints"><button type="submit">Check map</button></div>
+<div class="samples" role="group" aria-label="Example inputs">
+<button type="button" data-sample="NENWS">NENWS</button><button type="button" data-sample="NEWS">NEWS</button><button type="button" data-sample="ENWS">ENWS</button><button type="button" data-sample="ENEN">ENEN</button><button type="button" data-sample="0000010111101010111101110010">Ten columns</button></div>
+<p class="small" id="hints">Use N, E, S and W to name the one different crease at each interior vertex. Or enter 0 for mountain and 1 for valley, reading by rows, east then south whenever present. The first seam is a valley for letter inputs. Reversing the ranks flips every label. This page handles up to 40 columns.</p>
+</form>
+<div id="result" role="status" aria-live="polite" aria-atomic="true"></div>
+</section>
+<footer><p><strong>Why two rows?</strong> A two-row map admits a cubic-time test. Adding just one row makes recognition NP-complete in the same static model. Only the final order of the squares matters.</p>
+<p>Example 1.2 and Section 3 of <a href="two-rows.pdf"><em>A cubic algorithm for two-row map folding</em></a> by Nazeeh Abdul-Hadi. The proof builds on the ray method of Erik D. Demaine, Eric Liu and Tom Morgan and on Demaine’s repair of the stack argument.</p>
+<p><a href="https://github.com/nazeeh111/open-mathematics/tree/bcffb2572f0e2574816e24a122dcb0ade884db93/problems/09-map-folding">Open Mathematics</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/bcffb2572f0e2574816e24a122dcb0ade884db93/problems/09-map-folding/joint-replay.md">Kernel replay</a> · <a href="https://erikdemaine.org/theses/tmorgan.pdf">Morgan’s thesis</a></p>
+<p>The browser code computes locally. Its own crossing test checks each displayed order. The Lean proofs apply to the Lean program. The sweep explains the final order and does not prescribe a folding motion.</p></footer>
+</main>
+<script>
+const moves=[{"points":[3],"action":"insert","active":[3,2],"counters":[0,0,0],"title":"Open at the west turn","body":"Start with column 3 around column 2. The two links at W join them. The gap between the columns has counter zero."},{"points":[2],"action":"N","active":[3,1],"counters":[0,1,0],"title":"Let the north ray pass","body":"Column 2 ends and column 1 takes its place. Column 3 stays outside. Its gap now has counter +1, so a place must remain accessible."},{"points":[0],"action":"insert","active":[3,0,1],"counters":[0,1,0,0],"title":"Insert the first column","body":"The start of the centre line adds column 0 between 3 and 1. The +1 stays in the upper gap. The new gap between 0 and 1 starts at zero."},{"points":[1],"action":"remove","active":[3],"counters":[0,0],"title":"Close at the east turn","body":"Columns 0 and 1 end together. Column 3 is now exposed below. Its gap can discard the +1 because it reaches the exterior."},{"points":[4],"action":"S","active":[4],"counters":[0,0],"title":"Pass the south ray","body":"Column 4 replaces column 3. This time there is no enclosing column, so there is no finite counter to update."},{"points":[5],"action":"remove","active":[],"counters":[0],"title":"Read the finished stack","body":"Column 4 ends. All ten squares keep their ranks. On each page, every pair of arches is either nested or disjoint."}];
+const names=['West','North','Start','East','South','Finish'];
+const id=x=>document.getElementById(x);
+let step=moves.length-1;
+const buttons=names.map((word,i)=>{
+ const b=document.createElement('button'); b.type='button';
+ b.innerHTML='<span>'+(i+1)+'</span>'+word;
+ b.addEventListener('click',()=>show(i));
+ id('track').appendChild(b);return b;
+});
+function show(i){
+ step=Math.max(0,Math.min(moves.length-1,i));
+ const m=moves[step],active=m.active;
+ id('count').textContent='Step '+(step+1)+' of '+moves.length;
+ id('heading').textContent=m.title;
+ id('body').textContent=m.body;
+ id('active').textContent=active.length?'Active, outer to inner  '+active.join(' → ')+
+   (active.length>1?'   ·   Counters  '+m.counters.slice(1,-1).map(c=>c>0?'+'+c:c).join(', '):''):'No columns are active.';
+ buttons.forEach((b,k)=>{if(k===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ id('finish').textContent=step===moves.length-1?'Start sweep':'Full stack';
+ id('prev').disabled=step===0;id('next').disabled=step===moves.length-1;
+ document.querySelectorAll('[data-col]').forEach(el=>el.classList.toggle('live',active.includes(+el.dataset.col)));
+ document.querySelectorAll('[data-step]').forEach(el=>{
+   el.classList.toggle('later',+el.dataset.step>step);
+   el.classList.toggle('current',+el.dataset.step===step);
+ });
+ document.querySelectorAll('[data-wall]').forEach(el=>{
+   el.classList.toggle('later',+el.dataset.placed>step);
+   el.classList.toggle('live',active.includes(+el.dataset.wall));
+ });
+}
+id('prev').onclick=()=>show(step-1);
+id('next').onclick=()=>show(step+1);
+id('finish').onclick=()=>show(step===moves.length-1?0:moves.length-1);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest('#experiment'))return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(step+(e.key==='ArrowRight'?1:-1))}
+});
+id('controls').hidden=false;
+show(step);
+</script>
+<script>
+/* The two-row interval algorithm for the interactive page.
+   A reversed entry uses the same half-open interval [i,j), read backwards.
+   Each true entry records one rule plus references to its children. */
+const TwoRows = (() => {
+  'use strict';
+  const TOP = -1, BOTTOM = -2;
+  const ray = c => c === 'N' || c === 'S';
+  const require = (ok,why) => { if (!ok) throw new Error(why); };
+
+  function encode(word, west = '1') {
+    let a = '', b = '';
+    for (const c of word) {
+      const major = Number(west) ^ Number(c === 'W');
+      a += String(major ^ Number(c === 'N')) + west;
+      b += String(major ^ Number(c === 'S'));
+      west = String(major ^ Number(c === 'E'));
+    }
+    return a + west + b;
+  }
+
+  function decode(bits) {
+    const n = (bits.length+2)/3;
+    const seam = i => bits[2*i+Number(i<n-1)];
+    let word = '';
+    for (let c = 0; c < n-1; c++) {
+      const roles = bits[2*c] + seam(c+1) + bits[2*n-1+c] + seam(c);
+      const count = [...roles].filter(a => a === '1').length;
+      if (!(count & 1)) return {error:'parity', at:c, roles, count};
+      word += 'NESW'[roles.indexOf(count === 1 ? '1' : '0')];
+    }
+    return {word};
+  }
+
+  function boundary(word) {
+    let sign = true, out = '', back = '';
+    for (const letter of word) {
+      const x = ray(letter) ? letter : (letter === 'E') === sign ? 'C' : 'R';
+      out += x;
+      back = (x === 'C' ? 'R' : x === 'R' ? 'C' : x) + back;
+      if (!ray(letter)) sign = !sign;
+    }
+    return 'R' + out + 'R' + back;
+  }
+
+  function analyze(word) {
+    const ring = boundary(word), m = ring.length;
+    const t = ring + ring, d = t.length;
+    const height = [0], signed = [0];
+    for (let i = 0; i < d; ++i) {
+      const w = (t[i] === 'N') - (t[i] === 'S');
+      height.push(height[i] + (t[i] === 'C') - (t[i] === 'R'));
+      signed.push(signed[i] + (height[i] % 2 === 0 ? w : -w));
+    }
+    const matrix = () => Array.from({length:d+1}, () => Array(d+1).fill(null));
+    const caps = [matrix(),matrix()], upper = matrix(), floor = matrix();
+    const zero = (i,j) => signed[i] === signed[j];
+
+    function cap(i,j,rev) {
+      const n = j-i;
+      const ix = k => rev ? j-1-k : i+k;
+      const letter = k => t[ix(k)];
+      const get = (l,r,flip = 0) => rev
+        ? caps[rev ^ flip][j-r][j-l] : caps[rev ^ flip][i+l][i+r];
+      const balanced = (l,r) => rev ? zero(j-r,j-l) : zero(i+l,i+r);
+      function node(k,a = null,b = null,pair = null) {
+        return {i,j,rev,at:ix(k),a,b,pair};
+      }
+      if (n === 1) return letter(0) === 'C' ? node(0) : null;
+      if (ray(letter(n-1))) {
+        if (get(0,n-1)) return node(n-1,get(0,n-1));
+        if (letter(0) === letter(n-1) && zero(i,j) && get(1,n-1)) {
+          return node(0,get(1,n-1),null,ix(n-1));
+        }
+      }
+      for (let k = 1; k < n-1; ++k) {
+        if (letter(k) === 'R' && balanced(k+1,n) && get(0,k) && get(k+1,n)) {
+          return node(k,get(0,k),get(k+1,n));
+        }
+        if (letter(n-1) === 'R' && balanced(k,n-1) && get(0,k) && get(k,n-1,1)) {
+          return node(n-1,get(0,k),get(k,n-1,1));
+        }
+        if (letter(0) === 'R' && zero(i,j) && get(1,k+1,1) && get(k+1,n)) {
+          return node(0,get(1,k+1,1),get(k+1,n));
+        }
+      }
+      return null;
+    }
+
+    function exterior(i,j,lower) {
+      const rest = lower ? floor : upper;
+      if (ray(t[i]) && rest[i+1][j]) return {at:i,next:i+1};
+      for (let k = i+2; k <= j; ++k) {
+        if (!rest[k][j]) continue;
+        const a = caps[lower][i][k-1];
+        if (t[k-1] === 'R' && a && (!lower || zero(i,k-1))) {
+          return {at:k-1,child:a,next:k};
+        }
+        const b = caps[1-lower][i+1][k];
+        if (t[i] === 'R' && b && (!lower || zero(i+1,k))) {
+          return {at:i,child:b,next:k};
+        }
+      }
+      return null;
+    }
+
+    for (let i = 0; i <= d; ++i) upper[i][i] = floor[i][i] = true;
+    for (let size = 1; size < m; ++size) {
+      for (let i = 0, j = size; j <= d; ++i, ++j) {
+        if (height[j]-height[i] === 1) {
+          caps[0][i][j] = cap(i,j,0);
+          caps[1][i][j] = cap(i,j,1);
+        } else if (height[j] === height[i]) {
+          upper[i][j] = exterior(i,j,0);
+          floor[i][j] = exterior(i,j,1);
+        }
+      }
+    }
+    const cuts = [];
+    let starts = 0;
+    for (let i = 0; i < m; ++i) {
+      if (t[i] !== 'R' || height[i+1] % 2 === 0) continue;
+      ++starts;
+      for (let j = i+1; j < i+m; ++j) {
+        if (t[j] === 'R' && upper[i+1][j] && floor[j+1][i+m]) cuts.push([i,j]);
+      }
+    }
+    return {ring,upper,floor,signed,cuts,starts};
+  }
+
+  // Pair occurrences that must happen together and sort their groups.
+  function schedule(n,plan) {
+    const {ring,upper,floor,signed,cuts} = plan;
+    const [start,stop] = cuts[0], m = ring.length;
+    const station = j => Math.min(j%m,m-j%m);
+    const column = k => { const r = (k-1+m)%m; return Math.min(r,m-1-r); };
+    const parent = Array.from({length:n+1}, (_,i) => i);
+    const root = i => { while (parent[i] !== i) i = parent[i]; return i; };
+    const edges = [];
+    const gap = (u,v,a,b,s) => edges.push([station(u),station(v),[a,b,s]]);
+    function visit(c,at) {
+      const {i,j,rev,a,b,pair} = c;
+      if (pair !== null) {
+        const r = root(station(c.at)), q = root(station(pair));
+        require(r !== q, 'Matching cycle');
+        parent[r] = q;
+      }
+      const s = signed[j]-signed[i];
+      if (rev) gap(c.at,at,column(j),column(i),s);
+      else gap(at,c.at,column(i),column(j),-s);
+      if (a) visit(a,c.at);
+      if (b) visit(b,c.at);
+    }
+    function pieces(i,end,table,bottom) {
+      let prev = i-1;
+      while (true) {
+        const part = i === end ? {at:end} : table[i][end];
+        if (bottom) gap(part.at,prev,TOP,column(i),0);
+        else gap(prev,part.at,column(i),BOTTOM,0);
+        if (part.child) visit(part.child,part.at);
+        if (i === end) break;
+        prev = part.at;
+        i = part.next;
+      }
+    }
+    pieces(start+1,stop,upper,false);
+    pieces(stop+1,start+m,floor,true);
+    const groups = new Map();
+    for (let j = 0; j <= n; ++j) {
+      const key = root(j);
+      if (!groups.has(key)) groups.set(key,{points:[],before:[],after:[],wait:0,next:[]});
+      groups.get(key).points.push(j);
+    }
+    for (const [u,v,data] of edges) {
+      const a = groups.get(root(u)), b = groups.get(root(v));
+      a.after.push(data); a.next.push(b);
+      b.before.push(data); ++b.wait;
+    }
+    groups.get(root(station(start))).before.push([TOP,BOTTOM,0]);
+    groups.get(root(station(stop))).after.push([TOP,BOTTOM,0]);
+    const order = [...groups.values()].filter(g => !g.wait);
+    for (const g of order) for (const v of g.next) if (--v.wait === 0) order.push(v);
+    require(order.length === groups.size, 'Cycle in the sweep');
+    return order;
+  }
+
+  function chain(edges) {
+    const next = new Map(edges.map(([a,b,s]) => [a,[b,s]]));
+    const lower = new Set(edges.map(e => e[1]));
+    const nodes = [...next.keys()].filter(k => !lower.has(k)), values = [];
+    require(nodes.length === 1, 'Disconnected gaps');
+    while (next.has(nodes[nodes.length-1])) {
+      const key = nodes[nodes.length-1];
+      const [c,s] = next.get(key);
+      next.delete(key); nodes.push(c); values.push(s);
+    }
+    require(values.length === edges.length, 'Bad path length');
+    return {nodes,values};
+  }
+
+  // Even and odd integers name the two walls. Objects stand for
+  // unoccupied points that guarantee room for a later move.
+  function construct(bits,word,plan) {
+    const n = word.length+1, order = [], page = [];
+    const free = new Map([[TOP,[]]]);
+    const blocks = cols => cols.map(i => 2*i).concat(cols.map(i => 2*i+1).reverse());
+    for (const {points,before,after} of schedule(n,plan)) {
+      const old = chain(before), fresh = chain(after);
+      const a = old.nodes[0], b = old.nodes[old.nodes.length-1];
+      const remove = old.nodes.slice(1,-1), add = fresh.nodes.slice(1,-1);
+      let space = free.get(a);
+      require(space.length === Math.abs(old.values[0]), 'Reserve lost');
+      for (const [x] of before) free.delete(x);
+      let p;
+      if (!remove.length) {
+        if (b !== BOTTOM) {
+          p = page[b];
+          for (const c of add) {
+            order.splice(order.indexOf(2*b),0,2*c);
+            order.splice(order.indexOf(2*b+1)+1,0,2*c+1);
+          }
+        } else {
+          const s = fresh.values[0], block = blocks(add);
+          p = (a === TOP ? 0 : page[a]) ^ (Math.abs(s)%2);
+          space = [];
+          for (let k = 0; k < Math.abs(s); ++k) {
+            const place = {};
+            space.push(place);
+            if ((2*(p ^ (k%2))-1)*s < 0) block.push(place);
+            else block.unshift(place);
+          }
+          order.splice(a === TOP ? order.length : order.indexOf(2*a)+1,0,...block);
+        }
+      } else if (!add.length) {
+        if (b === BOTTOM) space = [];
+      } else {
+        const w = word[points[0]-1] === 'N' ? 1 : -1;
+        p = 1-page[remove[0]];
+        const block = blocks(add);
+        if (space.length > Math.abs(fresh.values[0])) {
+          order.splice(order.indexOf(space.shift()),1,...block);
+        } else {
+          const right = (1-2*p)*w > 0;
+          const index = order.indexOf(2*remove[0]+Number(right))+Number(right);
+          if (a !== TOP) {
+            const place = {};
+            space.unshift(place);
+            if (right) block.push(place); else block.unshift(place);
+          }
+          order.splice(index,0,...block);
+        }
+      }
+      require(space.length === Math.abs(fresh.values[0]), 'Wrong reserve length');
+      for (const c of add) page[c] = p;
+      for (const [x] of after) free.set(x,x === a ? space : []);
+    }
+    const ranks = [[],[]];
+    order.filter(Number.isInteger).forEach((wall,i) => {
+      const c = Math.floor(wall/2);
+      ranks[(wall%2) ^ page[c]][c] = i;
+    });
+    if ((ranks[0][0] < ranks[1][0]) !== (bits[Number(n>1)] === '0')) {
+      for (let r = 0; r < 2; ++r) ranks[r] = ranks[r].map(z => 2*n-1-z);
+    }
+    return ranks;
+  }
+
+  // Check the original binary input directly, without using the parser.
+  function verify(bits,rows) {
+    if (!/^[01]+$/.test(bits) || bits.length%3 !== 1 || rows.length !== 2) return false;
+    const n = (bits.length+2)/3;
+    if (!rows.every(r => r.length === n)) return false;
+    if (rows.flat().length !== 2*n || !rows.flat().sort((a,b) => a-b).every((x,i) => x === i)) return false;
+    const pages = [[],[],[]];
+    let k = 0;
+    for (let r = 0; r < 2; ++r) {
+      for (let c = 0; c < n; ++c) {
+        for (const [i,j,p] of [[r,c+1,c%2],[r+1,c,2]]) {
+          if (i >= 2 || j >= n) continue;
+          const a = rows[r][c], b = rows[i][j];
+          if ((a < b) !== ((r+c)%2 === Number(bits[k++]))) return false;
+          const x = Math.min(a,b), y = Math.max(a,b);
+          for (const [u,v] of pages[p]) {
+            if ((u<x && x<v) !== (u<y && y<v)) return false;
+          }
+          pages[p].push([x,y]);
+        }
+      }
+    }
+    return k === bits.length;
+  }
+
+  function solve(raw) {
+    const input = raw.trim().toUpperCase();
+    const isWord = /^[NESW]+$/.test(input);
+    if (!isWord && !/^[01]+$/.test(input)) return {error:'alphabet'};
+    if (!isWord && input.length%3 !== 1) return {error:'length'};
+    const bits = isWord ? encode(input) : input, n = (bits.length+2)/3;
+    if (n > 40) return {error:'width'};
+    const parsed = decode(bits);
+    if (parsed.error) return {...parsed,bits,n};
+    const word = parsed.word, plan = analyze(word);
+    const {ring,cuts,starts} = plan;
+    const result = {bits,n,word,ring,starts,choices:cuts.length};
+    if (!cuts.length) return result;
+    const ranks = construct(bits,word,plan);
+    require(verify(bits,ranks), 'Layer certificate failed');
+    const [a,b] = cuts[0], w = ring+ring;
+    return {...result,ranks,cut:[a,b%ring.length],u:w.slice(a+1,b),f:w.slice(b+1,a+ring.length)};
+  }
+  return {solve,verify,encode};
+})();
+if (typeof module !== 'undefined') module.exports = TwoRows;
+
+// Chart and certificate for a reader's own input. The browser never
+// sends the input anywhere, and all text nodes are inserted as text.
+(() => {
+  'use strict';
+  const input = document.getElementById('raw');
+  const output = document.getElementById('result');
+  const form = document.getElementById('trial');
+  function add(parent, kind, value, style) {
+    const element = document.createElement(kind);
+    if (style) element.className = style;
+    if (value !== null) element.textContent = value;
+    parent.appendChild(element);
+    return element;
+  }
+
+  function table(result) {
+    const {bits, n, ranks} = result;
+    const box = add(output,'div',null,'scroll-area');
+    const data = add(box,'table',null,'cells');
+    data.setAttribute('aria-label','Original cells and their final ranks');
+    const labels = data.createTHead().insertRow();
+    add(labels,'th','Column');
+    for (let c = 0; c < n; ++c) add(labels,'th',c).scope = 'col';
+    const body = data.createTBody();
+    for (let r = 0; r < 2; ++r) {
+      const row = body.insertRow();
+      add(row,'th',r ? 'Bottom' : 'Top').scope = 'row';
+      for (let c = 0; c < n; ++c) {
+        const cell = add(row,'td',ranks[r][c],r ? 'lower' : 'upper');
+        const k = r ? 2*n-1+c : 2*c;
+        if (c+1 < n && bits[k] === '1') cell.classList.add('east');
+        if (!r && bits[Math.min(2*c+1,2*n-2)] === '1') cell.classList.add('south');
+      }
+    }
+  }
+
+  function arches(parent, result) {
+    const {ranks, n} = result;
+    const x = i => 19+i*32;
+    const w = x(2*n-1)+19, h = 48+Math.min(88,10*n);
+    const box = add(parent,'div',null,'scroll-area diagram');
+    const shape = (name, attr, text = null) => {
+      const el = document.createElementNS('http://www.w3.org/2000/svg',name);
+      for (const [key,value] of Object.entries(attr)) el.setAttribute(key,value);
+      if (text !== null) el.textContent=text;
+      return el;
+    };
+    const svg = shape('svg',{viewBox:'0 0 '+w+' '+(3*h+42),role:'img',
+      'aria-label':'Three noncrossing pages for the ranks in the table'});
+    svg.style.width = w+'px';
+    box.appendChild(svg);
+    for (let i = 0; i < 2*n; ++i) {
+      svg.appendChild(shape('path',{d:'M'+x(i)+' '+h+' V'+(3*h),class:'guide'}));
+      svg.appendChild(shape('text',{x:x(i),y:3*h+25},i));
+    }
+    for (let p = 0; p < 3; ++p) {
+      const base = (p+1)*h;
+      svg.appendChild(shape('path',{d:'M6 '+base+'H'+(w-6),class:'stem'}));
+      function link(a,b,kind) {
+        const d = Math.abs(b-a);
+        const top = base - 9 - Math.min(9,107/(2*n-1))*d;
+        const path = 'M'+x(a)+' '+base+' C'+x(a)+' '+top+' '+x(b)+' '+top+' '+x(b)+' '+base;
+        svg.appendChild(shape('path',{d:path,class:'arc '+kind,'data-page':p}));
+      }
+      if (p === 2) {
+        for (let i=0; i<n; ++i) link(ranks[0][i],ranks[1][i],'seam');
+      } else {
+        for (let r=0; r<2; ++r) for (let i=p; i<n-1; i+=2) {
+          link(ranks[r][i],ranks[r][i+1],r ? 'lower' : 'upper');
+        }
+      }
+      ranks.forEach((row,r) => row.forEach(k =>
+        svg.appendChild(shape('circle',{cx:x(k),cy:base,r:4.4,class:'dot '+(r ? 'lower' : 'upper')}))));
+    }
+  }
+
+  function detail(label,text) {
+    const p = add(output,'p',null,'datum');
+    add(p,'span',label);
+    add(p,'code',text || 'empty');
+  }
+  function render(result) {
+    output.replaceChildren();
+    const {error,n,bits,word,ring,choices,starts,ranks,cut,u,f} = result;
+    if (error) {
+      const reasons = {
+        alphabet:'Enter compass letters N, E, S, W or a string of zeros and ones.',
+        length:'A two-row map needs 3n − 2 bits. Possible lengths begin with 1, 4, 7 and 10.',
+        width:'The interactive display is limited to 40 columns. The downloadable code has no such display limit.',
+        parity:'At the vertex between columns '+result.at+' and '+(result.at+1)+
+          ', the north, east, south and west labels are '+result.roles+
+          '. That gives '+result.count+' valleys. A valid order needs one or three.'
+      };
+      add(output,'h3',error === 'parity' ? 'No fold · local parity fails' : 'Check the input');
+      add(output,'p',reasons[error]); return;
+    }
+    const size = '2 × '+n;
+    add(output,'h3',ranks ? 'A valid stack for '+size : 'No stack for '+size);
+    if (ranks) {
+      add(output,'p','The ranks pass all '+(3*n-2)+' crease comparisons and the crossing test on each of the three pages.');
+      table(result);
+      add(output,'p','Rank 0 is at the bottom. Solid interior lines are mountains and dashed ones are valleys.','small');
+    } else {
+      add(output,'p','The local vertex checks pass. The test tries all '+starts+
+        ' possible starting corners. None has a second corner with a valid parse on both sides.');
+      if (/^[NS]EW[NS]$/.test(word)) {
+        add(output,'p','There is also a short obstruction. Column 2 must be inside columns 1 and 3. Whichever of 1 and 3 contains the other, a link crosses a link of the opposite end ray. Section 4.1 proves both cases.');
+      }
+    }
+    detail('Compass',word);
+    detail('Crease bits',bits);
+    detail('Boundary',ring);
+    if (!ranks) return;
+    const count = choices === 1 ? 'Only one pair of cuts works.' : choices+' pairs of cuts work.';
+    add(output,'p',count+' Read from R at position '+cut[0]+', counting from zero. The other R is at position '+cut[1]+'.');
+    detail('First side U',u);
+    detail('Other side F',f);
+    if (n === 1) return;
+    const more = add(output,'details',null);
+    add(more,'summary','Inspect the three pages');
+    add(more,'p','The lines show even links, odd links and the seam, from top to bottom. Read each line in increasing order of rank.','small');
+    arches(more,result);
+  }
+
+  function run() {
+    try {
+      render(TwoRows.solve(input.value));
+    } catch (err) {
+      output.replaceChildren();
+      add(output,'p','The order could not be checked. No verdict is available.');
+      console.error(err);
+    }
+  }
+  form.addEventListener('submit',event => { event.preventDefault(); run(); });
+  form.querySelectorAll('[data-sample]').forEach(button => button.addEventListener('click',() => {
+    input.value = button.dataset.sample;
+    run();
+  }));
+  input.addEventListener('input',() => { output.replaceChildren(); });
+  document.getElementById('experiment').hidden = false;
+  run();
+})();
+
+</script>
+</body></html>

@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try all the reversals in two small tournaments, count the cycles that vanish and form, and see what is known about Ádám’s question.">
+  <meta name="description" content="Try all the reversals in four tournaments, count the cycles that vanish and form, and see what is known about Ádám’s question.">
   <link rel="canonical" href="https://nazeeh111.github.io/research/adams-tournaments/">
   <title>Can changing one result remove more cycles than it creates?</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="flip.css">
   <script src="flip.js" defer></script>
+  <script src="profiles.js" defer></script>
 </head>
 <body>
 <main class="page">
@@ -19,7 +20,7 @@
       <h1>Can changing one result break more cycles than it creates?</h1>
       <p class="result">Everyone plays everyone else once. There are no draws. A beats B, B beats C, and C beats A. That’s a cycle. If a tournament has any cycles, can we always reverse one game and bring the total down?</p>
       <p><strong>Yes through 13 players.</strong> For larger tournaments the general question is still open. The first catch is that a change can create new cycles at the same time as it breaks old ones.</p>
-      <p><a href="#four">Try four players</a> · <a href="#eight">Explore 28 reversals</a> · <a href="#proof">Inside a proof</a> · <a href="#sources">Read the research</a></p>
+      <p><a href="#four">Try four players</a> · <a href="#eight">Explore 28 reversals</a> · <a href="#lengths">Compare longer cycles</a> · <a href="#proof">Inside a proof</a> · <a href="#sources">Read the research</a></p>
     </header>
     <section id="four">
       <h2>Three cycles share one game</h2>
@@ -62,6 +63,39 @@
         </ul>
         <p>Start a walk at each player in turn. Follow the arrows, adding only players with a higher number than the starting player. Never revisit a player. Whenever at least three players are in the walk and the last beats the first, count that loop. Keep looking for longer ones. Each loop is counted at its smallest label.</p>
         <p>The page recomputes the counts in your browser. The <a href="https://github.com/nazeeh111/open-mathematics/blob/81f44d41bd8848eac7082c70a1619cc41bee6b8c/problems/adams-tournaments/interval-choice.txt">independent results table</a> has all 28 totals.</p>
+      </details>
+    </section>
+    <section id="lengths">
+      <h2>Can fewer triangles mean more cycles?</h2>
+      <p>Yes. In this 11-player tournament, five triangles share the game <strong>0 → 1</strong>. No other game belongs to more than four. Reverse that result and the triangle count falls from 37 to 36. Yet cycles with nine, ten and eleven players push the total up by 16.</p>
+      <fieldset id="profile-controls" hidden>
+        <legend>Compare 160 single-game reversals</legend>
+        <div class="profile-choices">
+          <label>Players <select id="profile-size" autocomplete="off"><option value="11">11</option><option value="15">15</option></select></label>
+          <label>Game <select id="profile-game" autocomplete="off"></select></label>
+        </div>
+        <div id="profile-presets" class="scenarios" role="group" aria-label="Choose a game by its effect">
+          <button type="button" value="0">Most triangles</button>
+          <button type="button">Biggest decrease</button>
+        </div>
+      </fieldset>
+      <p id="profile-status" role="status" aria-atomic="true">0 → 1 is in 5 triangles. The new total is 10,265. 20 of the 55 choices decrease the total.</p>
+      <figure id="length-plot">
+        <div id="profile-result"><p class="cycle-sum"><span>10,249</span> → <span>10,265</span> <b class="up">16 more</b></p><p>Lengths that go down lose 94 in total. Those that go up gain 110.</p><table class="changes"><caption>Change at each length after flipping 0 → 1</caption><thead><tr><th scope="col">Length</th><th class="axis-head" aria-hidden="true"><span>Fewer</span><span>More</span></th><th scope="col">Change</th></tr></thead><tbody><tr><th scope="row">3</th><td class="direction" aria-hidden="true"><div><span class="bar-down" style="width:0.9259259259259259%"></span></div></td><td class="down">−1</td></tr><tr><th scope="row">4</th><td class="direction" aria-hidden="true"><div><span class="bar-down" style="width:3.7037037037037037%"></span></div></td><td class="down">−4</td></tr><tr><th scope="row">5</th><td class="direction" aria-hidden="true"><div><span class="bar-down" style="width:11.11111111111111%"></span></div></td><td class="down">−12</td></tr><tr><th scope="row">6</th><td class="direction" aria-hidden="true"><div><span class="bar-down" style="width:22.22222222222222%"></span></div></td><td class="down">−24</td></tr><tr><th scope="row">7</th><td class="direction" aria-hidden="true"><div><span class="bar-down" style="width:26.85185185185185%"></span></div></td><td class="down">−29</td></tr><tr><th scope="row">8</th><td class="direction" aria-hidden="true"><div><span class="bar-down" style="width:22.22222222222222%"></span></div></td><td class="down">−24</td></tr><tr><th scope="row">9</th><td class="direction" aria-hidden="true"><div><span class="bar-up" style="width:12.962962962962964%"></span></div></td><td class="up">+14</td></tr><tr><th scope="row">10</th><td class="direction" aria-hidden="true"><div><span class="bar-up" style="width:50%"></span></div></td><td class="up">+54</td></tr><tr><th scope="row">11</th><td class="direction" aria-hidden="true"><div><span class="bar-up" style="width:38.888888888888886%"></span></div></td><td class="up">+42</td></tr></tbody></table></div>
+        <figcaption>Each bar shows the net change at one cycle length. All bars in a chart use the same scale. Changing the game rescales the chart.</figcaption>
+      </figure>
+      <details>
+        <summary>See the exact counts by length</summary>
+        <table class="full-counts"><thead><tr><th scope="col">Length</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody id="profile-numbers"><tr><th scope="row">3</th><td>37</td><td>36</td></tr><tr><th scope="row">4</th><td>105</td><td>101</td></tr><tr><th scope="row">5</th><td>275</td><td>263</td></tr><tr><th scope="row">6</th><td>650</td><td>626</td></tr><tr><th scope="row">7</th><td>1,284</td><td>1,255</td></tr><tr><th scope="row">8</th><td>2,113</td><td>2,089</td></tr><tr><th scope="row">9</th><td>2,630</td><td>2,644</td></tr><tr><th scope="row">10</th><td>2,219</td><td>2,273</td></tr><tr><th scope="row">11</th><td>936</td><td>978</td></tr></tbody></table>
+        <p>These charts use <a href="https://github.com/nazeeh111/open-mathematics/blob/e24c9c6d5b9b06e7d3458ff1c3421550dccb8d0a/problems/adams-tournaments/windows-counts.txt">saved counts for every game</a>. The <a href="https://github.com/nazeeh111/open-mathematics/blob/e24c9c6d5b9b06e7d3458ff1c3421550dccb8d0a/problems/adams-tournaments/windows.md#what-was-checked">verification notes</a> explain three independent ways to check them.</p>
+      </details>
+      <p>In the 15-player example, flipping the game in the most triangles increases <em>every</em> length. The tournament still has 90 choices that work. A counterexample to the conjecture would need every choice to fail.</p>
+      <h3>When the triangle count is enough</h3>
+      <p>If one game belongs to <strong>more than twice</strong> as many triangles as every other game, reversing it always reduces the total. Any smaller factor can fail, even in arbitrarily large prime tournaments.</p>
+      <details>
+        <summary>Why does the factor of two work?</summary>
+        <p>Suppose X beat Y. A shortcut would mean X beat Z and Z beat Y. For each triangle X → Y → W → X, look at the game between Z and W. If Z won, then X → Z → W → X is a triangle. If W won, Z → Y → W → Z is one. So one of the two shortcut games would be in at least half as many triangles as X → Y. The strict lead rules this out.</p>
+        <p>Without a shortcut, take any longer path from X to Y. Y must beat the first player inside the path, and the last must beat X. Swap just the endpoints. This pairs every new cycle with a different old cycle of the same length. All the old triangles remain unpaired, so the total falls.</p>
       </details>
     </section>
     <section id="local">
@@ -136,8 +170,9 @@
     <section id="sources">
       <h2>What is left to prove?</h2>
       <p>A counterexample would have to resist <em>every</em> reversal. In a smallest one, every player has at least four wins and four losses. A player with exactly four wins must reach at least seven more players in two steps. The same restriction holds with every result reversed.</p>
-      <p>Even a <strong>prime</strong> tournament can cause trouble. Prime means there is no group of two or more players, short of the entire field, that every outsider either beats in full or loses to in full. The eight-player example above is prime.</p>
+      <p>Even a <strong>prime</strong> tournament can cause trouble. Prime means there is no group of two or more players, short of the entire field, that every outsider either beats in full or loses to in full. The examples with 8, 11 and 15 players are all prime.</p>
       <ul class="list">
+        <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e24c9c6d5b9b06e7d3458ff1c3421550dccb8d0a/problems/adams-tournaments/windows.pdf">The illustrated paper</a> proves the triangle test and a second result on disjoint games crossing a cut in any order. <a href="https://github.com/nazeeh111/open-mathematics/blob/e24c9c6d5b9b06e7d3458ff1c3421550dccb8d0a/problems/adams-tournaments/windows-arxiv.tar.gz">LaTeX, data and checks</a></li>
         <li><a href="https://github.com/nazeeh111/open-mathematics/blob/81f44d41bd8848eac7082c70a1619cc41bee6b8c/problems/adams-tournaments/thirteen.md">The census through 13 players</a> gives the finite guarantee.</li>
         <li><a href="https://github.com/nazeeh111/open-mathematics/blob/81f44d41bd8848eac7082c70a1619cc41bee6b8c/problems/adams-tournaments/shell.md">Second neighbors</a> explains the five-player test, with its table of 12,869 cases.</li>
         <li><a href="https://github.com/nazeeh111/open-mathematics/blob/81f44d41bd8848eac7082c70a1619cc41bee6b8c/problems/adams-tournaments/long-arcs.md">Long backward arcs</a> proves the counting bound and gives the eight-player example.</li>
