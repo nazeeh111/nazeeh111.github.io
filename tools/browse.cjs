@@ -597,11 +597,11 @@ async function run(browser) {
     const purity = page.locator("#purity");
     const eigen = purity.getByRole("slider");
     await eigen.waitFor();
-    assert.equal(await purity.locator("#cover-p").textContent(), "0.55780000");
+    assert.equal(await purity.locator("#cover-p").textContent(), "0.58000000");
     await purity.getByRole("button", {name:"Just inside"}).click();
     assert(await eigen.evaluate(el => el === document.activeElement));
     assert.match(await purity.locator("#cover-verdict").textContent(), /^Within/);
-    assert.equal(await eigen.getAttribute("aria-valuetext"), "0.6790");
+    assert.equal(await eigen.getAttribute("aria-valuetext"), "0.7236");
     await eigen.press("ArrowRight");
     assert.match(await purity.locator("#cover-verdict").textContent(), /^Above/);
     await eigen.press("End");
@@ -614,6 +614,38 @@ async function run(browser) {
       await purity.screenshot({path: process.env.PAPER_SCREENS + "/purity-" + width + ".png"});
     }
     console.log(width, "px, both sides of the exact purity limit and degenerate inputs passed");
+    const cutoffs = page.locator("#cutoffs");
+    const cutoffSlider = cutoffs.getByRole("slider", {name: "Step", exact: true});
+    await cutoffSlider.waitFor();
+    const cutoffStatus = cutoffs.locator("#cover-cutoff-result");
+    assert.equal(await cutoffSlider.getAttribute("aria-valuetext"), "1 of 13");
+    assert.match(await cutoffStatus.textContent(), /exactly 67 of/);
+    await cutoffs.getByRole("button", {name: "Raise x"}).click();
+    assert.equal(await cutoffs.locator("#cover-bound-x").textContent(), "0.02000001");
+    assert.match(await cutoffStatus.textContent(), /rectangle 998,/);
+    assert(await cutoffs.locator("#cover-omitted").isVisible());
+    await cutoffs.getByRole("button", {name: "Raise z"}).press("Space");
+    assert.match(await cutoffStatus.textContent(), /rectangle 993,/);
+    await cutoffSlider.press("End");
+    assert.equal(await cutoffSlider.getAttribute("aria-valuetext"), "13 of 13");
+    assert.equal(await cutoffs.locator("#cover-bound-x").textContent(), "0.31749999");
+    assert.equal(await cutoffs.locator("#cover-bound-z").textContent(), "0.32666666");
+    assert.match(await cutoffStatus.textContent(), /exactly 164 of/);
+    assert(await cutoffs.locator("#cover-omitted").isHidden());
+    await cutoffs.getByRole("button", {name: "Raise z"}).click();
+    assert.match(await cutoffStatus.textContent(), /rectangle 123,/);
+    await cutoffs.getByRole("button", {name: "Raise x"}).click();
+    assert.match(await cutoffStatus.textContent(), /rectangle 130,/);
+    await cutoffs.getByRole("button", {name: "At the limit"}).click();
+    assert.match(await cutoffStatus.textContent(), /exactly 164 of/);
+    await cutoffSlider.press("Home");
+    for (let step = 1; step < 7; step++) await cutoffSlider.press("ArrowRight");
+    assert.match(await cutoffStatus.textContent(), /exactly 150 of/);
+    await noOverflow();
+    if (process.env.PAPER_SCREENS) {
+      await cutoffs.screenshot({path: process.env.PAPER_SCREENS + "/cutoffs-" + width + ".png"});
+    }
+    console.log(width, "px, bias limits, closed endpoints, keyboard and omitted corners passed");
     const near = page.locator("#near-equality");
     const nearStrength = near.getByRole("slider", {name:"Signal strength",exact:true});
     await nearStrength.waitFor();
