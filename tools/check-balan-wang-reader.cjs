@@ -50,7 +50,7 @@ const values = id => {
 };
 for(const id of ["dimension","neighbor-design"]) get(id).value=values(id)[0];
 const scripts=Array.from(html.matchAll(/<script src="([^"]+)" defer/g),m=>m[1]);
-assert.deepEqual(scripts,['gain-list.js','neighbors.js','proof.js','records.js','reader.js']);
+assert.deepEqual(scripts,['rounding.js','gain-list.js','neighbors.js','proof.js','records.js','reader.js']);
 for(const name of scripts)vm.runInContext(read(name),ctx,{filename:name});
 {
   const checkGain = (winner,ratio) => {
@@ -84,6 +84,44 @@ for(const name of scripts)vm.runInContext(read(name),ctx,{filename:name});
   get('gain-one').emit('click');
   checkGain('3, 4, 5, 6','0.044215');
   console.log('Verified all 63 sensor slider positions, three presets and an invalid setting.');
+}
+{
+  const view = (k,t,s1,s2) => {
+    assert(!get('quant-panel').hidden && get('quant-fallback').hidden);
+    assert.equal(get('quant-bits').value,k+'');
+    assert.equal(get('quant-sensor').value,'17');
+    assert.equal(get('quant-code-0').textContent,s1);
+    assert.equal(get('quant-code-1').textContent,s2);
+    assert.equal(get('quant-match').textContent,t+' of 47 codes match');
+  };
+  view(22,47,'1,826,000','1,826,000');
+  assert.equal(get('quant-raw-0').textContent,'0.435352310142');
+  assert.equal(get('quant-raw-1').textContent,'0.435352548328');
+  get('quant-show-23').emit('click');
+  view(23,46,'3,651,999','3,652,001');
+  const marks=get('quant-marks').children;
+  assert.equal(marks.length,47);
+  for(let i=1;i<=47;i++) {
+    get('quant-sensor').value=String(i);
+    get('quant-sensor').emit('input');
+    assert.equal(get('quant-label').textContent,'Sensor '+i);
+    assert.equal(marks[i-1].dataset.selected,'yes');
+    assert.equal(marks.filter(x=>x.dataset.selected==='yes').length,1);
+    assert.equal(get('quant-code-0').textContent===get('quant-code-1').textContent,i!==17);
+    assert.equal(get('quant-raw-0').textContent===get('quant-raw-1').textContent,i!==17);
+  }
+  for(let n=1;n<=30;n++) {
+    get('quant-bits').value=String(n);
+    get('quant-bits').emit('input');
+    assert.equal(get('quant-match').textContent,(n>22?46:47)+' of 47 codes match');
+    assert.equal(marks[16].dataset.match,n>22?'no':'yes');
+  }
+  get('quant-bits').value='31';
+  get('quant-bits').emit('input');
+  assert(get('quant-panel').hidden && !get('quant-fallback').hidden);
+  get('quant-show-22').emit('click');
+  view(22,47,'1,826,000','1,826,000');
+  console.log('Verified the 47 labels, 30 precisions, both presets and an invalid input.');
 }
 assert(!get('reader').hidden);
 const keys = values("dimension");

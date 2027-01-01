@@ -1,0 +1,40 @@
+#two-blocks { --same: #08665f; --changed: #a43e15; }
+#two-blocks .quant-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem; margin: .6rem 0 .25rem; }
+#quant-panel { padding: clamp(.7rem, 2.2vw, 1.15rem); background: var(--panel); margin: 1rem 0; font-variant-numeric: tabular-nums; }
+#two-blocks .quant-strip { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .18rem .5rem; }
+#quant-match { font-size: clamp(1.1rem, 3.7vw, 1.48rem); color: var(--same); }
+#quant-levels, #two-blocks .quant-caption { color: var(--muted); font-size: .92rem; }
+#quant-marks { display: grid; grid-template-columns: repeat(47,1fr); gap: clamp(1px, .31vw, 3px); margin: 1.25rem .15rem .85rem; }
+#quant-marks span { height: 1.55rem; background: var(--same); }
+#quant-marks span[data-selected="yes"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+#quant-marks span[data-match="no"] { background: var(--changed); transform: scaleY(1.32); }
+#two-blocks .quant-caption { margin: .4rem 0; }
+#quant-panel label { display: flex; flex-wrap: wrap; gap: .25rem; justify-content: space-between; }
+#quant-panel label strong { color: var(--same); }
+#quant-panel input { width: 100%; margin: 0; height: 2.5rem; accent-color: var(--same); cursor: pointer; }
+#quant-panel button { color: var(--accent); background: var(--paper); font: inherit; cursor: pointer; padding: .48rem .7rem; border: 1px solid var(--edge); min-height: 2.7rem; }
+#quant-panel button:hover { text-decoration: underline; }
+#two-blocks :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#two-blocks .quant-pick { display: flex; flex-wrap: wrap; gap: .5rem; margin: .1rem 0 1rem; }
+#quant-panel table { border-collapse: collapse; width: 100%; color: var(--ink); background: var(--paper); }
+#quant-panel td, #quant-panel th { font-size: .96rem; border: 0; text-align: right; padding: .4rem .58rem; }
+#quant-panel th:first-child { text-align: left; }
+#quant-panel thead th { font-weight: 550; color: var(--muted); }
+#quant-panel tbody tr:first-child { border-bottom: 1px solid var(--panel); }
+#quant-detail { color: var(--same); display: block; margin: .6rem 0 .2rem; }
+#two-blocks summary { cursor: pointer; color: var(--accent); padding: .45rem 0; }
+@media (prefers-color-scheme: dark) {
+  #two-blocks { --same: #82dfcc; --changed: #ffac7d; }
+}
+@media (max-width: 37rem) {
+  #two-blocks .quant-grid { grid-template-columns: minmax(0,1fr); gap: .12rem; }
+  #quant-panel td, #quant-panel th { padding: .42rem .22rem; font-size: clamp(.72rem,3.18vw,.92rem); }
+  #quant-panel button { font-size: .9rem; }
+  #quant-panel table { table-layout: fixed; }
+  #quant-panel th:first-child { width: 17%; }
+  #quant-panel th:nth-child(2) { width: 44%; }
+}
+@media print {
+  #quant-panel { break-inside: avoid; }
+  #quant-panel input, #two-blocks .quant-pick, #quant-marks { display: none; }
+}
