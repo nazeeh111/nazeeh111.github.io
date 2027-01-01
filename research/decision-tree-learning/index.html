@@ -33,6 +33,7 @@
         <p class="result">An algorithm can ask for a Boolean function’s value at any input. If the function has a small decision tree, how hard is it to return an accurate tree? Molei Wang proved a conditional barrier for general targets. The increasing case remains open. Switch on a cube’s edges to see how hidden tests work, compare two ways to explain a six-bit answer, or try recovering a missing bit.</p>
         <ul class="links">
           <li><a href="#uniform-barrier">Original problem</a></li>
+          <li><a href="#hidden-scan">Four switches in a sealed box</a></li>
           <li><a href="#precision">The last eight mistakes</a></li>
           <li><a href="#bounded">The ninth question</a></li>
           <li><a href="#repetition">When does the fourth vote matter?</a></li>
@@ -101,6 +102,26 @@
           <li><a href="https://github.com/nazeeh111/open-mathematics/tree/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior">Prior proof and SAT specialization</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/actions/runs/49798206356/job/153423161626">Independent Lean replay</a></li>
           <li><a href="https://github.com/nazeeh111/open-mathematics/blob/d9a15e0c3c240cd77828ae7b95c18c02fb305dbe/problems/23-decision-tree-learning/prior/check.py">Small examples</a></li>
+        </ul>
+      </section>
+      <section id="hidden-scan">
+        <h2>Four switches in a sealed box</h2>
+        <p>A machine stops at the first switch that’s off. It never tells you which switch it read. It only says whether it ran over a limit. Can you find the order?</p>
+        <p><a href="hidden-scan/">Use twelve yes or no answers to recover the order</a>. Change the limit, see which switches are still tied and try another box.</p>
+        <details>
+          <summary>What can the learner discover?</summary>
+          <p>The machine can run for much longer on some inputs than on others. The learner arranges several tests so that the time left is the same for each switch. Whichever switch runs over the limit more often must come later. The paper shows how to find the groups and repeat this comparison when even the time left is hidden.</p>
+          <p>On the constructed increasing targets, a learner that recovers the order writes an exact tree in polynomial time. Even a combination of two natural ways of ranking questions can require more than polynomially many leaves. This limits those rankings. The general question for increasing functions remains open.</p>
+          <p>In a separate 33-bit check with the numerical shape supplied, the learner recovered the hidden order and wrote a tree with 68,900 leaves. Checking both ends of every leaf verified all 8,589,934,592 inputs.</p>
+        </details>
+        <ul class="links">
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/54bb927f01bc096d0cd8fc12cf80a4217f8ee2e2/problems/23-decision-tree-learning/gate-rank/hidden-scan/README.md">Illustrated guide</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/54bb927f01bc096d0cd8fc12cf80a4217f8ee2e2/problems/23-decision-tree-learning/gate-rank/frequency.pdf">27-page paper (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/54bb927f01bc096d0cd8fc12cf80a4217f8ee2e2/problems/23-decision-tree-learning/gate-rank/frequency.tex">LaTeX</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/54bb927f01bc096d0cd8fc12cf80a4217f8ee2e2/problems/23-decision-tree-learning/gate-rank/frequency.tar.gz">Source bundle</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/54bb927f01bc096d0cd8fc12cf80a4217f8ee2e2/problems/23-decision-tree-learning/gate-rank/code/README.md#learning-an-interrupted-scan">Run the learners</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/54bb927f01bc096d0cd8fc12cf80a4217f8ee2e2/problems/23-decision-tree-learning/gate-rank/lean/README.md#learning-an-interrupted-scan">Lean proof coverage</a></li>
+          <li><a href="https://github.com/nazeeh111/open-mathematics/blob/54bb927f01bc096d0cd8fc12cf80a4217f8ee2e2/problems/23-decision-tree-learning/gate-rank/verification.md">Evidence and contributions</a></li>
         </ul>
       </section>
       <section id="precision">

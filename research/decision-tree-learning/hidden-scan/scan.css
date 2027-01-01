@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f8f9f5;
+  --field: #fffffd;
+  --ink: #122f42;
+  --muted: #49616a;
+  --rule: #cbdbda;
+  --quiet: #e8efee;
+  --teal: #00675e;
+  --mint: #dcf3eb;
+  --rust: #973914;
+  --sand: #ffecdd;
+  --focus: #2c5bd1;
+  font: 100%/1.55 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101e28;
+    --field: #152934;
+    --ink: #f3f7f6;
+    --muted: #bbced6;
+    --rule: #44606c;
+    --quiet: #263f4a;
+    --teal: #7bddc5;
+    --mint: #153e3e;
+    --rust: #ffba91;
+    --sand: #462d20;
+    --focus: #a9caff;
+  }
+}
+* { box-sizing: border-box }
+body, figure, h1, h2, h3, p, fieldset, ol, ul { margin: 0 }
+body { color: var(--ink); background: var(--paper) }
+main { width: min(54rem, 93%); margin-inline: auto }
+a, summary { color: var(--teal); text-underline-offset: .21em }
+nav, footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; gap: .5rem; font-size: .92rem; flex-wrap: wrap;
+}
+nav { border-bottom: 1px solid var(--rule) }
+header { padding: 1.5rem 0 1.4rem }
+h1, h2 { font: 500 2rem/1.16 Georgia, serif; letter-spacing: -.023em; text-wrap: balance }
+h1 { font-size: clamp(2.36rem, 6.5vw, 3.95rem); letter-spacing: -.036em }
+header p { max-width: 43em; font-size: clamp(1rem, 2vw, 1.16rem); margin-top: .6rem }
+
+h2 { font-size: clamp(1.4rem, 4vw, 1.8rem); margin-bottom: .3rem }
+header p { max-width: 44rem }
+p, th, td, button { overflow-wrap: anywhere }
+.band, .under, .clue, .tools, .actions, #sequence { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap }
+.band, .under, .clue { justify-content:space-between }
+.band, .under { margin-block:.5rem 1rem }
+.band p, .under p, #count { color: var(--muted); font-size: .93rem }
+button { font: 620 .96rem/1.2 system-ui,sans-serif; border:1px solid var(--rule); border-radius:.45rem; padding:.67rem .92rem; color:var(--ink); background:var(--field); cursor:pointer; min-height:44px }
+button:hover { border-color: var(--teal) }
+button[aria-pressed="true"], #shuffle { color:var(--field); background:var(--teal); border-color:var(--teal) }
+button[aria-pressed="true"]::before { content:"✓ "; font-size:.94em }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid var(--focus); outline-offset:4px }
+.panel { background: var(--field); border: 1px solid var(--rule); border-radius: .65rem; overflow: hidden }
+table { width:100%; table-layout:fixed; border-spacing: .4rem .34rem; padding:.25rem .75rem .6rem }
+caption { text-align:left; font-size:1.06rem; font-weight:650; padding:1rem 1.25rem .1rem }
+th { font-size:.94rem; color:var(--muted); font-weight:600 }
+th:first-child { text-align:left }
+td, th { text-align:center; padding:.2rem }
+td { height:2.35rem; border-radius:.28rem }
+td.unknown { background:var(--quiet); color:var(--muted) }
+td.yes { background:var(--mint); color:var(--teal); font-weight:700 }
+td.no { color:var(--ink); box-shadow:inset 0 0 0 1px var(--rule) }
+tfoot td { font:600 1.38rem/1.2 system-ui,sans-serif }
+#deduction { border-top:1px solid var(--rule); padding:.9rem 1.3rem 1.2rem; background:var(--quiet) }
+#remaining { font-weight:670 }
+#sequence { gap:.6rem; justify-content:center; padding:.8rem 0 .65rem }
+.slot { display:inline-grid; place-content:center; min-height:3.2rem; border:1px dashed var(--muted); border-radius:.4rem; font:580 1.36rem/1.15 Georgia,serif; padding:.38rem 1rem; background:var(--field) }
+.slot.single { border:1px solid var(--teal); background:var(--mint);color:var(--teal) }
+.arrow { color:var(--muted); font-size:1.24rem }
+#clue { text-align:center; max-width:43rem; margin:auto }
+summary { cursor:pointer; width:fit-content; font-weight:600 }
+#list { display:flex; flex-wrap:wrap; gap:.5rem; padding:.75rem 0; list-style:none }
+#list li { color:var(--ink); background:var(--quiet); border-radius:.3rem; padding:.24rem .56rem; letter-spacing:.14em }
+.explain { margin:1.5rem 0 2rem; padding-top:1.35rem; border-top:1px solid var(--rule) }
+.explain p { max-width:44rem; margin:.5rem 0 1rem }
+.explain p + h2 { margin-top:1.45rem }
+footer { border-top:1px solid var(--rule) }
+@media (max-width:38rem) {
+  header { padding:1.05rem 0 .75rem }
+  h1 { font-size:2.25rem }
+  table { border-spacing:.24rem; padding:.18rem .4rem .35rem }
+  caption { padding: .8rem .7rem .35rem; font-size:.98rem }
+  td,th { font-size:.88rem; padding:.05rem }
+  .actions { width:100%; flex-wrap:nowrap; gap:.35rem }
+  button { padding:.52rem .57rem; font-size:.9rem }
+  .actions button { flex:1; padding-inline:.15rem }
+  #deduction { padding:.8rem .63rem 1rem }
+  #sequence { gap:.32rem }
+  .slot { font-size:1.15rem; min-height:2.7rem; padding:.2rem .55rem }
+  .arrow { font-size:1rem }
+  .clue, #clue, #count, .under p { font-size:.88rem }
+  footer { font-size:.9rem }
+}
