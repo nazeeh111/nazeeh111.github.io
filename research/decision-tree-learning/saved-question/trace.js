@@ -80,7 +80,8 @@ function update() {
 
 if (typeof document !== "undefined") {
   document.getElementById("choices").addEventListener("change", update);
-  document.getElementById("choices").addEventListener("reset", () => queueMicrotask(update));
+  // A reset event runs before the browser restores the default radio buttons.
+  document.getElementById("choices").addEventListener("reset", () => setTimeout(update, 0));
   update();
   document.getElementById("example").hidden = false;
 }

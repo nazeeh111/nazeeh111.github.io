@@ -103,3 +103,34 @@ for (const ex of data) {
 }
 assert.equal(seen.size, 12);
 console.log("Verified", seen.size, "settings,", 2*seen.size, "paths and", examined, "uniform reply sequences.");
+
+// The reset event fires while the old controls are still selected. The
+// browser can run a microtask checkpoint before restoring their defaults.
+function testReset() {
+  const defaults = {width:"4", limit:"9", pair:"A"};
+  let selected = defaults;
+  const controls = {};
+  const listeners = {};
+  const later = [];
+  const document = {getElementById(id) {return controls[id] ??= {};}};
+  document.getElementById("choices").addEventListener = (event, fn) => {listeners[event] = fn;};
+  document.getElementById("bar").children = [{style:{}}, {style:{}}, {style:{}}];
+  require("node:vm").runInNewContext(readFileSync(join(here, "trace.js"), "utf8"), {
+    TRACES:data, document, FormData:class {get(name) {return selected[name];}},
+    queueMicrotask:fn => fn(), setTimeout:fn => later.push(fn)
+  });
+  const view = () => [controls.which.textContent, controls.measure.textContent,
+    controls.paths.innerHTML, controls.legend.innerHTML, controls.strips.innerHTML];
+  const initial = view();
+  assert.match(initial[1], /185 paths/);
+  for (const ex of data) {
+    selected = {width:String(ex.width), limit:String(ex.limit), pair:ex.pair};
+    listeners.change();
+    assert(controls.measure.textContent.includes("has " + ex.leaves + " paths"));
+    listeners.reset();
+    selected = defaults;
+    for (const fn of later.splice(0)) fn();
+    assert.deepEqual(view(), initial, "Reset left the previous results visible");
+  }
+}
+testReset();
