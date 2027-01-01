@@ -23,6 +23,7 @@ async function run(browser) {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
              "Horizontal overflow at " + width + " on " + page.url());
     await noOverflow();
+    await require("./check-map-page.cjs")(page, width, noOverflow);
     // Each choice starts again from the original tournament.
     await page.goto("/research/adams-tournaments/");
     const four = page.locator("#four-choices button");
@@ -1878,6 +1879,11 @@ async function run(browser) {
   assert.match(await plain.locator("#reach-verdict").innerText(), /two steps suffice/);
   assert.match(await plain.locator("#contact-verdict").innerText(), /Ten contacts/);
   assert.equal(await plain.locator("#contacts [data-site]:visible").count(), 12);
+  await plain.goto("/research/map-folding/");
+  assert.equal(await plain.locator("svg").count(), 2);
+  assert.equal(await plain.locator("[data-step]").count(), 13);
+  assert(await plain.locator("#controls").isHidden());
+  assert(await plain.locator("#experiment").isHidden());
   await plain.goto("/research/adams-tournaments/");
   assert(await plain.locator("#four-controls").isHidden());
   assert(await plain.locator("#eight-controls").isHidden());
