@@ -112,9 +112,9 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the 50 parallel QSP studies and the separate illustrated guide.
+    // Check the 51 parallel QSP studies and the separate illustrated guide.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 50);
+    assert.equal(await papers.count(), 51);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -357,6 +357,12 @@ async function run(browser) {
     await page.goBack();
     await query.waitFor();
     assert.equal(await query.inputValue(), "parallel qsp factorization");
+    await page.locator("#parallel-lift").getByRole("link", {name:"Compare 16 heat filters"}).click();
+    await page.waitForURL("**/research/parallel-lift/#experiment");
+    await require("./check-lift.cjs")(page,width,noOverflow);
+    await page.goBack();
+    await query.waitFor();
+    assert.equal(await query.inputValue(),"parallel qsp factorization");
     await page.locator("#parallel-angles").getByRole("link", {name:"Compare 35 splits"}).click();
     await page.waitForURL("**/research/parallel-angles/#experiment");
     await require("./check-angles.cjs")(page,width,noOverflow);
