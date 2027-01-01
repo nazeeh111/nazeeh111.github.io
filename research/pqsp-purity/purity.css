@@ -1,0 +1,95 @@
+/* The portfolio and parallel QSP guide supply the type, palette and layout. */
+.purity svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.purity svg text.ink {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.purity svg .trace {
+  stroke-width: 2.35;
+}
+.purity svg .band {
+  fill: var(--panel);
+  stroke: var(--edge);
+  stroke-width: 0.7;
+}
+.purity svg .selected {
+  fill: var(--rust);
+  stroke: var(--paper);
+  stroke-width: 1.2;
+}
+.purity pre {
+  background: var(--panel);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.85rem;
+  font-size: 0.925rem;
+}
+.purity svg .second {
+  fill: none;
+  stroke: var(--rust);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 5 3;
+}
+.purity summary {
+  color: var(--accent);
+  padding-block: 0.6rem;
+}
+.purity table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.purity caption {
+  color: var(--muted);
+  padding-block: 0.4rem;
+  text-align: start;
+}
+.purity th,
+.purity td {
+  padding: 0.45rem 0.2rem;
+  line-height: 1.4;
+  text-align: end;
+  border-bottom: 1px solid var(--edge);
+}
+.purity th:first-child {
+  text-align: start;
+}
+@media (max-width: 28rem) {
+  .purity svg text {
+    font-size: 14px;
+  }
+  .purity table {
+    font-size: 0.93rem;
+  }
+}
+@media (forced-colors: active) {
+  .purity svg * {
+    forced-color-adjust: none;
+  }
+  .purity {
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --paper: Canvas;
+    --panel: Canvas;
+    --lagoon: CanvasText;
+    --rust: LinkText;
+    --edge: CanvasText;
+  }
+}
+@media print {
+  .purity {
+    --rust: black;
+    --lagoon: black;
+    --ink: black;
+    --edge: black;
+    --muted: black;
+    --panel: white;
+    --paper: white;
+  }
+  .purity table {
+    break-inside: avoid;
+  }
+}

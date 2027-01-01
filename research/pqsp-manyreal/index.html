@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Many balanced factors of polynomials with real roots</title>
+  <meta name="description" content="Explore parallel QSP factorization with three, five or six factors. Compare the certified cost with two ways to deal out repeated real roots and see the open exponent gap.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-manyreal/">
+  <meta name="citation_title" content="Many balanced factors of polynomials with real roots">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/31">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-manyreal/manyreal.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-manyreal/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-curves/allocations.css">
+  <script defer src="../pqsp-curves/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 31 December 2026</p>
+        <h1>Many balanced factors of polynomials with real roots</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">A polynomial of degree 23 has roots at just six locations. To split it into five factors, we can send copies of the same root to different places. The best cost rounds to 2.132026 across more than twenty million choices.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-manyreal/manyreal.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/manyreal">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/manyreal/arxiv/manyreal.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq allocations" data-experiment="manyreal" data-allocations-example aria-labelledby="example-name">
+        <h2 id="example-name">How much does the assignment rule matter?</h2>
+        <p id="how-to">Each column is a location on the real line. Each row is a factor. The entries count copies of each root, with blanks for zero. The row sizes differ by at most one. Try cycling through the rows, then filling one row at a time in blocks. Both rules take roots in order from A to F.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Rule<span aria-hidden="true" data-number="first">Certified</span><input type="range" name="first" min="1" max="3" step="1" value="1" aria-label="Rule"></label>
+          <label>Example<select name="second"><option value="0">19 roots · 3 factors</option><option value="1" selected>23 roots · 5 factors</option><option value="2">24 roots · 6 factors</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 366" role="img" aria-labelledby="manyreal-title manyreal-desc"><title id="manyreal-title">How the six locations are shared among the factors</title><desc id="manyreal-desc">Certified assignment. The row sizes are 5, 5, 5, 4, 4. The selected cost rounds to 2.132026. The table lists each row in order from A to F.</desc><text x="8" y="18" text-anchor="start" class="ink">Row</text><text x="342" y="18" text-anchor="end" class="ink">Size</text><text x="62" y="18" text-anchor="middle" class="ink">A</text><text x="104" y="18" text-anchor="middle" class="ink">B</text><text x="146" y="18" text-anchor="middle" class="ink">C</text><text x="188" y="18" text-anchor="middle" class="ink">D</text><text x="230" y="18" text-anchor="middle" class="ink">E</text><text x="272" y="18" text-anchor="middle" class="ink">F</text><text x="21" y="51" text-anchor="middle" class="ink">1</text><text x="330" y="51" text-anchor="middle" class="ink">5</text><rect x="44" y="35" width="36" height="22" class="empty"/><rect x="86" y="35" width="36" height="22" class="slot"/><text x="104" y="51" text-anchor="middle" class="ink">1</text><rect x="128" y="35" width="36" height="22" class="slot"/><text x="146" y="51" text-anchor="middle" class="ink">1</text><rect x="170" y="35" width="36" height="22" class="slot"/><text x="188" y="51" text-anchor="middle" class="ink">2</text><rect x="212" y="35" width="36" height="22" class="slot"/><text x="230" y="51" text-anchor="middle" class="ink">1</text><rect x="254" y="35" width="36" height="22" class="empty"/><text x="21" y="76" text-anchor="middle" class="ink">2</text><text x="330" y="76" text-anchor="middle" class="ink">5</text><rect x="44" y="60" width="36" height="22" class="empty"/><rect x="86" y="60" width="36" height="22" class="slot"/><text x="104" y="76" text-anchor="middle" class="ink">1</text><rect x="128" y="60" width="36" height="22" class="slot"/><text x="146" y="76" text-anchor="middle" class="ink">1</text><rect x="170" y="60" width="36" height="22" class="slot"/><text x="188" y="76" text-anchor="middle" class="ink">2</text><rect x="212" y="60" width="36" height="22" class="slot"/><text x="230" y="76" text-anchor="middle" class="ink">1</text><rect x="254" y="60" width="36" height="22" class="empty"/><text x="21" y="101" text-anchor="middle" class="ink">3</text><text x="330" y="101" text-anchor="middle" class="ink">5</text><rect x="44" y="85" width="36" height="22" class="slot"/><text x="62" y="101" text-anchor="middle" class="ink">1</text><rect x="86" y="85" width="36" height="22" class="empty"/><rect x="128" y="85" width="36" height="22" class="slot"/><text x="146" y="101" text-anchor="middle" class="ink">2</text><rect x="170" y="85" width="36" height="22" class="slot"/><text x="188" y="101" text-anchor="middle" class="ink">1</text><rect x="212" y="85" width="36" height="22" class="slot"/><text x="230" y="101" text-anchor="middle" class="ink">1</text><rect x="254" y="85" width="36" height="22" class="empty"/><text x="21" y="126" text-anchor="middle" class="ink">4</text><text x="330" y="126" text-anchor="middle" class="ink">4</text><rect x="44" y="110" width="36" height="22" class="empty"/><rect x="86" y="110" width="36" height="22" class="slot"/><text x="104" y="126" text-anchor="middle" class="ink">1</text><rect x="128" y="110" width="36" height="22" class="slot"/><text x="146" y="126" text-anchor="middle" class="ink">1</text><rect x="170" y="110" width="36" height="22" class="slot"/><text x="188" y="126" text-anchor="middle" class="ink">1</text><rect x="212" y="110" width="36" height="22" class="slot"/><text x="230" y="126" text-anchor="middle" class="ink">1</text><rect x="254" y="110" width="36" height="22" class="empty"/><text x="21" y="151" text-anchor="middle" class="ink">5</text><text x="330" y="151" text-anchor="middle" class="ink">4</text><rect x="44" y="135" width="36" height="22" class="slot"/><text x="62" y="151" text-anchor="middle" class="ink">1</text><rect x="86" y="135" width="36" height="22" class="empty"/><rect x="128" y="135" width="36" height="22" class="slot"/><text x="146" y="151" text-anchor="middle" class="ink">1</text><rect x="170" y="135" width="36" height="22" class="empty"/><rect x="212" y="135" width="36" height="22" class="empty"/><rect x="254" y="135" width="36" height="22" class="slot"/><text x="272" y="151" text-anchor="middle" class="ink">2</text><line x1="8" y1="159" x2="344" y2="159" class="axis"/><text x="8" y="177" text-anchor="start" class="ink">All</text><text x="330" y="177" text-anchor="middle" class="ink">23</text><text x="62" y="177" text-anchor="middle" class="ink">2</text><text x="104" y="177" text-anchor="middle" class="ink">3</text><text x="146" y="177" text-anchor="middle" class="ink">6</text><text x="188" y="177" text-anchor="middle" class="ink">6</text><text x="230" y="177" text-anchor="middle" class="ink">4</text><text x="272" y="177" text-anchor="middle" class="ink">2</text><text x="8" y="242" text-anchor="start" class="ink">Cost K · logarithmic scale</text><line x1="94" y1="254" x2="94" y2="336" class="grid"/><text x="94" y="355" text-anchor="middle" class="">1</text><line x1="194" y1="254" x2="194" y2="336" class="grid"/><text x="194" y="355" text-anchor="middle" class="">10⁸</text><text x="8" y="272" text-anchor="start" class="ink">Certified</text><line x1="94" y1="267" x2="194" y2="267" class="grid"/><rect x="93.11" y="262" width="10" height="10" class="marker"/><text x="347" y="272" text-anchor="end" class="ink">2.132026</text><text x="8" y="302" text-anchor="start" class="">Cycling</text><line x1="94" y1="297" x2="194" y2="297" class="grid"/><circle cx="99.7" cy="297" r="4" class="cold"/><text x="347" y="302" text-anchor="end" class="">2.855852</text><text x="8" y="332" text-anchor="start" class="">Blocks</text><line x1="94" y1="327" x2="194" y2="327" class="grid"/><circle cx="192.1" cy="327" r="4" class="cold"/><text x="347" y="332" text-anchor="end" class="">70470911.364608</text></svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>K ≈ 2.132026</strong>
+          <p data-note>The displayed split attains the certified minimum to six decimal places.</p>
+        </div>
+        <p class="explain">The square marks the selected rule. The cost K is the product of the maximum magnitudes of the factors on [−1, 1], divided by the maximum magnitude of the full polynomial. Equal steps on the logarithmic scale multiply K by equal factors. The numbers at the right give the costs to six decimal places.</p>
+        <details>
+          <summary>Read the counts and compare the costs</summary>
+          <table>
+            <caption>Each row lists six counts in order from A to F. The locations are −630, −480, −192, 180, 480 and 588, all divided by 480. Only the multiplicities change between examples.</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+            <tbody><tr><th scope="row">Degree</th><td data-cell="0-0">23</td></tr><tr><th scope="row">Factors</th><td data-cell="1-0">5</td></tr><tr><th scope="row">Row sizes</th><td data-cell="2-0">5, 5, 5, 4, 4</td></tr><tr><th scope="row">Assignments</th><td data-cell="3-0">20,028,399</td></tr><tr><th scope="row">Possible rows</th><td data-cell="4-0">316</td></tr><tr><th scope="row">Totals</th><td data-cell="5-0">2 3 6 6 4 2</td></tr><tr><th scope="row">Row 1</th><td data-cell="6-0">0 1 1 2 1 0</td></tr><tr><th scope="row">Row 2</th><td data-cell="7-0">0 1 1 2 1 0</td></tr><tr><th scope="row">Row 3</th><td data-cell="8-0">1 0 2 1 1 0</td></tr><tr><th scope="row">Row 4</th><td data-cell="9-0">0 1 1 1 1 0</td></tr><tr><th scope="row">Row 5</th><td data-cell="10-0">1 0 1 0 0 2</td></tr><tr><th scope="row">Row 6</th><td data-cell="11-0">Unused</td></tr><tr><th scope="row">Certified K</th><td data-cell="12-0">2.132026</td></tr><tr><th scope="row">Cycling K</th><td data-cell="13-0">2.855852</td></tr><tr><th scope="row">Blocks K</th><td data-cell="14-0">70470911.364608</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <section>
+        <h2>Why the gaps can be so large</h2>
+        <p>Locations A and F lie outside the interval. B and E sit at its endpoints. Group all the leftmost roots together and that factor can become large on the right. The rightmost roots do the reverse. The full product never gets to use those peaks together.</p>
+        <p>For the degree-23 example, cycling costs about 2.86. Blocks cost more than 70 million. Mixing roots from opposite sides can bring the cost down to about 2.13 without changing the degrees 5, 5, 5, 4 and 4.</p>
+      </section>
+      <section>
+        <h2>How to check twenty million choices</h2>
+        <p>Count the assignments to labeled rows with these fixed sizes. Copies at one location are interchangeable. The result is 20,028,399 possible tables. Yet a single row can take only 316 different patterns of counts across the two sizes.</p>
+        <ol class="pq-flow">
+          <li>Bound the maximum magnitude for each possible row by subdividing the interval. This includes peaks between sample points.</li>
+          <li>After choosing one row, subtract its counts from the remaining totals. Two choices that leave the same counts and the same rows to fill have the same remaining problem.</li>
+          <li>Store the best bounds for each such problem and reuse them. For each example the lower and upper bounds on the minimum round to the same six decimal places.</li>
+        </ol>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/manyreal/software/norms.py">norm checker</a> verifies the <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/manyreal/cases/norms.json">three examples</a>. Each displayed certified assignment achieves the reported precision.</p>
+      </section>
+      <section>
+        <h2>What happens as both sizes grow?</h2>
+        <p>Let <i>k</i> be the number of factors and <i>q</i> the degree per factor rounded down. Write <i>W</i> for the largest possible optimal cost, taking a supremum over all degree-<i>n</i> polynomials with real roots. The roots may repeat or fall outside the interval.</p>
+        <p>When <i>k</i> and <i>q</i> both grow, at any relative rate, the ratio log <i>W</i> / (<i>k</i> log <i>q</i>) lies between ¼ and ⅓ up to errors tending to zero. The lower examples need only two root locations. The sharp coefficient remains open.</p>
+        <p>At a fixed number of factors the comparison is between powers of <i>n</i>. For <a href="/research/pqsp-realroots/#example">two factors</a> both powers are ½. For four factors the lower power is 1 and the upper power is 9/8. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/manyreal/cases/powers.json">power table</a> gives more cases. These estimates allow factors growing more slowly than every positive power of <i>n</i>.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

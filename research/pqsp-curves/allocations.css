@@ -1,0 +1,101 @@
+/* The portfolio and parallel QSP guide supply the type, palette and layout. */
+.allocations svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.allocations svg text.ink {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.allocations svg .empty {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 0.5;
+  stroke-opacity: 0.5;
+}
+.allocations svg .second {
+  fill: none;
+  stroke: var(--rust);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 5 3;
+}
+.allocations svg .other,
+.allocations svg .slot {
+  fill: var(--paper);
+  stroke: var(--muted);
+  stroke-width: 1.3;
+}
+.allocations svg .slot {
+  fill: var(--panel);
+  stroke: var(--edge);
+  stroke-width: 0.8;
+}
+.allocations svg .marker {
+  fill: var(--rust);
+  stroke: var(--paper);
+  stroke-width: 1.3;
+}
+.allocations input[type="range"] {
+  border: 0;
+  background: transparent;
+}
+.allocations summary {
+  color: var(--accent);
+  padding-block: 0.6rem;
+}
+.allocations table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.allocations caption {
+  color: var(--muted);
+  padding-block: 0.4rem;
+  text-align: start;
+}
+.allocations th,
+.allocations td {
+  padding: 0.45rem 0.2rem;
+  line-height: 1.4;
+  text-align: end;
+  border-bottom: 1px solid var(--edge);
+}
+.allocations th:first-child {
+  text-align: start;
+}
+@media (max-width: 28rem) {
+  .allocations svg text {
+    font-size: 14px;
+  }
+  .allocations table {
+    font-size: 0.93rem;
+  }
+}
+@media (forced-colors: active) {
+  .allocations svg * {
+    forced-color-adjust: none;
+  }
+  .allocations {
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --paper: Canvas;
+    --panel: Canvas;
+    --lagoon: CanvasText;
+    --rust: LinkText;
+    --edge: CanvasText;
+  }
+}
+@media print {
+  .allocations {
+    --rust: black;
+    --lagoon: black;
+    --ink: black;
+    --edge: black;
+    --muted: black;
+    --panel: white;
+    --paper: white;
+  }
+  .allocations table {
+    break-inside: avoid;
+  }
+}

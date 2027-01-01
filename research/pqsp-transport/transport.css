@@ -1,0 +1,115 @@
+/* The guide supplies the figure width, type, forms and colors. */
+.pq.transport [hidden] {
+  display: none !important;
+}
+.transport input[type="range"] {
+  background: transparent;
+  border: 0;
+}
+.transport svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.transport svg text.ink,
+.transport svg text.hot {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.transport svg text.hot {
+  fill: var(--rust);
+}
+.transport svg .level {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+.transport svg .guide {
+  stroke: var(--edge);
+  stroke-width: 0.8;
+  stroke-opacity: 0.48;
+}
+.transport svg .envelope {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+.transport svg .average {
+  fill: var(--lagoon);
+}
+.transport svg .backing {
+  fill: var(--edge);
+  opacity: .34;
+}
+.transport svg .limit {
+  stroke: var(--rust);
+  stroke-width: 1.7;
+}
+.transport svg .gain {
+  fill: none;
+  stroke: var(--lagoon);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.transport svg .probe {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.transport svg .pin {
+  fill: var(--rust);
+  stroke: var(--paper);
+  stroke-width: 1;
+}
+.transport summary {
+  color: var(--accent);
+  padding-block: 0.65rem;
+  cursor: pointer;
+}
+.transport table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.transport caption {
+  padding-block: 0.35rem;
+  text-align: left;
+  color: var(--muted);
+}
+.transport th,
+.transport td {
+  padding: 0.45rem 0.1rem;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--edge);
+}
+.transport th:first-child {
+  text-align: left;
+}
+@media (max-width: 28rem) {
+  .transport svg text {
+    font-size: 14px;
+  }
+  .transport table {
+    font-size: 0.93rem;
+  }
+}
+@media (forced-colors: active) {
+  .transport svg * {
+    forced-color-adjust: none;
+  }
+  .pq.transport {
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --paper: Canvas;
+    --lagoon: CanvasText;
+    --rust: LinkText;
+    --edge: CanvasText;
+  }
+}
+@media print {
+  .pq.transport {
+    --ink: black;
+    --paper: white;
+    --lagoon: black;
+    --rust: black;
+  }
+}

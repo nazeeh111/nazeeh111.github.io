@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A local count condition for balanced factors with displaced complex zeros</title>
+  <meta name="description" content="Explore a local test for parallel QSP factorization. Two complex zeros need exactly 14,481 real roots at zero for the weighted inequality, yet the box test asks for 38,400.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-displaced/">
+  <meta name="citation_title" content="A local count condition for balanced factors with displaced complex zeros">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2027/01/01">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-displaced/displaced.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-displaced/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-compression/comparison.css">
+  <script defer src="../pqsp-compression/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 1 January 2027</p>
+        <h1>A local count condition for balanced factors with displaced complex zeros</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Two nonreal zeros compete for the same 19,200 real roots. The paper’s box test asks for 38,400. For these two locations, a separate calculation below shows that exactly 14,481 suffice for the weighted inequality.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-displaced/displaced.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced/arxiv/displaced.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq complex" data-experiment="displaced" data-complex-example aria-labelledby="example-name">
+        <h2 id="example-name">How many real roots are enough?</h2>
+        <p>Keep two nonreal zeros fixed above the interval. Put all the real roots at zero. A probe compares the two groups near one position <i>x</i> at scale <i>r</i>. Each root contributes more when it is close to the probe.</p>
+        <p id="how-to">Choose a probe and vary the number of real roots. The first bar tests one position and scale. The second gives the minimum for all of them together. The last two bars show sufficient counts from the paper’s argument.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Probe<select name="first"><option value="0" selected>x = 5/32 · r = 1/512</option><option value="1">x = 157/1024 · r = 1/1024</option><option value="2">x = 1/8 · r = 1/1024</option><option value="3">x = 1 · r = 1</option><option value="4">x = 0 · r = 1/64</option></select></label>
+          <label>Real roots<span data-number="second" aria-hidden="true">19,200</span><input type="range" name="second" min="0" max="38" value="10" step="1" aria-label="Real roots" aria-valuetext="19,200"></label>
+          <button name="restore" type="button">Reset</button>
+        </form>
+        <svg viewBox="0 0 356 347" role="img" aria-labelledby="displaced-title displaced-desc"><title id="displaced-title">19,200 real roots at zero</title><desc id="displaced-desc">Probe at x = 5/32 and r = 1/512 needs 14,480 real roots. All probes together require 14,481. The separate estimate uses 16,000 and the box test needs 38,400.</desc><text x="12" y="18" text-anchor="start" class="ink">Real roots at zero</text><text x="344" y="18" text-anchor="end" class="ink">19,200 available</text><text x="12" y="56" text-anchor="start" class="ink">One point</text><text x="344" y="56" text-anchor="end" class="">14,480</text><rect x="12" y="68" width="332" height="11" class="band"/><rect x="12" y="68" width="111.28" height="11" class="cold"/><line x1="159.56" y1="62" x2="159.56" y2="85" class="halo"/><line x1="159.56" y1="62" x2="159.56" y2="85" class="indicator"/><text x="12" y="117" text-anchor="start" class="ink">All points and scales</text><text x="344" y="117" text-anchor="end" class="">14,481</text><rect x="12" y="129" width="332" height="11" class="band"/><rect x="12" y="129" width="111.29" height="11" class="cold"/><line x1="159.56" y1="123" x2="159.56" y2="146" class="halo"/><line x1="159.56" y1="123" x2="159.56" y2="146" class="indicator"/><text x="12" y="178" text-anchor="start" class="ink">Simple estimate</text><text x="344" y="178" text-anchor="end" class="">16,000</text><rect x="12" y="190" width="332" height="11" class="band"/><rect x="12" y="190" width="122.96" height="11" class="cold"/><line x1="159.56" y1="184" x2="159.56" y2="207" class="halo"/><line x1="159.56" y1="184" x2="159.56" y2="207" class="indicator"/><text x="12" y="239" text-anchor="start" class="ink">Two boxes</text><text x="344" y="239" text-anchor="end" class="">38,400</text><rect x="12" y="251" width="332" height="11" class="band"/><rect x="12" y="251" width="295.11" height="11" class="cold"/><line x1="159.56" y1="245" x2="159.56" y2="268" class="halo"/><line x1="159.56" y1="245" x2="159.56" y2="268" class="indicator"/><line x1="12" y1="278" x2="12" y2="283" class="axis"/><text x="12" y="299" text-anchor="start" class="">0</text><line x1="95" y1="278" x2="95" y2="283" class="axis"/><text x="95" y="299" text-anchor="middle" class="">10,800</text><line x1="178" y1="278" x2="178" y2="283" class="axis"/><text x="178" y="299" text-anchor="middle" class="">21,600</text><line x1="261" y1="278" x2="261" y2="283" class="axis"/><text x="261" y="299" text-anchor="middle" class="">32,400</text><line x1="344" y1="278" x2="344" y2="283" class="axis"/><text x="344" y="299" text-anchor="end" class="">43,200</text><line x1="12" y1="278" x2="344" y2="278" class="axis"/><rect x="14" y="323" width="18" height="9" class="cold"/><text x="39" y="332" text-anchor="start" class="ink">Count to reach</text><line x1="201" y1="318" x2="201" y2="337" class="indicator"/><text x="211" y="332" text-anchor="start" class="ink">Available</text></svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Count proved, boxes fail</strong>
+          <p data-note>At x = 5/32 and r = 1/512, the probe needs 14,480. With 19,200 real roots, the weighted inequality holds at every position and scale.</p>
+        </div>
+        <p data-explain>The boxes are short by 19,200 occurrences in total. That shortfall alone says nothing about the weighted inequality.</p>
+        <p class="explain">The vertical marks show the available supply. The slider moves in steps of 800 with two extra stops at 14,480 and 14,481. These counts are too close to distinguish by bar length alone. The readout gives the exact verdict.</p>
+        <details>
+          <summary>See the counts and test outcomes</summary>
+          <table>
+            <caption>The degree includes the two nonreal zeros. The last row counts missing roots in the smaller box on its own.</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Degree</th><td data-cell="0">19,202</td></tr>
+              <tr><th scope="row">Position x</th><td data-cell="1">5/32</td></tr>
+              <tr><th scope="row">Scale r</th><td data-cell="2">1/512</td></tr>
+              <tr><th scope="row">Probe minimum</th><td data-cell="3">14,480</td></tr>
+              <tr><th scope="row">At the probe</th><td data-cell="4">Pass</td></tr>
+              <tr><th scope="row">All positions and scales</th><td data-cell="5">Pass</td></tr>
+              <tr><th scope="row">Box test</th><td data-cell="6">Fail</td></tr>
+              <tr><th scope="row">First box shortfall</th><td data-cell="7">0</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+      <section>
+        <h2>Why the two boxes need 38,400</h2>
+        <p>Write a nonreal zero as <i>t</i> + <i>ib</i>, with horizontal coordinate <i>t</i> and height <i>b</i>. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced/cases/nested.json">nested example</a> uses the pairs (1/1024, 1/512) and (1/32, 1/16). Each horizontal coordinate is half its height.</p>
+        <p>The sufficient box test asks for 19,200 distinct real roots in each of the intervals [0, 1/512) and [0, 1/16). Every root at zero qualifies for both. Each occurrence can serve only one request. With 19,200 available, filling the smaller request leaves nothing for the larger one.</p>
+      </section>
+      <section>
+        <h2>Why the direct comparison works with fewer</h2>
+        <p>Give each root <i>w</i> weight <i>r</i>²/(<i>r</i>² + |<i>x</i> − <i>w</i>|²). Add these weights separately for real and nonreal roots. We need the real total to be at least 6,400 times the nonreal total at every <i>x</i> in [−1, 1] and every scale 0 &lt; <i>r</i> ≤ 1.</p>
+        <p>Divide the weight of a nonreal root by the weight of one root at zero. Completing the square bounds this ratio uniformly.</p>
+        <p class="formula">(<i>r</i>² + <i>x</i>²) / (<i>r</i>² + (<i>x</i> − <i>t</i>)² + <i>b</i>²) ≤ 1 + (<i>t</i>/<i>b</i>)² = 5/4</p>
+        <p>Since <i>b</i> = 2<i>t</i>, five times the denominator minus four times the numerator is <i>r</i>² + (<i>x</i> − 5<i>t</i>)². This proves the bound. For the first bar we add the two actual ratios at the selected probe, multiply by 6,400 and round up.</p>
+        <p>There are two nonreal roots. Multiplying 2 × 5/4 by 6,400 gives 16,000. At the original supply of 19,200, the nonreal total is at most 1/7,680 of the real total. This proves the inequality on the entire interval at every scale.</p>
+      </section>
+      <section class="complex" id="threshold">
+        <h2>Why one more root matters</h2>
+        <p>Try 14,480 roots. The probe at <i>x</i> = 5/32 and <i>r</i> = 1/512 passes. Move to <i>x</i> = 157/1024 and <i>r</i> = 1/1024. Now the required count before rounding is about 14,480.43. One more real root makes the inequality hold at that probe and everywhere else.</p>
+        <p>This exact threshold is an additional calculation for the two specified nonreal zeros. It concerns their weighted inequality. The box program still asks for 38,400.</p>
+        <details>
+          <summary>Proof of the 14,481 threshold</summary>
+          <p>Change units so that <i>y</i> = 1024<i>x</i> and <i>z</i> = (1024<i>r</i>)². Write <i>S</i> = <i>y</i>² + <i>z</i>. For <i>t</i> equal to 1 or 32, let <i>D</i><sub><i>t</i></sub> = <i>z</i> + (<i>y</i> − <i>t</i>)² + 4<i>t</i>². The real count must be at least</p>
+          <p class="formula">6,400 <i>S</i> (1/<i>D</i>₁ + 1/<i>D</i>₃₂).</p>
+          <p>At <i>y</i> = 157 and <i>z</i> = 1, this is exactly 3,475,689,440,000 / 240,026,601, strictly between 14,480 and 14,481. This proves necessity.</p>
+          <p>For sufficiency, first take <i>y</i> ≤ 80. Then <i>D</i>₃₂ − <i>S</i> = 64(80 − <i>y</i>) ≥ 0, so the second ratio is at most one. The first is at most 5/4. The required sum is therefore at most 14,400.</p>
+          <p>For <i>y</i> ≥ 80, put <i>u</i> = <i>y</i> − 157 and <i>v</i> = <i>u</i>² + <i>z</i>. Multiply the proposed inequality by the positive product of the denominators. The difference</p>
+          <p class="formula">14,481 <i>D</i>₁<i>D</i>₃₂ − 6,400 <i>S</i> (<i>D</i>₁ + <i>D</i>₃₂)</p>
+          <p>expands as the sum of the following expressions.</p>
+          <p class="formula">1,681 <i>v</i>² + 522,322 (<i>y</i> − 80)<i>v</i> + 330,947 <i>z</i><br>+ 453,747 <i>u</i>² + 15,274,112 <i>u</i> + 230,986,740</p>
+          <p>The first three terms are nonnegative. The remaining quadratic has positive leading coefficient and discriminant −185,939,663,870,576. It is positive for every real <i>u</i>. This proves sufficiency.</p>
+        </details>
+      </section>
+      <section>
+        <h2>What this says about splitting a polynomial</h2>
+        <p>For two factors whose degrees differ by at most one, <i>K</i>₂ is the least product of their maximum magnitudes on [−1, 1] divided by the maximum magnitude of the full product. Theorem 1.1 bounds <i>K</i>₂ by <i>n</i><sup>½+<i>o</i>(1)</sup> along sequences satisfying the local inequality and height conditions. Here <i>n</i> is the degree. The exponent ½ is sharp for that class.</p>
+        <p>The example uses real primary roots and only two fixed nonreal heights, so the height restrictions are automatic for the corresponding sequence. The checker reports a sufficient geometric test. It does not compute the best split or give a measurement lower bound.</p>
+        <p>For an exact optimum, see the <a href="/research/pqsp-compression/#example">companion example with distant roots</a>. It keeps one root nearby and places hundreds of copies at a distant complex location. Neither paper settles the optimal exponent for all complex roots.</p>
+      </section>
+      <section class="complex">
+        <h2>Reproduce the box test</h2>
+        <p>Use Python 3.12 in the <a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced">paper directory</a> or under <code>anc/</code> in its archive. The first command reproduces the <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced/cases/nested-answer.json">failed box allocation</a>. An <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced/cases/bands.json">example with four nonreal roots</a> meets its box demands exactly.</p>
+        <pre><code>python3 -BSO software/boxes.py cases/nested.json
+python3 -BSO software/boxes.py cases/bands.json</code></pre>
+        <p>Read <code>passes_sufficient_test</code> in the <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced/software/boxes.py">program’s</a> output. A valid input can return false with a successful exit code. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/displaced/finite.tex">direct comparison in Section 7</a> explains how to establish the local inequality independently.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

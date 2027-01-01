@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantitative bounds for endpoint profiles of balanced polynomial factors</title>
+  <meta name="description" content="Which four of nine roots should you choose in this parallel QSP factorization example? Inspect all 19 count patterns, their certified scores and the unique winning pattern.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-profiles/">
+  <meta name="citation_title" content="Quantitative bounds for endpoint profiles of balanced polynomial factors">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/31">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-profiles/profiles.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-profiles/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-game/endpoints.css">
+  <script defer src="../pqsp-game/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 31 December 2026</p>
+        <h1>Quantitative bounds for endpoint profiles of balanced polynomial factors</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Four sites hold nine root copies. Choosing four of those copies gives 19 distinct count patterns. Only one pattern minimizes the coefficient that describes the cost of splitting the polynomial into two equal degrees.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-profiles/profiles.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/profiles">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/profiles/arxiv/profiles.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq endpoints" data-experiment="profiles" data-endpoint-example aria-labelledby="example-name">
+        <h2 id="example-name">Why choose one copy from each site?</h2>
+        <p id="how-to">Filled marks are the four selected copies. Circles belong to the left list A and squares to the right list B. Move through the allocations from the smallest coefficient to the largest. The second view measures each one as a multiple of the best.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Allocation rank<span aria-hidden="true" data-number="first">1 of 19</span><input type="range" name="first" min="1" max="19" step="1" value="1" aria-label="Allocation rank" aria-valuetext="1 of 19"></label>
+          <label>Vertical scale<select name="second"><option value="0" selected>Coefficient</option><option value="1">Multiple of the minimum</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 262" role="img" aria-labelledby="profiles-title profiles-desc" aria-label="Endpoint allocation ranked 1 of 19">
+          <title id="profiles-title">Endpoint allocation ranked 1 of 19</title><desc id="profiles-desc">Selecting counts 1, 1, 1, 1 gives a coefficient of about 0.771310, 1.0000 times the minimum.</desc><text x="52" y="15" class="ink" text-anchor="middle">A₁</text><circle cx="35" cy="32" r="5.5" class="ordinary"/><circle cx="52" cy="32" r="5.5" class="spare"/><circle cx="69" cy="32" r="5.5" class="spare"/><text x="136" y="15" class="ink" text-anchor="middle">A₂</text><circle cx="127.5" cy="32" r="5.5" class="ordinary"/><circle cx="144.5" cy="32" r="5.5" class="spare"/><text x="220" y="15" class="ink" text-anchor="middle">B₁</text><rect x="214.5" y="26.5" width="11" height="11" class="ordinary"/><text x="304" y="15" class="ink" text-anchor="middle">B₂</text><rect x="281.5" y="26.5" width="11" height="11" class="ordinary"/><rect x="298.5" y="26.5" width="11" height="11" class="spare"/><rect x="315.5" y="26.5" width="11" height="11" class="spare"/><text x="45" y="64" class="ink" text-anchor="start">Coefficient</text><text x="334" y="64" class="" text-anchor="end">Log scale</text><line x1="46" y1="207" x2="334" y2="207" class="level"/><text x="36" y="211" class="" text-anchor="end">0.5</text><line x1="46" y1="183.966" x2="334" y2="183.966" class="guide"/><text x="36" y="187.966" class="" text-anchor="end">1</text><line x1="46" y1="160.932" x2="334" y2="160.932" class="guide"/><text x="36" y="164.932" class="" text-anchor="end">2</text><line x1="46" y1="130.483" x2="334" y2="130.483" class="guide"/><text x="36" y="134.483" class="" text-anchor="end">5</text><line x1="46" y1="107.449" x2="334" y2="107.449" class="guide"/><text x="36" y="111.449" class="" text-anchor="end">10</text><line x1="46" y1="84.415" x2="334" y2="84.415" class="guide"/><text x="36" y="88.415" class="" text-anchor="end">20</text><line x1="46" y1="211" x2="46" y2="215" class="level"/><text x="46" y="230" class="" text-anchor="middle">1</text><line x1="94" y1="211" x2="94" y2="215" class="level"/><text x="94" y="230" class="" text-anchor="middle">4</text><line x1="142" y1="211" x2="142" y2="215" class="level"/><text x="142" y="230" class="" text-anchor="middle">7</text><line x1="190" y1="211" x2="190" y2="215" class="level"/><text x="190" y="230" class="" text-anchor="middle">10</text><line x1="238" y1="211" x2="238" y2="215" class="level"/><text x="238" y="230" class="" text-anchor="middle">13</text><line x1="286" y1="211" x2="286" y2="215" class="level"/><text x="286" y="230" class="" text-anchor="middle">16</text><line x1="334" y1="211" x2="334" y2="215" class="level"/><text x="334" y="230" class="" text-anchor="middle">19</text><text x="190" y="253" class="ink" text-anchor="middle">Rank among the 19 allocations</text><line x1="46" y1="77" x2="46" y2="207" class="probe"/><circle cx="62" cy="182.216" r="3.8" class="ordinary"/><circle cx="78" cy="181.594" r="3.8" class="ordinary"/><circle cx="94" cy="179.453" r="3.8" class="ordinary"/><circle cx="110" cy="177.811" r="3.8" class="ordinary"/><circle cx="126" cy="169.074" r="3.8" class="ordinary"/><circle cx="142" cy="168.838" r="3.8" class="ordinary"/><circle cx="158" cy="168.452" r="3.8" class="ordinary"/><circle cx="174" cy="161.713" r="3.8" class="ordinary"/><circle cx="190" cy="155.329" r="3.8" class="ordinary"/><circle cx="206" cy="152.742" r="3.8" class="ordinary"/><circle cx="222" cy="148.472" r="3.8" class="ordinary"/><circle cx="238" cy="143.769" r="3.8" class="ordinary"/><circle cx="254" cy="142.698" r="3.8" class="ordinary"/><circle cx="270" cy="136.314" r="3.8" class="ordinary"/><circle cx="286" cy="129.457" r="3.8" class="ordinary"/><circle cx="302" cy="92.543" r="3.8" class="ordinary"/><circle cx="318" cy="88.472" r="3.8" class="ordinary"/><circle cx="334" cy="83.592" r="3.8" class="ordinary"/><rect x="41" y="187.595" width="10" height="10" class="pin"/>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Minimum · coefficient ≈ 0.771310</strong>
+          <p data-note>Take one copy from each site. 18 choices of individual roots give this allocation.</p>
+        </div>
+        <p class="explain">Each point represents one allocation. The highlighted square marks the selection. Equal vertical steps represent equal ratios. The winning coefficient is about 0.7713. It multiplies √n in the large-degree limit and is not itself the cost of a finite split.</p>
+        <details>
+          <summary>Check the counts and squared score</summary>
+          <table>
+            <caption>For each site the counts give selected copies in the order shown above. The last two entries enclose the squared coefficient for this allocation. These bounds use continuous maxima, including points between samples.</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+            <tbody><tr data-row="0"><th scope="row">Counts in A</th><td data-cell="0-0">1, 1</td></tr><tr data-row="1"><th scope="row">Counts in B</th><td data-cell="1-0">1, 1</td></tr><tr data-row="2"><th scope="row">Choices of copies</th><td data-cell="2-0">18</td></tr><tr data-row="3"><th scope="row">Coefficient</th><td data-cell="3-0">0.771310</td></tr><tr data-row="4"><th scope="row">Multiple of best</th><td data-cell="4-0">1.000000</td></tr><tr data-row="5"><th scope="row">Lower endpoint</th><td data-cell="5-0">0.59491949</td></tr><tr data-row="6"><th scope="row">Upper endpoint</th><td data-cell="6-0">0.59491950</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>Why are there 19 patterns?</h2>
+      <p>List A contains three copies of 1/4 + <i>i</i>/3 and two of 7/5 + <i>i</i>/40. List B contains one copy of −2/7 and three of 3/2 − <i>i</i>/9. Here <i>i</i> is the imaginary unit. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/profiles/software/example.json">four sites</a> have capacities 3, 2, 1 and 3. Exactly 19 count patterns add to four. Choosing one of each wins, with 3 × 2 × 1 × 3 = 18 ways to pick individual copies.</p>
+      <h2>How is each choice scored?</h2>
+      <p>For a list <i>S</i>, multiply all distances from a real point <i>t</i> to its entries, counting repeated entries. Call that product <i>Q</i>(<i>t</i>). Let <i>V</i>(<i>S</i>) be the maximum of exp(−<i>t</i>)<i>Q</i>(<i>t</i>) over <i>t</i> ≥ 0. For <i>U</i>(<i>S</i>), square the product of distances but keep the same exponential weight. The empty list has value one.</p>
+      <p>Write A′ and B′ for the chosen copies. The squared coefficient for one pattern is 2<i>U</i>(A′)<i>U</i>(B′) divided by <i>V</i>(A)<i>V</i>(B). The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/profiles/software/profile.py">calculator</a> bounds this quantity by interval subdivision. A <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/profiles/software/sturmcheck.py">second computation</a> isolates the real critical points and checks every count pattern. The minimum squared score lies between 0.59491949 and 0.59491950. All other squared scores exceed 1.11109.</p>
+      <h2>What does the coefficient describe?</h2>
+      <p>Take an even degree <i>n</i>. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/profiles/realization.tex">construction</a> places the two lists near opposite endpoints of [−1, 1] at distances on the scale of 1/<i>n</i>. A repeated central root accounts for the remaining degree. This gives <strong>five actual root locations</strong> for sufficiently large <i>n</i>. The optimal product of the two factor norms divided by the full norm is asymptotic to the minimum coefficient times √<i>n</i>.</p>
+      <p>The example prices one pair of lists. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/profiles/introduction.tex">general bound</a> allows <i>r</i> sites in the two lists, counted separately by side. The largest limiting coefficient is at most exp(<i>c</i> log²(2<i>r</i>)) for an absolute constant <i>c</i>. Whether a single constant works for every <i>r</i> remains open.</p>
+      <p>Compare the <a href="/research/pqsp-leading/#example">sharp constants at small support</a> or see how the <a href="/research/pqsp-game/#example">base changes with many factors</a>. These coefficients measure the cost of direct factor normalization. They do not bound the resources required by every quantum algorithm.</p>
+    </article>
+  </main>
+</body>
+</html>

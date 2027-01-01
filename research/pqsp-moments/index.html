@@ -29,8 +29,8 @@
         <p class="result">Two factors share more than four trillion root copies. Three exchanges bring the amplitude cost from about 171,657 down to 433. A fourth exchange sends it back above 576.</p>
         <ul class="links">
           <li><a href="/research/pqsp-moments/moments.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/moments">Examples and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/moments/arxiv/moments.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/moments">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/moments/arxiv/moments.tar.gz">LaTeX and data</a></li>
         </ul>
       </header>
       <section id="example" class="pq peaks" data-experiment="moments" data-peak-example aria-labelledby="example-name">
@@ -59,7 +59,7 @@
       </section>
       <h2>Checking the minimum</h2>
       <p>For the full polynomial <i>P</i>, divide the product of the two factor norms by the norm of <i>P</i> to get <i>K</i>. Each norm is the largest magnitude on [−1, 1]. Here the exact real roots are <i>a</i> = 0.7071067811835993 and <i>b</i> = −0.7071067811870533.</p>
-      <p>At each fixed input away from the roots, a factor’s log magnitude is a straight line in <i>t</i>. The highest of these lines gives a convex log norm. The sum is convex too, so beating both neighbors proves a global minimum. The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/moments/cases/moves.csv">cost table</a> and <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/moments/software/moves.py">checker</a> cover both directions.</p>
+      <p>At each fixed input away from the roots, a factor’s log magnitude is a straight line in <i>t</i>. The highest of these lines gives a convex log norm. The sum is convex too, so beating both neighbors proves a global minimum. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/moments/cases/moves.csv">cost table</a> and <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/moments/software/moves.py">checker</a> cover both directions.</p>
       <h2>Why the fourth moment matters</h2>
       <p>A logarithmic moment measures one frequency of the log magnitude. For roots in [−1, 1], the moment at frequency <i>j</i> has a simple recipe. Write each root as cos <i>θ</i>, add cos(<i>jθ</i>) over all copies and divide by the slot count.</p>
       <p>Here the first three moments all have magnitude below 12. The fourth has magnitude above one trillion. A short list can miss a large contribution even with just three distinct roots.</p>

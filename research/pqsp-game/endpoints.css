@@ -1,0 +1,111 @@
+/* The guide supplies the figure width, type, forms and colors. */
+.pq.endpoints [hidden] {
+  display: none !important;
+}
+.endpoints input[type="range"] {
+  background: transparent;
+  border: 0;
+}
+.endpoints svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.endpoints svg text.ink,
+.endpoints svg text.hot {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.endpoints svg text.hot {
+  fill: var(--rust);
+}
+.endpoints svg .level {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+.endpoints svg .guide {
+  stroke: var(--edge);
+  stroke-width: 0.8;
+  stroke-opacity: 0.48;
+}
+.endpoints svg .ordinary {
+  fill: var(--lagoon);
+}
+.endpoints svg .spare {
+  fill: var(--paper);
+  stroke: var(--muted);
+  stroke-width: 1.3;
+}
+.endpoints svg .reference {
+  stroke: var(--rust);
+  stroke-width: 1.3;
+  stroke-dasharray: 5 3;
+}
+.endpoints svg .gain {
+  fill: none;
+  stroke: var(--lagoon);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.endpoints svg .probe {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.endpoints svg .pin {
+  fill: var(--rust);
+  stroke: var(--paper);
+  stroke-width: 1;
+}
+.endpoints summary {
+  color: var(--accent);
+  padding-block: 0.65rem;
+  cursor: pointer;
+}
+.endpoints table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.endpoints caption {
+  padding-block: 0.35rem;
+  text-align: left;
+  color: var(--muted);
+}
+.endpoints th,
+.endpoints td {
+  padding: 0.45rem 0.1rem;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--edge);
+}
+.endpoints th:first-child {
+  text-align: left;
+}
+@media (max-width: 28rem) {
+  .endpoints svg text {
+    font-size: 14px;
+  }
+  .endpoints table {
+    font-size: 0.93rem;
+  }
+}
+@media (forced-colors: active) {
+  .endpoints svg * {
+    forced-color-adjust: none;
+  }
+  .pq.endpoints {
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --paper: Canvas;
+    --lagoon: CanvasText;
+    --rust: LinkText;
+    --edge: CanvasText;
+  }
+}
+@media print {
+  .pq.endpoints {
+    --ink: black;
+    --paper: white;
+    --lagoon: black;
+    --rust: black;
+  }
+}

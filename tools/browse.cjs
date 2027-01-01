@@ -177,9 +177,9 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the 51 parallel QSP studies and the separate illustrated guide.
+    // Check the 65 parallel QSP studies and the separate illustrated guide.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 51);
+    assert.equal(await papers.count(), 65);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -1475,6 +1475,16 @@ async function run(browser) {
     await require("./check-pqsp-mixtures.cjs")(page, width, noOverflow);
     await require("./check-pqsp-splits.cjs")(page, width, noOverflow);
     await require("./check-pqsp-clearance.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-allocations.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-endpoints.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-cutoff.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-purity.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-effective.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-contacts.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-complex.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-transport.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-quantiles.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-plateau.cjs")(page, width, noOverflow);
     await require("./check-pqsp-guide.cjs")(page, width, noOverflow);
     await require("./check-pqsp-quadratics.cjs")(page, width, noOverflow);
     await page.goto("/research/pqsp-tradeoffs/#experiment");
@@ -1919,6 +1929,16 @@ async function run(browser) {
   await require("./check-pqsp-mixtures.cjs").plain(plain);
   await require("./check-pqsp-splits.cjs").plain(plain);
   await require("./check-pqsp-clearance.cjs").plain(plain);
+  await require("./check-pqsp-allocations.cjs").plain(plain);
+  await require("./check-pqsp-endpoints.cjs").plain(plain);
+  await require("./check-pqsp-cutoff.cjs").plain(plain);
+  await require("./check-pqsp-purity.cjs").plain(plain);
+  await require("./check-pqsp-effective.cjs").plain(plain);
+  await require("./check-pqsp-contacts.cjs").plain(plain);
+  await require("./check-pqsp-complex.cjs").plain(plain);
+  await require("./check-pqsp-transport.cjs").plain(plain);
+  await require("./check-pqsp-quantiles.cjs").plain(plain);
+  await require("./check-pqsp-plateau.cjs").plain(plain);
   await plain.goto("/research/pqsp-quadratics/");
   assert(await plain.locator("#peak-controls").isHidden());
   assert.equal(await plain.locator("#joint-readout").innerText(), "2.27%");

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counting distant real roots in balanced factorization</title>
+  <meta name="description" content="Explore parallel QSP factorization with real roots. Move zeros between factors to see why nine is the best count in a degree-2,048 example.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-effective/">
+  <meta name="citation_title" content="Counting distant real roots in balanced factorization">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/31">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-effective/effective.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-effective/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-effective/effective.css">
+  <script defer src="../pqsp-effective/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 31 December 2026</p>
+        <h1>Counting distant real roots in balanced factorization</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">In a polynomial of degree 2,048, the 1,535 most distant roots together count for less than a hundredth of one root at the origin. Where we put them still affects the cost of splitting the polynomial.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-effective/effective.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/arxiv/effective.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq effective" data-experiment="effective" data-effective-example aria-labelledby="example-name">
+        <h2 id="example-name">How many zeros should move?</h2>
+        <p>Every root is at 1, at 0 or far to the left of −1. Give each root at 1 its own factor and call that factor marked. Moving a zero at 0 into a marked factor sends a distant root the other way. This keeps every degree fixed.</p>
+        <p id="how-to">Choose how many zeros at 0 go into each marked factor. The cost <i>K</i> is the product of the factors’ peak magnitudes on [−1, 1] divided by the peak of the full product. Smaller is better.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Example<select name="first"><option value="0" selected>Degree 2,048 · 2 factors</option><option value="1">Degree 224 · 2 factors</option><option value="2">Degree 1,260 · 7 factors</option><option value="3">Degree 1,024 · 8 factors</option></select></label>
+          <label>Zeros at 0 per marked factor <span data-number="second" aria-hidden="true">9</span><input type="range" name="second" min="0" max="64" value="9" step="1" aria-label="Zeros at 0 per marked factor"></label>
+          <button type="button" name="best">Best split</button>
+        </form>
+        <svg viewBox="0 0 356 228" role="img" aria-labelledby="effective-title effective-desc"><title id="effective-title">Degree 2,048 · 65 choices</title><desc id="effective-desc">The cost falls to 8.3004757604 at j = 9 and then rises. The selected j = 9 gives 8.3004757604. Costs are truncated to ten decimal places.</desc><text x="8" y="18" text-anchor="start" class="ink">Cost K</text><text x="347" y="18" text-anchor="end" class="ink">65 choices</text><line x1="52" y1="174" x2="339" y2="174" class="axis"/><text x="43" y="179" text-anchor="end" class="">0</text><line x1="52" y1="109.5" x2="339" y2="109.5" class="grid"/><text x="43" y="114.5" text-anchor="end" class="">25</text><line x1="52" y1="45" x2="339" y2="45" class="grid"/><text x="43" y="50" text-anchor="end" class="">50</text><line x1="52" y1="174" x2="52" y2="179" class="axis"/><text x="52" y="195" text-anchor="middle" class="">0</text><line x1="123.75" y1="174" x2="123.75" y2="179" class="axis"/><text x="123.75" y="195" text-anchor="middle" class="">16</text><line x1="195.5" y1="174" x2="195.5" y2="179" class="axis"/><text x="195.5" y="195" text-anchor="middle" class="">32</text><line x1="267.25" y1="174" x2="267.25" y2="179" class="axis"/><text x="267.25" y="195" text-anchor="middle" class="">48</text><line x1="339" y1="174" x2="339" y2="179" class="axis"/><text x="339" y="195" text-anchor="middle" class="">64</text><text x="195" y="218" text-anchor="middle" class="ink">Zeros at 0 per marked factor (j)</text><line x1="92.36" y1="174" x2="92.36" y2="152.58" class="cursor"/><polyline class="trace" points="52,57.24 56.48,99.66 60.97,118.1 65.45,128.94 69.94,136.18 74.42,141.37 78.91,145.3 83.39,148.37 87.88,150.84 92.36,152.58 96.84,152.5 101.33,152.41 105.81,152.32 110.3,152.23 114.78,152.15 119.27,152.06 123.75,151.97 128.23,151.88 132.72,151.79 137.2,151.7 141.69,151.61 146.17,151.52 150.66,151.42 155.14,151.33 159.63,151.24 164.11,151.15 168.59,151.05 173.08,150.96 177.56,150.87 182.05,150.77 186.53,150.68 191.02,150.58 195.5,150.49 199.98,150.39 204.47,150.3 208.95,150.2 213.44,150.1 217.92,150.01 222.41,149.91 226.89,149.81 231.38,149.71 235.86,149.61 240.34,149.51 244.83,149.41 249.31,149.31 253.8,149.21 258.28,149.11 262.77,149.01 267.25,148.91 271.73,148.81 276.22,148.7 280.7,148.6 285.19,148.5 289.67,148.39 294.16,148.29 298.64,148.19 303.13,148.08 307.61,147.97 312.09,147.87 316.58,147.76 321.06,147.66 325.55,147.55 330.03,147.44 334.52,147.33 339,147.22"/><circle cx="52" cy="57.24" r="1.2" class="cold"/><circle cx="56.48" cy="99.66" r="1.2" class="cold"/><circle cx="60.97" cy="118.1" r="1.2" class="cold"/><circle cx="65.45" cy="128.94" r="1.2" class="cold"/><circle cx="69.94" cy="136.18" r="1.2" class="cold"/><circle cx="74.42" cy="141.37" r="1.2" class="cold"/><circle cx="78.91" cy="145.3" r="1.2" class="cold"/><circle cx="83.39" cy="148.37" r="1.2" class="cold"/><circle cx="87.88" cy="150.84" r="1.2" class="cold"/><circle cx="92.36" cy="152.58" r="1.2" class="cold"/><circle cx="96.84" cy="152.5" r="1.2" class="cold"/><circle cx="101.33" cy="152.41" r="1.2" class="cold"/><circle cx="105.81" cy="152.32" r="1.2" class="cold"/><circle cx="110.3" cy="152.23" r="1.2" class="cold"/><circle cx="114.78" cy="152.15" r="1.2" class="cold"/><circle cx="119.27" cy="152.06" r="1.2" class="cold"/><circle cx="123.75" cy="151.97" r="1.2" class="cold"/><circle cx="128.23" cy="151.88" r="1.2" class="cold"/><circle cx="132.72" cy="151.79" r="1.2" class="cold"/><circle cx="137.2" cy="151.7" r="1.2" class="cold"/><circle cx="141.69" cy="151.61" r="1.2" class="cold"/><circle cx="146.17" cy="151.52" r="1.2" class="cold"/><circle cx="150.66" cy="151.42" r="1.2" class="cold"/><circle cx="155.14" cy="151.33" r="1.2" class="cold"/><circle cx="159.63" cy="151.24" r="1.2" class="cold"/><circle cx="164.11" cy="151.15" r="1.2" class="cold"/><circle cx="168.59" cy="151.05" r="1.2" class="cold"/><circle cx="173.08" cy="150.96" r="1.2" class="cold"/><circle cx="177.56" cy="150.87" r="1.2" class="cold"/><circle cx="182.05" cy="150.77" r="1.2" class="cold"/><circle cx="186.53" cy="150.68" r="1.2" class="cold"/><circle cx="191.02" cy="150.58" r="1.2" class="cold"/><circle cx="195.5" cy="150.49" r="1.2" class="cold"/><circle cx="199.98" cy="150.39" r="1.2" class="cold"/><circle cx="204.47" cy="150.3" r="1.2" class="cold"/><circle cx="208.95" cy="150.2" r="1.2" class="cold"/><circle cx="213.44" cy="150.1" r="1.2" class="cold"/><circle cx="217.92" cy="150.01" r="1.2" class="cold"/><circle cx="222.41" cy="149.91" r="1.2" class="cold"/><circle cx="226.89" cy="149.81" r="1.2" class="cold"/><circle cx="231.38" cy="149.71" r="1.2" class="cold"/><circle cx="235.86" cy="149.61" r="1.2" class="cold"/><circle cx="240.34" cy="149.51" r="1.2" class="cold"/><circle cx="244.83" cy="149.41" r="1.2" class="cold"/><circle cx="249.31" cy="149.31" r="1.2" class="cold"/><circle cx="253.8" cy="149.21" r="1.2" class="cold"/><circle cx="258.28" cy="149.11" r="1.2" class="cold"/><circle cx="262.77" cy="149.01" r="1.2" class="cold"/><circle cx="267.25" cy="148.91" r="1.2" class="cold"/><circle cx="271.73" cy="148.81" r="1.2" class="cold"/><circle cx="276.22" cy="148.7" r="1.2" class="cold"/><circle cx="280.7" cy="148.6" r="1.2" class="cold"/><circle cx="285.19" cy="148.5" r="1.2" class="cold"/><circle cx="289.67" cy="148.39" r="1.2" class="cold"/><circle cx="294.16" cy="148.29" r="1.2" class="cold"/><circle cx="298.64" cy="148.19" r="1.2" class="cold"/><circle cx="303.13" cy="148.08" r="1.2" class="cold"/><circle cx="307.61" cy="147.97" r="1.2" class="cold"/><circle cx="312.09" cy="147.87" r="1.2" class="cold"/><circle cx="316.58" cy="147.76" r="1.2" class="cold"/><circle cx="321.06" cy="147.66" r="1.2" class="cold"/><circle cx="325.55" cy="147.55" r="1.2" class="cold"/><circle cx="330.03" cy="147.44" r="1.2" class="cold"/><circle cx="334.52" cy="147.33" r="1.2" class="cold"/><circle cx="339" cy="147.22" r="1.2" class="cold"/><rect x="86.36" y="146.58" width="12" height="12" class="optimum"/><circle cx="92.36" cy="152.58" r="4.6" class="selected"/><rect x="133" y="54" width="11" height="11" class="optimum"/><text x="152" y="64" text-anchor="start" class="ink">Best j = 9</text><circle cx="138.5" cy="84" r="4.6" class="selected"/><text x="152" y="89" text-anchor="start" class="ink">Selected j = 9</text></svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>K ≈ 8.3004757604</strong>
+          <p data-note>The minimum occurs at j = 9. Either adjacent count costs more.</p>
+          <p data-peak>The marked factor peaks at x = −1.</p>
+        </div>
+        <table>
+          <caption>Nearby counts. The check marks the selected row.</caption>
+          <thead><tr><th scope="col"><i>j</i></th><th scope="col">Marked peak</th><th scope="col">Cost <i>K</i></th></tr></thead>
+          <tbody><tr><th scope="row" data-cell="0-0">8</th><td data-cell="0-1">1.08595</td><td data-cell="0-2">8.9774161917</td></tr><tr><th scope="row" data-cell="1-0">9 ✓</th><td data-cell="1-1">1.00000</td><td data-cell="1-2">8.3004757604</td></tr><tr><th scope="row" data-cell="2-0">10</th><td data-cell="2-1">1.00000</td><td data-cell="2-2">8.3342610373</td></tr></tbody>
+        </table>
+        <p class="explain">The line joins integer choices. A marked peak is the maximum magnitude of one marked factor. The table truncates these peaks to five decimal places and costs to ten. The solver compares the exact values.</p>
+        <details>
+          <summary>See the roots in every factor</summary>
+          <p data-parameters>Each factor has degree 1,024. B = 263211/262144.</p>
+          <p data-allocation>1 factor with 1 at 1, 9 at 0 and 1014 distant. 1 factor with 0 at 1, 503 at 0 and 521 distant.</p>
+          <p data-summary>2,048 roots give an effective count of about 513.2563. The 1,535 distant roots contribute only 0.006306 to that count.</p>
+          <p>The cost lies in <span data-interval>[8.3004757604, 8.3004757605)</span>, including the left endpoint and excluding the right.</p>
+        </details>
+      </section>
+      <section>
+        <h2>Why nine beats eight and ten</h2>
+        <p>The degree-2,048 example has one root at 1, 512 at 0 and 1,535 far to the left. With eight zeros at 0 in the marked factor, its peak near 0.908 still exceeds one. Moving a ninth zero brings that peak down far enough that the largest magnitude is now one at −1.</p>
+        <p>Every linear factor has magnitude one at −1 in this normalization. A tenth zero cannot lower the marked peak any further. Yet it sends another distant root to the other factor, increasing that factor’s peak at 1. The cost goes up from about 8.3005 to 8.3343.</p>
+        <p>The degree-224 example behaves differently. Its best marked factor takes one zero at 0 and still peaks inside the interval, near 0.650. Getting the marked peak down to one would cost more overall.</p>
+      </section>
+      <section class="effective" id="examples">
+        <h2>Four exact minima</h2>
+        <p>Write <i>V</i>(<i>x</i>) = (1 − <i>x</i>)/2 for the marker and <i>W</i>(<i>x</i>) = 1 + (<i>B</i> − 1)(1 + <i>x</i>)/2 for the distant root. Each marked factor of degree <i>q</i> is <i>Vx</i><sup><i>j</i></sup><i>W</i><sup><i>q</i>−<i>j</i>−1</sup>. The other factors use the remaining copies of <i>x</i> and <i>W</i>.</p>
+        <table>
+          <caption>Degree links open the input. Costs link to the exact solver’s answers and are truncated to ten places.</caption>
+          <thead><tr><th scope="col">Degree</th><th scope="col">Factors</th><th scope="col">Best <i>j</i></th><th scope="col">Min. cost</th></tr></thead>
+          <tbody>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/cases/pair.json">224</a></th><td>2</td><td>1</td><td><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/cases/pair-answer.json">4.0159748280</a></td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/cases/long.json">2,048</a></th><td>2</td><td>9</td><td><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/cases/long-answer.json">8.3004757604</a></td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/cases/seven.json">1,260</a></th><td>7</td><td>1</td><td><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/cases/seven-answer.json">426.9290117109</a></td></tr>
+              <tr><th scope="row"><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/cases/eight.json">1,024</a></th><td>8</td><td>1</td><td><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/cases/eight-answer.json">428.0099479670</a></td></tr>
+          </tbody>
+        </table>
+        <p>Theorem 6.1 proves that the slider’s range contains a global optimum for each of these polynomials, even among splits that put several markers in one factor. The minimizing count in each row is unique within the search. There can be several ways to distribute the remaining roots.</p>
+      </section>
+      <section>
+        <h2>What the effective count measures</h2>
+        <p>Begin with one. Add a weight of 1/(1 + |<i>t</i>|)² for every real root <i>t</i>, including repetitions. The sum is the effective count <i>M</i>. Each root at 0 adds one. A root at 1 adds a quarter. In the degree-2,048 example, all the distant roots together add about 0.0063, bringing <i>M</i> to about 513.2563.</p>
+        <p>For two balanced factors, the worst possible power of <i>M</i> is ½. For any positive <i>ε</i>, the minimum cost is at most a constant depending on <i>ε</i> times <i>M</i><sup>½+<i>ε</i></sup>. Examples approach the power ½ even when the degree grows arbitrarily fast compared with <i>M</i>.</p>
+        <p>When both the number of factors <i>k</i> and <i>M</i>/<i>k</i> grow without bound, the leading coefficient of log(<i>M</i>/<i>k</i>) in the worst log cost per factor is still open. The examples reach ¼. The general bound gives ⅓ on the real interval. These are costs of balanced polynomial factorization. They give no lower bound on the number of quantum measurements.</p>
+      </section>
+      <section class="effective" id="code">
+        <h2>Reproduce the comparison</h2>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/software/family.py">exact solver</a> checks endpoints and stationary points on the whole interval. The latter solve a quadratic equation, so the program can compare their values with integer arithmetic. The solver is specific to the <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/example.tex">three-location family</a>.</p>
+        <p>Run these commands with Python 3.12 from the <a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective">effective directory</a> or from <code>anc/</code> in the source archive.</p>
+        <pre><code>python3 -BSO software/family.py solve cases/long.json
+python3 -BSO software/family.py verify cases/long.json cases/long-answer.json
+python3 -BSO software/table.py</code></pre>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/software/table.py">independent scan</a> bounds the maxima on both halves of the interval. It checks the four minima and the plot in the paper. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/software/check.py">additional tests</a> include 10,067 assignments to labeled factors. See the <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/effective/README.md">input guide</a> for other parameters.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Distant zeros in balanced polynomial factorization</title>
+  <meta name="description" content="Explore parallel QSP factorization with one nearby zero. Compare the peaks of two factors and their product in an exact family with distant complex zeros.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-compression/">
+  <meta name="citation_title" content="Distant zeros in balanced polynomial factorization">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2027/01/01">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-compression/compression.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-compression/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-compression/comparison.css">
+  <script defer src="../pqsp-compression/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 1 January 2027</p>
+        <h1>Distant zeros in balanced polynomial factorization</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">The two factors in a degree-986 example peak at opposite ends of the interval. Even the best balanced split costs about 2.238 times as much to normalize as the full polynomial.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-compression/compression.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression/arxiv/compression.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq complex" data-experiment="compression" data-complex-example aria-labelledby="example-name">
+        <h2 id="example-name">Where do the two factors peak?</h2>
+        <p>Take one root at −1 and put every other root at the same complex number <i>a</i> + <i>iR</i>. The factor containing −1 is marked. Its magnitude peaks at 1. The other factor peaks at −1.</p>
+        <p id="how-to">Choose a degree and a height <i>R</i>, then move the cursor along [−1, 1]. Each curve shows the magnitude divided by its own maximum. The cursor changes the readings while the cost of the split stays fixed.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Degree and height<select name="first"><option value="0" selected>Degree 986 · R = 14</option><option value="1">Degree 986 · R = 13</option><option value="2">Degree 986 · R = 15</option><option value="3">Degree 987 · R = 14</option><option value="4">Degree 1,971 · R = 14</option></select></label>
+          <label>Position x<span data-number="second" aria-hidden="true">−1/2</span><input type="range" name="second" min="0" max="128" value="32" step="1" aria-label="Position x" aria-valuetext="−1/2"></label>
+          <button name="restore" type="button">Reset</button>
+        </form>
+        <svg viewBox="0 0 356 342" role="img" aria-labelledby="compression-title compression-desc"><title id="compression-title">Degree 986 at height 14</title><desc id="compression-desc">Each curve is divided by its own maximum. At x = −1/2 the marked and other factors are 0.17896 and 0.31966. The full product is 0.12803.</desc><line x1="10" y1="14" x2="33" y2="14" class="trace"/><text x="39" y="19" text-anchor="start" class="ink">Marked factor</text><line x1="195" y1="14" x2="218" y2="14" class="other"/><text x="224" y="19" text-anchor="start" class="ink">Other factor</text><line x1="10" y1="177" x2="33" y2="177" class="full"/><text x="39" y="182" text-anchor="start" class="ink">Full product</text><line x1="39" y1="135" x2="337.24" y2="135" class="axis"/><text x="30" y="140" text-anchor="end" class="">0</text><line x1="39" y1="92.5" x2="337.24" y2="92.5" class="grid"/><text x="30" y="97.5" text-anchor="end" class="">½</text><line x1="39" y1="50" x2="337.24" y2="50" class="grid"/><text x="30" y="55" text-anchor="end" class="">1</text><line x1="39" y1="135" x2="39" y2="139" class="axis"/><text x="39" y="154" text-anchor="middle" class="">−1</text><line x1="113.56" y1="135" x2="113.56" y2="139" class="axis"/><text x="113.56" y="154" text-anchor="middle" class="">−½</text><line x1="188.12" y1="135" x2="188.12" y2="139" class="axis"/><text x="188.12" y="154" text-anchor="middle" class="">0</text><line x1="262.68" y1="135" x2="262.68" y2="139" class="axis"/><text x="262.68" y="154" text-anchor="middle" class="">½</text><line x1="337.24" y1="135" x2="337.24" y2="139" class="axis"/><text x="337.24" y="154" text-anchor="middle" class="">1</text><line x1="113.56" y1="45" x2="113.56" y2="138" class="cursor"/><line x1="39" y1="289" x2="337.24" y2="289" class="axis"/><text x="30" y="294" text-anchor="end" class="">0</text><line x1="39" y1="246.5" x2="337.24" y2="246.5" class="grid"/><text x="30" y="251.5" text-anchor="end" class="">½</text><line x1="39" y1="204" x2="337.24" y2="204" class="grid"/><text x="30" y="209" text-anchor="end" class="">1</text><line x1="39" y1="289" x2="39" y2="293" class="axis"/><text x="39" y="308" text-anchor="middle" class="">−1</text><line x1="113.56" y1="289" x2="113.56" y2="293" class="axis"/><text x="113.56" y="308" text-anchor="middle" class="">−½</text><line x1="188.12" y1="289" x2="188.12" y2="293" class="axis"/><text x="188.12" y="308" text-anchor="middle" class="">0</text><line x1="262.68" y1="289" x2="262.68" y2="293" class="axis"/><text x="262.68" y="308" text-anchor="middle" class="">½</text><line x1="337.24" y1="289" x2="337.24" y2="293" class="axis"/><text x="337.24" y="308" text-anchor="middle" class="">1</text><line x1="113.56" y1="199" x2="113.56" y2="292" class="cursor"/><polyline class="trace" points="39,135 41.33,133.58 43.66,132.29 45.99,131.1 48.32,130.02 50.65,129.04 52.98,128.14 55.31,127.32 57.64,126.57 59.97,125.89 62.3,125.27 64.63,124.71 66.96,124.19 69.29,123.73 71.62,123.3 73.95,122.92 76.28,122.56 78.61,122.24 80.94,121.95 83.27,121.69 85.6,121.45 87.93,121.23 90.26,121.04 92.59,120.86 94.92,120.69 97.25,120.54 99.58,120.41 101.91,120.28 104.24,120.17 106.57,120.06 108.9,119.96 111.23,119.87 113.56,119.79 115.89,119.71 118.22,119.63 120.55,119.56 122.88,119.49 125.21,119.43 127.54,119.36 129.87,119.3 132.2,119.24 134.53,119.17 136.86,119.11 139.19,119.04 141.52,118.98 143.85,118.91 146.18,118.84 148.51,118.77 150.84,118.69 153.17,118.61 155.5,118.53 157.83,118.44 160.16,118.35 162.49,118.26 164.82,118.16 167.15,118.05 169.48,117.94 171.81,117.83 174.14,117.7 176.47,117.57 178.8,117.44 181.13,117.3 183.46,117.15 185.79,116.99 188.12,116.83 190.45,116.65 192.78,116.47 195.11,116.28 197.44,116.08 199.77,115.87 202.1,115.65 204.43,115.42 206.76,115.18 209.09,114.92 211.42,114.66 213.75,114.38 216.08,114.09 218.41,113.79 220.74,113.47 223.07,113.14 225.4,112.79 227.73,112.43 230.06,112.05 232.39,111.65 234.72,111.23 237.05,110.8 239.38,110.35 241.71,109.87 244.04,109.38 246.37,108.86 248.7,108.32 251.03,107.75 253.36,107.16 255.69,106.54 258.02,105.9 260.35,105.22 262.68,104.52 265.01,103.78 267.34,103 269.67,102.19 272,101.35 274.33,100.46 276.66,99.53 278.99,98.56 281.32,97.55 283.65,96.48 285.98,95.36 288.31,94.19 290.64,92.97 292.97,91.68 295.3,90.33 297.63,88.91 299.96,87.43 302.29,85.87 304.62,84.23 306.95,82.51 309.28,80.7 311.61,78.81 313.94,76.81 316.27,74.71 318.6,72.5 320.93,70.17 323.26,67.72 325.59,65.14 327.92,62.43 330.25,59.56 332.58,56.54 334.91,53.36 337.24,50"/><polyline class="other" points="39,50 41.33,53.74 43.66,57.27 45.99,60.6 48.32,63.75 50.65,66.72 52.98,69.53 55.31,72.18 57.64,74.7 59.97,77.07 62.3,79.32 64.63,81.45 66.96,83.46 69.29,85.38 71.62,87.19 73.95,88.9 76.28,90.53 78.61,92.07 80.94,93.54 83.27,94.93 85.6,96.25 87.93,97.51 90.26,98.7 92.59,99.83 94.92,100.91 97.25,101.93 99.58,102.91 101.91,103.83 104.24,104.71 106.57,105.55 108.9,106.35 111.23,107.11 113.56,107.83 115.89,108.52 118.22,109.17 120.55,109.79 122.88,110.38 125.21,110.95 127.54,111.49 129.87,112 132.2,112.48 134.53,112.94 136.86,113.38 139.19,113.8 141.52,114.2 143.85,114.57 146.18,114.93 148.51,115.27 150.84,115.59 153.17,115.9 155.5,116.19 157.83,116.46 160.16,116.72 162.49,116.96 164.82,117.19 167.15,117.4 169.48,117.61 171.81,117.79 174.14,117.97 176.47,118.14 178.8,118.29 181.13,118.43 183.46,118.56 185.79,118.68 188.12,118.79 190.45,118.88 192.78,118.97 195.11,119.05 197.44,119.11 199.77,119.17 202.1,119.22 204.43,119.25 206.76,119.28 209.09,119.3 211.42,119.3 213.75,119.3 216.08,119.29 218.41,119.27 220.74,119.24 223.07,119.2 225.4,119.15 227.73,119.09 230.06,119.02 232.39,118.94 234.72,118.85 237.05,118.74 239.38,118.63 241.71,118.51 244.04,118.37 246.37,118.23 248.7,118.07 251.03,117.9 253.36,117.72 255.69,117.53 258.02,117.32 260.35,117.1 262.68,116.86 265.01,116.62 267.34,116.35 269.67,116.07 272,115.78 274.33,115.47 276.66,115.14 278.99,114.79 281.32,114.43 283.65,114.04 285.98,113.64 288.31,113.21 290.64,112.76 292.97,112.29 295.3,111.8 297.63,111.28 299.96,110.73 302.29,110.15 304.62,109.55 306.95,108.91 309.28,108.25 311.61,107.55 313.94,106.81 316.27,106.04 318.6,105.22 320.93,104.37 323.26,103.47 325.59,102.53 327.92,101.53 330.25,100.49 332.58,99.39 334.91,98.23 337.24,97.02"/><polyline class="full" points="39,289 41.33,285.97 43.66,283.45 45.99,281.37 48.32,279.66 50.65,278.28 52.98,277.17 55.31,276.3 57.64,275.62 59.97,275.11 62.3,274.74 64.63,274.49 66.96,274.34 69.29,274.27 71.62,274.27 73.95,274.33 76.28,274.44 78.61,274.58 80.94,274.76 83.27,274.96 85.6,275.18 87.93,275.41 90.26,275.65 92.59,275.9 94.92,276.16 97.25,276.41 99.58,276.67 101.91,276.92 104.24,277.17 106.57,277.42 108.9,277.66 111.23,277.89 113.56,278.12 115.89,278.34 118.22,278.55 120.55,278.75 122.88,278.95 125.21,279.14 127.54,279.32 129.87,279.49 132.2,279.65 134.53,279.81 136.86,279.96 139.19,280.09 141.52,280.22 143.85,280.35 146.18,280.46 148.51,280.57 150.84,280.67 153.17,280.76 155.5,280.84 157.83,280.92 160.16,280.99 162.49,281.05 164.82,281.1 167.15,281.15 169.48,281.19 171.81,281.22 174.14,281.25 176.47,281.26 178.8,281.27 181.13,281.28 183.46,281.27 185.79,281.26 188.12,281.24 190.45,281.21 192.78,281.18 195.11,281.14 197.44,281.09 199.77,281.03 202.1,280.96 204.43,280.88 206.76,280.79 209.09,280.7 211.42,280.59 213.75,280.48 216.08,280.35 218.41,280.21 220.74,280.07 223.07,279.9 225.4,279.73 227.73,279.54 230.06,279.34 232.39,279.12 234.72,278.89 237.05,278.64 239.38,278.38 241.71,278.09 244.04,277.78 246.37,277.46 248.7,277.11 251.03,276.74 253.36,276.34 255.69,275.91 258.02,275.45 260.35,274.97 262.68,274.44 265.01,273.89 267.34,273.29 269.67,272.65 272,271.97 274.33,271.24 276.66,270.45 278.99,269.61 281.32,268.71 283.65,267.74 285.98,266.71 288.31,265.59 290.64,264.39 292.97,263.1 295.3,261.71 297.63,260.21 299.96,258.6 302.29,256.86 304.62,254.98 306.95,252.95 309.28,250.76 311.61,248.38 313.94,245.81 316.27,243.02 318.6,240 320.93,236.72 323.26,233.15 325.59,229.28 327.92,225.05 330.25,220.46 332.58,215.44 334.91,209.97 337.24,204"/><circle cx="113.56" cy="119.79" r="4.5" class="marker"/><rect x="110.16" y="104.43" width="6.8" height="6.8" class="unmarked"/><circle cx="113.56" cy="278.12" r="4.2" class="point"/><text x="188" y="333" text-anchor="middle" class="ink">Position x = −1/2</text></svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Minimum cost ≈ 2.237896</strong>
+          <p data-note>At x = −1/2, the marked factor reaches 0.17896 of its peak and the other factor reaches 0.31966. The product reaches 0.12803 of its own peak.</p>
+        </div>
+        <p data-explain>Of the 985 distant roots, 492 go with the root at −1 and 493 form the other factor.</p>
+        <p class="explain">The top graph separates the marked factor (solid line) and the other factor (dashed line). The lower graph shows their full product, rescaled to peak at one. The curves join 129 samples.</p>
+        <details>
+          <summary>Show the exact split and root bounds</summary>
+          <table>
+            <caption>Divide each numerator by the denominator to get lower and upper bounds on the real coordinate a. In the exact cost, ^ denotes a power.</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Degree</th><td data-cell="0">986</td></tr>
+              <tr><th scope="row">Height</th><td data-cell="1">14</td></tr>
+              <tr><th scope="row">Degree with −1</th><td data-cell="2">493</td></tr>
+              <tr><th scope="row">Other degree</th><td data-cell="3">493</td></tr>
+              <tr><th scope="row">Exact cost</th><td data-cell="4">5^(493/985)</td></tr>
+              <tr><th scope="row">Lower numerator</th><td data-cell="5">5530708947</td></tr>
+              <tr><th scope="row">Upper numerator</th><td data-cell="6">5530708948</td></tr>
+              <tr><th scope="row">Denominator</th><td data-cell="7">2^35</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+      <section>
+        <h2>Why the peaks separate</h2>
+        <p>For any polynomial <i>P</i>, its norm is the largest magnitude it reaches on [−1, 1]. Splitting <i>P</i> into two factors costs the product of their norms divided by the norm of <i>P</i>. A balanced split has degrees differing by at most one. The smallest cost over such splits is <i>K</i>₂. It is one if the two factors share a peak.</p>
+        <p>In the <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression/cases/height14.json">degree-986 example</a>, take <i>R</i> = 14. Choose the real coordinate <i>a</i> so that the 985 distant copies together have five times the magnitude at −1 that they have at 1. But the nearby root makes the product vanish at −1. Section 2 proves that the full product peaks at 1.</p>
+        <p>Each factor must have degree 493. The marked factor takes 492 distant copies. The other takes 493 and retains a fraction 493/985 of the logarithm of that fivefold gain. This gives the exact cost.</p>
+        <p class="formula"><i>K</i>₂ = 5<sup>493/985</sup> ≈ 2.238</p>
+        <p>For degree <i>n</i> and height <i>R</i> in the example family, the gain is <i>B</i> = (<i>n</i> − 1)/(1 + <i>R</i>²). Each example chooses its own <i>a</i> to realize that gain. The factor without the nearby zero takes the smaller allowed degree <i>d</i>. The exact minimum is <i>B</i><sup><i>d</i>/(<i>n</i>−1)</sup>. This formula requires <i>R</i> ≥ 13 and <i>B</i> ≥ 4.</p>
+      </section>
+      <section>
+        <h2>What changes when a root moves away?</h2>
+        <p>Start with one and add 1/(1 + |<i>z</i>|)² for each complex zero <i>z</i>, counting repetitions. This gives the effective count <i>M</i>. If the number of roots of modulus at most 12 stays bounded, the paper bounds the cost by a constant times √<i>M</i>. That constant can depend on the bound on nearby roots.</p>
+        <p>More precisely, fix a positive integer <i>s</i>. For any radius <i>R</i> ≥ 13, allow at most <i>s</i> roots of modulus less than <i>R</i>. The worst minimum cost is comparable to √(1 + <i>n</i>/<i>R</i>²). The family above exhibits the growth with a single nearby root. With no nearby roots the cost is bounded by an absolute constant.</p>
+        <p>The <a href="/research/pqsp-displaced/#example">companion example with displaced roots</a> keeps thousands of real zeros together. There the question is whether they outnumber the nonreal zeros at every position and scale. These two results leave the optimal exponent for unrestricted complex zeros open.</p>
+      </section>
+      <section class="complex">
+        <h2>Check the exact cost</h2>
+        <p>From the <a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression">paper directory</a> or <code>anc/</code> in the archive, run the <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression/software/witness.py">certificate checker</a> with Python 3.12.</p>
+        <pre><code>python3 -BSO software/witness.py 986 14 --bits 35 --check cases/height14.json
+python3 -BSO software/witness.py 987 14 --bits 40</code></pre>
+        <p>For the first example, 2<sup>35</sup><i>a</i> lies strictly between 5,530,708,947 and 5,530,708,948. Each plot uses the midpoint of its own certified interval, scaled back to the real coordinate. The exact power refers to the calibrated root. Rounding the root changes the polynomial.</p>
+        <p>The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression/lower.tex">proof</a> and <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/compression/software/drawings.py">drawing checks</a> explain this particular split. For two equal degrees in a direct parallel QSP experiment the separate normalizations attenuate the ideal response by 1/<i>K</i>². The resulting factor of <i>K</i>⁴ in one sufficient trial budget gives no lower bound on the number of measurements.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

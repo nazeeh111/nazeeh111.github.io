@@ -29,8 +29,8 @@
         <p class="result">The first five moments stay at one half. The sixth grows in magnitude as the degree rises. Yet these two factors always reach their maxima together, so the best amplitude cost stays exactly one.</p>
         <ul class="links">
           <li><a href="/research/pqsp-pressure/pressure.pdf">Read the preprint (PDF)</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/tree/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/pressure">Examples and checks</a></li>
-          <li><a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/pressure/arxiv/pressure.tar.gz">LaTeX and data</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/pressure">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/pressure/arxiv/pressure.tar.gz">LaTeX and data</a></li>
         </ul>
       </header>
       <section id="example" class="pq peaks" data-experiment="pressure" data-peak-example aria-labelledby="example-name">
@@ -58,10 +58,10 @@
       <p>The amplitude cost <i>K</i> is the product of the slot maxima divided by the maximum magnitude of the full product on [−1, 1]. It can never be below one. At −1 both factors attain their own maxima, so multiplying the maxima gives exactly the full maximum.</p>
       <h2>Where the six moments come from</h2>
       <p>For a complex root <i>z</i>, choose a nonzero number <i>a</i> of magnitude at most one with 2<i>z</i> = <i>a</i> + 1/<i>a</i>. The moment at frequency <i>j</i> adds the real parts of <i>a</i><sup><i>j</i></sup> over the root copies and divides by the slot count. This is also a rescaled cosine coefficient of the log magnitude.</p>
-      <p>In this example the three chosen numbers and their conjugates form a regular hexagon. They satisfy <i>a</i>⁶ = −1/2. The first five power sums cancel, leaving only the contribution 1/2 from the root at 1. At frequency six the contributions add instead, giving 1/2 − 3<i>L</i>/2. The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/pressure/software/examples.py">example checks</a> verify the identities.</p>
+      <p>In this example the three chosen numbers and their conjugates form a regular hexagon. They satisfy <i>a</i>⁶ = −1/2. The first five power sums cancel, leaving only the contribution 1/2 from the root at 1. At frequency six the contributions add instead, giving 1/2 − 3<i>L</i>/2. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/pressure/software/examples.py">example checks</a> verify the identities.</p>
       <h2>What five moments guarantee</h2>
       <p>With at most four complex root locations and <i>k</i> slots whose degrees differ by at most one, let <i>B</i>₅ be the largest absolute value among the first five moments. The natural log of the best cost is at most <i>C</i> × <i>k</i> × (1 + <i>B</i>₅) for an absolute constant <i>C</i>. The proof gives no numerical value for that constant.</p>
-      <p>This gives an exponential bound on the cost itself. The <a href="/research/pqsp-moments/">companion paper on logarithmic moments</a> explains why a polynomial bound at four sites needs six moments. The <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/pressure/software/box_check.py">sign calculation</a> and <a href="https://github.com/nazeeh111/open-physics/blob/dd9ac5686bf2c7ac6b6587b24c5bfec07a1c3728/problems/parallel-qsp/tradeoffs/pressure/software/box_tests.py">second check</a> cover the finite inequalities used in the four-site proof.</p>
+      <p>This gives an exponential bound on the cost itself. The <a href="/research/pqsp-moments/">companion paper on logarithmic moments</a> explains why a polynomial bound at four sites needs six moments. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/pressure/software/box_check.py">sign calculation</a> and <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/pressure/software/box_tests.py">second check</a> cover the finite inequalities used in the four-site proof.</p>
     </article>
   </main>
 </body>

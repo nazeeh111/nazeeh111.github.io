@@ -1,0 +1,145 @@
+/* The guide supplies the figure width, type, forms and colors. */
+.pq.quantiles [hidden] {
+  display: none !important;
+}
+.quantiles input[type="range"] {
+  background: transparent;
+  border: 0;
+}
+.quantiles svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.quantiles svg text.ink,
+.quantiles svg text.hot {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.quantiles svg text.hot {
+  fill: var(--rust);
+}
+.quantiles svg .level {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+.quantiles svg .guide {
+  stroke: var(--edge);
+  stroke-width: 0.8;
+  stroke-opacity: 0.48;
+}
+.quantiles svg .slot {
+  fill: var(--panel);
+}
+.quantiles svg .a {
+  fill: var(--lagoon);
+}
+.quantiles svg .pointer,
+.quantiles svg .b {
+  fill: var(--ink);
+}
+.quantiles svg .moved {
+  fill: var(--rust);
+}
+.quantiles svg .baseline {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-dasharray: 4 3;
+}
+.quantiles svg .shaft {
+  stroke: var(--rust);
+  stroke-width: 1.5;
+}
+.quantiles svg .cap {
+  fill: none;
+  stroke: var(--lagoon);
+  stroke-width: 1.8;
+}
+.quantiles svg .floor {
+  fill: none;
+  stroke: var(--rust);
+  stroke-width: 1.8;
+}
+.quantiles svg .gain {
+  fill: none;
+  stroke: var(--lagoon);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.quantiles svg .probe {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.quantiles svg .pin {
+  fill: var(--rust);
+  stroke: var(--paper);
+  stroke-width: 1;
+}
+.quantiles summary {
+  color: var(--accent);
+  padding-block: 0.65rem;
+  cursor: pointer;
+}
+.quantiles table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.quantiles caption {
+  padding-block: 0.35rem;
+  text-align: left;
+  color: var(--muted);
+}
+.quantiles th,
+.quantiles td {
+  padding: 0.45rem 0.1rem;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--edge);
+}
+.quantiles th:first-child {
+  text-align: left;
+}
+@media (max-width: 28rem) {
+  .quantiles svg text {
+    font-size: 14px;
+  }
+  .quantiles table {
+    font-size: 0.93rem;
+  }
+}
+@media (forced-colors: active) {
+  .quantiles svg * {
+    forced-color-adjust: none;
+  }
+  .pq.quantiles {
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --paper: Canvas;
+    --panel: Canvas;
+    --lagoon: CanvasText;
+    --rust: LinkText;
+    --edge: CanvasText;
+  }
+}
+@media print {
+  .pq.quantiles {
+    --ink: black;
+    --paper: white;
+    --panel: white;
+    --lagoon: black;
+    --rust: black;
+  }
+}
+.quantiles pre {
+  padding: 0.85rem;
+  background: var(--panel);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.925rem;
+}
+.quantiles .limits {
+  font-size: clamp(0.83rem, 3.5vw, 1rem);
+  font-variant-numeric: tabular-nums;
+}

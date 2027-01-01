@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A weighted potential game for many balanced polynomial factors</title>
+  <meta name="description" content="Why does 66.43 appear in a lower bound for parallel QSP factorization? Adjust a threshold and compare six root lists from 15 to 512 factors.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-game/">
+  <meta name="citation_title" content="A weighted potential game for many balanced polynomial factors">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/31">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-game/game.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-game/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-game/endpoints.css">
+  <script defer src="../pqsp-game/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 31 December 2026</p>
+        <h1>A weighted potential game for many balanced polynomial factors</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">The number 66.43 describes how a lower bound grows with the number of factors. It enters a power, 66.43<sup><i>k</i>/4</sup>. Six worked examples show how moving a threshold reveals the strongest estimate for each list of roots.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-game/game.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/game">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/game/arxiv/game.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq endpoints" data-experiment="game" data-endpoint-example aria-labelledby="example-name">
+        <h2 id="example-name">Which roots set the scale?</h2>
+        <p id="how-to">Split a polynomial into <i>k</i> factors of degree <i>q</i>. Each root near an endpoint has a score for how much it can suppress a peak. We need a specified number of the lowest scores. Move the threshold to see how close the resulting estimate gets to the best value for that list.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Threshold t<span aria-hidden="true" data-number="first">0.354</span><input type="range" name="first" min="278" max="450" step="1" value="354" aria-label="Threshold t" aria-valuetext="0.354"></label>
+          <label>Factors k<select name="second"><option value="0">15</option><option value="1">32</option><option value="2">64</option><option value="3">128</option><option value="4">256</option><option value="5" selected>512</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 262" role="img" aria-labelledby="game-title game-desc" aria-label="Base estimate for 512 factors">
+          <title id="game-title">Base estimate for 512 factors</title><desc id="game-desc">At threshold 0.354 the estimated base is 65.8387, with its maximum at 0.354.</desc><text x="38" y="18" class="ink" text-anchor="start">Base from this list</text><line x1="38" y1="55.815" x2="334" y2="55.815" class="reference"/><text x="334" y="45" class="hot" text-anchor="end">66.43 · limiting lower bound</text><line x1="38" y1="207" x2="334" y2="207" class="level"/><text x="30" y="211" class="" text-anchor="end">30</text><line x1="38" y1="165.5" x2="334" y2="165.5" class="guide"/><text x="30" y="169.5" class="" text-anchor="end">40</text><line x1="38" y1="124" x2="334" y2="124" class="guide"/><text x="30" y="128" class="" text-anchor="end">50</text><line x1="38" y1="82.5" x2="334" y2="82.5" class="guide"/><text x="30" y="86.5" class="" text-anchor="end">60</text><line x1="41.442" y1="207" x2="41.442" y2="212" class="level"/><text x="41.442" y="229" class="" text-anchor="middle">0.28</text><line x1="110.279" y1="207" x2="110.279" y2="212" class="level"/><text x="110.279" y="229" class="" text-anchor="middle">0.32</text><line x1="179.116" y1="207" x2="179.116" y2="212" class="level"/><text x="179.116" y="229" class="" text-anchor="middle">0.36</text><line x1="247.953" y1="207" x2="247.953" y2="212" class="level"/><text x="247.953" y="229" class="" text-anchor="middle">0.40</text><line x1="316.791" y1="207" x2="316.791" y2="212" class="level"/><text x="316.791" y="229" class="" text-anchor="middle">0.44</text><text x="186" y="253" class="ink" text-anchor="middle">Threshold t</text><polyline class="gain" points="38,134.883 39.721,133.516 41.442,132.144 43.163,130.77 44.884,129.395 46.605,128.016 48.326,126.638 50.047,125.258 51.767,123.876 53.488,122.496 55.209,121.117 56.93,119.74 58.651,118.369 60.372,117.003 62.093,115.643 63.814,114.288 65.535,112.939 67.256,111.598 68.977,110.265 70.698,108.94 72.419,107.622 74.14,106.314 75.86,105.016 77.581,103.726 79.302,102.447 81.023,101.178 82.744,99.92 84.465,98.673 86.186,97.437 87.907,96.214 89.628,95.002 91.349,93.803 93.07,92.617 94.791,91.444 96.512,90.284 98.233,89.139 99.953,88.007 101.674,86.89 103.395,85.787 105.116,84.699 106.837,83.627 108.558,82.571 110.279,81.531 112,80.507 113.721,79.5 115.442,78.509 117.163,77.537 118.884,76.582 120.605,75.644 122.326,74.725 124.047,73.826 125.767,72.945 127.488,72.083 129.209,71.241 130.93,70.419 132.651,69.617 134.372,68.837 136.093,68.078 137.814,67.34 139.535,66.624 141.256,65.931 142.977,65.26 144.698,64.612 146.419,63.988 148.14,63.389 149.86,62.813 151.581,62.263 153.302,61.739 155.023,61.24 156.744,60.769 158.465,60.324 160.186,59.908 161.907,59.52 163.628,59.161 165.349,58.833 167.07,58.535 168.791,58.269 170.512,59.089 172.233,59.938 173.953,60.815 175.674,61.724 177.395,62.663 179.116,63.636 180.837,64.644 182.558,65.689 184.279,66.774 186,67.903 187.721,69.081 189.442,70.317 191.163,71.625 192.884,73.059 194.605,74.599 196.326,76.126 198.047,77.64 199.767,79.141 201.488,80.63 203.209,82.105 204.93,83.568 206.651,85.018 208.372,86.456 210.093,87.882 211.814,89.296 213.535,90.698 215.256,92.088 216.977,93.467 218.698,94.834 220.419,96.19 222.14,97.534 223.86,98.867 225.581,100.19 227.302,101.501 229.023,102.802 230.744,104.092 232.465,105.371 234.186,106.64 235.907,107.899 237.628,109.147 239.349,110.385 241.07,111.614 242.791,112.832 244.512,114.041 246.233,115.24 247.953,116.429 249.674,117.609 251.395,118.779 253.116,119.94 254.837,121.092 256.558,122.235 258.279,123.369 260,124.494 261.721,125.61 263.442,126.718 265.163,127.816 266.884,128.907 268.605,129.988 270.326,131.062 272.047,132.127 273.767,133.184 275.488,134.232 277.209,135.273 278.93,136.306 280.651,137.331 282.372,138.348 284.093,139.357 285.814,140.359 287.535,141.353 289.256,142.34 290.977,143.319 292.698,144.291 294.419,145.255 296.14,146.213 297.86,147.163 299.581,148.106 301.302,149.042 303.023,149.971 304.744,150.894 306.465,151.809 308.186,152.718 309.907,153.62 311.628,154.516 313.349,155.405 315.07,156.287 316.791,157.163 318.512,158.033 320.233,158.896 321.953,159.754 323.674,160.605 325.395,161.45 327.116,162.289 328.837,163.123 330.558,163.953 332.279,164.777 334,165.595"/><circle cx="168.791" cy="58.269" r="3" class="ordinary"/><line x1="168.791" y1="58" x2="168.791" y2="207" class="probe"/><circle cx="168.791" cy="58.269" r="5" class="pin"/>
+        </svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Best threshold · base ≈ 65.8387</strong>
+          <p data-note>206 roots fall below 0.354 and 175 tie there. Taking 41 of the ties fills the 247 places.</p>
+        </div>
+        <p class="explain">The curve shows a lower estimate of the base for a specific list as <i>q</i> tends to infinity. Its peak gives that list’s limiting base. The dashed line marks 66.43, the proved lower bound on the worst base when both <i>k</i> and <i>q</i> grow. A fixed list can finish below that line.</p>
+        <details>
+          <summary>Check the threshold and the peak</summary>
+          <table>
+            <caption>The final two numbers enclose the best base for the displayed list. The graph uses the midpoint of that interval. Its points illustrate the estimate.</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+            <tbody><tr data-row="0"><th scope="row">Factors k</th><td data-cell="0-0">512</td></tr><tr data-row="1"><th scope="row">Left list size</th><td data-cell="1-0">503</td></tr><tr data-row="2"><th scope="row">Right list size</th><td data-cell="2-0">247</td></tr><tr data-row="3"><th scope="row">Below threshold</th><td data-cell="3-0">206</td></tr><tr data-row="4"><th scope="row">Tied at threshold</th><td data-cell="4-0">175</td></tr><tr data-row="5"><th scope="row">Threshold t</th><td data-cell="5-0">0.354</td></tr><tr data-row="6"><th scope="row">Best threshold</th><td data-cell="6-0">0.354</td></tr><tr data-row="7"><th scope="row">Lower endpoint</th><td data-cell="7-0">65.838685</td></tr><tr data-row="8"><th scope="row">Upper endpoint</th><td data-cell="8-0">65.838686</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <h2>What does 66.43 multiply?</h2>
+      <p>The cost of a split is the product of the factors’ maximum magnitudes on [−1, 1], divided by the maximum magnitude of their product. For even <i>k</i>, the main term in the lower bound on the worst optimal cost is (66.43<i>q</i>)<sup><i>k</i>/4</sup>. Every four extra factors multiply this main term by 66.43 after the powers of <i>q</i> are removed. The proof includes an additional error factor, so this expression alone does not predict the cost at a particular degree.</p>
+      <p>For all <i>k</i> ≥ 2, write <i>h</i> = ⌊<i>k</i>²/4⌋/<i>k</i>. The lower bound is <i>q</i><sup><i>h</i></sup> 66.43<sup><i>k</i>/4</sup> exp(−<i>C</i> − <i>Ck</i> log(<i>q</i>)/<i>q</i>) for an absolute constant <i>C</i> and <i>q</i> ≥ 6. The <a href="/research/pqsp-rates/#example">previous construction</a> gave 64 in place of 66.43.</p>
+      <h2>Why is 0.354 special here?</h2>
+      <p>Put roots at −1 + <i>z</i>/<i>q</i> on the left and 1 − <i>z</i>/<i>q</i> on the right. In these <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/game/software/quantiles.json">six lists</a>, the scaled distance <i>z</i> lies between zero and two. All remaining roots coincide at a point chosen to balance the two peaks. A single root has score <i>w</i> = max(<i>z</i>, exp(−1 − <i>z</i>)). The two terms come from testing at an endpoint and just inside the interval.</p>
+      <p>If the shorter list has <i>b</i> entries, the allocation uses the <i>b</i> smallest scores across both lists. For each threshold <i>t</i>, start with <i>b</i> copies of log <i>t</i>. Whenever a score lies below the threshold, subtract log(<i>t</i>/<i>w</i>). The result is largest when the threshold reaches the <i>b</i>th score. For these examples that score is 0.354. With 512 factors, 206 scores are smaller and 175 are tied. Taking 41 of the ties makes 247. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/game/software/finite.py">integer verifier</a> certifies each list’s base. The proof also compares groups with more than one root on the tested side.</p>
+      <p>For fixed <i>k</i>, the best base <i>D</i> for one list means that the optimal cost divided by <i>q</i><sup><i>h</i></sup> tends to <i>D</i><sup><i>k</i>/4</sup>. If the log sum at your threshold is <i>g</i> below its maximum, the graph shows <i>D</i> exp(−4<i>g</i>/<i>k</i>). Moving the threshold changes the strength of the estimate while leaving the roots and their actual optimal cost unchanged.</p>
+      <h2>Where does the upper bound apply?</h2>
+      <p>With one repeated root in [−1, 1], allow up to ⌊<i>k</i>/2⌋ roots in the shorter endpoint list and exactly ⌊<i>k</i>/2⌋ more in the longer one. Both sets of roots must lie within a fixed multiple of 1/<i>q</i> of their endpoints, with multiplier at least two. For either the real inward intervals or complex disks in the paper, the worst limiting base <i>D</i> satisfies <strong>66.43 &lt; <i>D</i> &lt; 68</strong>. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/game/game.tex">rate formula</a> specifies both error terms.</p>
+      <p>The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/game/software/verify_lower.py">lower construction</a> works for the unrestricted problem too. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/game/software/check_dual.py">upper certificate</a> applies to the family just described. Both results concern separate normalization. Neither gives a general lower bound on quantum measurements. For two factors, try the <a href="/research/pqsp-profiles/#example">nineteen allocations of a small profile</a>.</p>
+    </article>
+  </main>
+</body>
+</html>

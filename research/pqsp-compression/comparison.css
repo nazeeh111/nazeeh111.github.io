@@ -1,0 +1,136 @@
+/* Both articles share the guide's palette and form layout. */
+.complex svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.complex svg text.ink {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.complex svg .trace {
+  stroke-width: 2.2;
+}
+.complex svg .other {
+  stroke: var(--rust);
+  stroke-dasharray: 6 3;
+  stroke-width: 2.2;
+  fill: none;
+}
+.complex svg .full {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: none;
+}
+.complex svg .marker,
+.complex svg .point,
+.complex svg .unmarked {
+  fill: var(--lagoon);
+  stroke: var(--paper);
+  stroke-width: 1.3;
+}
+.complex svg .point {
+  fill: var(--ink);
+}
+.complex svg .unmarked {
+  fill: var(--rust);
+}
+.complex svg .cursor {
+  stroke: var(--edge);
+  stroke-dasharray: 3 2;
+  stroke-width: 1;
+}
+.complex svg .halo {
+  stroke: var(--paper);
+  stroke-width: 5.6;
+}
+.complex svg .indicator {
+  stroke: var(--rust);
+  stroke-width: 3.4;
+}
+.complex svg .band {
+  fill: var(--panel);
+  stroke: var(--edge);
+  stroke-width: 0.8;
+}
+.complex form {
+  column-gap: 1rem;
+}
+.complex form label {
+  flex-basis: 13.5rem;
+}
+.complex button {
+  min-height: 2.75rem;
+}
+.complex summary {
+  color: var(--accent);
+  padding-block: 0.6rem;
+}
+.complex pre {
+  background: var(--panel);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.925rem;
+  padding: 0.85rem;
+}
+.complex table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.complex caption {
+  text-align: start;
+  padding-block: 0.5rem;
+  color: var(--muted);
+}
+.complex th,
+.complex td {
+  padding: 0.45rem 0.2rem;
+  border-bottom: 1px solid var(--edge);
+  text-align: end;
+  line-height: 1.4;
+}
+.complex th:first-child {
+  text-align: start;
+}
+.complex td {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 29rem) {
+  .complex button {
+    width: 100%;
+  }
+  .complex table {
+    font-size: 0.91rem;
+  }
+  .complex svg text {
+    font-size: 14px;
+  }
+}
+@media (forced-colors: active) {
+  .complex svg * {
+    forced-color-adjust: none;
+  }
+  .complex {
+    --paper: Canvas;
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --lagoon: CanvasText;
+    --rust: LinkText;
+    --edge: CanvasText;
+    --panel: Canvas;
+  }
+}
+@media print {
+  .complex {
+    --paper: white;
+    --ink: black;
+    --muted: black;
+    --edge: black;
+    --panel: white;
+    --lagoon: black;
+    --rust: black;
+  }
+  .complex table {
+    break-inside: avoid;
+  }
+}

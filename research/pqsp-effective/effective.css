@@ -1,0 +1,114 @@
+/* Shared portfolio colors, type and form dimensions come from the parallel QSP guide. */
+.effective svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.effective svg text.ink {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.effective svg .trace {
+  stroke-width: 1.7;
+}
+.effective svg .selected {
+  fill: var(--rust);
+  stroke: var(--paper);
+  stroke-width: 1.2;
+}
+.effective svg .optimum {
+  stroke: var(--lagoon);
+  stroke-width: 1.7;
+  fill: var(--paper);
+}
+.effective svg .cursor {
+  stroke: var(--rust);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+}
+.effective form {
+  column-gap: 1rem;
+}
+.effective form label {
+  flex-basis: 13rem;
+}
+.effective button {
+  min-height: 2.75rem;
+}
+.effective [data-interval] {
+  font-variant-numeric: tabular-nums;
+}
+.effective summary {
+  color: var(--accent);
+  padding-block: 0.55rem;
+}
+.effective table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.effective caption {
+  color: var(--muted);
+  text-align: start;
+  padding-block: 0.5rem;
+}
+.effective th,
+.effective td {
+  padding: 0.45rem 0.2rem;
+  border-bottom: 1px solid var(--edge);
+  text-align: end;
+  line-height: 1.45;
+}
+.effective th:first-child {
+  text-align: start;
+}
+.effective td {
+  white-space: nowrap;
+}
+.effective pre {
+  background: var(--panel);
+  padding: 0.85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.925rem;
+}
+@media (max-width: 29rem) {
+  .effective svg text {
+    font-size: 14px;
+  }
+  .effective table {
+    font-size: 0.87rem;
+  }
+  .effective th,
+  .effective td {
+    padding-inline: 0.06rem;
+  }
+  .effective button {
+    width: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .effective svg * {
+    forced-color-adjust: none;
+  }
+  .effective {
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --paper: Canvas;
+    --lagoon: CanvasText;
+    --rust: LinkText;
+    --edge: CanvasText;
+  }
+}
+@media print {
+  .effective {
+    --ink: black;
+    --muted: black;
+    --paper: white;
+    --lagoon: black;
+    --rust: black;
+    --edge: black;
+  }
+  .effective table {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,107 @@
+/* The guide supplies the figure width, type, forms and colors. */
+.pq.cutoff [hidden] {
+  display: none !important;
+}
+.cutoff input[type="range"] {
+  background: transparent;
+  border: 0;
+}
+.cutoff svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.cutoff svg text.ink,
+.cutoff svg text.hot {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.cutoff svg text.hot {
+  fill: var(--rust);
+}
+.cutoff svg .level {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+.cutoff svg .guide {
+  stroke: var(--edge);
+  stroke-width: 0.8;
+  stroke-opacity: 0.48;
+}
+.cutoff svg .band {
+  fill: var(--rust);
+  opacity: .12;
+}
+.cutoff svg .reference {
+  stroke: var(--rust);
+  stroke-width: 1.3;
+  stroke-dasharray: 5 3;
+}
+.cutoff svg .gain {
+  fill: none;
+  stroke: var(--lagoon);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.cutoff svg .probe {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.cutoff svg .pin {
+  fill: var(--rust);
+  stroke: var(--paper);
+  stroke-width: 1;
+}
+.cutoff summary {
+  color: var(--accent);
+  padding-block: 0.65rem;
+  cursor: pointer;
+}
+.cutoff table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.cutoff caption {
+  padding-block: 0.35rem;
+  text-align: left;
+  color: var(--muted);
+}
+.cutoff th,
+.cutoff td {
+  padding: 0.45rem 0.1rem;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--edge);
+}
+.cutoff th:first-child {
+  text-align: left;
+}
+@media (max-width: 28rem) {
+  .cutoff svg text {
+    font-size: 14px;
+  }
+  .cutoff table {
+    font-size: 0.93rem;
+  }
+}
+@media (forced-colors: active) {
+  .cutoff svg * {
+    forced-color-adjust: none;
+  }
+  .pq.cutoff {
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --paper: Canvas;
+    --lagoon: CanvasText;
+    --rust: LinkText;
+    --edge: CanvasText;
+  }
+}
+@media print {
+  .pq.cutoff {
+    --ink: black;
+    --paper: white;
+    --lagoon: black;
+    --rust: black;
+  }
+}

@@ -1,0 +1,103 @@
+/* The guide supplies the figure width, type, forms and colors. */
+.pq.contacts [hidden] {
+  display: none !important;
+}
+.contacts input[type="range"] {
+  background: transparent;
+  border: 0;
+}
+.contacts svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.contacts svg text.ink,
+.contacts svg text.hot {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.contacts svg text.hot {
+  fill: var(--rust);
+}
+.contacts svg .level {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+.contacts svg .guide {
+  stroke: var(--edge);
+  stroke-width: 0.8;
+  stroke-opacity: 0.48;
+}
+.contacts svg .zero {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.25;
+}
+.contacts svg .gain {
+  fill: none;
+  stroke: var(--lagoon);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.contacts svg .probe {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.contacts svg .pin {
+  fill: var(--rust);
+  stroke: var(--paper);
+  stroke-width: 1;
+}
+.contacts summary {
+  color: var(--accent);
+  padding-block: 0.65rem;
+  cursor: pointer;
+}
+.contacts table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.contacts caption {
+  padding-block: 0.35rem;
+  text-align: left;
+  color: var(--muted);
+}
+.contacts th,
+.contacts td {
+  padding: 0.45rem 0.1rem;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--edge);
+}
+.contacts th:first-child {
+  text-align: left;
+}
+@media (max-width: 28rem) {
+  .contacts svg text {
+    font-size: 14px;
+  }
+  .contacts table {
+    font-size: 0.93rem;
+  }
+}
+@media (forced-colors: active) {
+  .contacts svg * {
+    forced-color-adjust: none;
+  }
+  .pq.contacts {
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --paper: Canvas;
+    --lagoon: CanvasText;
+    --rust: LinkText;
+    --edge: CanvasText;
+  }
+}
+@media print {
+  .pq.contacts {
+    --ink: black;
+    --paper: white;
+    --lagoon: black;
+    --rust: black;
+  }
+}

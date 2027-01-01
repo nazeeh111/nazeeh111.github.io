@@ -1,0 +1,121 @@
+/* The article uses the guide's palette and form layout. */
+.plateau svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.plateau svg text.ink {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.plateau svg .trace {
+  stroke-width: 2.2;
+}
+.plateau svg .plateau-band {
+  fill: var(--panel);
+}
+.plateau svg .pole {
+  stroke: var(--rust);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+}
+.plateau svg .cursor {
+  stroke: var(--rust);
+  stroke-width: 1.1;
+  stroke-dasharray: 2 2;
+}
+.plateau svg .full {
+  stroke: var(--ink);
+  fill: none;
+  stroke-width: 1.95;
+}
+.plateau svg .marker {
+  fill: var(--rust);
+  stroke: var(--paper);
+  stroke-width: 1.2;
+}
+.plateau [data-explain] {
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+.plateau form {
+  column-gap: 1rem;
+}
+.plateau form label {
+  flex-basis: 13.5rem;
+}
+.plateau button {
+  min-height: 2.75rem;
+}
+.plateau summary {
+  color: var(--accent);
+  padding-block: 0.6rem;
+}
+.plateau pre {
+  background: var(--panel);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.925rem;
+  padding: 0.85rem;
+}
+.plateau table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.plateau caption {
+  text-align: start;
+  padding-block: 0.5rem;
+  color: var(--muted);
+}
+.plateau th,
+.plateau td {
+  padding: 0.45rem 0.2rem;
+  border-bottom: 1px solid var(--edge);
+  text-align: end;
+  line-height: 1.4;
+}
+.plateau th:first-child {
+  text-align: start;
+}
+.plateau td {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 29rem) {
+  .plateau button {
+    width: 100%;
+  }
+  .plateau table {
+    font-size: 0.91rem;
+  }
+  .plateau svg text {
+    font-size: 14px;
+  }
+}
+@media (forced-colors: active) {
+  .plateau svg * {
+    forced-color-adjust: none;
+  }
+  .plateau {
+    --paper: Canvas;
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --lagoon: CanvasText;
+    --rust: LinkText;
+    --edge: CanvasText;
+    --panel: Canvas;
+  }
+}
+@media print {
+  .plateau {
+    --paper: white;
+    --ink: black;
+    --muted: black;
+    --edge: black;
+    --panel: white;
+    --lagoon: black;
+    --rust: black;
+  }
+  .plateau table {
+    break-inside: avoid;
+  }
+}

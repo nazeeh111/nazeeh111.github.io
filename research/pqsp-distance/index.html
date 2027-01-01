@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balanced factors with one exceptional root and a distant background</title>
+  <meta name="description" content="For parallel QSP factorization, sort the gains of ordinary roots and vary a common degree cap. Compare the exact threshold for cost one with a separate distance law.">
+  <link rel="canonical" href="https://nazeeh111.github.io/research/pqsp-distance/">
+  <meta name="citation_title" content="Balanced factors with one exceptional root and a distant background">
+  <meta name="citation_author" content="Abdul-Hadi, Nazeeh">
+  <meta name="citation_author_orcid" content="0009-0002-8713-2577">
+  <meta name="citation_publication_date" content="2026/12/31">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://nazeeh111.github.io/research/pqsp-distance/distance.pdf">
+  <meta name="citation_abstract_html_url" content="https://nazeeh111.github.io/research/pqsp-distance/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../pqsp-guide/examples.css">
+  <link rel="stylesheet" href="../pqsp-curves/allocations.css">
+  <script defer src="../pqsp-curves/examples.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Research navigation"><a href="/research/">All papers</a> · <a href="/research/pqsp-guide/">Parallel QSP guide</a></nav>
+    <article>
+      <header class="page-heading">
+        <p class="subject">Quantum information · Preprint · 31 December 2026</p>
+        <h1>Balanced factors with one exceptional root and a distant background</h1>
+        <p>By Nazeeh Abdul-Hadi</p>
+        <p class="result">Two roots sit very close to the left endpoint. Eleven more sit at ⅛. With three factors of degree at most six, at least one of the eleven must remain apart from the first two. The best split leaves just one apart. Allow seven and every factor can reach its maximum at the same point.</p>
+        <ul class="links">
+          <li><a href="/research/pqsp-distance/distance.pdf">Read the preprint (PDF)</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/tree/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/distance">Examples and checks</a></li>
+          <li><a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/distance/arxiv/distance.tar.gz">LaTeX and data</a></li>
+        </ul>
+      </header>
+      <section id="example" class="pq allocations" data-experiment="distance" data-allocations-example aria-labelledby="example-name">
+        <h2 id="example-name">When does one more place remove the loss?</h2>
+        <p id="how-to">Each row is a factor. Its degree cap <i>Q</i> limits how many roots it may take. Start with the smallest cap that fits all roots. Give each row one more place at a time. Squares mark the two roots near −1. An ordinary root’s gain is its distance from −1 divided by its distance from 1.</p>
+        <form hidden aria-describedby="how-to">
+          <label>Extra places per row<span aria-hidden="true" data-number="first">+0</span><input type="range" name="first" min="0" max="3" step="1" value="0" aria-label="Extra places per row"></label>
+          <label>Ordinary roots<select name="second"><option value="0" selected>11 equal gains</option><option value="1">10 distinct gains</option></select></label>
+        </form>
+        <svg viewBox="0 0 356 365" role="img" aria-labelledby="distance-title distance-desc"><title id="distance-title">Where the ordinary roots go</title><desc id="distance-desc">Cap 5. Factors A and B each hold one marker. The degrees are 5, 5, 3. 3 roots remain outside the marked factors. Only their gains enter the product.</desc><rect x="8" y="8" width="10" height="10" class="marker"/><text x="24" y="18" text-anchor="start" class="ink">Marker</text><circle cx="106" cy="13" r="4.7" class="cold"/><text x="116" y="18" text-anchor="start" class="ink">With one</text><circle cx="223" cy="13" r="4.5" class="other"/><text x="234" y="18" text-anchor="start" class="ink">Without one</text><text x="8" y="51" text-anchor="start" class="ink">A</text><rect x="36" y="34" width="28" height="24" class="slot"/><rect x="45" y="41" width="10" height="10" class="marker"/><rect x="70" y="34" width="28" height="24" class="slot"/><circle cx="84" cy="46" r="5" class="cold"/><rect x="104" y="34" width="28" height="24" class="slot"/><circle cx="118" cy="46" r="5" class="cold"/><rect x="138" y="34" width="28" height="24" class="slot"/><circle cx="152" cy="46" r="5" class="cold"/><rect x="172" y="34" width="28" height="24" class="slot"/><circle cx="186" cy="46" r="5" class="cold"/><text x="345" y="51" text-anchor="end" class="ink">5 / 5</text><text x="8" y="84" text-anchor="start" class="ink">B</text><rect x="36" y="67" width="28" height="24" class="slot"/><rect x="45" y="74" width="10" height="10" class="marker"/><rect x="70" y="67" width="28" height="24" class="slot"/><circle cx="84" cy="79" r="5" class="cold"/><rect x="104" y="67" width="28" height="24" class="slot"/><circle cx="118" cy="79" r="5" class="cold"/><rect x="138" y="67" width="28" height="24" class="slot"/><circle cx="152" cy="79" r="5" class="cold"/><rect x="172" y="67" width="28" height="24" class="slot"/><circle cx="186" cy="79" r="5" class="cold"/><text x="345" y="84" text-anchor="end" class="ink">5 / 5</text><text x="8" y="117" text-anchor="start" class="ink">C</text><rect x="36" y="100" width="28" height="24" class="slot"/><circle cx="50" cy="112" r="5" class="other"/><rect x="70" y="100" width="28" height="24" class="slot"/><circle cx="84" cy="112" r="5" class="other"/><rect x="104" y="100" width="28" height="24" class="slot"/><circle cx="118" cy="112" r="5" class="other"/><rect x="138" y="100" width="28" height="24" class="slot"/><rect x="172" y="100" width="28" height="24" class="slot"/><text x="345" y="117" text-anchor="end" class="ink">3 / 5</text><text x="8" y="190" text-anchor="start" class="ink">Ordinary roots by gain</text><line x1="42" y1="312" x2="338" y2="312" class="axis"/><text x="34" y="317" text-anchor="end" class="">1</text><line x1="42" y1="262" x2="338" y2="262" class="grid"/><text x="34" y="267" text-anchor="end" class="">1.2</text><line x1="42" y1="212" x2="338" y2="212" class="grid"/><text x="34" y="217" text-anchor="end" class="">1.4</text><rect x="47.45" y="240.57" width="16" height="71.43" class="other"/><text x="55.45" y="331" text-anchor="middle" class="">1</text><rect x="74.36" y="240.57" width="16" height="71.43" class="other"/><text x="82.36" y="331" text-anchor="middle" class="">2</text><rect x="101.27" y="240.57" width="16" height="71.43" class="other"/><text x="109.27" y="331" text-anchor="middle" class="">3</text><rect x="128.18" y="240.57" width="16" height="71.43" class="cold"/><text x="136.18" y="331" text-anchor="middle" class="">4</text><rect x="155.09" y="240.57" width="16" height="71.43" class="cold"/><text x="163.09" y="331" text-anchor="middle" class="">5</text><rect x="182" y="240.57" width="16" height="71.43" class="cold"/><text x="190" y="331" text-anchor="middle" class="">6</text><rect x="208.91" y="240.57" width="16" height="71.43" class="cold"/><text x="216.91" y="331" text-anchor="middle" class="">7</text><rect x="235.82" y="240.57" width="16" height="71.43" class="cold"/><text x="243.82" y="331" text-anchor="middle" class="">8</text><rect x="262.73" y="240.57" width="16" height="71.43" class="cold"/><text x="270.73" y="331" text-anchor="middle" class="">9</text><rect x="289.64" y="240.57" width="16" height="71.43" class="cold"/><text x="297.64" y="331" text-anchor="middle" class="">10</text><rect x="316.55" y="240.57" width="16" height="71.43" class="cold"/><text x="324.55" y="331" text-anchor="middle" class="">11</text><text x="189" y="355" text-anchor="middle" class="ink">Position after sorting</text></svg>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <strong data-readout>Cap 5 · minimum K ≈ 2.125364</strong>
+          <p data-note>3 roots remain outside the marked factors. Only their gains enter the product.</p>
+        </div>
+        <p class="explain">Filled circles share a row with a marker. Open circles belong to unmarked rows. Their gains, shown by the open bars, multiply to give the exact minimum cost. The vertical scale starts at one. An empty row stands for a constant factor.</p>
+        <details>
+          <summary>See the exact product</summary>
+          <table>
+            <caption>All rows have the same degree cap. The degrees may differ. The last row of this table gives the first feasible cap at which the cost equals one.</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+            <tbody><tr><th scope="row">Roots</th><td data-cell="0-0">13</td></tr><tr><th scope="row">Factors</th><td data-cell="1-0">3</td></tr><tr><th scope="row">Cap Q</th><td data-cell="2-0">5</td></tr><tr><th scope="row">Degrees</th><td data-cell="3-0">5, 5, 3</td></tr><tr><th scope="row">Ordinary roots apart</th><td data-cell="4-0">3</td></tr><tr><th scope="row">Gains multiplied</th><td data-cell="5-0">9/7 × 9/7 × 9/7</td></tr><tr><th scope="row">Minimum K</th><td data-cell="6-0">729/343</td></tr><tr><th scope="row">First cap for K = 1</th><td data-cell="7-0">7</td></tr></tbody>
+          </table>
+        </details>
+      </section>
+      <section>
+        <h2>Which gains should go with the markers?</h2>
+        <p>Give the largest gains to the marked rows. To see why, scale every linear factor to have magnitude one at the right endpoint. An unmarked row peaks at the left endpoint. Its maximum is the product of its gains. In these examples a marker suppresses that left peak, and each marked row has maximum one. The full product also has maximum one.</p>
+        <p>To get the cost <i>K</i>, divide the product of the separate maxima by the maximum of the full product on [−1, 1]. With two markers and <i>n</i> roots, at least <i>n</i> − 2<i>Q</i> roots must stay in unmarked rows if this number is positive. Putting the smallest gains there meets the lower bound.</p>
+        <p>In the <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/distance/cases/ordinary/threshold-low.json">thirteen-root example</a>, the markers are both at −1 + <i>i</i>/100. The other roots each have gain (1 + ⅛)/(1 − ⅛) = 9/7. Caps 5, 6 and 7 leave three, one and zero gains to multiply. With <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/distance/cases/ordinary/distinct.json">ten distinct gains</a>, the gains run from 26/25 to 35/25 in steps of 1/25. The smallest six enter the cost at cap 3. Cap 6 is enough for cost one.</p>
+      </section>
+      <section>
+        <h2>Where sorting works</h2>
+        <p>Write <i>r</i> for the number of markers and <i>s</i> = <i>n</i>/<i>r</i>. Theorem 7.1 assumes <i>s</i> ≥ 6 and places each marker within 1/(8<i>s</i>) of −1. Every other root has real part between 0 and ½, absolute imaginary part at most one and gain at most <i>s</i><sup>1/(<i>s</i>−1)</sup>.</p>
+        <p>For a common cap, there must be at least as many factors as markers and enough total space. The minimum multiplies the smallest max(0, <i>n</i> − <i>rQ</i>) ordinary gains. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/distance/README-sort.md">sorting guide</a> explains the extra conditions for prescribed degrees. The <a href="https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/distance/lean/README.md">Lean proof</a> treats the geometry and the minimum over assignments of root lists. The passage from polynomial factors to such assignments uses unique factorization outside Lean.</p>
+      </section>
+      <section>
+        <h2>How far away must the other roots be?</h2>
+        <p>The paper’s first theorem studies a separate family. Split the roots between two factors whose degrees differ by at most one. A single exceptional root stays at least <i>d</i> from both endpoints, with 0 ≤ <i>d</i> ≤ 1. All remaining roots have distance at least <i>H</i> ≥ 1 from the whole interval.</p>
+        <p>Up to absolute constant factors, the worst minimum cost is the larger of two quantities.</p>
+        <ol>
+          <li>Take the square root of the smaller of 1 + <i>n</i>/<i>H</i>² and 1/<i>d</i>. At <i>d</i> = 0 use the first expression alone.</li>
+          <li>Take the fourth root of 1 + <i>n</i>/<i>H</i>⁴.</li>
+        </ol>
+        <p>At <i>d</i> = 1 the cost stays bounded once <i>H</i> reaches the fourth root of <i>n</i>. At <i>d</i> = 0 the corresponding scale is √<i>n</i>. These estimates concern polynomial norms. They place no lower bound on other quantum measurements. Compare <a href="/research/pqsp-duality/#example">the earlier endpoint estimates</a>.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
