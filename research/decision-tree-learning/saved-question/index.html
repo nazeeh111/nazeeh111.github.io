@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The ninth question · Learning decision trees</title>
+  <meta name="description" content="Two paths have both read eight switches. Give each one more question, choose which pair to check and see why only one can finish.">
+  <link rel="stylesheet" href="trace.css">
+  <script defer src="examples.js"></script>
+  <script defer src="trace.js"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Research">
+      <a href="../#bounded">← Decision trees</a>
+      <a href="https://github.com/nazeeh111/open-mathematics/blob/3b1242b1ccd2593ed38eef04a2d97a456b41bfc0/problems/23-decision-tree-learning/gate-rank/bounded.pdf">Read the paper ↗</a>
+    </nav>
+    <header>
+      <h1>The ninth question</h1>
+      <p>Two paths have each checked eight switches. Both want to know whether <strong id="which">b and d</strong> are on. One path has already seen the first switch. Try a limit of nine, then switch the pair.</p>
+    </header>
+    <noscript><p>With a limit of nine, the first path reads b and runs out of questions. The second remembers b and can read d. Both switches are on. Enable JavaScript to change the limit.</p></noscript>
+    <section id="example" hidden aria-label="Compare the two paths">
+      <form id="choices">
+        <fieldset>
+          <legend>Question limit</legend>
+          <div class="tabs">
+            <input id="n8" name="limit" type="radio" value="8"><label for="n8">8</label>
+            <input id="n9" name="limit" type="radio" value="9" checked><label for="n9">9</label>
+            <input id="n10" name="limit" type="radio" value="10"><label for="n10">10</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Pair to try first</legend>
+          <div class="tabs">
+            <input id="first" name="pair" type="radio" value="A" checked><label for="first">b &amp; d</label>
+            <input id="other" name="pair" type="radio" value="B"><label for="other">b′ &amp; d′</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Switches</legend>
+          <div class="tabs">
+            <input id="small" name="width" type="radio" value="4" checked><label for="small">12</label>
+            <input id="full" name="width" type="radio" value="288"><label for="full">1,148</label>
+          </div>
+        </fieldset>
+        <button type="reset">Reset</button>
+      </form>
+      <figure class="plate">
+        <div class="question" id="question"></div>
+        <div id="paths"></div>
+        <figcaption id="result" aria-live="polite" aria-atomic="true"></figcaption>
+      </figure>
+      <details id="history">
+        <summary>See every switch the paths read</summary>
+        <p>A prime mark (′) means the switch is in the second group. A 1 means on. The paths first differ at question 4. Only fresh questions appear in the rows below.</p>
+        <div id="strips"></div>
+        <p id="numbers"></p>
+      </details>
+      <section class="mass" aria-labelledby="population">
+        <h2 id="population">What happens on all inputs?</h2>
+        <p id="measure"></p>
+        <div id="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <ul id="legend"></ul>
+        <p class="small">Each fraction is exact. A path that asks one fewer question represents twice as many inputs. “Unfinished” counts paths that still want another test. It is an upper bound on the error if we answer no there.</p>
+      </section>
+    </section>
+    <section class="story">
+      <h2>How did the paths get here?</h2>
+      <p>In the twelve-switch example, a light comes on if every switch in <em>any one</em> of these rows is on. The second group repeats the rule with a prime mark on each switch. Either group can light the lamp.</p>
+      <div class="rows" aria-label="Four rows in the first group"><span>x a b c</span><span>z a</span><span>z c</span><span>b d</span></div>
+      <p>Both z switches are off. Each group’s long row fails too. In one group the check stops at a, before reaching b. In the other it stops at c, after seeing b on. Swap these patterns and the remembered switch changes from b′ to b.</p>
+      <p>The planner can use the same remaining rows on both paths. Writing the tree requires replaying the actual answers. Otherwise it can count a question twice or interrupt a path that already knows enough.</p>
+      <details>
+        <summary>How does this match the theorem?</summary>
+        <p>This is a fixed local test of the learner’s replay procedure. Both highlighted inputs have both pairs on. In the larger example each long row has 288 switches, the threshold used by the proof when each switch belongs to at most two rows. The twelve-switch illustration lowers that threshold to four. In the paper, b and d are written as a₁ and b₁.</p>
+        <p>The learner works in polynomial time for hidden formulas of arbitrary depth when each gate has bounded occurrences or enough symmetry. The question for all monotone targets remains open.</p>
+      </details>
+    </section>
+    <footer><a href="../#bounded">Proof, code and checks</a><span>Figure 6 · Section 11</span></footer>
+  </main>
+</body>
+</html>
