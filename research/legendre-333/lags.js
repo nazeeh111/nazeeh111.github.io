@@ -152,6 +152,71 @@
   });
   byId("mirror-reset").addEventListener("click",bestMirrors);
 
+  const multiplier = byId("triple-factor");
+  const offsets = [byId("triple-a"),byId("triple-b")];
+  let demo = 0;
+  function setOffsets() {
+    const h=Number(multiplier.value);
+    for (const node of offsets) {
+      node.value = 0;
+      node.step = h===1 || h===112 ? 111 : 3;
+      node.max = 333-Number(node.step);
+    }
+  }
+  function drawTriples() {
+    const h=Number(multiplier.value);
+    const shifts = offsets.map(t=>Number(t.value));
+    const rows = demo ? Legendre333.example("id3-axes").map(r=>r.slice()) : compared;
+    if (demo===2) [rows[0][1],rows[0][2]]=[rows[0][2],rows[0][1]];
+    const check = demo ? Legendre333.check(rows) : stats;
+    const data = Legendre333.triples(rows,h,shifts);
+    const both = data[0].changes + data[1].changes;
+    const valid = check.sums.every(x=>x===1);
+    let excluded = both>0 && both<8;
+    for (const [w,{cycles,mixed,changes,fixed}] of data.entries()) {
+      const name = w ? "B" : "A";
+      const scores = w ? check.b : check.a;
+      const invariant = scores.every((v,i)=>scores[i*h%333]===v);
+      if(invariant && changes>0 && changes<18) excluded=true;
+      let dots="", boxes="";
+      for(const [i,cycle] of cycles.entries()) {
+        const x=i%37*10, y=Math.floor(i/37)*10;
+        if(cycle.different) boxes+="M"+(x+1)+" "+(y+1)+"h8v8h-8Z";
+        else dots+="M"+(x+5)+" "+(y+5)+"h.1";
+      }
+      byId("triple-dots"+w).setAttribute("d",dots);
+      byId("triple-boxes"+w).setAttribute("d",boxes);
+      byId("triple-label"+w).textContent = name+" · add "+shifts[w];
+      byId("triple-count"+w).textContent = mixed+" of "+cycles.length+" mixed";
+      const first=cycles.find(c=>c.different) || cycles[0];
+      const indices = first ? first.indices : [];
+      const label = first ? indices.join(" → ")+" → "+indices[0]+" reads "+
+        indices.map(k=>rows[w][k]===1?"+":"−").join(" ")+"." : "Every position stays fixed.";
+      byId("triple-example"+w).textContent = label+" "+fixed+" fixed positions. "+
+        (invariant ? "The lag totals for "+name+" are invariant, so the nine-cycle bound applies." :
+                     "The lag totals for "+name+" change under multiplication by "+h+".");
+    }
+    const verdict = !valid ? "The theorem requires both sums to be one." :
+      excluded ? "This rules out a solution." :
+      both===0 ? "This comparison preserves every sign." : "The cycle bounds pass for these maps.";
+    byId("triple-source").textContent = demo===0 ? byId("mirror-source").textContent :
+      demo===1 ? "Example 3" : "Example 3 with signs 1 and 2 of A exchanged";
+    byId("triple-status").textContent = (both/2)+(both===2?" mixed cycle":" mixed cycles")+" across both circles. "+
+      both+" sign changes. "+verdict+" The full test finds "+check.failed_lags.length+" failed shifts.";
+    for(const [i,key] of ["input","original","swap"].entries())
+      byId("triple-"+key).setAttribute("aria-pressed",String(demo===i));
+  }
+  function useTriples(i) {
+    demo=i;
+    multiplier.value="10";
+    setOffsets();
+    drawTriples();
+  }
+  for (const [i,key] of ["input","original","swap"].entries())
+    byId("triple-"+key).addEventListener("click",()=>useTriples(i));
+  for (const control of offsets) control.addEventListener("input",drawTriples);
+  multiplier.addEventListener("change",()=>{ setOffsets(); drawTriples(); });
+
   function display(rows) {
     const result = Legendre333.check(rows);
     stats = result;
@@ -163,6 +228,8 @@
       picker.selectedOptions[0].textContent.split(" · ")[0];
     bestMirrors();
     byId("mirror-demo").hidden = false;
+    useTriples(0);
+    byId("cycles-demo").hidden = false;
     const {accepted, sums, correlations, failed_lags: failed} = result;
     const prefix = accepted ? "All conditions pass." : "This pair fails.";
     byId("verdict").textContent = prefix + " The sums are " + sums.map(signed).join(" and ") +
@@ -207,6 +274,7 @@
     byId("report").hidden = true;
     byId("comparison").hidden = true;
     byId("mirror-demo").hidden = true;
+    byId("cycles-demo").hidden = true;
     byId("error").textContent = "";
   }
 
@@ -232,6 +300,7 @@
     } catch (e) {
       byId("report").hidden = true;
       byId("mirror-demo").hidden = true;
+      byId("cycles-demo").hidden = true;
       byId("comparison").hidden = true;
       byId("error").textContent = e.message;
     }

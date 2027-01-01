@@ -135,3 +135,12 @@ tbody tr:nth-child(odd) { background: var(--panel); }
 .site-counts li { border-top: 2px solid var(--accent); padding-top: .35rem; line-height: 1.4; }
 .site-counts strong { display: block; font-size: 1.45rem; color: var(--accent); }
 @media print { #mirror-demo button, #mirror-demo input { display: none; } }
+
+#cycles { scroll-margin-top: 1rem; margin-block: 2rem; }
+#cycles-demo { border-block: 1px solid var(--edge); padding-block: .85rem; font-variant-numeric: tabular-nums; }
+#cycles-demo button[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+#cycles-demo select { width: auto; display: inline-block; }
+#cycles-demo .mirror-row { padding-top: .35rem; }
+#cycles-demo .mirror-row svg { max-width: 38rem; }
+#cycles-demo .key { flex-wrap: wrap; }
+@media print { #cycles-demo button, #cycles-demo input { display: none; } }

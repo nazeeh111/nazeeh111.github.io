@@ -209,3 +209,51 @@ for(const id of ["trivial","id1-axes","id3-axes","id4","id5","triples","trial0",
 }
 assert.throws(()=>reflections([[],[]]));
 console.log("Both mirror rules verified at every center for nine pairs.");
+
+// Direct independent characterization of all admissible affine comparisons.
+const {triples} = require("../research/legendre-333/verify.js");
+const hs = [1,10,112,121,211];
+const roots = Array.from({length:333},(_,j)=>j).filter(j=>j**3%333===1);
+assert.deepEqual(new Set(roots), new Set(hs.flatMap(h=>[h,h*h%333])));
+for(const id of ["trivial","id1-axes","id3-axes","id4","id5","triples","trial0","trial1"]) {
+  const rows=example(id);
+  for(const h of hs) {
+    let tested=0;
+    for(let c=0;c<333;c++) {
+      const move=j=>(h*j+c)%333;
+      if(move(move(move(0)))!==0) continue;
+      const offsets=[c,(333-c)%333];
+      const reading=triples(rows,h,offsets);
+      for(const [w,row] of rows.entries()) {
+        const {cycles,fixed,changes,mixed}=reading[w];
+        const T=j=>(h*j+offsets[w])%333;
+        const coverage=Array(333).fill(0);
+        for(const {indices:[u,v,t],different} of cycles) {
+          assert(u<v && u<t && T(u)===v && T(v)===t && T(t)===u);
+          assert.equal(different,Math.abs(row[u]+row[v]+row[t])===1);
+          coverage[u]++;coverage[v]++;coverage[t]++;
+        }
+        const count=row.reduce((s,x,i)=>s+x*row[T(i)],0);
+        assert.equal(changes,(333-count)/2);
+        assert.equal(changes,mixed*2);
+        assert.equal(fixed,coverage.filter(n=>n===0).length);
+        assert(coverage.every((n,i)=>n===Number(T(i)!==i)));
+        assert.equal(333-row.reduce((s,x,i)=>s+x*row[T(T(i))],0),2*changes);
+      }
+      tested++;
+    }
+    assert.equal(tested, h===112||h===1 ? 3 : 111);
+  }
+}
+for(const [h,c] of [[10,[0,2]],[1,[3,0]],[3,[0,0]],[112,[111,111.5]],[10,[333,0]],[10,[0]]]) {
+  assert.throws(()=>triples([a,b],h,c));
+}
+const demonstration=example("id3-axes").map(r=>r.slice());
+assert.deepEqual(triples(demonstration,10,[0,0]).map(r=>r.mixed),[0,0]);
+[demonstration[0][1],demonstration[0][2]]=[demonstration[0][2],demonstration[0][1]];
+const flipped=triples(demonstration,10,[0,0]);
+assert.deepEqual(flipped.map(r=>r.changes),[4,0]);
+assert.deepEqual(flipped[0].cycles.filter(c=>c.different).map(c=>c.indices),[[1,10,100],[2,20,200]]);
+assert.deepEqual(check(demonstration).sums,[1,1]);
+assert(!check(demonstration).accepted);
+console.log("Verified every three-cycle and inverse on eight pairs and both states of the swap.");

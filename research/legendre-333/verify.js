@@ -227,6 +227,34 @@ const Legendre333 = (() => {
     });
   }
 
-  return {read, example, check, cycle, align, eight, skewTrial, reflections};
+  // Count the cycles themselves, independently of the shift test.
+  // The inverse maps traverse the same triples in the opposite order.
+  function triples(rows,h,offsets) {
+    validate(rows,333);
+    if (![1,10,112,121,211].includes(h) ||
+        !Array.isArray(offsets) || offsets.length !== 2 ||
+        !offsets.every(c => Number.isInteger(c) && c>=0 && c<333 && c*(h*h+h+1)%333===0))
+      throw RangeError("Choose maps returning to the start after three steps.");
+    return rows.map((row,w) => {
+      const visit = j => (h*j+offsets[w])%333;
+      const cycles = [];
+      let fixed = 0;
+      for(let j=0;j<333;j++) {
+        const k=visit(j), l=visit(k);
+        if(visit(l)!==j) throw Error("The cycle did not close.");
+        if(j===k) fixed++;
+        else if(j<k && j<l) {
+          const different = row[j]!==row[k] || row[j]!==row[l];
+          cycles.push({indices:[j,k,l], different});
+        }
+      }
+      const mixed=cycles.filter(c=>c.different).length;
+      const changes=row.reduce((sum,s,j)=>sum+Number(s!==row[visit(j)]),0);
+      if(fixed+3*cycles.length!==333 || changes!==2*mixed) throw Error("Cycle counts disagree.");
+      return {cycles,fixed,mixed,changes};
+    });
+  }
+
+  return {read, example, check, cycle, align, eight, skewTrial, reflections, triples};
 })();
 if (typeof module === "object") module.exports = Legendre333;
