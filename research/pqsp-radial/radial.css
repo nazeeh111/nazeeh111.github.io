@@ -1,0 +1,120 @@
+/* Colors, figure width and form layout come from the parallel QSP guide. */
+.pq.radial [hidden] {
+  display: none !important;
+}
+.radial input[type="range"] {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.radial svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.radial svg text.ink,
+.radial svg text.hot {
+  fill: var(--ink);
+  font-weight: 650;
+}
+.radial svg text.hot {
+  fill: var(--rust);
+}
+.radial svg .first {
+  fill: var(--lagoon);
+}
+.radial svg .second {
+  fill: var(--ink);
+}
+.radial svg .inside {
+  fill: var(--panel);
+}
+.radial svg .guide {
+  stroke: var(--edge);
+  stroke-width: 0.8;
+  stroke-opacity: 0.45;
+}
+.radial svg .level {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+.radial svg .bar {
+  fill: var(--lagoon);
+}
+.radial svg .focusbar {
+  fill: var(--rust);
+}
+.radial svg .probe {
+  stroke: var(--rust);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 2;
+}
+.radial summary {
+  color: var(--accent);
+  cursor: pointer;
+  padding-block: 0.7rem;
+}
+.radial table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.radial caption {
+  text-align: left;
+  color: var(--muted);
+  padding: 0.3rem 0;
+}
+.radial td,
+.radial th {
+  border-block-end: 1px solid var(--edge);
+  padding: 0.45rem 0.15rem;
+  line-height: 1.4;
+}
+.radial td {
+  text-align: right;
+}
+.radial th {
+  text-align: left;
+}
+.radial pre {
+  padding: 0.8rem;
+  background: var(--panel);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.925rem;
+}
+@media (max-width: 28rem) {
+  .radial svg text {
+    font-size: 14px;
+  }
+  .radial table {
+    font-size: 0.93rem;
+  }
+  .radial th {
+    width: 53%;
+  }
+}
+@media (forced-colors: active) {
+  .radial svg * {
+    forced-color-adjust: none;
+  }
+  .pq.radial {
+    --ink: CanvasText;
+    --paper: Canvas;
+    --muted: CanvasText;
+    --panel: Canvas;
+    --edge: CanvasText;
+    --rust: LinkText;
+    --lagoon: CanvasText;
+  }
+}
+@media print {
+  .pq.radial {
+    --ink: black;
+    --muted: black;
+    --paper: white;
+    --panel: white;
+    --rust: black;
+    --lagoon: black;
+  }
+}
