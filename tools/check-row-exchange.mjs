@@ -23,7 +23,7 @@ assert.match(html,/<h2 id="exchange-rows">/);
 assert.match(html,/id="row-exchange-controls" hidden/);
 assert.match(html,/role="group" aria-label="[^"]+"/);
 assert.match(html,/id="row-exchange-result" role="status" aria-live="polite" aria-atomic="true"/);
-assert.match(html,/<label><input id="row-exchange-large" type="checkbox">/);
+assert.match(html,/<label><input id="row-exchange-large" type="checkbox" aria-label="Try a = 2 to the power of 4096 plus 1">/);
 assert.match(html,/viewBox="0 0 600 210" role="img" aria-label="[^"]+"/);
 assert.match(words,/Four tiles still fit if we can move the gaps/);
 assert.match(words,/first common cut at 21 is ten units too late/);
