@@ -10,7 +10,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT/'research'/'map-folding'
-REV = '38b0857a1dd861c9fa2d9d3439465e717b30ea7c'
+REV = '878de15d4fddfa2eebb44bc8e938863b43c714fb'
 PROBLEM = 'problems/09-map-folding/'
 BASE = 'https://github.com/nazeeh111/open-mathematics/'
 SITE = 'https://nazeeh111.github.io/research/map-folding/'

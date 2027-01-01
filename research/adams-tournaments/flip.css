@@ -16,6 +16,7 @@ article h3 { font:650 1.05rem/1.4 system-ui,sans-serif; }
 article p { max-width:70ch; }
 article section+section { margin-top:3.1rem; border-top:1px solid var(--rule); padding-top:2.2rem; }
 figure { margin:1.3rem 0; }
+.group-example img { display:block; width:100%; max-width:40rem; height:auto; margin:auto; }
 figcaption { color:var(--muted); font-size:.95rem; margin-top:.7rem; }
 fieldset { margin:1em 0; border:none; padding:0; min-inline-size:0; }
 legend, label { font-weight:650; margin-bottom:.5rem; padding:0; }

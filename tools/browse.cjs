@@ -87,7 +87,13 @@ async function run(browser) {
     await page.locator('#rank-try [value="43"]').click();
     await noOverflow();
     const ranking=require("../research/adams-tournaments/ranking.js");
-    for(const key of ["P43-","B18","B27","P17","C17","W15","W11","P43+"]) {
+    await page.locator("#rank-group").click();
+    assert.equal(await page.inputValue("#rank-event"),"R16");
+    assert.equal(await page.locator("#rank-arc option:checked").textContent(),"8 → 9");
+    assert.equal((await page.locator(".rank-ledger dd").last().innerText()).replaceAll(",",""),"165676828");
+    assert.equal(await page.locator("#groups img").evaluate(img=>img.naturalWidth),720);
+    await noOverflow();
+    for(const key of ["P43-","R16","B18","B27","P17","C17","W15","W11","P43+"]) {
       const g=ranking.openCase(key);
       await page.selectOption("#rank-event",key);
       assert.equal(await page.locator("#rank-arc option").count(),g.games.length);
@@ -117,7 +123,7 @@ async function run(browser) {
       fs.mkdirSync(process.env.PAPER_SCREENS, { recursive: true });
       await page.locator('#four-choices button[value="12"]').click();
       await page.locator('#presets button[value="24"]').click();
-      for (const name of ["four","eight","lengths","ranking","local","proof"]) {
+      for (const name of ["four","eight","lengths","ranking","groups","local","proof"]) {
         await page.locator("#"+name).screenshot({path:process.env.PAPER_SCREENS+"/adam-"+name+"-"+width+".png"});
       }
     }
@@ -177,9 +183,9 @@ async function run(browser) {
     await noOverflow();
     console.log(width, "px, real GTZ example, sharp and singular triples, keyboard and zero input passed");
     await page.goto(width === 390 ? "/research/" : "/");
-    // Check the 67 parallel QSP studies and the separate illustrated guide.
+    // Check the 69 parallel QSP studies and the separate illustrated guide.
     await query.fill("parallel qsp factorization");
-    assert.equal(await papers.count(), 67);
+    assert.equal(await papers.count(), 69);
     await page.locator("#parallel-qsp").getByRole("link", {name: "Pair the roots"}).click();
     await page.waitForURL("**/research/parallel-qsp/#experiment");
     assert.equal(await page.locator("h1").innerText(),
@@ -1547,6 +1553,8 @@ async function run(browser) {
     await require("./check-pqsp-quantiles.cjs")(page, width, noOverflow);
     await require("./check-pqsp-plateau.cjs")(page, width, noOverflow);
     await require("./check-pqsp-quota.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-frontier.cjs")(page, width, noOverflow);
+    await require("./check-pqsp-radial.cjs")(page, width, noOverflow);
     await require("./check-pqsp-guide.cjs")(page, width, noOverflow);
     await require("./check-pqsp-quadratics.cjs")(page, width, noOverflow);
     await page.goto("/research/pqsp-tradeoffs/#experiment");
@@ -2002,6 +2010,8 @@ async function run(browser) {
   await require("./check-pqsp-quantiles.cjs").plain(plain);
   await require("./check-pqsp-plateau.cjs").plain(plain);
   await require("./check-pqsp-quota.cjs").plain(plain);
+  await require("./check-pqsp-frontier.cjs").plain(plain);
+  await require("./check-pqsp-radial.cjs").plain(plain);
   await plain.goto("/research/pqsp-quadratics/");
   assert(await plain.locator("#peak-controls").isHidden());
   assert.equal(await plain.locator("#joint-readout").innerText(), "2.27%");

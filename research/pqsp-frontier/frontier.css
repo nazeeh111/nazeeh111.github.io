@@ -1,0 +1,200 @@
+/* Inherit the research site's typography, controls and color palette. */
+.pq.frontier [hidden] {
+  display: none !important;
+}
+.frontier form {
+  gap: 0.75rem 1.2rem;
+}
+.frontier .choice {
+  flex: 1 1 12rem;
+}
+.frontier input[type="range"] {
+  background: transparent;
+  border: 0;
+}
+.frontier svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.frontier svg .tick {
+  fill: var(--muted);
+}
+.frontier svg .ink,
+.frontier svg .name2 {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.frontier svg .name0,
+.frontier svg .weight {
+  fill: var(--lagoon);
+  font-weight: 700;
+}
+.frontier svg .name1 {
+  fill: var(--rust);
+  font-weight: 700;
+}
+.frontier svg .inverse {
+  fill: var(--paper);
+  font-weight: 700;
+}
+.frontier svg .guide {
+  stroke: var(--edge);
+  stroke-opacity: 0.5;
+  stroke-width: 0.7;
+}
+.frontier svg .axis,
+.frontier svg .frame {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 0.95;
+}
+.frontier svg .probe {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.frontier svg .limit {
+  stroke: var(--edge);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.frontier svg .f0,
+.frontier svg .f1,
+.frontier svg .f2,
+.frontier svg .lower,
+.frontier svg .upper,
+.frontier svg .prior {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.frontier svg .f0,
+.frontier svg .upper {
+  stroke: var(--lagoon);
+  stroke-width: 2.25;
+}
+.frontier svg .f1,
+.frontier svg .prior {
+  stroke: var(--rust);
+  stroke-dasharray: 6 3;
+}
+.frontier svg .f2,
+.frontier svg .lower {
+  stroke: var(--ink);
+  stroke-dasharray: 1 3;
+  stroke-linecap: round;
+}
+.frontier svg .endroot {
+  fill: var(--ink);
+}
+.frontier svg .copy {
+  fill: var(--paper);
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+.frontier svg .p0,
+.frontier svg .mark-upper {
+  fill: var(--lagoon);
+  stroke: var(--paper);
+}
+.frontier svg .p1,
+.frontier svg .mark-prior {
+  fill: var(--rust);
+  stroke: var(--paper);
+}
+.frontier svg .p2,
+.frontier svg .mark-lower {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.frontier svg .tile {
+  fill: var(--panel);
+}
+.frontier svg .share {
+  fill: var(--lagoon);
+}
+.frontier svg .net {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 0.75;
+}
+.frontier svg .weight {
+  font-size: 17px;
+}
+.frontier summary {
+  color: var(--accent);
+  padding-block: 0.65rem;
+}
+.frontier table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.frontier caption {
+  text-align: left;
+  color: var(--muted);
+  padding: 0.3rem 0;
+}
+.frontier th,
+.frontier td {
+  border-bottom: 1px solid var(--edge);
+  padding: 0.45rem 0.15rem;
+  line-height: 1.4;
+}
+.frontier th {
+  text-align: left;
+  width: 54%;
+}
+.frontier td {
+  text-align: right;
+}
+.frontier pre {
+  padding: 0.8rem;
+  background: var(--panel);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.925rem;
+}
+.frontier .math {
+  font-family: Georgia, serif;
+  font-size: 1.1em;
+}
+@media (max-width: 28rem) {
+  .frontier svg text {
+    font-size: 14px;
+  }
+  .frontier table {
+    font-size: 0.93rem;
+  }
+  .frontier th {
+    width: 47%;
+  }
+}
+@media (forced-colors: active) {
+  .frontier svg * {
+    forced-color-adjust: none;
+  }
+  .pq.frontier {
+    --ink: CanvasText;
+    --paper: Canvas;
+    --muted: CanvasText;
+    --panel: Canvas;
+    --edge: CanvasText;
+    --rust: LinkText;
+    --lagoon: CanvasText;
+  }
+}
+@media print {
+  .pq.frontier {
+    --ink: black;
+    --muted: black;
+    --paper: white;
+    --panel: white;
+    --rust: black;
+    --lagoon: black;
+  }
+  .frontier svg {
+    print-color-adjust: exact;
+  }
+}

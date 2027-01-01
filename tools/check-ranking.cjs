@@ -9,10 +9,11 @@ const earlier = require(path.join(folder,"profiles.js")).profiles;
 const page = fs.readFileSync(path.join(folder,"index.html"),"utf8");
 const count = x=>x.reduce((a,b)=>a+b,0n);
 const bits = x=>x.toString(2).replaceAll("0","").length;
-const raw = [];
+const legacy = [];
 let tested=0, lengths=0;
 
 for (const [key,record] of Object.entries(data)) {
+  const raw = key==="R16" ? [] : legacy;
   const masks=record.rows.map(BigInt), n=masks.length;
   const group=api.openCase(key);
   const individual=record.base.split(" ").map(BigInt);
@@ -94,18 +95,30 @@ for (const [key,record] of Object.entries(data)) {
       assert(exact.scores[0].delta && below.scores[0].delta);
     }
   }
+  if (key==="R16") {
+    const chosen=group.games.find(g=>g.x===8 && g.y===9);
+    const s=full.scores[chosen.id];
+    assert.deepEqual([full.better,base,s.lost,s.made,s.after],
+                     [57,184177626n,28510613n,10009815n,165676828n]);
+    assert(chosen.lost.every((v,i)=>v>chosen.made[i]));
+    assert(page.includes('href="#rank-controls"') && page.includes("165,676,828"));
+    continue;
+  }
   for (const [w,stops] of winners) {
     assert.equal(stops.length,stops.at(-1)-stops[0]+1);
     raw.push(["cutoffs",stops[0],stops.at(-1),"leaders",w]);
   }
   if (key==="P43+") assert(page.includes(api.review(group,full,0).markup));
 }
-assert.deepEqual([tested,lengths],[2742,182418]);
+assert.deepEqual([tested,lengths],[2862,185778]);
 assert.equal((page.match(/<i class="rise"><\/i>/g)||[]).length,12);
 assert.equal((page.match(/<i class="fall"><\/i>/g)||[]).length,70);
-const lines=raw.map(a=>a.join(" ")).join("\n")+"\n";
+const lines=legacy.map(a=>a.join(" ")).join("\n")+"\n";
 if(require.main===module && process.argv[2])
   assert.equal(lines,fs.readFileSync(process.argv[2],"utf8"));
 if(require.main===module && process.argv[3])
-  assert.deepEqual(data,JSON.parse(fs.readFileSync(process.argv[3],"utf8")));
+  assert.deepEqual(Object.fromEntries(Object.entries(data).filter(([key])=>key!=="R16")),
+                   JSON.parse(fs.readFileSync(process.argv[3],"utf8")));
+if(require.main===module && process.argv[4])
+  assert.deepEqual(data.R16,JSON.parse(fs.readFileSync(process.argv[4],"utf8")));
 console.log("Checked",tested,"game choices,",lengths,"exact counts and all three length controls.");
