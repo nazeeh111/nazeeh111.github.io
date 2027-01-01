@@ -1,0 +1,76 @@
+#row-exchange { margin-block: 1.1rem .7rem; font-variant-numeric: tabular-nums; }
+#row-exchange-controls { display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center; }
+#row-exchange-controls[hidden] { display: none; }
+.row-exchange-modes { display: flex; flex: 1 1 auto; gap: .4rem; }
+.row-exchange-modes button {
+  flex: 1;
+  background: var(--paper);
+  color: var(--accent);
+  border-color: var(--edge);
+  min-width: 0;
+  min-height: 2.8rem;
+  padding: .45rem .55rem;
+  line-height: 1.35;
+}
+.row-exchange-modes button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 650;
+}
+#row-exchange-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.8rem;
+  cursor: pointer;
+}
+#row-exchange-large {
+  accent-color: var(--accent);
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+#row-exchange-map { background: #fff; color: #203d4a; display: block; width: 100%; height: auto; margin-block: .6rem 0; print-color-adjust: exact; }
+#row-exchange-key { margin-top: .1rem; }
+#row-exchange-result {
+  color: var(--ink);
+  font-size: 1rem;
+  padding: .6rem .9rem;
+  border-inline-start: .22rem solid #206273;
+  background: var(--panel);
+  margin-top: .85rem;
+}
+#row-exchange-why { margin: .2rem 0 0; }
+.row-exchange-proof summary, #row-exchange-numbers summary { color: var(--accent); }
+#row-exchange-numbers { margin-top: .7rem; }
+#row-exchange-values { margin-block: .5rem; }
+#row-exchange-values dt { font-weight: 650; }
+#row-exchange-values dd {
+  margin: 0 0 .65rem;
+  font: .88rem/1.4 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  max-height: 6rem;
+  overflow: auto;
+}
+@media (max-width: 35rem) {
+  .row-exchange-modes button { font-size: .92rem; padding-inline: .3rem; }
+  #row-exchange-controls { gap: .15rem; }
+}
+@media (max-width: 21rem) {
+  .row-exchange-modes { flex-direction: column; flex-basis: 100%; }
+}
+@media (prefers-color-scheme: dark) {
+  #row-exchange-result { border-inline-start-color: #92ced2; }
+}
+@media (forced-colors: active) {
+  #row-exchange-map { forced-color-adjust: none; }
+  .row-exchange-modes button[aria-pressed="true"] { border: 3px double ButtonText; }
+  #row-exchange-result { border-inline-start-color: CanvasText; }
+}
+@media print {
+  #row-exchange { break-inside: avoid; }
+  #row-exchange-controls, #row-exchange-numbers { display: none; }
+}
