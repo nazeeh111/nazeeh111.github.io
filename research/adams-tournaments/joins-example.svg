@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="530" viewBox="0 0 720 530" role="img" aria-labelledby="title desc">
+  <title id="title">What happens if 9 beats 8 instead?</title>
+  <desc id="desc">In a prime tournament of sixteen players, two paths from 8 to 9 make new triangles when the result changes. Six paths from 9 to 8 lose their triangles. Counting every length, 28,510,613 cycles disappear and 10,009,815 form. The total falls by 18,500,798.</desc>
+  <rect width="720" height="530" rx="16" fill="#f6f8fb"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#132e46">
+    <text x="30" y="49" font-size="32" font-weight="bold" font-family="Georgia, serif">What if 9 beats 8 instead?</text>
+    <text x="30" y="84" font-size="22" fill="#354f68">Choose one of the middle players in each row.</text>
+    <g transform="translate(0 144)" text-anchor="middle" font-size="23">
+      <text x="30" y="8" text-anchor="start" fill="#a13a16" font-weight="bold">Shortcuts</text>
+      <g fill="white" stroke="#47637e" stroke-width="2"><circle cx="189" r="25"/><circle cx="662" r="25"/></g>
+      <text x="189" y="8" font-weight="bold">8</text><text x="662" y="8" font-weight="bold">9</text>
+      <path d="M222 0h42m-10 -8 10 8 -10 8 M588 0h41m-10 -8 10 8 -10 8" stroke="#a13a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="273" y="-28" width="306" height="56" rx="10" fill="#ffede0" stroke="#a13a16" stroke-width="1.5"/>
+      <text x="401.5" y="8" fill="#a13a16" font-weight="bold">0</text>
+      <text x="450.5" y="8" fill="#a13a16" font-weight="bold">1</text>
+    </g>
+    <g transform="translate(0 218)" text-anchor="middle" font-size="23">
+      <text x="30" y="8" text-anchor="start" fill="#006557" font-weight="bold">Returns</text>
+      <g fill="white" stroke="#47637e" stroke-width="2"><circle cx="189" r="25"/><circle cx="662" r="25"/></g>
+      <text x="189" y="8" font-weight="bold">9</text><text x="662" y="8" font-weight="bold">8</text>
+      <path d="M222 0h42m-10 -8 10 8 -10 8 M588 0h41m-10 -8 10 8 -10 8" stroke="#006557" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="273" y="-28" width="306" height="56" rx="10" fill="#e0f4ee" stroke="#006557" stroke-width="1.5"/>
+      <text x="303.5" y="8" fill="#006557" font-weight="bold">2</text>
+      <text x="352.5" y="8" fill="#006557" font-weight="bold">3</text>
+      <text x="401.5" y="8" fill="#006557" font-weight="bold">4</text>
+      <text x="450.5" y="8" fill="#006557" font-weight="bold">5</text>
+      <text x="499.5" y="8" fill="#006557" font-weight="bold">6</text>
+      <text x="548.5" y="8" fill="#006557" font-weight="bold">7</text>
+    </g>
+    <path d="M30 270H690" stroke="#bfcedb" stroke-width="1.5"/>
+    <text x="30" y="308" font-weight="bold" font-size="23">All cycle lengths, from 3 to 16</text>
+    <g font-size="23">
+      <text x="30" y="357">Destroyed</text>
+      <rect x="179" y="336" width="344" height="24" rx="4" fill="#006557"/>
+      <text x="690" y="357" text-anchor="end" font-weight="bold" fill="#005447">28,510,613</text>
+      <text x="30" y="400">Created</text>
+      <rect x="179" y="379" width="120.775" height="24" rx="4" fill="#a13a16"/>
+      <text x="690" y="400" text-anchor="end" font-weight="bold" fill="#9b3511">10,009,815</text>
+    </g>
+    <rect x="28" y="434" width="664" height="72" rx="10" fill="#113853"/>
+    <text x="360" y="480" text-anchor="middle" font-size="30" fill="#fff" font-weight="bold">18,500,798 fewer cycles</text>
+  </g>
+</svg>

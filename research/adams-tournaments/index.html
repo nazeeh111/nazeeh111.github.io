@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try all 2,776 reversals in ten tournaments, count the cycles that vanish and form, and see what is known about Ádám’s question.">
+  <meta name="description" content="Try all 2,896 reversals in eleven tournaments, count the cycles that vanish and form, and see what is known about Ádám’s question.">
   <link rel="canonical" href="https://nazeeh111.github.io/research/adams-tournaments/">
   <title>Can changing one result remove more cycles than it creates?</title>
   <link rel="stylesheet" href="../style.css">
@@ -22,7 +22,7 @@
       <h1>Can changing one result break more cycles than it creates?</h1>
       <p class="result">Everyone plays everyone else once. There are no draws. A beats B, B beats C, and C beats A. That’s a cycle. If a tournament has any cycles, can we always reverse one game and bring the total down?</p>
       <p><strong>Yes through 13 players.</strong> For larger tournaments the general question is still open. The first catch is that a change can create new cycles at the same time as it breaks old ones.</p>
-      <p><a href="#four">Try four players</a> · <a href="#eight">Explore 28 reversals</a> · <a href="#lengths">Compare longer cycles</a> · <a href="#ranking">Compare two fields of 43</a> · <a href="#proof">Inside a proof</a> · <a href="#sources">Read the research</a></p>
+      <p><a href="#four">Try four players</a> · <a href="#eight">Explore 28 reversals</a> · <a href="#lengths">Compare longer cycles</a> · <a href="#ranking">Compare two fields of 43</a> · <a href="#groups">A group of eight</a> · <a href="#proof">Inside a proof</a> · <a href="#sources">Read the research</a></p>
     </header>
     <section id="four">
       <h2>Three cycles share one game</h2>
@@ -128,6 +128,7 @@
               <option value="B18">18 players · earlier example</option>
               <option value="B27">27 players · earlier example</option>
               <option value="W11">11 players</option>
+              <option value="R16">16 players · group of eight</option>
               <option value="W15">15 players</option>
             </select>
           </label>
@@ -155,12 +156,31 @@
       </fieldset>
       <div class="rank-reader" role="status" aria-atomic="true" id="rank-live"></div>
       <div id="rank-result"><p class="rank-scope">Lengths 3–43 · Reverse 0 → 1</p><p class="rank-effect up">0.046% more</p><p class="rank-meaning">Rank 1 of 903 by cycles destroyed. 442 of the 903 reversals decrease the count in this range.</p><dl class="rank-ledger"><div><dt>Destroyed</dt><dd>16,<wbr>656,<wbr>038,<wbr>509,<wbr>443,<wbr>645,<wbr>343,<wbr>338,<wbr>636,<wbr>969,<wbr>957</dd></div><div><dt>Created</dt><dd>16,<wbr>697,<wbr>145,<wbr>314,<wbr>972,<wbr>541,<wbr>684,<wbr>695,<wbr>839,<wbr>176,<wbr>928</dd></div><div><dt>Before</dt><dd>90,<wbr>092,<wbr>196,<wbr>488,<wbr>810,<wbr>397,<wbr>407,<wbr>156,<wbr>313,<wbr>450,<wbr>941</dd></div><div><dt>After</dt><dd>90,<wbr>133,<wbr>303,<wbr>294,<wbr>339,<wbr>293,<wbr>748,<wbr>513,<wbr>515,<wbr>657,<wbr>912</dd></div></dl><p class="rank-difference">Difference <b class="up">41,<wbr>106,<wbr>805,<wbr>528,<wbr>896,<wbr>341,<wbr>357,<wbr>202,<wbr>206,<wbr>971 more</b></p></div>
-      <p>With all lengths counted, <strong>442 of 903 games</strong> work in each field. A counterexample to Ádám’s conjecture would have to resist every reversal.</p>
+      <p>With all lengths counted, <strong>442 of 903 games</strong> work in each 43-player field. A counterexample to Ádám’s conjecture would have to resist every reversal.</p>
       <details>
         <summary>Can the same thing happen in larger tournaments?</summary>
         <p>Yes. Pick a number of games to test, say ten. There are arbitrarily large prime tournaments in which reversing any one of the ten games used by the most cycles increases the total. Each of those ten reversals still decreases the number of cycles at every length up to a fixed positive fraction of the tournament’s size.</p>
         <p>The proof divides players into two large groups, a small group that sends cycles back from one side to the other, and a line of players between the two sides. The most common kind of loop lets two consecutive players on that line swap places. Every old cycle of this kind has a new partner. Less common loops can miss one large group, and the result of a single game then determines whether the swap works.</p>
       </details>
+    </section>
+    <section id="groups">
+      <h2>What can eight other players tell us?</h2>
+      <p>In this 16-player tournament, player 8 beats player 9. Six players complete a triangle with that game. Two others would complete a triangle if we changed the result. Can we trust the drop of four triangles once we include longer cycles?</p>
+      <figure class="group-example">
+        <img src="joins-example.svg" width="720" height="530" alt="8 beats 0 and 1, who both beat 9. In the other direction, 9 beats players 2 through 7, who all beat 8. Changing the game destroys 28,510,613 cycles and creates 10,009,815.">
+        <figcaption>Follow the arrows through one middle player. Reversing 8 → 9 breaks all six return triangles and creates the two shortcut triangles.</figcaption>
+      </figure>
+      <p><strong>The answer here is yes.</strong> Set 8 and 9 aside for a moment. Each of the remaining outsiders either beats all eight players in the diagram’s middle column or loses to all eight. Mathematicians call a group like this a <em>module</em>.</p>
+      <p>This lets us count the parts of a path inside the group separately. A bound on where those parts can start and end proves that the total must fall. Counting every length gives <strong>184,177,626 before and 165,676,828 after</strong>. All 16 players are included.</p>
+      <p><a id="rank-group" href="#rank-controls" hidden>Inspect 8 → 9 and try the other 119 games</a></p>
+      <details>
+        <summary>Why the long cycles cannot reverse the answer here</summary>
+        <p>Inside the group, players 0 and 1 have four and three wins. If a player has three wins, at most one in four of the possible internal paths can end there. With four wins the bound is one in five. The starting bound uses losses, so the fractions trade places.</p>
+        <p>Together the two shortcut players account for at most ¼ + ⅕ of starts and the same fraction of ends. That adds to 9/10, below one. The proof also checks paths with only one end in the group. The bound works even when several visits to the group must use different players.</p>
+      </details>
+      <h3>What works at any size?</h3>
+      <p>Suppose every player can reach every other by following wins. If a module covers <strong>at least 36%</strong> of the players and leaves someone outside, there is a game <em>between outsiders</em> whose reversal brings the total down. That guarantee is a separate result. The 16-player example uses a group that appears only after two players are set aside.</p>
+      <p>The new tests also cover some <strong>prime</strong> tournaments, where no proper group of two or more players is a module. There is still no proof that a useful group must appear.</p>
     </section>
     <section id="local">
       <h2>When five players are enough to choose</h2>
@@ -234,8 +254,9 @@
     <section id="sources">
       <h2>What is left to prove?</h2>
       <p>A counterexample would have to resist <em>every</em> reversal. In a smallest one, every player has at least four wins and four losses. A player with exactly four wins must reach at least seven more players in two steps. The same restriction holds with every result reversed.</p>
-      <p>Even a <strong>prime</strong> tournament can cause trouble. Prime means there is no group of two or more players, short of the entire field, that every outsider either beats in full or loses to in full. The examples with 8, 11 and 15 players are all prime.</p>
+      <p>Both prime examples on 18 and 27 players stay prime after <em>every</em> single deletion. Each has many reversals that work. A general proof still needs a way to choose a game when there is no useful group or small separating set.</p>
       <ul class="list">
+        <li><a href="https://github.com/nazeeh111/open-mathematics/blob/f5481c8386d33ed5041e2a00b97fb7d80c6e8a9c/problems/adams-tournaments/joins.pdf">Counting disjoint paths (PDF)</a> proves the 36% guarantee and the endpoint bound behind the 16-player example. <a href="https://github.com/nazeeh111/open-mathematics/blob/f5481c8386d33ed5041e2a00b97fb7d80c6e8a9c/problems/adams-tournaments/joins.md">What is proved and what remains</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/f5481c8386d33ed5041e2a00b97fb7d80c6e8a9c/problems/adams-tournaments/joins-counts.txt">All 120 totals</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/f5481c8386d33ed5041e2a00b97fb7d80c6e8a9c/problems/adams-tournaments/joins-arxiv.tar.gz">LaTeX and checks</a></li>
         <li><a href="https://github.com/nazeeh111/open-mathematics/blob/ece1fd710200814cad3f8da6c69144e1ed2fc15e/problems/adams-tournaments/loads.pdf">Reversing the games used by the most cycles (PDF)</a> gives the proof and both examples with 43 players. <a href="https://github.com/nazeeh111/open-mathematics/blob/ece1fd710200814cad3f8da6c69144e1ed2fc15e/problems/adams-tournaments/loads.md">Reader’s guide</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/ece1fd710200814cad3f8da6c69144e1ed2fc15e/problems/adams-tournaments/loads-counts.txt">All 2,742 reversal totals for the eight larger tournaments</a> · <a href="https://github.com/nazeeh111/open-mathematics/blob/ece1fd710200814cad3f8da6c69144e1ed2fc15e/problems/adams-tournaments/loads-arxiv.tar.gz">LaTeX and verification programs</a></li>
         <li><a href="https://github.com/nazeeh111/open-mathematics/blob/e24c9c6d5b9b06e7d3458ff1c3421550dccb8d0a/problems/adams-tournaments/windows.pdf">The illustrated paper</a> proves the triangle test and a second result on disjoint games crossing a cut in any order. <a href="https://github.com/nazeeh111/open-mathematics/blob/e24c9c6d5b9b06e7d3458ff1c3421550dccb8d0a/problems/adams-tournaments/windows-arxiv.tar.gz">LaTeX, data and checks</a></li>
         <li><a href="https://github.com/nazeeh111/open-mathematics/blob/81f44d41bd8848eac7082c70a1619cc41bee6b8c/problems/adams-tournaments/thirteen.md">The census through 13 players</a> gives the finite guarantee.</li>
