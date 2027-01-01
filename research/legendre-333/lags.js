@@ -92,11 +92,77 @@
   byId("closest").addEventListener("click",() => jumpToDistance(alignment.low));
   byId("farthest").addEventListener("click",() => jumpToDistance(alignment.high));
 
+  let mirrors, normalized;
+  const mirrorRule = [0,0];
+  const center = [byId("mirror-c0"), byId("mirror-c1")];
+  function drawMirrors() {
+    let total = 0;
+    for (const [i,row] of compared.entries()) {
+      const c = Number(center[i].value), r = mirrorRule[i];
+      const paths = ["",""];
+      let first = "", failures = 0;
+      for (let d=1; d<=166; d++) {
+        const left = (333+c-d)%333, right = (c+d)%333;
+        const fails = Number(row[left] !== row[right]) !== r;
+        const x = (d-1)%83*10, y = d<=83 ? 0 : 10;
+        if (fails) {
+          failures++;
+          paths[1] += "M"+(x+1)+" "+(y+1)+"h8v8h-8Z";
+          if (!first) first = "At distance " + d + ", positions " + left + " and " + right +
+            " have signs " + signed(row[left]) + " and " + signed(row[right]) + ".";
+        } else {
+          paths[0] += "M"+(x+5)+" "+(y+5)+"h.1";
+        }
+      }
+      if (failures !== mirrors[i].counts[c][r]) throw Error("Mirror counts disagree.");
+      total += failures;
+      byId("mirror-label"+i).textContent = "Center of " + (i ? "B" : "A") + " at position " + c;
+      byId("mirror-count"+i).textContent = failures + " of 166 fail";
+      byId("mirror-pass"+i).setAttribute("d",paths[0]);
+      byId("mirror-fail"+i).setAttribute("d",paths[1]);
+      byId("mirror-pair"+i).textContent = first ? "First failure. " + first : "Every comparison passes.";
+      byId("mirror-equal"+i).setAttribute("aria-pressed",String(r===0));
+      byId("mirror-opposite"+i).setAttribute("aria-pressed",String(r===1));
+    }
+    const best = mirrors[0].minimum + mirrors[1].minimum;
+    byId("mirror-status").textContent = total + " of 332 comparisons fail here. " +
+      "The minimum over all centers and rules is " + best + ". " +
+      (!normalized ? "The theorem requires both sums to be one." :
+       best<5 ? "This excludes the pair." : "The bound holds. See the shift test for the verdict.");
+  }
+  function bestMirrors() {
+    mirrors.forEach(({centers,rule},i) => {
+      mirrorRule[i] = rule;
+      center[i].value = centers[rule];
+    });
+    drawMirrors();
+  }
+  center.forEach((input,i) => {
+    input.addEventListener("input",drawMirrors);
+    byId("mirror-best"+i).addEventListener("click",() => {
+      input.value = mirrors[i].centers[mirrorRule[i]];
+      drawMirrors();
+    });
+    for (const [r,key] of ["equal","opposite"].entries()) {
+      byId("mirror-"+key+i).addEventListener("click",() => {
+        mirrorRule[i] = r;
+        drawMirrors();
+      });
+    }
+  });
+  byId("mirror-reset").addEventListener("click",bestMirrors);
+
   function display(rows) {
     const result = Legendre333.check(rows);
     stats = result;
     result.distances = Legendre333.align(rows);
     compare(rows,result.distances,result.accepted);
+    mirrors = Legendre333.reflections(rows);
+    normalized = result.sums.every(x => x === 1);
+    byId("mirror-source").textContent = picker.value === "custom" ? "Your signs" :
+      picker.selectedOptions[0].textContent.split(" · ")[0];
+    bestMirrors();
+    byId("mirror-demo").hidden = false;
     const {accepted, sums, correlations, failed_lags: failed} = result;
     const prefix = accepted ? "All conditions pass." : "This pair fails.";
     byId("verdict").textContent = prefix + " The sums are " + sums.map(signed).join(" and ") +
@@ -140,6 +206,7 @@
     picker.value = "custom";
     byId("report").hidden = true;
     byId("comparison").hidden = true;
+    byId("mirror-demo").hidden = true;
     byId("error").textContent = "";
   }
 
@@ -164,6 +231,7 @@
       display(Legendre333.read(signs.value));
     } catch (e) {
       byId("report").hidden = true;
+      byId("mirror-demo").hidden = true;
       byId("comparison").hidden = true;
       byId("error").textContent = e.message;
     }

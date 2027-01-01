@@ -208,6 +208,25 @@ const Legendre333 = (() => {
     return {u,rows,mask,changes,neighbors,lag};
   }
 
-  return {read, example, check, cycle, align, eight, skewTrial};
+  // Each distance appears once. Record all possible centers without
+  // assuming either input has a multiplier or that the centers coincide.
+  function reflections(rows) {
+    validate(rows, 333);
+    return rows.map(row => {
+      const counts = Array.from({length:333}, (_,c) => {
+        let different = 0;
+        for (let d=1; d<=166; d++) {
+          if (row[(c+d)%333] !== row[(333+c-d)%333]) different++;
+        }
+        return [different, 166-different];
+      });
+      const centers = [0,1].map(k => counts.reduce((best,x,c) =>
+        x[k]<counts[best][k] ? c : best, 0));
+      const rule = counts[centers[0]][0] <= counts[centers[1]][1] ? 0 : 1;
+      return {counts, centers, rule, minimum:counts[centers[rule]][rule]};
+    });
+  }
+
+  return {read, example, check, cycle, align, eight, skewTrial, reflections};
 })();
 if (typeof module === "object") module.exports = Legendre333;
