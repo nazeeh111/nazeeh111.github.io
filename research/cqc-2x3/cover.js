@@ -47,26 +47,21 @@
     return plane;
   }
 
-  // Inclusive ranges of zero-based addresses checked in ExpandedRows.lean.
+  // Inclusive ranges of zero-based addresses checked in CurrentRows.lean.
   // A point on a shared edge has several witnesses. Report all of them.
   const ranges = [
-    [0,8], [10,20], [22,29], [31,43], [46,70], [72,86],
-    [88,96], [100,101], [103,108], [114,115], [117,120], [125,125],
-    [127,127], [132,133], [138,141], [143,143], [147,149], [151,152],
-    [156,156], [163,163], [166,166], [168,168], [171,171], [174,174],
-    [177,178], [180,183], [186,186], [188,188], [190,190], [195,197],
-    [201,205], [207,207], [216,220], [222,224], [226,227], [230,230],
-    [234,236], [238,240], [242,242], [245,246], [248,248], [250,250],
-    [252,252], [255,255], [257,259], [262,263], [266,266], [268,269],
-    [272,272], [274,275], [278,278], [280,285], [287,292], [294,295],
-    [299,299], [301,303], [307,307], [316,317], [320,320], [324,324],
-    [327,329], [333,333], [336,336], [340,341], [343,343], [345,346],
-    [350,351], [353,353], [356,357], [359,359], [363,363], [369,369],
-    [383,383], [391,391], [394,394], [402,402], [408,410], [412,413],
-    [420,420], [423,423], [429,429], [432,432], [441,442], [450,450],
-    [453,453], [460,460], [464,464], [470,471], [490,490], [500,500],
-    [511,511], [983,985], [992,992], [1022,1023], [1035,1035], [1037,1037],
-    [1190,1190], [1267,1267], [1272,1752],
+    [0,416], [419,426], [428,436], [439,446], [450,455], [458,458],
+    [460,466], [469,474], [480,485], [489,494], [496,496], [498,498],
+    [500,503], [505,505], [510,511], [513,513], [516,516], [520,520],
+    [533,533], [535,535], [541,542], [551,551], [560,560], [623,623],
+    [625,625], [632,632], [649,649], [983,985], [992,993], [995,997],
+    [999,999], [1001,1001], [1003,1003], [1006,1007], [1009,1009], [1012,1015],
+    [1018,1023], [1025,1026], [1035,1037], [1039,1042], [1047,1047], [1049,1049],
+    [1052,1052], [1057,1061], [1068,1068], [1070,1071], [1075,1075], [1083,1083],
+    [1090,1090], [1098,1098], [1102,1102], [1119,1119], [1122,1122], [1126,1126],
+    [1132,1132], [1142,1142], [1154,1155], [1159,1159], [1163,1164], [1169,1169],
+    [1190,1193], [1205,1205], [1241,1241], [1254,1254], [1258,1258], [1267,1270],
+    [1272,1752],
   ];
   const selected = ranges.flatMap(([lo, hi]) =>
     Array.from({ length: hi - lo + 1 }, (_, j) => lo + j));
@@ -82,11 +77,17 @@
   for (const corner of omitted) {
     if (!steps.length || corner[1] < steps[steps.length - 1][1]) steps.push(corner);
   }
+  // The height of the final omitted corner can exceed its width.
+  // Continue horizontally until it meets x = z. This endpoint is a
+  // limit, not an additional missing address.
+  const end = steps[steps.length - 1];
+  const widths = steps.slice(1).map(([x]) => x);
+  if (end[0] < end[1]) widths.push(end[1]);
   function cutoff(i, raise = "limit") {
-    if (!Number.isInteger(i) || i < 1 || i >= steps.length ||
-        !["limit", "x", "z"].includes(raise)) throw new RangeError("Invalid step or direction");
-    const x = steps[i][0] + Number(raise === "x");
-    const z = steps[i - 1][1] + Number(raise === "z");
+    if (!Number.isInteger(i) || i < 1 || i > widths.length ||
+        !["limit", "x", "z", "both"].includes(raise)) throw new RangeError("Invalid step or direction");
+    const x = widths[i - 1] + Number(raise === "x" || raise === "both");
+    const z = steps[i - 1][1] + Number(raise === "z" || raise === "both");
     const needed = corners.filter(([l, b]) => l < x && b < z);
     const missing = steps.find(([l, b]) => l < x && b < z);
     return { x, z, count: needed.length, missing };
@@ -127,7 +128,7 @@
     if (!Number.isInteger(a) || a < 5000 || a > 10000) throw new RangeError("Eigenvalue outside the slider.");
     // The comparison is made in units of 10^-8, before formatting.
     const b = 10000 - a, p = a * a + b * b;
-    return { b, p, within: 64000 * p <= 38401 * 1e8, length: a - b };
+    return { b, p, within: p <= 67210000, length: a - b };
   }
 
   if (local) {
@@ -204,19 +205,22 @@
   get("reader").hidden = false;
 
   // Use the same closed rectangles as the point query, in physical units.
-  // The axes have different scales to show the narrow steps near x = 1/4.
-  const xx = x => 32 + 600 * x / 1e8, zz = z => 224 - 200 * z / 1e8;
+  // The axes have different scales to show the narrow steps near x = 0.42.
+  const xx = x => 32 + 420 * x / 1e8, zz = z => 224 - 200 * z / 1e8;
   const outline = ["M32 224"];
-  for (let i = 1; i < steps.length; i++) {
-    outline.push("V" + zz(steps[i - 1][1]) + "H" + xx(steps[i][0]));
+  for (let i = 1; i <= widths.length; i++) {
+    outline.push("V" + zz(steps[i - 1][1]) + "H" + xx(widths[i - 1]));
   }
-  const lastX = steps[steps.length - 1][0];
+  const lastX = widths[widths.length - 1];
   get("stair").setAttribute("d", outline.join("") + "V" + zz(lastX) + "Z");
   const pair = get("pair"), modes = ["limit", "x", "z"];
   function choose(raise) {
     const i = pair.valueAsNumber;
-    const { x, z, count, missing } = cutoff(i, raise);
-    const description = i + " of " + (steps.length - 1);
+    const diagonal = widths[i - 1] === steps[i - 1][1];
+    get("step-x").textContent = diagonal ? "Raise both" : "Raise x";
+    const direction = diagonal && raise === "x" ? "both" : raise;
+    const { x, z, count, missing } = cutoff(i, direction);
+    const description = i + " of " + widths.length;
     pair.setAttribute("aria-valuetext", description);
     get("pair-v").textContent = description;
     get("bound-x").textContent = fixedPoint(x);
@@ -232,8 +236,8 @@
     for (const name of modes) get("step-" + name).setAttribute("aria-pressed", name === raise);
     get("cutoff-result").textContent = missing ?
       "Outside this test. The larger region needs rectangle " + missing[2] +
-      ", which is missing from the 734. The ring shows its corner." :
-      "Covered. The central triangle and exactly " + count + " of the 734 rectangles suffice.";
+      ", which is missing from the 1,049. The ring shows its corner." :
+      "Covered. The central triangle and exactly " + count + " of the 1,049 rectangles suffice.";
   }
   for (const name of modes) get("step-" + name).addEventListener("click", () => choose(name));
   pair.addEventListener("input", () => choose("limit"));
@@ -265,7 +269,7 @@
       "Above the threshold. This purity test is inconclusive. The unrestricted preprint still applies.";
   }
   lambda.addEventListener("input", updateSpectrum);
-  for (const [name, value] of Object.entries({ example: 7000, "just-in": 7236, "just-out": 7237 })) {
+  for (const [name, value] of Object.entries({ example: 7500, "just-in": 7933, "just-out": 7934 })) {
     get(name).addEventListener("click", () => {
       lambda.value = value;
       updateSpectrum();

@@ -155,14 +155,14 @@ def main():
     args = p.parse_args()
     # Compare the exact list used for the independent column test with
     # the theorem source, including the check for each matrix/disk pair.
-    source = args.certificates.resolve().parents[1]/"lean/certificates/extended/CQC/ExpandedRows.lean"
+    source = args.certificates.resolve().parents[1]/"lean/certificates/current/CQC/CurrentRows.lean"
     require(hashlib.sha256(source.read_bytes()).hexdigest() ==
-            "7f98796a556142c8fcf0dc08c3df9479a5baba870efb56700e678c3e77adadb9",
+            "5ff52efeeb38eb23c2e64a21626518044d75869288e6299aa02bc65dab9e17d8",
             "unexpected Lean proof")
     text = source.read_text()
     addresses = json.loads(re.search(r"def ids : List Address := (\[[0-9,]+\])", text)[1])
     pairs = re.findall(r"apply step (\d+) Checked.matrix(\d+) Checked.disk(\d+)", text)
-    require(len(addresses) == len(set(addresses)) == 734, "wrong list length")
+    require(len(addresses) == len(set(addresses)) == 1049, "wrong list length")
     require([tuple(map(int, p)) for p in pairs] == [(i, i, i) for i in addresses], "wrong pairs")
     tests = Path(__file__).with_name("check-cover.cjs").read_text()
     block = re.search(r"const ids = \[([\s0-9,]+)\];", tests)[1]
@@ -170,7 +170,7 @@ def main():
     body = (ARTICLE/"cover.js").read_text().split("const ranges = [", 1)[1].split("];", 1)[0]
     limits = re.findall(r"\[(\d+),(\d+)\]", body)
     require([i for l, r in limits for i in range(int(l), int(r)+1)] == addresses, "wrong ranges")
-    print("All 734 distinct Lean row pairs match the diagram and test list.")
+    print("All 1049 distinct Lean row pairs match the diagram and test list.")
     js, svg = generate(load(args.certificates))
     data = ARTICLE / "cover-data.js"
     html = ARTICLE / "index.html"
